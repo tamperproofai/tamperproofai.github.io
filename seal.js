@@ -50,6 +50,7 @@
       if (progress >= 1) {
         path.style.removeProperty("stroke-dasharray");
         path.style.removeProperty("stroke-dashoffset");
+        path.style.visibility = "visible";
         spark.remove();
         stroke.done = true;
         continue;
