@@ -123,7 +123,7 @@ h1 { font-size: clamp(3rem, 6.5vw, 5.9rem); letter-spacing: -.065em; }
   height: auto;
   filter: drop-shadow(0 0 13px #9ae08455);
 }
-.seal-art path[fill="none"] {
+.seal-art path[fill="none"]:not(.seal-spark) {
   stroke-dasharray: 1;
   animation: energize-seal 1.35s .12s cubic-bezier(.22,.68,.24,1) both;
 }
@@ -165,4 +165,23 @@ nav a { font: .85rem/1.5 var(--mono); }
     repeating-linear-gradient(0deg, #07110b24 0 1px, transparent 1px 5px),
     radial-gradient(ellipse at 76% 48%, #264b35 0%, transparent 53%),
     linear-gradient(115deg, #101b15, #101f17 58%, #122d20);
+}
+
+/* A bright pulse leads the inner trace as it draws. */
+.seal-spark {
+  stroke: #f4ffda;
+  stroke-width: 2.5;
+  stroke-dasharray: .025 .975;
+  opacity: 0;
+  filter: drop-shadow(0 0 2px #b7ff71);
+  animation: trace-spark 1.35s .4s cubic-bezier(.22,.68,.24,1) both;
+}
+@keyframes trace-spark {
+  0% { stroke-dashoffset: .025; opacity: 0; }
+  8% { opacity: 1; }
+  86% { opacity: 1; }
+  100% { stroke-dashoffset: -.975; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seal-spark { display: none; }
 }
