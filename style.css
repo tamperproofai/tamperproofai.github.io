@@ -113,7 +113,9 @@ h1 { font-size: clamp(3rem, 6.5vw, 5.9rem); letter-spacing: -.065em; }
   position: absolute;
   z-index: -1;
   inset: -12%;
-  background: radial-gradient(circle, #9dbb8a55 1px, transparent 1.4px) 0 0 / 13px 13px;
+  background:
+    repeating-linear-gradient(90deg, #9dbb8a2b 0 1px, transparent 1px 18px),
+    repeating-linear-gradient(0deg, #9dbb8a19 0 1px, transparent 1px 18px);
   mask-image: radial-gradient(ellipse, #000, transparent 69%);
 }
 .seal-art {
@@ -152,4 +154,15 @@ h1 { font-size: clamp(3rem, 6.5vw, 5.9rem); letter-spacing: -.065em; }
   color: var(--muted);
   font: .8rem/1.5 var(--mono);
   text-align: center;
+}
+
+/* Terminal typography, hard edges, and a faint scanline texture. */
+nav a { font: .85rem/1.5 var(--mono); }
+.button, .contact { border-radius: 0; }
+.button { border: 1px solid var(--accent); }
+.hero {
+  background:
+    repeating-linear-gradient(0deg, #07110b24 0 1px, transparent 1px 5px),
+    radial-gradient(ellipse at 76% 48%, #264b35 0%, transparent 53%),
+    linear-gradient(115deg, #101b15, #101f17 58%, #122d20);
 }
