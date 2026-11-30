@@ -19,4 +19,4 @@ Goetic magic goes cyber. The Secret Seal of Solomon, adapted from figure 78 of t
 
 ## Motion
 
-Let the circuit traces draw in once. A bright pulse leads the inner traces and the nodes light up at the end. Respect reduced-motion settings and ensure the static seal reads clearly. Keep the background quiet and the text readable throughout.
+Let the circuit traces draw in once. Bright sparks trace the separate inner strokes, leaving the finished lines behind them. Respect reduced-motion settings and ensure the static seal reads clearly. Keep the background quiet and the text readable throughout.
