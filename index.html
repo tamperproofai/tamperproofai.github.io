@@ -9,15 +9,17 @@
 <meta property="og:title" content="Tamper Proof AI | Canadian Open-Weight AI Safety Research Lab">
 <meta property="og:description" content="Research on provable safeguards for open-weight AI, the forthcoming Tamper Proof Model.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0c0e13">
+<meta name="theme-color" content="#09120e">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;650;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<script src="field.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="header wrap">
-  <a class="brand" href="#main"><img src="mark.svg" alt="" width="32" height="32">Tamper Proof <span>AI</span></a>
+  <a class="brand" href="#main">Tamper Proof <span>AI</span></a>
   <nav aria-label="Main"><a href="#model">Model</a><a href="#research">Research</a></nav>
 </header>
 <main id="main">
@@ -29,7 +31,16 @@
         <p class="intro">We work toward provable safety guarantees for open-weight models, including guarantees about which safeguards can withstand fine-tuning and other model changes.</p>
         <div class="actions"><a class="button" href="#model">The Tamper Proof Model</a><a class="text-link" href="#research">Read our research</a></div>
       </div>
-      <div class="hero-art" aria-hidden="true"><canvas id="field"></canvas></div>
+      <figure class="hero-art"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="seal-art" width="420" height="420" viewBox="0 0 184.252 184.252">
+<path pathLength="1" fill="none" stroke-width="1.1457" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(49.412537%, 66.665649%, 46.665955%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.000395677 83.62287 L 83.623661 -0.000395677 L 0.000395677 -83.623661 L -83.62287 -0.000395677 Z M 0.000395677 83.62287 " transform="matrix(0.995957, 0, 0, -0.995957, 91.753512, 91.753512)"/>
+<path pathLength="1" fill="none" stroke-width="1.79329" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(84.70459%, 96.076965%, 65.098572%)" stroke-opacity="1" stroke-miterlimit="10" d="M -69.448371 -0.000395677 L 69.449163 -0.000395677 M 0.000395677 69.448371 L 0.000395677 53.5756 M 0.000395677 53.5756 L 8.503526 45.07247 L 0.000395677 36.565418 L -8.502735 45.07247 Z M -3.968778 39.401102 L -15.307592 -48.191337 M 3.969569 39.401102 L 15.308383 -48.191337 M -29.48209 29.195777 L -29.48209 20.975038 L 29.47896 20.975038 L 29.47896 29.195777 Z M -41.66808 -10.205721 L -41.66808 -19.559948 L 41.668871 -19.559948 L 41.668871 -10.205721 Z M -24.66182 20.975038 C -15.589984 -3.118472 15.590775 -3.118472 24.662611 20.975038 M -27.779896 -53.576391 C -13.323005 -44.504556 13.323797 -44.504556 27.780687 -53.576391 M 0.000395677 -47.34024 L 0.000395677 -69.449163 " transform="matrix(0.995957, 0, 0, -0.995957, 91.753512, 91.753512)"/>
+<path fill-rule="nonzero" fill="rgb(84.70459%, 96.076965%, 65.098572%)" fill-opacity="1" d="M 89.917969 10.304688 L 89.917969 6.632812 L 93.589844 6.632812 L 93.589844 10.304688 Z M 89.917969 10.304688 "/>
+<path fill-rule="nonzero" fill="rgb(84.70459%, 96.076965%, 65.098572%)" fill-opacity="1" d="M 173.203125 93.589844 L 173.203125 89.917969 L 176.875 89.917969 L 176.875 93.589844 Z M 173.203125 93.589844 "/>
+<path fill-rule="nonzero" fill="rgb(84.70459%, 96.076965%, 65.098572%)" fill-opacity="1" d="M 89.917969 176.875 L 89.917969 173.203125 L 93.589844 173.203125 L 93.589844 176.875 Z M 89.917969 176.875 "/>
+<path fill-rule="nonzero" fill="rgb(84.70459%, 96.076965%, 65.098572%)" fill-opacity="1" d="M 6.632812 93.589844 L 6.632812 89.917969 L 10.304688 89.917969 L 10.304688 93.589844 Z M 6.632812 93.589844 "/>
+</svg>
+        <figcaption>Solomon’s Secret Seal, redrawn as a circuit.</figcaption>
+      </figure>
     </div>
   </section>
   <section class="wrap mission" id="mission" aria-labelledby="mission-title">
@@ -70,6 +81,6 @@
       </div>
   </section>
 </main>
-<footer class="wrap footer"><a class="brand" href="#main"><img src="mark.svg" alt="" width="25" height="25">Tamper Proof <span>AI</span></a><p>Made with Love in Canada <svg class="maple-leaf" viewBox="0 0 32 32" width="15" height="15" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16 1l3 7 4-2-1.5 9 4.5-4 1.3 3 4.2-.7-1.8 5 1.8 1.6-8.5 6.5.9 2.6-6.9-1.2V32h-2v-4.2L8.1 29l.9-2.6-8.5-6.5 1.8-1.6-1.8-5 4.2.7 1.3-3 4.5 4L9 6l4 2z"/></svg></p></footer>
+<footer class="wrap footer"><a class="brand" href="#main">Tamper Proof <span>AI</span></a><p>Made with Love in Canada <svg class="maple-leaf" viewBox="0 0 32 32" width="15" height="15" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16 1l3 7 4-2-1.5 9 4.5-4 1.3 3 4.2-.7-1.8 5 1.8 1.6-8.5 6.5.9 2.6-6.9-1.2V32h-2v-4.2L8.1 29l.9-2.6-8.5-6.5 1.8-1.6-1.8-5 4.2.7 1.3-3 4.5 4L9 6l4 2z"/></svg></p></footer>
 </body>
 </html>

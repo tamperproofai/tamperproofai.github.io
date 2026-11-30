@@ -1,23 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <title>Secret Seal of Solomon, circuit-style avatar</title>
-  <desc>A simplified central figure from Ars Goetia figure 78, drawn as luminous traces inside a dotted ring.</desc>
-  <defs>
-    <radialGradient id="background"><stop stop-color="#1d2826"/><stop offset="1" stop-color="#0c0e13"/></radialGradient>
-    <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.6" fill="#a5b3d7" opacity=".32"/></pattern>
-  </defs>
-  <rect width="512" height="512" fill="#0c0e13"/>
-  <circle cx="256" cy="256" r="225" fill="url(#background)"/>
-  <circle cx="256" cy="256" r="216" fill="url(#grid)"/>
-  <circle cx="256" cy="256" r="212" fill="none" stroke="#a6bf80" stroke-width="6" stroke-dasharray="2 14" stroke-linecap="round"/>
-  <circle cx="256" cy="256" r="173" fill="none" stroke="#9eba78" stroke-width="7"/>
-  <g fill="none" stroke="#dafa9d" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M87 256h338M256 88v32"/>
-    <path d="M244 150a19 19 0 1 1 24 0M255 147 204 380m62-233 31 233"/>
-    <path d="M182 166h154v24H182zM137 286h240v29H137z"/>
-    <path d="M200 190q15 56 57 56 36 0 62-56M157 393q102-39 200 0m-93-19-13 52"/>
-  </g>
-  <g fill="#e9ffba">
-    <circle cx="87" cy="256" r="9"/><circle cx="425" cy="256" r="9"/>
-    <circle cx="256" cy="88" r="9"/><circle cx="251" cy="426" r="9"/>
-  </g>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="184.252pt" height="184.252pt" viewBox="0 0 184.252 184.252">
+<path fill="none" stroke-width="1.1457" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(49.412537%, 66.665649%, 46.665955%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.000395677 83.62287 L 83.623661 -0.000395677 L 0.000395677 -83.623661 L -83.62287 -0.000395677 Z M 0.000395677 83.62287 " transform="matrix(0.995957, 0, 0, -0.995957, 91.753512, 91.753512)"/>
+<path fill="none" stroke-width="1.79329" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(84.70459%, 96.076965%, 65.098572%)" stroke-opacity="1" stroke-miterlimit="10" d="M -69.448371 -0.000395677 L 69.449163 -0.000395677 M 0.000395677 69.448371 L 0.000395677 53.5756 M 0.000395677 53.5756 L 8.503526 45.07247 L 0.000395677 36.565418 L -8.502735 45.07247 Z M -3.968778 39.401102 L -15.307592 -48.191337 M 3.969569 39.401102 L 15.308383 -48.191337 M -29.48209 29.195777 L -29.48209 20.975038 L 29.47896 20.975038 L 29.47896 29.195777 Z M -41.66808 -10.205721 L -41.66808 -19.559948 L 41.668871 -19.559948 L 41.668871 -10.205721 Z M -24.66182 20.975038 C -15.589984 -3.118472 15.590775 -3.118472 24.662611 20.975038 M -27.779896 -53.576391 C -13.323005 -44.504556 13.323797 -44.504556 27.780687 -53.576391 M 0.000395677 -47.34024 L 0.000395677 -69.449163 " transform="matrix(0.995957, 0, 0, -0.995957, 91.753512, 91.753512)"/>
+<path fill-rule="nonzero" fill="rgb(84.70459%, 96.076965%, 65.098572%)" fill-opacity="1" d="M 89.917969 10.304688 L 89.917969 6.632812 L 93.589844 6.632812 L 93.589844 10.304688 Z M 89.917969 10.304688 "/>
+<path fill-rule="nonzero" fill="rgb(84.70459%, 96.076965%, 65.098572%)" fill-opacity="1" d="M 173.203125 93.589844 L 173.203125 89.917969 L 176.875 89.917969 L 176.875 93.589844 Z M 173.203125 93.589844 "/>
+<path fill-rule="nonzero" fill="rgb(84.70459%, 96.076965%, 65.098572%)" fill-opacity="1" d="M 89.917969 176.875 L 89.917969 173.203125 L 93.589844 173.203125 L 93.589844 176.875 Z M 89.917969 176.875 "/>
+<path fill-rule="nonzero" fill="rgb(84.70459%, 96.076965%, 65.098572%)" fill-opacity="1" d="M 6.632812 93.589844 L 6.632812 89.917969 L 10.304688 89.917969 L 10.304688 93.589844 Z M 6.632812 93.589844 "/>
 </svg>
