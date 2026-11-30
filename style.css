@@ -49,7 +49,8 @@ h3{font-size:1.35rem;letter-spacing:-.025em}
 .deliverable{padding-top:14px;margin-top:auto;color:#c5d0b3}
 .mission{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:28px 50px;padding-block:57px;border-bottom:1px solid var(--line)}
 .mission h2{font-size:clamp(2rem,4vw,3.2rem)}
-.mission>p{max-width:540px}
+.mission-copy{max-width:540px}
+.mission-copy p+p{margin-top:.9rem}
 @media(max-width:680px){.mission{grid-template-columns:1fr;gap:15px;padding-block:39px}}
 #services{padding-bottom:44px}
 .method{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:35px;border-top:1px solid var(--line);padding-block:40px 62px}
