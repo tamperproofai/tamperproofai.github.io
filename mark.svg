@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Secret Seal of Solomon, circuit-style avatar</title>
+  <desc>A simplified central figure from Ars Goetia figure 78, drawn as luminous traces inside a dotted ring.</desc>
+  <defs>
+    <radialGradient id="background"><stop stop-color="#1d2826"/><stop offset="1" stop-color="#0c0e13"/></radialGradient>
+    <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.6" fill="#a5b3d7" opacity=".32"/></pattern>
+  </defs>
+  <rect width="512" height="512" fill="#0c0e13"/>
+  <circle cx="256" cy="256" r="225" fill="url(#background)"/>
+  <circle cx="256" cy="256" r="216" fill="url(#grid)"/>
+  <circle cx="256" cy="256" r="212" fill="none" stroke="#a6bf80" stroke-width="6" stroke-dasharray="2 14" stroke-linecap="round"/>
+  <circle cx="256" cy="256" r="173" fill="none" stroke="#9eba78" stroke-width="7"/>
+  <g fill="none" stroke="#dafa9d" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M87 256h338M256 88v32"/>
+    <path d="M244 150a19 19 0 1 1 24 0M255 147 204 380m62-233 31 233"/>
+    <path d="M182 166h154v24H182zM137 286h240v29H137z"/>
+    <path d="M200 190q15 56 57 56 36 0 62-56M157 393q102-39 200 0m-93-19-13 52"/>
+  </g>
+  <g fill="#e9ffba">
+    <circle cx="87" cy="256" r="9"/><circle cx="425" cy="256" r="9"/>
+    <circle cx="256" cy="88" r="9"/><circle cx="251" cy="426" r="9"/>
+  </g>
+</svg>

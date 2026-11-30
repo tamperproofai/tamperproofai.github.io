@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tamper Proof AI | Canadian Open-Weight AI Safety Research Lab</title>
+<meta name="description" content="A Canadian research lab working toward provable safety guarantees for open-weight AI.">
+<link rel="canonical" href="https://tamperproofai.github.io/">
+<meta property="og:title" content="Tamper Proof AI | Canadian Open-Weight AI Safety Research Lab">
+<meta property="og:description" content="Research on provable safeguards for open-weight AI, the forthcoming Tamper Proof Model.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0c0e13">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="field.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header wrap">
+  <a class="brand" href="#main"><img src="mark.svg" alt="" width="32" height="32">Tamper Proof <span>AI</span></a>
+  <nav aria-label="Main"><a href="#model">Model</a><a href="#research">Research</a></nav>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> Canadian open-weight AI safety research lab</p>
+        <h1>Safety for<br><em>open-weight AI.</em></h1>
+        <p class="intro">We work toward provable safety guarantees for open-weight models, including guarantees about which safeguards can withstand fine-tuning and other model changes.</p>
+        <div class="actions"><a class="button" href="#model">The Tamper Proof Model</a><a class="text-link" href="#research">Read our research</a></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><canvas id="field"></canvas></div>
+    </div>
+  </section>
+  <section class="wrap mission" id="mission" aria-labelledby="mission-title">
+    <div>
+      <p class="eyebrow">Our mission</p>
+      <h2 id="mission-title">Guarantees for AI safety.</h2>
+    </div>
+    <p>Open weights let more people and institutions build and operate powerful AI. Some capabilities can cause serious harm, and model updates can undo safeguards. We investigate whether durable safeguards, backed by proofs under explicit assumptions and tests on real models, can make it safer for many independent organizations to build and operate AI.</p>
+  </section>
+  <section class="section wrap" id="model" aria-labelledby="model-title">
+    <div class="contact">
+      <div>
+        <p class="eyebrow">Flagship research project · Coming soon</p>
+        <h2 id="model-title">The Tamper Proof Model</h2>
+        <p>Our goal is to release an open-weight research model with a provable guarantee for a specific safeguard under a defined class of model updates. We aim to publish any guarantee we establish alongside its assumptions, evaluation results, and limits.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section about" id="about" aria-labelledby="about-title">
+    <div class="wrap about-grid">
+      <div>
+        <p class="eyebrow">About</p>
+        <h2 id="about-title">A research lab in Halifax.</h2>
+        <p>Tamper Proof AI is based in Halifax, Nova Scotia. We study tamper resistance in open-weight models and develop mathematical tools for evaluating which safeguards hold as models change.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section wrap research" id="research" aria-labelledby="research-title">
+    <h2 id="research-title">Our research</h2>
+    <div class="research-list">
+        <article><p class="meta">2026 / arXiv</p><h3><a href="https://arxiv.org/abs/2610.09004">Removing Information Content Does Not Certify Tamper Resistance in Open-Weight Models</a></h3><p>Establishes why removing information from a model’s weights alone cannot guarantee that the capability will be slow to recover through fine-tuning.</p></article>
+        <article><p class="meta">2026 / arXiv</p><h3><a href="https://arxiv.org/abs/2607.22929">Distribution-Specific Curvature Control with Finite-Sample Guarantees for Open-Weight Safety</a></h3><p>Develops a targeted defense with local guarantees under stated assumptions and tests whether useful adaptation stays possible.</p></article>
+        <article><p class="meta">2026 / arXiv</p><h3><a href="https://arxiv.org/abs/2602.18868">Limits of Convergence-Rate Control for Open-Weight Safety</a></h3><p>Shows how model weights can be adjusted to slow certain updates and establishes limits on the protection that approach can offer.</p></article>
+        <article><p class="meta">2025 / TMLR</p><h3><a href="https://arxiv.org/abs/2502.05209">Model Tampering Attacks Enable More Rigorous Evaluations of LLM Capabilities</a></h3><p>Finds that tests involving changes to a model can reveal retained capabilities that ordinary input-output evaluations miss.</p></article>
+        <article><p class="meta">2024 / NeurIPS</p><h3><a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/172be8b0b88fc2b4aee74237d43f8c04-Abstract-Conference.html">Representation Noising: A Defence Mechanism Against Harmful Finetuning</a></h3><p>Studies whether changing a model’s internal representations during training can make safety safeguards harder to undo under tested fine-tuning conditions.</p></article>
+        <article><p class="meta">2024 / Findings of EMNLP</p><h3><a href="https://aclanthology.org/2024.findings-emnlp.301/">Immunization against harmful fine-tuning attacks</a></h3><p>Defines the problem of protecting released models against harmful fine-tuning and compares early approaches to making safeguards more durable.</p></article>
+        <article><p class="meta">2024 / arXiv</p><h3><a href="https://arxiv.org/abs/2409.12914">Evaluating Defences against Unsafe Feedback in RLHF</a></h3><p>Examines how training on unsafe preferences can erode alignment and tests defenses under that feedback setting.</p></article>
+      </div>
+  </section>
+</main>
+<footer class="wrap footer"><a class="brand" href="#main"><img src="mark.svg" alt="" width="25" height="25">Tamper Proof <span>AI</span></a><p>Made with Love in Canada <svg class="maple-leaf" viewBox="0 0 32 32" width="15" height="15" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16 1l3 7 4-2-1.5 9 4.5-4 1.3 3 4.2-.7-1.8 5 1.8 1.6-8.5 6.5.9 2.6-6.9-1.2V32h-2v-4.2L8.1 29l.9-2.6-8.5-6.5 1.8-1.6-1.8-5 4.2.7 1.3-3 4.5 4L9 6l4 2z"/></svg></p></footer>
+</body>
+</html>
