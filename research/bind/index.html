@@ -43,8 +43,8 @@
       <p>We’re building an open-source Rust library to test protection claims for model binaries and document their limits.</p>
     </section>
     <section aria-labelledby="rewards">
-      <h2 id="rewards">Reward environments</h2>
-      <p>A reward environment assigns scores to an agent’s actions or outcomes during training. We want to bind accepted reward records to an approved scoring rule and to the events it scored. A claim would have to say who vouches for those events, what the operator can change, and how a verifier handles a substituted score. Whether the approved rule rewards the right behaviour is a separate research question.</p>
+      <h2 id="rewards">Tamper-resistant rewards</h2>
+      <p>Reward tampering occurs when a learning agent changes how its reward is calculated or recorded, or alters the information used to score its behaviour. Our goal is to prevent an agent, given specified access to its training environment, from earning higher rewards by making those changes. A guarantee would state what the agent can access, which scoring rule and observations are trusted, and which forms of tampering the guarantee covers.</p>
     </section>
     <section aria-labelledby="evidence">
       <h2 id="evidence">What would count as evidence?</h2>
