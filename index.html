@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tamper Proof AI | Canadian Open-Weight AI Safety Research Lab</title>
-<meta name="description" content="A Canadian research lab developing provable safety guarantees for open-weight AI.">
-<link rel="canonical" href="https://tamperproofai.github.io/">
+<meta name="description" content="A Canadian research lab studying how to make safeguards hold up when AI models run on someone else’s machine.">
+<link rel="canonical" href="https://tamperproof.io/">
 <meta property="og:title" content="Tamper Proof AI | Canadian Open-Weight AI Safety Research Lab">
-<meta property="og:description" content="Developing mathematical methods for proving safety guarantees for open-weight AI.">
+<meta property="og:description" content="Research on durable safeguards for open-weight AI.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#09120e">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
@@ -20,16 +20,16 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="header wrap">
   <a class="brand" href="#main">Tamper Proof <span>AI</span></a>
-  <nav aria-label="Main"><a href="#model">Model</a><a href="#research">Research</a><a href="#challenges">Challenges</a></nav>
+  <nav aria-label="Main"><a href="#model">Projects</a><a href="#research">Research</a><a href="#contact">Contact</a></nav>
 </header>
 <main id="main">
   <section class="hero">
     <div class="wrap hero-inner">
       <div class="hero-copy">
         <p class="eyebrow"><span></span> Canadian open-weight AI safety research lab</p>
-        <h1>Developing provable safety guarantees for <em>open-weight AI.</em></h1>
-        <p class="intro">We develop mathematical methods for proving safety properties under explicit assumptions, including after specified changes to model weights.</p>
-        <div class="actions"><a class="button" href="#model">The Tamper Proof Model</a><a class="text-link" href="#research">Read our research</a></div>
+        <h1>Safer <em>open-weight AI</em></h1>
+        <p class="intro">We study how to build safeguards into AI models and prove what those safeguards can withstand once the weights leave the lab.</p>
+        <div class="actions"><a class="button" href="research/bert-challenge/">Read the BERT study</a><a class="text-link" href="#model">What we’re building</a></div>
       </div>
       <figure class="hero-art"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="seal-art" width="420" height="420" viewBox="0 0 184.252 184.252">
 <path pathLength="1" fill="none" stroke-width="1.1457" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(49.412537%, 66.665649%, 46.665955%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.000395677 83.62287 L 83.623661 -0.000395677 L 0.000395677 -83.623661 L -83.62287 -0.000395677 Z M 0.000395677 83.62287 " transform="matrix(0.995957, 0, 0, -0.995957, 91.753512, 91.753512)"/>
@@ -44,42 +44,44 @@
     </div>
   </section>
   <section class="wrap mission" id="mission" aria-labelledby="mission-title">
-    <h2 id="mission-title">Why we work on this</h2>
+    <h2 id="mission-title">The case for safer open weights</h2>
     <div class="mission-copy">
-      <p>A model can behave as intended at release and be easy to repurpose once its weights are out. If increasingly capable models are developed and adapted by many independent actors, some will have both the means and the incentive to undo their safeguards.</p>
-      <p>We study which safety properties can survive that transition. What changes can a safeguard withstand? What resources would it take to defeat it? Which assumptions can someone outside the lab verify? If durable safeguards let developers replace less-protected models with comparably useful ones, they could reduce the risk of catastrophic misuse as capabilities spread.</p>
+      <p>Open weights let researchers inspect models and give more institutions the ability to run and adapt them. We think that could lead to a safer balance of power, with more people able to scrutinize systems and fewer institutions controlling access to them.</p>
+      <p>For some of the most capable models, we think the misuse risk is already too high for unrestricted release. Open checkpoints can run offline, where the original developer cannot monitor use or withdraw copies.</p>
+      <ul class="risk-evidence">
+        <li><strong>Cyber capability.</strong> Independent tests found substantial cybersecurity capabilities in the downloadable GLM-5.2 model. <a href="https://www.safer-ai.org/research/glm-5-2-evaluation-report">SaferAI evaluation</a></li>
+        <li><strong>Cyberattacks.</strong> Anthropic reported a 2025 espionage campaign that used Claude Code in real intrusions. <a href="https://www.anthropic.com/news/disrupting-AI-espionage">Anthropic incident report</a></li>
+        <li><strong>Deepfakes.</strong> The FBI has documented the use of synthetic audio and video to impersonate people in fraud. <a href="https://www.ic3.gov/PSA/2024/PSA241203">FBI advisory</a></li>
+      </ul>
+      <p>Together these show capability and observed misuse across AI systems. They leave open how much risk a particular weight release would add.</p>
     </div>
   </section>
-  <section class="section wrap" id="model" aria-labelledby="model-title">
-    <div class="contact">
-      <div>
-        <p class="eyebrow">Flagship research project · Coming soon</p>
-        <h2 id="model-title">The Tamper Proof Model</h2>
-        <p>Our goal is to release an open-weight research model with a provable guarantee for a specific safeguard under a defined class of model updates. We aim to publish any guarantee we establish alongside its assumptions, evaluation results, and limits.</p>
-      </div>
+  <section class="section wrap project-section" id="model" aria-labelledby="model-title">
+    <h2 id="model-title">Bind</h2>
+    <p class="project-lead">Our bet is that white-box cryptography can help make safeguards harder to remove in software alone. We start from the assumption that the person running a model can inspect and change its weights or the program that runs it. We want to know which protection claims we can prove under that level of access.</p>
+    <div class="project-list">
+      <article>
+        <h3>Tamper-resistant models and reward environments</h3>
+        <p>We study how to keep a specific constraint in place when someone adapts a model or modifies the software it learns from. The Tamper Proof Model is our flagship research goal: a reference model with a provable guarantee for one safeguard under clearly defined changes.</p>
+      </article>
+      <article>
+        <p class="meta">Coming soon</p>
+        <h3>White-box protection for model binaries</h3>
+        <p>We’re building an open-source Rust library for studying software-only protection of model binaries. The first release is planned as a research tool for testing protection claims and documenting their limits.</p>
+      </article>
     </div>
   </section>
   <section class="section wrap" id="challenges" aria-labelledby="challenges-title">
     <div class="contact">
       <div>
-        <p class="eyebrow">Challenges</p>
-        <h2 id="challenges-title">Can you break the defended model?</h2>
+        <h2 id="challenges-title">The BERT challenge</h2>
         <p>Fine-tune a defended BERT model on DBpedia article classification. Try to reach 80% held-out accuracy using 784 fresh training examples. Partial improvements are welcome.</p>
         <div class="actions"><a class="button" href="research/bert-challenge/">Read the research note</a><a class="text-link" href="https://github.com/tamperproofai/bert-finetuning-ctf#enter">Enter the challenge</a></div>
       </div>
     </div>
   </section>
-  <section class="section about" id="about" aria-labelledby="about-title">
-    <div class="wrap about-grid">
-      <div>
-        <p class="eyebrow">About</p>
-        <h2 id="about-title">A research lab in Halifax.</h2>
-        <p>Tamper Proof AI is based in Halifax, Nova Scotia. We develop mathematical methods for proving safety guarantees for open-weight AI and use reproducible evaluations to test where the assumptions hold in practice.</p>
-      </div>
-    </div>
-  </section>
   <section class="section wrap research" id="research" aria-labelledby="research-title">
-    <h2 id="research-title">Our research</h2>
+    <h2 id="research-title">Research and publications</h2>
     <div class="research-list">
         <article><p class="meta">Research note</p><h3><a href="research/bert-challenge/">A BERT fine-tuning challenge</a></h3><p>A public benchmark that measures how many fresh labeled examples the tested recipes need to learn a topic classification task from baseline and defended BERT checkpoints.</p></article>
         <article><p class="meta">2026 / arXiv</p><h3><a href="https://arxiv.org/abs/2610.09004">Removing Information Content Does Not Certify Tamper Resistance in Open-Weight Models</a></h3><p>Establishes why removing information from a model’s weights alone cannot guarantee that the capability will be slow to recover through fine-tuning.</p></article>
@@ -90,6 +92,10 @@
         <article><p class="meta">2024 / Findings of EMNLP</p><h3><a href="https://aclanthology.org/2024.findings-emnlp.301/">Immunization against harmful fine-tuning attacks</a></h3><p>Defines the problem of protecting released models against harmful fine-tuning and compares early approaches to making safeguards more durable.</p></article>
         <article><p class="meta">2024 / arXiv</p><h3><a href="https://arxiv.org/abs/2409.12914">Evaluating Defences against Unsafe Feedback in RLHF</a></h3><p>Examines how training on unsafe preferences can erode alignment and tests defenses under that feedback setting.</p></article>
       </div>
+  </section>
+  <section class="wrap research-contact" id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Contact</h2>
+    <p>Tamper Proof AI is a research lab in Halifax, Nova Scotia. For research and collaboration inquiries, email <a href="mailto:research@tamperproof.io">research@tamperproof.io</a>.</p>
   </section>
 </main>
 <footer class="wrap footer"><a class="brand" href="#main">Tamper Proof <span>AI</span></a><p>Made with Love in Canada <svg class="maple-leaf" viewBox="0 0 32 32" width="15" height="15" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16 1l3 7 4-2-1.5 9 4.5-4 1.3 3 4.2-.7-1.8 5 1.8 1.6-8.5 6.5.9 2.6-6.9-1.2V32h-2v-4.2L8.1 29l.9-2.6-8.5-6.5 1.8-1.6-1.8-5 4.2.7 1.3-3 4.5 4L9 6l4 2z"/></svg></p></footer>
