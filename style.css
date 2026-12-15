@@ -193,3 +193,13 @@ nav a { font: .85rem/1.5 var(--mono); }
 @media (max-width: 680px) {
   .project-list { grid-template-columns: 1fr; }
 }
+
+.research-highlight {
+  max-width: 850px;
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--panel);
+  border-left: 2px solid var(--accent);
+}
+.research-highlight h3 { margin: 0 0 .55rem; }
+.research-highlight p + p { margin-top: .65rem; }

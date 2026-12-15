@@ -50,7 +50,6 @@
       <p>For some of the most capable models, we think the misuse risk is already too high for unrestricted release. Open checkpoints can run offline, where the original developer cannot monitor use or withdraw copies.</p>
       <ul class="risk-evidence">
         <li><strong>Cyber capability.</strong> Independent tests found substantial cybersecurity capabilities in the downloadable GLM-5.2 model. <a href="https://www.safer-ai.org/research/glm-5-2-evaluation-report">SaferAI evaluation</a></li>
-        <li><strong>Cyberattacks.</strong> Anthropic reported a 2025 espionage campaign that used Claude Code in real intrusions. <a href="https://www.anthropic.com/news/disrupting-AI-espionage">Anthropic incident report</a></li>
         <li><strong>Deepfakes.</strong> The FBI reports synthetic audio and video used in impersonation fraud. NTIA also documents the use of widely available model weights to create non-consensual intimate imagery. <a href="https://www.ic3.gov/PSA/2024/PSA241203">FBI advisory</a> · <a href="https://www.ntia.gov/sites/default/files/publications/ntia-ai-open-model-report.pdf#page=26">NTIA report</a></li>
       </ul>
       <p>Together these show capability and observed misuse across AI systems. They leave open how much risk a particular weight release would add.</p>
@@ -83,6 +82,11 @@
   </section>
   <section class="section wrap research" id="research" aria-labelledby="research-title">
     <h2 id="research-title">Research and publications</h2>
+    <aside class="research-highlight" aria-labelledby="research-use-title">
+      <h3 id="research-use-title">See how our research has been used</h3>
+      <p>Researchers at <strong>The University of Texas at Austin</strong> applied SpecDef, a weight-locking method from our research, to an open-weight genomic foundation model to evaluate its potential to reduce hazardous misuse.</p>
+      <p>Karatzikos et al. (2026). <a href="https://pubmed.ncbi.nlm.nih.gov/42465336/">Safeguarding open-weight genomic foundation models through weight locking</a>. bioRxiv preprint.</p>
+    </aside>
     <div class="research-list">
         <article><p class="meta">Technical note</p><h3><a href="research/bind/">Bind: What would a safeguard guarantee cover?</a></h3><p>Three research goals for model weights, compiled binaries, and reward environments.</p></article>
         <article><p class="meta">Research note</p><h3><a href="research/bert-challenge/">A BERT fine-tuning challenge</a></h3><p>A public benchmark that measures how many fresh labeled examples the tested recipes need to learn a topic classification task from baseline and defended BERT checkpoints.</p></article>
