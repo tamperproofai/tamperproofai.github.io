@@ -203,3 +203,21 @@ nav a { font: .85rem/1.5 var(--mono); }
 }
 .research-highlight h3 { margin: 0 0 .55rem; }
 .research-highlight p + p { margin-top: .65rem; }
+
+.research-use {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .35rem 1.25rem;
+  padding-block: .9rem;
+  border-bottom: 1px solid var(--line);
+  font-size: .92rem;
+}
+.research-use-method {
+  margin-inline-end: .65rem;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: .82em;
+}
+.research-use strong { color: var(--text); font-weight: 500; }
