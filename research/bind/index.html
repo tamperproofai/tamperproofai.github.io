@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bind: What would a safeguard guarantee cover? | Tamper Proof AI</title>
-  <meta name="description" content="Tamper Proof AI’s research goals for safeguard guarantees on model weights, compiled model binaries, and reward environments.">
+  <meta name="description" content="Learning-theoretic hardness guarantees for open-weight models, with distinct roles for binary protection and signed releases.">
   <link rel="canonical" href="https://tamperproof.io/research/bind/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Bind: What would a safeguard guarantee cover?">
@@ -28,7 +28,7 @@
     <div class="wrap study-width">
       <p class="eyebrow">Bind · Technical note</p>
       <h1>What would a safeguard guarantee cover?</h1>
-      <p class="intro">Once a model leaves the lab, its operator can inspect the weights and change the software that runs them. Bind asks which safeguards can still hold under those conditions. We’re exploring white-box cryptography as a route to software-only protection. The claims below are research goals.</p>
+      <p class="intro">Bind is our learning-theory research on the cost of recovering a capability from released weights. We want to prove lower bounds under explicit assumptions about the learner’s access and resources. Ward and Seal address the software that runs the model and the artifacts a publisher distributes.</p>
     </div>
   </header>
 
@@ -37,18 +37,18 @@
       <h2 id="weights">Model weights</h2>
       <p>Pick a specific behaviour and define which changes to the weights the claim covers. We want a guarantee that the behaviour stays within a stated bound after those changes, or a lower bound on the resources needed to violate it under a specified threat model. A useful result would leave room for legitimate adaptation. We would measure that utility separately.</p>
     </section>
-    <section aria-labelledby="binaries">
-      <h2 id="binaries">Model binaries</h2>
-      <p>For a compiled model, we want an independent verifier to be able to check that a result came from the approved computation under explicit assumptions. A stronger goal is to bound what it takes to alter a protected part of the computation and still pass the check. A local operator can choose to run a replacement program. A guarantee would need to specify which outputs a relying party can verify and what that party must trust.</p>
-      <p>We’re building an open-source Rust library to test protection claims for model binaries and document their limits.</p>
-    </section>
     <section aria-labelledby="rewards">
       <h2 id="rewards">Tamper-resistant rewards</h2>
       <p>Reward tampering occurs when a learning agent changes how its reward is calculated or recorded, or alters the information used to score its behaviour. Our goal is to prevent an agent, given specified access to its training environment, from earning higher rewards by making those changes. A guarantee would state what the agent can access, which scoring rule and observations are trusted, and which forms of tampering the guarantee covers.</p>
     </section>
+    <section aria-labelledby="binaries">
+      <h2 id="binaries">Ward and Seal</h2>
+      <p><strong>Ward</strong> is our planned open-source Rust library for white-box protection of compiled model binaries. Its threat model gives the operator access to inspect and modify the executable. A protection claim would state what the operator can change, what a verifier checks, and what the relying party trusts.</p>
+      <p><strong>Seal</strong> is the planned signing and distribution layer. A signed release manifest would identify the model files and configuration the publisher approved and associate them with the relevant evaluation evidence. The signature establishes provenance and integrity for the listed files. Bind supplies any hardness claim about learning from the weights.</p>
+    </section>
     <section aria-labelledby="evidence">
       <h2 id="evidence">What would count as evidence?</h2>
-      <p>A proof would name the protected property, the operator’s access and resources, and any trusted components. Experiments would test useful behaviour and probe the gap between those assumptions and real deployments. Our <a href="../bert-challenge/">BERT study</a> measures the training examples needed by tested recipes on one benign task. The three guarantees proposed here remain open.</p>
+      <p>A proof would name the protected property, the operator’s access and resources, and any trusted components. Experiments would test useful behaviour and probe the gap between those assumptions and real deployments. Our <a href="../bert-challenge/">BERT study</a> measures the training examples needed by tested recipes on one benign task. The proposed hardness and reward-tampering guarantees remain open research questions.</p>
     </section>
   </article>
 </main>

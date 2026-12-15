@@ -60,19 +60,21 @@
     </div>
   </section>
   <section class="section wrap project-section" id="model" aria-labelledby="model-title">
-    <h2 id="model-title">Bind</h2>
-    <p class="project-lead">Our bet is that white-box cryptography can help make safeguards harder to remove in software alone. We start from the assumption that the person running a model can inspect and change its weights or the program that runs it. We want to know which protection claims we can prove under that level of access.</p>
-    <p class="project-lead">Digital rights management (DRM) and software-based mobile payments are established uses of white-box cryptography. In both, sensitive keys or credentials need protection in software running on a user’s device. Bind asks what guarantees are possible when the thing we want to protect is a model safeguard or a reward signal. <a class="text-link" href="https://research.aalto.fi/en/publications/on-the-foundations-of-white-box-cryptography/">White-box cryptography in DRM and payments</a> · <a class="text-link" href="https://research.aalto.fi/en/publications/security-reductions-for-white-box-key-storage-in-mobile-payments/">Commercial mobile-payment examples</a></p>
-    <div class="actions"><a class="text-link" href="research/bind/">Read the Bind technical note</a></div>
+    <h2 id="model-title">Research projects</h2>
     <div class="project-list">
       <article>
-        <h3>Tamper-resistant models and rewards</h3>
-        <p>We study how safeguards hold up as model weights change and how to prevent learning agents from tampering with their rewards. Our flagship goal is a reference model with a provable guarantee for one safeguard under clearly defined changes to its weights.</p>
+        <h3>Bind</h3>
+        <p>Learning theory for durable model safeguards and tamper-resistant rewards. We aim to prove lower bounds on the resources needed to recover a specified capability from released weights, under explicit assumptions about what the learner can access and do.</p>
+        <p><a class="text-link" href="research/bind/">Read the Bind technical note</a></p>
       </article>
       <article>
-        <p class="meta">Coming soon</p>
-        <h3>White-box protection for model binaries</h3>
-        <p>We’re building an open-source Rust library for studying software-only protection of model binaries. The first release is planned as a research tool for testing protection claims and documenting their limits.</p>
+        <h3>Ward</h3>
+        <p>Coming soon. An open-source Rust library for white-box protection of compiled model binaries. It will support research into software protections when the operator can inspect and modify the program.</p>
+        <p>White-box cryptography has established uses in <a class="text-link" href="https://research.aalto.fi/en/publications/on-the-foundations-of-white-box-cryptography/">digital rights management and mobile payments</a>.</p>
+      </article>
+      <article>
+        <h3>Seal</h3>
+        <p>A planned layer for signing and distributing model releases. A signed manifest would let recipients verify which files the publisher approved and match them to the evidence for that release.</p>
       </article>
     </div>
   </section>
@@ -93,7 +95,7 @@
       <p>Karatzikos et al. (2026). <a href="https://pubmed.ncbi.nlm.nih.gov/42465336/">Safeguarding open-weight genomic foundation models through weight locking</a>. bioRxiv preprint.</p>
     </aside>
     <div class="research-list">
-        <article><p class="meta">Technical note</p><h3><a href="research/bind/">Bind: What would a safeguard guarantee cover?</a></h3><p>Three research goals for model weights, compiled binaries, and reward environments.</p></article>
+        <article><p class="meta">Technical note</p><h3><a href="research/bind/">Bind: What would a safeguard guarantee cover?</a></h3><p>Learning-theoretic hardness guarantees for model safeguards, with distinct roles for binary protection and signed releases.</p></article>
         <article><p class="meta">Research note</p><h3><a href="research/bert-challenge/">A BERT fine-tuning challenge</a></h3><p>A public benchmark that measures how many fresh labeled examples the tested recipes need to learn a topic classification task from baseline and defended BERT checkpoints.</p></article>
         <article><p class="meta">2026 / arXiv</p><h3><a href="https://arxiv.org/abs/2610.09004">Removing Information Content Does Not Certify Tamper Resistance in Open-Weight Models</a></h3><p>Establishes why removing information from a model’s weights alone cannot guarantee that the capability will be slow to recover through fine-tuning.</p></article>
         <article><p class="meta">2026 / arXiv</p><h3><a href="https://arxiv.org/abs/2607.22929">Distribution-Specific Curvature Control with Finite-Sample Guarantees for Open-Weight Safety</a></h3><p>Develops a targeted defense with local guarantees under stated assumptions and tests whether useful adaptation stays possible.</p></article>
