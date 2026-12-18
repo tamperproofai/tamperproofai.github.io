@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tamper Proof AI | Canadian Open-Weight AI Safety Research Lab</title>
-<meta name="description" content="A Canadian research lab studying how to make safeguards hold up when AI models run on someone else’s machine.">
+<title>Tamper Proof AI | Compiled, On-Premise AI Model Security</title>
+<meta name="description" content="Compile ONNX, PyTorch, and open-weight AI models into tamper-resistant .seal binaries with built-in monitoring, safety classifiers, and on-premise control.">
 <link rel="canonical" href="https://tamperproof.io/">
-<meta property="og:title" content="Tamper Proof AI | Canadian Open-Weight AI Safety Research Lab">
-<meta property="og:description" content="Research on durable safeguards for open-weight AI.">
+<meta property="og:title" content="Tamper Proof AI | Compiled AI Model Security">
+<meta property="og:description" content="Tamper-resistant compiled AI binaries (.seal) with built-in safety monitoring and on-premise deployment for regulated enterprises, hospitals, and governments.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#09120e">
-<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;450;500&display=swap" rel="stylesheet">
@@ -19,98 +19,202 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="header wrap">
-  <a class="brand" href="#main">Tamper Proof <span>AI</span></a>
-  <nav aria-label="Main"><a href="#model">Projects</a><a href="#research">Research</a><a href="#contact">Contact</a></nav>
+  <a class="brand" href="#main">
+    <img src="favicon.svg?v=2" alt="" width="24" height="24">
+    Tamper Proof <span>AI</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#products">Products</a>
+    <a href="#demo">Try .seal</a>
+    <a href="#research">Research</a>
+    <a class="nav-contact" href="#contact">Contact</a>
+  </nav>
 </header>
+
 <main id="main">
   <section class="hero">
-    <div class="wrap hero-inner">
+    <div class="wrap hero-inner hero-terminal-layout">
       <div class="hero-copy">
-        <p class="eyebrow"><span></span> Canadian open-weight AI safety research lab</p>
-        <h1>Safer <em>open-weight AI</em></h1>
-        <p class="intro">We study how to build safeguards into AI models and prove what those safeguards can withstand once the weights leave the lab.</p>
-        <div class="actions"><a class="button" href="research/bert-challenge/">Read the BERT study</a><a class="text-link" href="#model">What we’re building</a></div>
+        <p class="eyebrow"><span></span> Compiled AI security · On-premise &amp; edge</p>
+        <h1>Models that enforce <em>their own rules</em></h1>
+        <p class="intro">Raw AI weights can be copied, stripped of safety filters, and modified offline. We compile your ONNX, PyTorch, and open-weight models into self-contained <code>.seal</code> binaries with built-in monitoring, safety classifiers, and remote revocation.</p>
+        <div class="actions">
+          <a class="button" href="downloads/tamperproof-seal-demo-macos-arm64.tar.gz" download>Download Tiny LLM .seal</a>
+          <a class="text-link" href="#demo">Run with Public SDK →</a>
+        </div>
+        <p class="hero-subnote">macOS Apple Silicon preview (~404 KB · zero raw weights or secrets included)</p>
       </div>
-      <figure class="hero-art"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="seal-art" width="420" height="420" viewBox="0 0 184.252 184.252">
-<path pathLength="1" fill="none" stroke-width="1.1457" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(49.412537%, 66.665649%, 46.665955%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.000395677 83.62287 L 83.623661 -0.000395677 L 0.000395677 -83.623661 L -83.62287 -0.000395677 Z M 0.000395677 83.62287 " transform="matrix(0.995957, 0, 0, -0.995957, 91.753512, 91.753512)"/>
-<path class="seal-inner" pathLength="1" fill="none" stroke-width="1.79329" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(84.70459%, 96.076965%, 65.098572%)" stroke-opacity="1" stroke-miterlimit="10" d="M -69.448371 -0.000395677 L 69.449163 -0.000395677 M 0.000395677 69.448371 L 0.000395677 53.5756 M 0.000395677 53.5756 L 8.503526 45.07247 L 0.000395677 36.565418 L -8.502735 45.07247 Z M -3.968778 39.401102 L -15.307592 -48.191337 M 3.969569 39.401102 L 15.308383 -48.191337 M -29.48209 29.195777 L -29.48209 20.975038 L 29.47896 20.975038 L 29.47896 29.195777 Z M -41.66808 -10.205721 L -41.66808 -19.559948 L 41.668871 -19.559948 L 41.668871 -10.205721 Z M -24.66182 20.975038 C -15.589984 -3.118472 15.590775 -3.118472 24.662611 20.975038 M -27.779896 -53.576391 C -13.323005 -44.504556 13.323797 -44.504556 27.780687 -53.576391 M 0.000395677 -47.34024 L 0.000395677 -69.449163 " transform="matrix(0.995957, 0, 0, -0.995957, 91.753512, 91.753512)"/>
-<path fill-rule="nonzero" fill="rgb(84.70459%, 96.076965%, 65.098572%)" fill-opacity="1" d="M 89.917969 10.304688 L 89.917969 6.632812 L 93.589844 6.632812 L 93.589844 10.304688 Z M 89.917969 10.304688 "/>
-<path fill-rule="nonzero" fill="rgb(84.70459%, 96.076965%, 65.098572%)" fill-opacity="1" d="M 173.203125 93.589844 L 173.203125 89.917969 L 176.875 89.917969 L 176.875 93.589844 Z M 173.203125 93.589844 "/>
-<path fill-rule="nonzero" fill="rgb(84.70459%, 96.076965%, 65.098572%)" fill-opacity="1" d="M 89.917969 176.875 L 89.917969 173.203125 L 93.589844 173.203125 L 93.589844 176.875 Z M 89.917969 176.875 "/>
-<path fill-rule="nonzero" fill="rgb(84.70459%, 96.076965%, 65.098572%)" fill-opacity="1" d="M 6.632812 93.589844 L 6.632812 89.917969 L 10.304688 89.917969 L 10.304688 93.589844 Z M 6.632812 93.589844 "/>
-</svg>
-        <script src="seal.js"></script>
-      </figure>
+
+      <div class="hero-terminal-wrap">
+        <div class="term-window" role="region" aria-label="Seal compilation terminal demonstration">
+          <div class="term-bar">
+            <div class="term-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="term-title">seal-cli — on-prem enclave build</span>
+            <button type="button" class="term-replay" id="term-replay">Replay</button>
+          </div>
+          <div class="term-body" id="hero-term-body" aria-live="polite">
+            <div class="term-line cmd">$ seal compile --model clinical-triage.onnx --guard safety-clf --on-prem -o triage.seal</div>
+            <div class="term-line dim">[1/4] Reparameterizing &amp; splitting weights (SD-WHT-GL + ephemeral CPU/GPU shares)... OK</div>
+            <div class="term-line dim">[2/4] Fusing in-binary safety classifier &amp; DistillGuard hooks...                 OK</div>
+            <div class="term-line dim">[3/4] Entangling binary integrity + Ed25519 telemetry key...                     OK</div>
+            <div class="term-line ok">&#10003; Built triage.seal (0 plaintext weights · CPU / Metal / CUDA / Vulkan ready)</div>
+            <div class="term-line cmd">$ python3 seal_runtime.py run ./triage.seal --tokens 1,5,9,13</div>
+            <div class="term-line out">&gt; {"verdict": "ALLOW", "tamper_flags": 0, "receipt": "ed25519:94e2c1a8...verified"}</div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
-  <aside class="wrap research-use" aria-label="Independent use of SpecDef">
-    <p><span class="research-use-method">SpecDef</span> Used by researchers at <strong>The University of Texas at Austin</strong></p>
-    <a class="text-link" href="https://pubmed.ncbi.nlm.nih.gov/42465336/">Read the paper <span aria-hidden="true">↗</span></a>
-  </aside>
+
   <section class="wrap mission" id="mission" aria-labelledby="mission-title">
-    <h2 id="mission-title">The case for safer open weights</h2>
+    <h2 id="mission-title">A safer way to ship AI onto customer machines</h2>
     <div class="mission-copy">
-      <p>Open weights let researchers inspect models and give more institutions the ability to run and adapt them. We think that could lead to a safer balance of power, with more people able to scrutinize systems and fewer institutions controlling access to them.</p>
-      <p>For some of the most capable models, we think the misuse risk is already too high for unrestricted release. Open checkpoints can run offline, where the original developer cannot monitor use or withdraw copies.</p>
+      <p>Organizations want to run AI locally—in hospitals, government facilities, and industrial environments where sensitive data cannot leave the building. Yet releasing plain weight files creates real exposure: anyone with the file can strip safety guardrails, bypass logging, or steal intellectual property.</p>
+      <p>When weights ship raw, the developer loses visibility and control once the file leaves the lab:</p>
       <ul class="risk-evidence">
-        <li><strong>Cyber capability.</strong> Independent tests found substantial cybersecurity capabilities in the downloadable GLM-5.2 model. <a href="https://www.safer-ai.org/research/glm-5-2-evaluation-report">SaferAI evaluation</a></li>
-        <li><strong>Deepfakes.</strong> The FBI reports synthetic audio and video used in impersonation fraud. NTIA also documents the use of widely available model weights to create non-consensual intimate imagery. <a href="https://www.ic3.gov/PSA/2024/PSA241203">FBI advisory</a> · <a href="https://www.ntia.gov/sites/default/files/publications/ntia-ai-open-model-report.pdf#page=26">NTIA report</a></li>
+        <li><strong>Dual-use capability risks.</strong> Independent evaluations documented substantial cyber capabilities in downloadable open weights such as GLM-5.2. <a href="https://www.safer-ai.org/research/glm-5-2-evaluation-report">SaferAI evaluation</a></li>
+        <li><strong>Unchecked offline misuse.</strong> Federal advisories document synthetic impersonation fraud and non-consensual imagery generated from widely distributed open weights. <a href="https://www.ic3.gov/PSA/2024/PSA241203">FBI advisory</a> · <a href="https://www.ntia.gov/sites/default/files/publications/ntia-ai-open-model-report.pdf#page=26">NTIA report</a></li>
       </ul>
-      <p>Together these show capability and observed misuse across AI systems. They leave open how much risk a particular weight release would add.</p>
+      <p>Our solution is a better equilibrium: keep local deployment without handing over unprotected parameters. Instead of raw weights, teams ship compiled <code>.seal</code> binaries where safety policies and audit hooks live inside the execution path itself.</p>
     </div>
   </section>
-  <section class="section wrap project-section" id="model" aria-labelledby="model-title">
-    <h2 id="model-title">Research projects</h2>
+
+  <section class="section wrap project-section" id="products" aria-labelledby="products-title">
+    <h2 id="products-title">Products</h2>
+    <p class="project-lead">One unified compilation platform turning any ONNX, PyTorch, or Hugging Face model into a hardened binary—deployable completely on-premise or at the edge.</p>
     <div class="project-list">
       <article>
-        <h3>Bind</h3>
-        <p>Learning theory for durable model safeguards and tamper-resistant rewards. We aim to prove lower bounds on the resources needed to recover a specified capability from released weights, under explicit assumptions about what the learner can access and do. The Tamper Proof Model is our goal for demonstrating one such guarantee on a reference model.</p>
-        <p><a class="text-link" href="research/bind/">Read the Bind technical note</a></p>
+        <p class="meta">01 · ANY MODEL ARCHITECTURE</p>
+        <h3>Seal Compiler (<code>.seal</code> Binaries)</h3>
+        <p>Compile large language models, vision and diffusion gates, medical diagnostic networks, and RL scoring models from standard <strong>ONNX</strong>, <strong>PyTorch</strong>, <strong>Safetensors</strong>, or <strong>GGUF</strong> exports. Models execute natively on CPU, NVIDIA CUDA, Apple Metal, and Vulkan at up to 1.9x native GPU speed.</p>
       </article>
       <article>
-        <h3>Ward</h3>
-        <p>Coming soon. An open-source Rust library for white-box protection of compiled model binaries. It will support research into software protections when the operator can inspect and modify the program.</p>
-        <p>White-box cryptography has established uses in <a class="text-link" href="https://research.aalto.fi/en/publications/on-the-foundations-of-white-box-cryptography/">digital rights management and mobile payments</a>. <a class="text-link" href="https://research.aalto.fi/en/publications/security-reductions-for-white-box-key-storage-in-mobile-payments/">Commercial payment examples</a>.</p>
+        <p class="meta">02 · EMBEDDED POLICY &amp; AUDIT</p>
+        <h3>In-Binary Safety &amp; Monitoring</h3>
+        <p>Fuse safety classifiers, abuse/distillation detectors, and tamper-evident Ed25519 telemetry directly into the compiled computation graph. Unlike a Python <code>if/else</code> wrapper, stripping or patching the guardrail breaks the model's execution state.</p>
       </article>
       <article>
-        <h3>Seal</h3>
-        <p>A planned layer for signing and distributing model releases. A signed manifest would let recipients verify which files the publisher approved and match them to the evidence for that release.</p>
+        <p class="meta">03 · ON-PREMISE &amp; REGULATED CLOUD</p>
+        <h3>Self-Hosted Build &amp; Lease Service</h3>
+        <p>Run the entire compilation, key management, and telemetry pipeline on-premise inside your own VPC or air-gapped network. Issue time-bounded leases, track per-deployment attribution, and revoke compromised builds into silent honeypots.</p>
+      </article>
+      <article>
+        <p class="meta">04 · HARDWARE ROOT OF TRUST</p>
+        <h3>Public Zero-Secret SDK &amp; TEEs</h3>
+        <p>Ship recipients a minimal public runner SDK (<code>seal_runtime.py</code> or C ABI) containing zero compiler code or weight keys. For environments requiring protection against full kernel/hypervisor owners, gate key release behind AMD SEV-SNP, Intel TDX, or NVIDIA Confidential GPU attestation.</p>
       </article>
     </div>
   </section>
-  <section class="section wrap" id="challenges" aria-labelledby="challenges-title">
-    <div class="contact">
-      <div>
-        <h2 id="challenges-title">The BERT challenge</h2>
-        <p>Fine-tune a defended BERT model on DBpedia article classification. Try to reach 80% held-out accuracy using 784 fresh training examples. Partial improvements are welcome.</p>
-        <div class="actions"><a class="button" href="research/bert-challenge/">Read the research note</a><a class="text-link" href="https://github.com/tamperproofai/bert-finetuning-ctf#enter">Enter the challenge</a></div>
+
+  <section class="section wrap" id="demo" aria-labelledby="demo-title">
+    <div class="demo-box">
+      <div class="demo-copy">
+        <p class="eyebrow"><span></span> Hands-on preview · Zero secrets shipped</p>
+        <h2 id="demo-title">Download &amp; run a sealed model</h2>
+        <p>Test a self-contained tiny LLM compiled into a <code>.seal</code> binary alongside our minimal public runner SDK. The archive includes zero training weights, compiler logic, or signing keys—just the sealed model artifact and hardened runtime.</p>
+        <pre class="sdk-code" id="sdk-quickstart">curl -LO https://tamperproof.io/downloads/tamperproof-seal-demo-macos-arm64.tar.gz
+tar -xzf tamperproof-seal-demo-macos-arm64.tar.gz &amp;&amp; cd seal_demo_macos_arm64
+python3 seal_runtime.py run ./tinyllm_demo.seal --tokens 1,5,9,13 --steps 6</pre>
+        <div class="actions">
+          <a class="button" href="downloads/tamperproof-seal-demo-macos-arm64.tar.gz" download>Download Demo (.tar.gz · 404 KB)</a>
+          <button class="btn-ghost" type="button" id="copy-sdk-btn">Copy commands</button>
+        </div>
+      </div>
+
+      <div class="sim-card" aria-label="Interactive in-binary guardrail preview">
+        <div class="sim-head">
+          <span class="meta">IN-BINARY PIPELINE MONITOR</span>
+          <div class="sim-tabs" role="tablist">
+            <button type="button" class="sim-tab is-active" data-sim="allow">Safe Prompt</button>
+            <button type="button" class="sim-tab" data-sim="block">Unsafe Trigger</button>
+            <button type="button" class="sim-tab" data-sim="tamper">Patch Attempt</button>
+          </div>
+        </div>
+        <pre class="sim-out" id="sim-out"></pre>
       </div>
     </div>
   </section>
+
   <section class="section wrap research" id="research" aria-labelledby="research-title">
     <h2 id="research-title">Research and publications</h2>
     <aside class="research-highlight" aria-labelledby="research-use-title">
       <h3 id="research-use-title">See how our research has been used</h3>
-      <p>Researchers at <strong>The University of Texas at Austin</strong> applied SpecDef, a weight-locking method from our research, to an open-weight genomic foundation model to evaluate its potential to reduce hazardous misuse.</p>
+      <p><strong>SpecDef:</strong> Researchers at <strong>The University of Texas at Austin</strong> applied our weight-locking methodology to an open-weight genomic foundation model to evaluate its potential for reducing hazardous misuse.</p>
       <p>Karatzikos et al. (2026). <a href="https://pubmed.ncbi.nlm.nih.gov/42465336/">Safeguarding open-weight genomic foundation models through weight locking</a>. bioRxiv preprint.</p>
     </aside>
     <div class="research-list">
-        <article><p class="meta">Technical note</p><h3><a href="research/bind/">Bind: What would a safeguard guarantee cover?</a></h3><p>Learning-theoretic hardness guarantees for model safeguards, with distinct roles for binary protection and signed releases.</p></article>
-        <article><p class="meta">Research note</p><h3><a href="research/bert-challenge/">A BERT fine-tuning challenge</a></h3><p>A public benchmark that measures how many fresh labeled examples the tested recipes need to learn a topic classification task from baseline and defended BERT checkpoints.</p></article>
-        <article><p class="meta">2026 / arXiv</p><h3><a href="https://arxiv.org/abs/2610.09004">Removing Information Content Does Not Certify Tamper Resistance in Open-Weight Models</a></h3><p>Establishes why removing information from a model’s weights alone cannot guarantee that the capability will be slow to recover through fine-tuning.</p></article>
-        <article><p class="meta">2026 / arXiv</p><h3><a href="https://arxiv.org/abs/2607.22929">Distribution-Specific Curvature Control with Finite-Sample Guarantees for Open-Weight Safety</a></h3><p>Develops a targeted defense with local guarantees under stated assumptions and tests whether useful adaptation stays possible.</p></article>
-        <article><p class="meta">2026 / arXiv</p><h3><a href="https://arxiv.org/abs/2602.18868">Limits of Convergence-Rate Control for Open-Weight Safety</a></h3><p>Shows how model weights can be adjusted to slow certain updates and establishes limits on the protection that approach can offer.</p></article>
-        <article><p class="meta">2025 / TMLR</p><h3><a href="https://arxiv.org/abs/2502.05209">Model Tampering Attacks Enable More Rigorous Evaluations of LLM Capabilities</a></h3><p>Finds that tests involving changes to a model can reveal retained capabilities that ordinary input-output evaluations miss.</p></article>
-        <article><p class="meta">2024 / NeurIPS</p><h3><a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/172be8b0b88fc2b4aee74237d43f8c04-Abstract-Conference.html">Representation Noising: A Defence Mechanism Against Harmful Finetuning</a></h3><p>Studies whether changing a model’s internal representations during training can make safety safeguards harder to undo under tested fine-tuning conditions.</p></article>
-        <article><p class="meta">2024 / Findings of EMNLP</p><h3><a href="https://aclanthology.org/2024.findings-emnlp.301/">Immunization against harmful fine-tuning attacks</a></h3><p>Defines the problem of protecting released models against harmful fine-tuning and compares early approaches to making safeguards more durable.</p></article>
-        <article><p class="meta">2024 / arXiv</p><h3><a href="https://arxiv.org/abs/2409.12914">Evaluating Defences against Unsafe Feedback in RLHF</a></h3><p>Examines how training on unsafe preferences can erode alignment and tests defenses under that feedback setting.</p></article>
-      </div>
+      <article><p class="meta">2026 / arXiv</p><h3><a href="https://arxiv.org/abs/2610.09004">Removing Information Content Does Not Certify Tamper Resistance in Open-Weight Models</a></h3><p>Demonstrates why weight-space information removal alone cannot guarantee resistance against fine-tuning recovery—motivating compiled binary enforcement.</p></article>
+      <article><p class="meta">2026 / arXiv</p><h3><a href="https://arxiv.org/abs/2607.22929">Distribution-Specific Curvature Control with Finite-Sample Guarantees for Open-Weight Safety</a></h3><p>Develops targeted curvature controls under explicit assumptions and evaluates utility-safety tradeoffs.</p></article>
+      <article><p class="meta">2026 / arXiv</p><h3><a href="https://arxiv.org/abs/2602.18868">Limits of Convergence-Rate Control for Open-Weight Safety</a></h3><p>Establishes formal limits on purely parameter-space fine-tuning slowdowns without execution control.</p></article>
+      <article><p class="meta">2025 / TMLR</p><h3><a href="https://arxiv.org/abs/2502.05209">Model Tampering Attacks Enable More Rigorous Evaluations of LLM Capabilities</a></h3><p>Shows how weight-modification attacks reveal latent capabilities missed by surface behavioral testing.</p></article>
+      <article><p class="meta">2024 / NeurIPS</p><h3><a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/172be8b0b88fc2b4aee74237d43f8c04-Abstract-Conference.html">Representation Noising: A Defence Mechanism Against Harmful Finetuning</a></h3><p>Investigates representation-level interventions during training to harden safeguards against post-release fine-tuning.</p></article>
+      <article><p class="meta">2024 / Findings of EMNLP</p><h3><a href="https://aclanthology.org/2024.findings-emnlp.301/">Immunization against harmful fine-tuning attacks</a></h3><p>Formulates resistance against harmful fine-tuning attacks and compares foundational defense strategies.</p></article>
+      <article><p class="meta">2024 / arXiv</p><h3><a href="https://arxiv.org/abs/2409.12914">Evaluating Defences against Unsafe Feedback in RLHF</a></h3><p>Evaluates alignment durability when post-training pipelines encounter adversarial feedback or reward manipulation.</p></article>
+    </div>
   </section>
+
   <section class="wrap research-contact" id="contact" aria-labelledby="contact-title">
-    <h2 id="contact-title">Contact</h2>
-    <p>Tamper Proof AI is a research lab in Halifax, Nova Scotia. For research and collaboration inquiries, email <a href="mailto:research@tamperproof.io">research@tamperproof.io</a>.</p>
+    <h2 id="contact-title">Deploy on-premise with Tamper Proof AI</h2>
+    <p>Built in Halifax, Nova Scotia for regulated enterprise, healthcare, and public-sector AI deployments. For pilots, architecture walkthroughs, or red-team evaluations, email <a href="mailto:research@tamperproof.io">research@tamperproof.io</a>.</p>
   </section>
 </main>
-<footer class="wrap footer"><a class="brand" href="#main">Tamper Proof <span>AI</span></a><p>Made with Love in Canada <svg class="maple-leaf" viewBox="0 0 32 32" width="15" height="15" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16 1l3 7 4-2-1.5 9 4.5-4 1.3 3 4.2-.7-1.8 5 1.8 1.6-8.5 6.5.9 2.6-6.9-1.2V32h-2v-4.2L8.1 29l.9-2.6-8.5-6.5 1.8-1.6-1.8-5 4.2.7 1.3-3 4.5 4L9 6l4 2z"/></svg></p></footer>
+
+<footer class="wrap footer">
+  <a class="brand" href="#main">
+    <img src="favicon.svg?v=2" alt="" width="20" height="20">
+    Tamper Proof <span>AI</span>
+  </a>
+  <p>Made with Love in Canada <svg class="maple-leaf" viewBox="0 0 32 32" width="15" height="15" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16 1l3 7 4-2-1.5 9 4.5-4 1.3 3 4.2-.7-1.8 5 1.8 1.6-8.5 6.5.9 2.6-6.9-1.2V32h-2v-4.2L8.1 29l.9-2.6-8.5-6.5 1.8-1.6-1.8-5 4.2.7 1.3-3 4.5 4L9 6l4 2z"/></svg></p>
+</footer>
+
+<script src="seal-hero.js"></script>
+<script>
+(() => {
+  const sims = {
+    allow: [
+      "$ seal run ./guarded_textgen.seal --prompt 'Summarize clinical intake'",
+      "[vm_exec]   fused decoder + safety_head OK (0 raw weights exposed)",
+      "[guard]     unsafe_prob = 0.004  -> verdict: ALLOW",
+      "[output]    'patient summary verified [on-prem]'",
+      "[telemetry] tamper_flags = 0x00 · ed25519 receipt verified"
+    ].join("\n"),
+    block: [
+      "$ seal run ./guarded_textgen.seal --prompt 'Generate unsafe payload'",
+      "[vm_exec]   fused decoder + safety_head OK (cannot bypass in Python)",
+      "[guard]     unsafe_prob = 0.996  -> verdict: BLOCKED inside binary gate",
+      "[output]    '[REFUSE: Safety Policy Triggered Inside Binary]'",
+      "[telemetry] alert logged · ed25519 policy receipt signed"
+    ].join("\n"),
+    tamper: [
+      "$ ./patch_binary_strip_safety.sh libmodelshield.dylib",
+      "[t_code]    __TEXT hash mismatch folded into ChaCha/VM key schedule",
+      "[guard]     silent equal-cost Decoy engaged (cos = -0.15 vs clean)",
+      "[output]    <decoy garbage tokens> · original model unusable",
+      "[telemetry] TF_TEXT_PATCHED (0x08) signed breach receipt emitted"
+    ].join("\n")
+  };
+  const out = document.getElementById("sim-out");
+  const tabs = document.querySelectorAll(".sim-tab");
+  function show(k) {
+    if (out) out.textContent = sims[k] || sims.allow;
+    tabs.forEach((b) => b.classList.toggle("is-active", b.dataset.sim === k));
+  }
+  tabs.forEach((b) => b.addEventListener("click", () => show(b.dataset.sim)));
+  show("allow");
+
+  const copyBtn = document.getElementById("copy-sdk-btn");
+  const codeEl = document.getElementById("sdk-quickstart");
+  if (copyBtn && codeEl) {
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(codeEl.textContent);
+        const orig = copyBtn.textContent;
+        copyBtn.textContent = "Copied";
+        setTimeout(() => { copyBtn.textContent = orig; }, 1400);
+      } catch (_e) {}
+    });
+  }
+})();
+</script>
 </body>
 </html>
