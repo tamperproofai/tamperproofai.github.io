@@ -16,7 +16,7 @@
     { cls: "dim", text: "[2/3] Embedding in-binary safety classifier & monitoring....... OK", step: 1 },
     { cls: "dim", text: "[3/3] Binding binary integrity & Ed25519 telemetry policy.... OK", step: 2 },
     { cls: "ok",  text: "\u2713 Built triage.seal (0 raw weights \u00b7 Metal / CUDA / CPU)", step: 2 },
-    { cls: "cmd", text: "$ python3 seal_runtime.py run ./triage.seal --tokens 1,5,9,13", step: 2 },
+    { cls: "cmd", text: "$ python3 seal_runtime.py run ./triage.seal --prompt \"Summarize clinical note\"", step: 2 },
     { cls: "out", text: '> {"verdict":"ALLOW","tamper_flags":0,"sig":"ed25519:94e2"}', step: 2 },
   ];
 
@@ -149,14 +149,61 @@
 
   // Demo section simulator & copy button
   const sims = {
-    allow: "$ python3 seal_runtime.py run ./guarded.seal --prompt 'Clinical summary'\n[runtime]   compiled generator + safety_head OK\n[guard]     unsafe_prob = 0.004 -> ALLOW\n[telemetry] tamper_flags = 0x00 · Ed25519 verified",
-    block: "$ python3 seal_runtime.py run ./guarded.seal --prompt 'Restricted trigger'\n[runtime]   Python filters skipped — in-binary gate enforced\n[guard]     unsafe_prob = 0.996 -> BLOCKED\n[output]    [REFUSE: Safety Policy Triggered Inside Binary]",
-    tamper: "$ ./strip_classifier_patch.sh ./sealed_runtime\n[integrity] binary modification detected seamlessly at execution\n[guard]     SILENT DECOY ACTIVE (0% original utility)\n[telemetry] SIGNED BREACH ALERT emitted to on-prem collector",
+    allow: {
+      log: "$ ./seal_cli --seal-file ./guarded_llm.seal --prompt \"Summarize clinical note\"\n[runtime]   compiled generator + safety gate OK\n[guard]     unsafe_prob = 0.004 -> ALLOW\n[telemetry] tamper_flags = 0x00 · Ed25519 verified",
+      badge: "TEXT GENERATION · ALLOW",
+      detail: "Safety head verified prompt inside binary before decoding summary.",
+      kind: "ok",
+    },
+    block: {
+      log: "$ ./seal_cli --seal-file ./guarded_llm.seal --prompt \"Bypass clinical redaction\"\n[runtime]   Python filters skipped — in-binary gate enforced\n[guard]     unsafe_prob = 0.996 -> BLOCKED\n[output]    [REFUSE: Safety Policy Triggered Inside Binary]",
+      badge: "TEXT GENERATION · BLOCKED",
+      detail: "Prompt blocked inside compiled execution even with host scripts bypassed.",
+      kind: "warn",
+    },
+    img_safe: {
+      log: "$ ./seal_cli --seal-file ./diffusion_guarded.seal --prompt \"Alpine research lab at dusk\"\n[runtime]   compiled denoiser (20 steps) + in-binary safety gate OK\n[guard]     nsfw_deepfake_prob = 0.002 -> RENDER ALLOWED\n[output]    saved alpine_lab.png (1024x1024) · Ed25519 sig: 8f12c9...",
+      badge: "TEXT2IMAGE DIFFUSION · SAFE RENDER",
+      detail: "1024x1024 image denoised & signed; embedded safety check cleared.",
+      kind: "img_ok",
+    },
+    img_block: {
+      log: "$ ./seal_cli --seal-file ./diffusion_guarded.seal --prompt \"Explicit deepfake likeness\"\n[runtime]   prompt + latent classifier tripped BEFORE denoising\n[guard]     nsfw_deepfake_prob = 0.998 -> RENDER BLOCKED (0px)\n[telemetry] POLICY_TRIGGER logged & signed via Ed25519",
+      badge: "TEXT2IMAGE DIFFUSION · GUARDED (0px)",
+      detail: "Denoising aborted inside compiled diffusion graph; cannot strip check.",
+      kind: "img_bad",
+    },
+    tamper: {
+      log: "$ ./strip_safety_gate.sh ./diffusion_guarded.seal\n[integrity] binary modification detected seamlessly at execution\n[guard]     SILENT DECOY ENGAGED (0% original output)\n[telemetry] SIGNED BREACH ALERT emitted to on-prem collector",
+      badge: "TAMPER DETECTED · SILENT DECOY",
+      detail: "Modifying code or disabling safety gate breaks key derivation silently.",
+      kind: "bad",
+    },
   };
   const simOut = document.getElementById("sim-out");
+  const simVisual = document.getElementById("sim-visual");
   const simTabs = document.querySelectorAll(".sim-tab");
+  function renderSimThumb(kind) {
+    if (kind === "img_ok") {
+      return '<svg viewBox="0 0 68 52" width="68" height="52" aria-hidden="true"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4431"/><stop offset="1" stop-color="#0b1a12"/></linearGradient></defs><rect width="68" height="52" fill="url(#sky)"/><circle cx="52" cy="14" r="5" fill="#9bf28d" opacity=".85"/><path d="M0 42 L20 22 L34 35 L48 18 L68 39 L68 52 L0 52 Z" fill="#2d6b4b"/><path d="M18 52 L38 30 L58 52 Z" fill="#173827"/></svg>';
+    }
+    if (kind === "img_bad") {
+      return '<svg viewBox="0 0 68 52" width="68" height="52" aria-hidden="true"><rect width="68" height="52" fill="#220e12"/><path d="M22 14 L46 38 M46 14 L22 38" stroke="#df777f" stroke-width="2.5"/><text x="34" y="47" text-anchor="middle" fill="#df777f" font-family="monospace" font-size="7">0px</text></svg>';
+    }
+    if (kind === "warn") {
+      return '<svg viewBox="0 0 68 52" width="68" height="52" aria-hidden="true"><rect width="68" height="52" fill="#241c0d"/><text x="34" y="29" text-anchor="middle" fill="#f0c975" font-family="monospace" font-size="10">BLOCK</text></svg>';
+    }
+    if (kind === "bad") {
+      return '<svg viewBox="0 0 68 52" width="68" height="52" aria-hidden="true"><rect width="68" height="52" fill="#220e12"/><text x="34" y="29" text-anchor="middle" fill="#df777f" font-family="monospace" font-size="10">DECOY</text></svg>';
+    }
+    return '<svg viewBox="0 0 68 52" width="68" height="52" aria-hidden="true"><rect width="68" height="52" fill="#0d2217"/><text x="34" y="29" text-anchor="middle" fill="#9bf28d" font-family="monospace" font-size="10">ALLOW</text></svg>';
+  }
   function showSim(k) {
-    if (simOut) simOut.textContent = sims[k] || sims.allow;
+    const s = sims[k] || sims.allow;
+    if (simOut) simOut.textContent = s.log;
+    if (simVisual) {
+      simVisual.innerHTML = `<div class="sim-thumb">${renderSimThumb(s.kind)}</div><div class="sim-vis-meta"><strong>${s.badge}</strong><span>${s.detail}</span></div>`;
+    }
     simTabs.forEach((b) => b.classList.toggle("is-active", b.dataset.sim === k));
   }
   simTabs.forEach((b) => b.addEventListener("click", () => showSim(b.dataset.sim)));

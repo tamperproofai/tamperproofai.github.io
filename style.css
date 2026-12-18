@@ -656,6 +656,28 @@ h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); letter-spacing: -.045em; }
   user-select: text;
 }
 .sim-out { border: 1px solid var(--line); flex: 1; margin-top: 12px; }
+.sim-visual {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: #0b1610;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.sim-thumb {
+  width: 68px;
+  height: 52px;
+  flex-shrink: 0;
+  border: 1px solid var(--line-bright);
+  display: grid;
+  place-items: center;
+  background: #060b08;
+  overflow: hidden;
+}
+.sim-vis-meta { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.sim-vis-meta strong { font: 600 .76rem/1.2 var(--mono); color: var(--text); }
+.sim-vis-meta span { font: .72rem/1.35 var(--mono); color: var(--muted); }
 .sim-card { display: flex; flex-direction: column; background: #09120e; border: 1px solid var(--line); padding: 16px; }
 .sim-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 .sim-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }

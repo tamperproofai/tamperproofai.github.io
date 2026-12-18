@@ -54,7 +54,7 @@
   <section class="hero grid-bg">
     <div class="wrap hero-inner">
       <div class="hero-copy">
-        <p class="eyebrow"><span></span> Compiled AI security &middot; On-premise &amp; edge</p>
+        <p class="eyebrow"><span></span> Compiled AI security &middot; On-premise / edge / tamper resistant</p>
         <h1>Runtime security for <em>deployed AI</em></h1>
         <p class="intro">Using open-weight and self-hosted AI models carries serious operational risk: safety filters can be stripped, refusals abliterated, and safeguards fine-tuned away offline. Tamper Proof AI compiles ONNX, PyTorch, and open-weight models into self-contained <code>.seal</code> binaries using our proprietary (patent-pending) execution and weight-protection technology—enforcing built-in safety classifiers, monitoring, and remote revocation inside your own infrastructure.</p>
         <div class="actions">
@@ -417,7 +417,7 @@
           </div>
           <pre class="sdk-code" id="sdk-quickstart">curl -fsSL https://tamperproof.io/downloads/tamperproof-seal-demo-macos-arm64.tar.gz | tar -xz
 cd seal_demo_macos_arm64
-./seal_cli --shield ./tinyllm_demo.seal --tokens 1,5,9,13 --steps 6 --accel cpu</pre>
+./seal_cli --seal-file ./tinyllm_demo.seal --prompt "Summarize clinical triage note" --steps 6 --accel cpu</pre>
         </div>
 
         <div class="actions">
@@ -431,14 +431,17 @@ cd seal_demo_macos_arm64
           <span class="meta">IN-BINARY SAFEGUARD DEMO</span>
           <div class="sim-controls">
             <div class="sim-tabs" role="tablist">
-              <button type="button" class="sim-tab is-active" data-sim="allow">Benign</button>
-              <button type="button" class="sim-tab" data-sim="block">Unsafe</button>
+              <button type="button" class="sim-tab is-active" data-sim="allow">LLM: Benign</button>
+              <button type="button" class="sim-tab" data-sim="block">LLM: Unsafe</button>
+              <button type="button" class="sim-tab" data-sim="img_safe">Text2Image: Safe</button>
+              <button type="button" class="sim-tab" data-sim="img_block">Text2Image: Guarded</button>
               <button type="button" class="sim-tab" data-sim="tamper">Patch Attack</button>
             </div>
             <button type="button" class="copy-pill" id="copy-sim-btn" data-copy-target="sim-out">Copy</button>
           </div>
         </div>
         <pre class="sim-out" id="sim-out"></pre>
+        <div class="sim-visual" id="sim-visual"></div>
       </div>
     </div>
   </section>
@@ -592,7 +595,7 @@ cd seal_demo_macos_arm64
       <div class="contact-header">
         <div class="cta-badge">
           <img src="favicon.svg?v=3" alt="" width="40" height="40">
-          <span class="meta-lime">TAMPERPROOF.IO &middot; ON-PREM &amp; EDGE</span>
+          <span class="meta-lime">TAMPERPROOF.IO &middot; ON-PREM / EDGE / TAMPER RESISTANT</span>
         </div>
         <h2 id="cta-title">Talk to sales</h2>
         <p>Tell us what models and guardrails you deploy locally or on-premise, and our team will follow up from <a class="sales-link" href="mailto:sales@tamperproof.io">sales@tamperproof.io</a>.</p>
@@ -683,13 +686,13 @@ cd seal_demo_macos_arm64
       <h5>STANDARDS</h5>
       <a href="#standards">ONNX &amp; PyTorch</a>
       <a href="#standards">CUDA &amp; Metal</a>
-      <a href="#standards">SEV-SNP &amp; TDX</a>
-      <a href="#faq">Security Boundary</a>
+      <a href="#faq">Zero-TEE Architecture</a>
+      <a href="#cryptanalysis">Cryptanalysis Suite</a>
     </div>
     <div class="footer-col">
       <h5>RESEARCH</h5>
-      <a href="#research">UT Austin SpecDef</a>
       <a href="#research">Publications</a>
+      <a href="#contact">Talk to Sales</a>
       <a href="mailto:sales@tamperproof.io">sales@tamperproof.io</a>
     </div>
   </div>

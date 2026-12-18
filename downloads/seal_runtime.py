@@ -166,37 +166,73 @@ class SealModel:
         return json.loads(buf.value.decode("utf-8"))
 
 
+def _encode_prompt(prompt: str, vocab_p: Path) -> List[int]:
+    words = [w.strip(".,!?;:\"'()[]{}").lower() for w in prompt.split() if w.strip()]
+    if not words:
+        return [1, 5, 9, 13]
+    vmap: Dict[str, int] = {}
+    mod = 128
+    if vocab_p.exists():
+        raw = json.loads(vocab_p.read_text(encoding="utf-8"))
+        mod = max(len(raw), 16)
+        vmap = {str(v).lower(): int(k) for k, v in raw.items()}
+    ids: List[int] = []
+    for w in words:
+        if w in vmap:
+            ids.append(vmap[w])
+        else:
+            h = 2166136261
+            for ch in w.encode("utf-8"):
+                h = ((h ^ ch) * 16777619) & 0xFFFFFFFF
+            ids.append(h % mod)
+    return ids
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Tamper Proof AI — Public .seal Model Runner")
     sub = ap.add_subparsers(dest="cmd", required=True)
     pr = sub.add_parser("run", help="Run inference on a compiled .seal binary")
     pr.add_argument("seal_file", help="Path to .seal artifact")
-    pr.add_argument("--tokens", default="1,5,9,13")
+    pr.add_argument("--prompt", default=None, help="Text prompt to tokenize and evaluate")
+    pr.add_argument("--tokens", default=None, help="Explicit comma-separated token IDs")
     pr.add_argument("--steps", type=int, default=8)
     pr.add_argument("--accel", choices=["auto", "cpu", "metal", "cuda"], default="auto")
     args = ap.parse_args()
 
     here = Path(__file__).resolve().parent
     cli_bin = here / "seal_cli"
-    toks = [int(x.strip()) for x in args.tokens.split(",") if x.strip()]
+    vocab_p = Path(args.seal_file).with_name("vocab.json")
+    if args.tokens:
+        toks = [int(x.strip()) for x in args.tokens.split(",") if x.strip()]
+    elif args.prompt:
+        toks = _encode_prompt(args.prompt, vocab_p)
+    else:
+        toks = [1, 5, 9, 13]
     amap = {"auto": ACCEL_AUTO, "cpu": ACCEL_CPU, "metal": ACCEL_METAL, "cuda": ACCEL_CUDA}
+    vmap = json.loads(vocab_p.read_text(encoding="utf-8")) if vocab_p.exists() else {}
 
     # Prefer self-contained `seal_cli` when packaged alongside `.seal`; fall back to shared lib SDK
     if cli_bin.exists():
+        tok_csv = ",".join(str(t) for t in toks)
         res = subprocess.run(
-            [str(cli_bin), "--shield", str(args.seal_file), "--tokens", args.tokens, "--steps", str(args.steps), "--accel", args.accel],
+            [str(cli_bin), "--seal-file", str(args.seal_file), "--tokens", tok_csv, "--steps", str(args.steps), "--accel", args.accel],
             capture_output=True, text=True, check=True,
         )
-        print(res.stdout.strip())
+        out = json.loads(res.stdout.strip().splitlines()[-1])
+        if args.prompt:
+            out["prompt"] = args.prompt
+        if vmap:
+            out["text"] = " ".join(vmap.get(str(t), f"<{t}>") for t in out.get("generated", []))
+        print(json.dumps(out, indent=2))
         return 0
 
     with SealModel(args.seal_file, accel=amap[args.accel]) as m:
         out = m.generate(toks, steps=args.steps)
         tel = m.telemetry()
         rcp = m.receipt(rollout_id=1)
-        vocab_p = Path(args.seal_file).with_name("vocab.json")
-        if vocab_p.exists():
-            vmap = json.loads(vocab_p.read_text(encoding="utf-8"))
+        if args.prompt:
+            out["prompt"] = args.prompt
+        if vmap:
             out["text"] = " ".join(vmap.get(str(t), f"<{t}>") for t in out["generated"])
         print(json.dumps({"output": out, "telemetry": tel, "receipt_sig": rcp.get("ed25519_sig", "")[:32] + "..."}, indent=2))
     return 0
