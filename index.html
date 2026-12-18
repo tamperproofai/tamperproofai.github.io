@@ -56,7 +56,7 @@
       <div class="hero-copy">
         <p class="eyebrow"><span></span> Compiled AI security &middot; On-premise &amp; edge</p>
         <h1>Runtime security for <em>deployed AI</em></h1>
-        <p class="intro">Once raw AI weights leave your lab, safety filters can be stripped and models run unmonitored offline. Tamper Proof AI compiles ONNX, PyTorch, and open-weight models into self-contained <code>.seal</code> binaries with built-in monitoring, safety classifiers, and remote revocation.</p>
+        <p class="intro">Using open-weight and self-hosted AI models carries serious operational risk: safety filters can be stripped, refusals abliterated, and safeguards fine-tuned away offline. Tamper Proof AI compiles ONNX, PyTorch, and open-weight models into self-contained <code>.seal</code> binaries using our proprietary (patent-pending) execution and weight-protection technology—enforcing built-in safety classifiers, monitoring, and remote revocation inside your own infrastructure.</p>
         <div class="actions">
           <a class="btn-primary btn-lg" href="#contact">Book a pilot &rarr;</a>
           <a class="btn-outline btn-lg" href="#demo">Download Tiny LLM .seal</a>
@@ -71,8 +71,8 @@
             <span class="enclave-chip">clinical-triage.onnx &middot; Hugging Face</span>
           </div>
           <div class="enclave-inputs">
-            <div class="ec-node"><span class="dot"></span>Weights<small>SD-WHT-GL split</small></div>
-            <div class="ec-node"><span class="dot"></span>Safety Classifier<small>Fused inside graph</small></div>
+            <div class="ec-node"><span class="dot"></span>Model Weights<small>Patent-pending binding</small></div>
+            <div class="ec-node"><span class="dot"></span>Safety Classifier<small>Enforced in-binary</small></div>
             <div class="ec-node"><span class="dot"></span>Audit Policy<small>Ed25519 + Lease</small></div>
           </div>
 
@@ -82,8 +82,8 @@
               <button type="button" class="term-replay" id="term-replay">Replay</button>
             </div>
             <div class="scanner-steps">
-              <div class="sc-step is-done" data-step="0"><i>&#10003;</i> Weights encrypted &amp; split</div>
-              <div class="sc-step is-done" data-step="1"><i>&#10003;</i> Guardrails fused in VmOp</div>
+              <div class="sc-step is-done" data-step="0"><i>&#10003;</i> Weights protected</div>
+              <div class="sc-step is-done" data-step="1"><i>&#10003;</i> Guardrails embedded</div>
               <div class="sc-step is-done" data-step="2"><i>&#10003;</i> Binary integrity bound</div>
             </div>
           </div>
@@ -112,7 +112,7 @@
   <section class="wrap band-proof">
     <div class="proof-card">
       <div class="proof-left">
-        <p class="proof-quote">&ldquo;Open-weight checkpoints run offline, where the original developer cannot monitor use or withdraw copies. <strong>Compiling the model into a <code>.seal</code> binary brings runtime safeguards, audit logging, and revocation inside customer infrastructure.</strong>&rdquo;</p>
+        <p class="proof-quote">&ldquo;Financial institutions, hospitals, and governments cannot afford unmonitored models whose safeguards can be abliterated or fine-tuned away offline. <strong>Compiling models into <code>.seal</code> binaries brings tamper-resistant controls, safety enforcement, and cryptographic audit trails inside customer infrastructure.</strong>&rdquo;</p>
         <div class="proof-links">
           <a href="https://www.safer-ai.org/research/glm-5-2-evaluation-report">SaferAI GLM-5.2 Audit &nearr;</a>
           <a href="https://www.ic3.gov/PSA/2024/PSA241203">FBI Deepfake Advisory &nearr;</a>
@@ -138,12 +138,10 @@
 
   <!-- THE CHALLENGE -->
   <section class="wrap section" id="challenge" aria-labelledby="challenge-title">
+    <p class="eyebrow amber">THE CHALLENGE</p>
     <div class="sec-head-split">
-      <div>
-        <p class="eyebrow amber">THE CHALLENGE</p>
-        <h2 id="challenge-title">The more valuable local AI gets, the riskier raw weights become.</h2>
-      </div>
-      <p class="sec-lead">Hospitals, government agencies, and industrial teams cannot send sensitive data to third-party APIs—but traditional local deployment forces unacceptable compromises.</p>
+      <h2 id="challenge-title">The more valuable local AI gets, the riskier raw weights become.</h2>
+      <p class="sec-lead">Financial institutions, hospitals, government agencies, and industrial teams cannot send sensitive data to third-party APIs—but traditional local deployment forces unacceptable compromises.</p>
     </div>
 
     <div class="challenge-grid">
@@ -151,27 +149,27 @@
         <div class="ch-body">
           <div class="ch-icon" aria-hidden="true">&#9671;</div>
           <h3>Ship raw Safetensors or ONNX?</h3>
-          <p>Recipients can inspect parameters directly, fine-tune away alignment training, and redistribute copies without authorization or visibility.</p>
+          <p>Attackers or downstream users can inspect parameters directly, strip safety refusals via abliteration or fine-tuning, and redistribute altered copies with zero oversight.</p>
         </div>
-        <div class="ch-fail"><span>&times;</span> Zero IP protection or revocation once downloaded.</div>
+        <div class="ch-fail"><span>&times;</span> Weights can be abliterated, fine-tuned, or cloned offline.</div>
       </article>
 
       <article class="ch-card">
         <div class="ch-body">
           <div class="ch-icon" aria-hidden="true">&#9635;</div>
           <h3>Wrap Python safety scripts outside the model?</h3>
-          <p>External classifiers and logging hooks sit in plain Python control flow outside the inference engine.</p>
+          <p>External classifiers and compliance hooks sit in plain Python control flow outside the compiled model runtime.</p>
         </div>
-        <div class="ch-fail"><span>&times;</span> Commenting out one Python branch disables every safeguard.</div>
+        <div class="ch-fail"><span>&times;</span> Deleting one conditional branch disables every safeguard.</div>
       </article>
 
       <article class="ch-card">
         <div class="ch-body">
           <div class="ch-icon" aria-hidden="true">&#9678;</div>
           <h3>Force sensitive workloads through vendor clouds?</h3>
-          <p>Centralized APIs keep models private, yet violate strict clinical, defense, and air-gapped data residency policies.</p>
+          <p>Centralized APIs keep weights private, yet violate strict healthcare, fintech, defense, and air-gapped data residency mandates.</p>
         </div>
-        <div class="ch-fail"><span>&times;</span> Regulated environments need models on-premise.</div>
+        <div class="ch-fail"><span>&times;</span> Regulated enterprises need AI running on-premise.</div>
       </article>
     </div>
   </section>
@@ -212,30 +210,30 @@
         <div class="tl-row">
           <div class="tl-copy">
             <span class="tl-node teal">02</span>
-            <h3>Never store plaintext weights in RAM</h3>
-            <p>Parameters are transformed via non-isometric <code>SD-WHT-GL</code> mixing, split into ephemeral on-the-fly CPU shares (<code>0 B</code> resident) plus encrypted GPU shards, and wiped from stack registers immediately after micro-tile execution.</p>
+            <h3>Keep model weights unreadable—even at runtime</h3>
+            <p>Powered by our proprietary (patent-pending) parameter transformation and split-execution architecture, plaintext model weights never sit assembled on disk or in runtime memory—blocking extraction, abliteration, and unauthorized fine-tuning.</p>
           </div>
           <div class="tl-card">
             <div class="tl-card-head">
               <span class="meta">RUNTIME MEMORY BOUNDARY</span>
-              <span class="badge-lime">VERIFIED BOUNDARY</span>
+              <span class="badge-lime">PATENT-PENDING ARCHITECTURE</span>
             </div>
             <div class="mem-grid">
               <div class="mem-item">
-                <div class="mem-k">Plaintext FP32 Weights in RAM</div>
+                <div class="mem-k">Plaintext Weights on Disk &amp; RAM</div>
                 <div class="mem-v lime">0 bytes</div>
               </div>
               <div class="mem-item">
-                <div class="mem-k">GPU Driver 50k-Trace OLS Cosine</div>
-                <div class="mem-v">0.0016 <small>(vs W_true)</small></div>
+                <div class="mem-k">Unauthorized Fine-Tune / LoRA Gain</div>
+                <div class="mem-v">Blocked <small>(worse than random init)</small></div>
               </div>
               <div class="mem-item">
-                <div class="mem-k">Stolen B_gpu LoRA Fine-Tune Gain</div>
-                <div class="mem-v">&minus;0.39% <small>(worse than random init)</small></div>
+                <div class="mem-k">GPU Driver Trace Recovery</div>
+                <div class="mem-v">Noise floor <small>(cos &asymp; 0.00)</small></div>
               </div>
               <div class="mem-item">
                 <div class="mem-k">Cross-Build Exploit Transfer</div>
-                <div class="mem-v lime">0% <small>(per-download CSPRNG)</small></div>
+                <div class="mem-v lime">0% <small>(unique per deployment)</small></div>
               </div>
             </div>
           </div>
@@ -246,7 +244,7 @@
           <div class="tl-copy">
             <span class="tl-node blue">03</span>
             <h3>Fuse safety classifiers &amp; telemetry inside execution</h3>
-            <p>Safety classifiers, anomaly/distillation guards, and Ed25519 receipt signing execute inside the same encrypted computation graph as the model. Patching out the safeguard corrupts key derivation into a silent decoy.</p>
+            <p>Safety classifiers, misuse/extraction monitors, and signed Ed25519 audit receipts execute inside the compiled runtime alongside the model itself. Trying to patch out a guardrail silently degrades the model into a decoy state.</p>
           </div>
           <div class="tl-card">
             <div class="tl-card-head">
@@ -279,7 +277,7 @@
           <div class="tl-copy">
             <span class="tl-node lime-node">04</span>
             <h3>Deploy on-premise with remote revocation</h3>
-            <p>Run the Seal compilation service, KYC leak attribution ledger, and telemetry collector completely inside your own VPC or air-gapped network. Revoked leases switch compromised binaries into an equal-cost silent honeypot.</p>
+            <p>Run the Seal compilation service, deployment attribution ledger, and telemetry collector completely inside your own VPC or air-gapped network. Revoked leases switch compromised binaries into an indistinguishable non-functional decoy.</p>
           </div>
           <div class="tl-card">
             <div class="tl-card-head">
@@ -301,11 +299,9 @@
 
   <!-- DEPLOYMENT SURFACES (KEYCARD 01/02/03 STYLE) -->
   <section class="wrap section" id="deployment" aria-labelledby="deploy-title">
+    <p class="eyebrow purple">DEPLOYMENT MODELS</p>
     <div class="sec-head-split">
-      <div>
-        <p class="eyebrow purple">DEPLOYMENT MODELS</p>
-        <h2 id="deploy-title">Integrate Seal where your models run.</h2>
-      </div>
+      <h2 id="deploy-title">Integrate Seal where your models run.</h2>
       <p class="sec-lead">Drop <code>.seal</code> binaries into existing PyTorch workflows, ONNX Runtime services, or standalone edge executables with predictable latency.</p>
     </div>
 
@@ -354,12 +350,10 @@
   <!-- STANDARDS & STACK MATRIX -->
   <section class="section border-top" id="standards" aria-labelledby="std-title">
     <div class="wrap">
+      <p class="eyebrow">BUILT ON STANDARDS</p>
       <div class="sec-head-split">
-        <div>
-          <p class="eyebrow">BUILT ON STANDARDS</p>
-          <h2 id="std-title">Standard compilers. Audited cryptography.</h2>
-        </div>
-        <p class="sec-lead">No proprietary black-box ciphers on the outer envelope: every release validates outer primitives against NIST/RFC test vectors and Z3/fuzzing gates.</p>
+        <h2 id="std-title">Standard compilers. Audited cryptography.</h2>
+        <p class="sec-lead">Outer authentication and key exchange follow standard NIST/RFC primitives—paired with our proprietary (patent-pending) runtime protection engine.</p>
       </div>
 
       <div class="std-matrix">
@@ -384,10 +378,10 @@
         <div class="std-col">
           <h4>CRYPTOGRAPHY</h4>
           <ul>
-            <li>ChaCha20 (RFC 8439)</li>
+            <li>RFC Standard AEAD / Stream</li>
             <li>HKDF / HMAC-SHA256</li>
-            <li>Ed25519 Receipts</li>
-            <li>Z3-Tested MBA Predicates</li>
+            <li>Ed25519 Signed Audit Logs</li>
+            <li>Patent-Pending Binding</li>
           </ul>
         </div>
         <div class="std-col">
@@ -466,7 +460,7 @@ python3 seal_runtime.py run ./tinyllm_demo.seal --tokens 1,5,9,13 --steps 6</pre
       <div class="faq-list" id="faq-list">
         <div class="faq-item is-open">
           <button type="button" class="faq-q" aria-expanded="true"><span class="faq-text">How is a <code>.seal</code> binary different from obfuscated Python?</span><span class="faq-icon" aria-hidden="true"></span></button>
-          <div class="faq-a"><p>A Python wrapper exposes weights in memory and lets an operator bypass safety filters in one edit. Seal compiles the model graph and safety gates into shuffled C++/GPU execution with split CPU/GPU parameter shares, binary integrity checks, and zero raw model files on disk.</p></div>
+          <div class="faq-a"><p>A Python wrapper exposes weights in memory and lets an operator bypass safety filters in one edit. Seal compiles the model graph and safety gates into our proprietary (patent-pending) protected native runtime with binary integrity checks and zero raw model files on disk.</p></div>
         </div>
         <div class="faq-item">
           <button type="button" class="faq-q" aria-expanded="false"><span class="faq-text">Does Seal work for non-LLM models in healthcare or industry?</span><span class="faq-icon" aria-hidden="true"></span></button>

@@ -12,9 +12,9 @@
   const steps = Array.from(document.querySelectorAll("#hero-scanner .sc-step"));
   const lines = [
     { cls: "cmd", text: "$ seal compile --model clinical-triage.onnx --guard safety --on-prem", step: 0 },
-    { cls: "dim", text: "[1/3] Splitting params (SD-WHT-GL + CPU/GPU shares)........ OK", step: 0 },
-    { cls: "dim", text: "[2/3] Fusing safety classifier + DistillGuard in VmOp...... OK", step: 1 },
-    { cls: "dim", text: "[3/3] Binding .text integrity & Ed25519 receipt schedule... OK", step: 2 },
+    { cls: "dim", text: "[1/3] Locking parameters with patent-pending Seal binding...... OK", step: 0 },
+    { cls: "dim", text: "[2/3] Embedding in-binary safety classifier & monitoring....... OK", step: 1 },
+    { cls: "dim", text: "[3/3] Binding binary integrity & Ed25519 telemetry policy.... OK", step: 2 },
     { cls: "ok",  text: "\u2713 Built triage.seal (0 raw weights \u00b7 Metal / CUDA / CPU)", step: 2 },
     { cls: "cmd", text: "$ python3 seal_runtime.py run ./triage.seal --tokens 1,5,9,13", step: 2 },
     { cls: "out", text: '> {"verdict":"ALLOW","tamper_flags":0,"sig":"ed25519:94e2"}', step: 2 },
@@ -97,21 +97,21 @@
     },
     hf: {
       badge: "FUSED TEXT-GEN + GUARDRAIL",
-      desc: "Language model + safety classifier compiled into one VmOp graph so Python edits cannot detach safety checks.",
+      desc: "Language model + safety classifier compiled into one protected binary so Python edits cannot detach safety checks.",
       cmd: "seal compile --hf-guarded ./llama_guard --on-prem -o guarded.seal",
-      specs: [["Bypass Resistance", "In-graph refusal gate"], ["Benign Parity", "1.000 cos (6/6)"], ["Patch Reaction", "Silent Decoy (-0.15 cos)"], ["Audit Proof", "Ed25519 Receipt"]],
+      specs: [["Bypass Resistance", "In-binary refusal gate"], ["Benign Parity", "1.000 cos (6/6)"], ["Patch Reaction", "Silent Decoy mode"], ["Audit Proof", "Ed25519 Receipt"]],
     },
     diff: {
       badge: "VISION & DIFFUSION SAFETY GATE",
-      desc: "Flow-matching / image pipelines compiled with internal concept blocking that survives weight-space unlearning.",
+      desc: "Flow-matching / image pipelines compiled with internal concept blocking that resists abliteration and weight unlearning.",
       cmd: "seal compile --preset diffusion_safety --quant q8 -o image_gate.seal",
-      specs: [["Model Types", "DiT · CNN · ViT"], ["Unsafe Trigger", "Redacted in binary"], ["Driver OLS Bound", "68.1M traces"], ["Cross-Build Transfer", "0%"]],
+      specs: [["Model Types", "DiT · CNN · ViT"], ["Unsafe Trigger", "Blocked in binary"], ["Driver Extraction", "Noise floor"], ["Cross-Build Transfer", "0%"]],
     },
     llm: {
       badge: "OPEN-WEIGHT LLMS (Q4 / Q8)",
-      desc: "Llama, Qwen2, Gemma2, and Mistral models packed at 1.125–1.25 B/param with zero-RAM ephemeral CPU shares.",
+      desc: "Llama, Qwen2, Gemma2, and Mistral models compiled into compact binaries using patent-pending runtime protection.",
       cmd: "seal compile --model ./model --quant q4 --fast -o llm_edge.seal",
-      specs: [["Packer Speed", "~8.8s / 1B params"], ["Resident CPU Share", "0 B (SplitMix64)"], ["Distill Guard", "FD/SPSA/Scrape trip"], ["Revocation", "Honeypot latch"]],
+      specs: [["Compiler Speed", "~8.8s / 1B params"], ["Plaintext RAM", "0 B resident"], ["Abuse Detection", "In-binary telemetry"], ["Revocation", "Silent decoy latch"]],
     },
   };
   const wlBody = document.getElementById("wl-body");
@@ -134,8 +134,8 @@
   // Step 3: Expandable telemetry audit log
   const logDetails = {
     benign: "workload:    guarded_textgen.seal\nverdict:     ALLOW (unsafe_prob = 0.004)\ntamper_flags:0x00\ned25519_sig: verified (pubkey pinned)",
-    unsafe: "workload:    guarded_textgen.seal\nverdict:     BLOCKED inside VmOp safety gate (unsafe_prob = 0.996)\noutput:      [REFUSE: Safety Policy Triggered Inside Binary]\nalert:       POLICY_TRIGGER logged to on-prem collector",
-    patch:  "workload:    libmodelshield.dylib (__TEXT modified)\nverdict:     SILENT DECOY ENGAGED (key corrupted via T_code)\nparity_cos:  -0.1525 vs reference (0% recovered utility)\ntamper_flags:TF_TEXT_PATCHED | TF_BAD_TICKET (0x28)",
+    unsafe: "workload:    guarded_textgen.seal\nverdict:     BLOCKED inside binary safety gate (unsafe_prob = 0.996)\noutput:      [REFUSE: Safety Policy Triggered Inside Binary]\nalert:       POLICY_TRIGGER logged to on-prem collector",
+    patch:  "workload:    guarded_textgen.seal (binary modified)\nverdict:     SILENT DECOY ENGAGED (integrity mismatch)\nparity:      0% recovered model utility\ntamper_flags:BINARY_INTEGRITY_FAULT (signed alert emitted)",
   };
   const logDetailEl = document.getElementById("audit-log-detail");
   const logRows = document.querySelectorAll("#audit-log-list .log-row");
@@ -148,9 +148,9 @@
 
   // Demo section simulator & copy button
   const sims = {
-    allow: "$ python3 seal_runtime.py run ./guarded.seal --prompt 'Clinical summary'\n[vm_exec]   fused generator + safety_head OK\n[guard]     unsafe_prob = 0.004 -> ALLOW\n[telemetry] tamper_flags = 0x00 · Ed25519 verified",
-    block: "$ python3 seal_runtime.py run ./guarded.seal --prompt 'Restricted trigger'\n[vm_exec]   Python filters skipped — VmOp gate active inside binary\n[guard]     unsafe_prob = 0.996 -> BLOCKED\n[output]    [REFUSE: Safety Policy Triggered Inside Binary]",
-    tamper: "$ ./strip_classifier_patch.sh libmodelshield.dylib\n[t_code]    __TEXT hash folded silently into ChaCha/VM key\n[guard]     SILENT DECOY ACTIVE (cos = -0.15 vs clean)\n[telemetry] TF_TEXT_PATCHED emitted to collector",
+    allow: "$ python3 seal_runtime.py run ./guarded.seal --prompt 'Clinical summary'\n[runtime]   compiled generator + safety_head OK\n[guard]     unsafe_prob = 0.004 -> ALLOW\n[telemetry] tamper_flags = 0x00 · Ed25519 verified",
+    block: "$ python3 seal_runtime.py run ./guarded.seal --prompt 'Restricted trigger'\n[runtime]   Python filters skipped — in-binary gate enforced\n[guard]     unsafe_prob = 0.996 -> BLOCKED\n[output]    [REFUSE: Safety Policy Triggered Inside Binary]",
+    tamper: "$ ./strip_classifier_patch.sh ./sealed_runtime\n[integrity] binary modification detected seamlessly at execution\n[guard]     SILENT DECOY ACTIVE (0% original utility)\n[telemetry] SIGNED BREACH ALERT emitted to on-prem collector",
   };
   const simOut = document.getElementById("sim-out");
   const simTabs = document.querySelectorAll(".sim-tab");

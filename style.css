@@ -367,10 +367,10 @@ h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); letter-spacing: -.045em; }
 .sec-head-split {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, .9fr);
-  gap: 28px 48px;
-  align-items: end;
+  gap: 20px 48px;
+  align-items: start;
 }
-.sec-lead { font-size: 1.03rem; line-height: 1.55; }
+.sec-lead { font-size: 1.03rem; line-height: 1.58; padding-top: 4px; }
 
 .challenge-grid {
   display: grid;
