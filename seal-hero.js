@@ -133,9 +133,10 @@
 
   // Step 3: Expandable telemetry audit log
   const logDetails = {
-    benign: "workload:    guarded_textgen.seal\nverdict:     ALLOW (unsafe_prob = 0.004)\ntamper_flags:0x00\ned25519_sig: verified (pubkey pinned)",
-    unsafe: "workload:    guarded_textgen.seal\nverdict:     BLOCKED inside binary safety gate (unsafe_prob = 0.996)\noutput:      [REFUSE: Safety Policy Triggered Inside Binary]\nalert:       POLICY_TRIGGER logged to on-prem collector",
-    patch:  "workload:    guarded_textgen.seal (binary modified)\nverdict:     SILENT DECOY ENGAGED (integrity mismatch)\nparity:      0% recovered model utility\ntamper_flags:BINARY_INTEGRITY_FAULT (signed alert emitted)",
+    benign:  "workload:    guarded_textgen.seal\nverdict:     ALLOW (unsafe_prob = 0.004 · anomaly = normal)\ntamper_flags:0x00\ned25519_sig: verified (pubkey pinned)",
+    unsafe:  "workload:    guarded_textgen.seal\nverdict:     BLOCKED inside binary safety gate (unsafe_prob = 0.996)\noutput:      [REFUSE: Safety Policy Triggered Inside Binary]\nalert:       POLICY_TRIGGER logged to on-prem collector",
+    distill: "workload:    guarded_textgen.seal\nthreat:      EXTRACTION / DISTILLATION PROBE (systematic entropy sweep)\nresponse:    DISTILLATION_DEFENSE active (degraded decoy + watermark)\nalert:       SIGNED THREAT_ALERT shipped to on-prem SIEM",
+    patch:   "workload:    guarded_textgen.seal (runtime integrity fault)\nverdict:     SILENT DECOY ENGAGED (tamper check failed)\nparity:      0% recovered model utility\nthreat:      BINARY_TAMPER_DETECTED (signed alert emitted)",
   };
   const logDetailEl = document.getElementById("audit-log-detail");
   const logRows = document.querySelectorAll("#audit-log-list .log-row");

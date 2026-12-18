@@ -243,12 +243,12 @@
         <div class="tl-row">
           <div class="tl-copy">
             <span class="tl-node blue">03</span>
-            <h3>Fuse safety classifiers &amp; telemetry inside execution</h3>
-            <p>Safety classifiers, misuse/extraction monitors, and signed Ed25519 audit receipts execute inside the compiled runtime alongside the model itself. Trying to patch out a guardrail silently degrades the model into a decoy state.</p>
+            <h3>Fuse guardrails, distillation protection &amp; threat detection</h3>
+            <p>Safety classifiers, behavioral distillation protection, real-time threat detection, and Ed25519 telemetry run inside our proprietary (patent-pending) execution boundary alongside the model. Extraction sweeps or tampering trigger alerts and silently shift inference into a non-functional decoy.</p>
           </div>
           <div class="tl-card">
             <div class="tl-card-head">
-              <span class="meta">IN-BINARY PIPELINE AUDIT LOG</span>
+              <span class="meta">IN-BINARY THREAT &amp; AUDIT LOG</span>
               <span class="meta-muted">CLICK EVENT TO INSPECT</span>
             </div>
             <div class="log-list" id="audit-log-list">
@@ -262,9 +262,14 @@
                 <span class="log-msg">Restricted payload prompt</span>
                 <span class="pill-warn">BLOCKED</span>
               </button>
+              <button type="button" class="log-row" data-log="distill">
+                <span class="log-ts">14:03:05</span>
+                <span class="log-msg">Automated distillation sweep detected</span>
+                <span class="pill-warn">THREAT</span>
+              </button>
               <button type="button" class="log-row" data-log="patch">
                 <span class="log-ts">14:03:18</span>
-                <span class="log-msg">Binary __TEXT patch attempt</span>
+                <span class="log-msg">Debugger / binary tamper detected</span>
                 <span class="pill-bad">DECOY</span>
               </button>
             </div>
