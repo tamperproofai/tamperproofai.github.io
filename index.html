@@ -54,14 +54,14 @@
   <section class="hero grid-bg">
     <div class="wrap hero-inner">
       <div class="hero-copy">
-        <p class="eyebrow"><span></span> Compiled AI security &middot; On-premise / edge / tamper resistant</p>
-        <h1>Runtime security for <em>deployed AI</em></h1>
-        <p class="intro">Using open-weight and self-hosted AI models carries serious operational risk: safety filters can be stripped, refusals abliterated, and safeguards fine-tuned away offline. Tamper Proof AI compiles ONNX, PyTorch, and open-weight models into self-contained <code>.seal</code> binaries using our proprietary (patent-pending) execution and weight-protection technology—enforcing built-in safety classifiers, monitoring, and remote revocation inside your own infrastructure.</p>
+        <p class="eyebrow"><span></span> On-premise / edge / tamper resistant</p>
+        <h1>Anti-tamper for <em>open-weight models</em></h1>
+        <p class="intro">Seal compiles open-weight models into tamper-resistant <code>.seal</code> binaries with non-bypassable guardrails, audit logs, and remote revocation—built for banks, hospitals, and government.</p>
         <div class="actions">
-          <a class="btn-primary btn-lg" href="#contact">Book a pilot &rarr;</a>
-          <a class="btn-outline btn-lg" href="#demo">Download Tiny LLM .seal</a>
+          <a class="btn-primary btn-lg" href="#contact">Talk to sales &rarr;</a>
+          <a class="btn-outline btn-lg" href="#demo">Try .seal SDK</a>
         </div>
-        <p class="hero-meta">On-premise &amp; air-gapped ready &middot; ONNX / PyTorch / Safetensors / GGUF</p>
+        <p class="hero-meta">Patent-pending anti-tamper &middot; Zero hardware enclave required</p>
       </div>
 
       <div class="hero-visual">
@@ -101,7 +101,7 @@
             <span>Apple Metal</span>
             <span>Vulkan</span>
             <span>Linux / CPU</span>
-            <span>SEV-SNP / TDX</span>
+            <span>ONNX Runtime</span>
           </div>
         </div>
       </div>
@@ -112,7 +112,7 @@
   <section class="wrap band-proof">
     <div class="proof-card">
       <div class="proof-left">
-        <p class="proof-quote">&ldquo;Financial institutions, hospitals, and governments cannot afford unmonitored models whose safeguards can be abliterated or fine-tuned away offline. <strong>Compiling models into <code>.seal</code> binaries brings tamper-resistant controls, safety enforcement, and cryptographic audit trails inside customer infrastructure.</strong>&rdquo;</p>
+        <p class="proof-quote">&ldquo;Financial institutions, hospitals, and governments cannot deploy unmonitored models whose safeguards can be abliterated or fine-tuned away offline. <strong>Compiling models into tamper-resistant <code>.seal</code> binaries enforces non-bypassable safety controls and cryptographic auditability inside customer infrastructure.</strong>&rdquo;</p>
         <div class="proof-links">
           <a href="https://www.safer-ai.org/research/glm-5-2-evaluation-report">SaferAI GLM-5.2 Audit &nearr;</a>
           <a href="https://www.ic3.gov/PSA/2024/PSA241203">FBI Deepfake Advisory &nearr;</a>
@@ -128,9 +128,9 @@
           </div>
         </div>
         <div class="proof-ut">
-          <span class="meta-lime">PEER VALIDATION</span>
-          <p><strong>SpecDef</strong> method evaluated by UT Austin researchers for genomic biosecurity.</p>
-          <a href="#research">View research &rarr;</a>
+          <span class="meta-lime">ANTI-TAMPER VERIFIED</span>
+          <p><strong>20 / 20 Suites:</strong> Passed static, dynamic, distillation, and runtime cryptanalysis with zero breaks.</p>
+          <a href="#cryptanalysis">View attack suite &rarr;</a>
         </div>
       </div>
     </div>
@@ -148,8 +148,8 @@
       <article class="ch-card">
         <div class="ch-body">
           <div class="ch-icon" aria-hidden="true">&#9671;</div>
-          <h3>Ship raw Safetensors or ONNX?</h3>
-          <p>Attackers or downstream users can inspect parameters directly, strip safety refusals via abliteration or fine-tuning, and redistribute altered copies with zero oversight.</p>
+          <h3>Ship raw open-weight checkpoints?</h3>
+          <p>Raw parameter files let attackers or downstream operators strip safety refusals via abliteration, fine-tune safeguards away, or clone proprietary weights with zero oversight.</p>
         </div>
         <div class="ch-fail"><span>&times;</span> Weights can be abliterated, fine-tuned, or cloned offline.</div>
       </article>
@@ -157,8 +157,8 @@
       <article class="ch-card">
         <div class="ch-body">
           <div class="ch-icon" aria-hidden="true">&#9635;</div>
-          <h3>Wrap Python safety scripts outside the model?</h3>
-          <p>External classifiers and compliance hooks sit in plain Python control flow outside the compiled model runtime.</p>
+          <h3>Wrap external Python safety scripts?</h3>
+          <p>Guardrails and compliance checks written outside the model sit in plain application code—completely separate from model inference.</p>
         </div>
         <div class="ch-fail"><span>&times;</span> Deleting one conditional branch disables every safeguard.</div>
       </article>
@@ -224,15 +224,15 @@
                 <div class="mem-v lime">0 bytes</div>
               </div>
               <div class="mem-item">
-                <div class="mem-k">Unauthorized Fine-Tune / LoRA Gain</div>
-                <div class="mem-v">Blocked <small>(worse than random init)</small></div>
+                <div class="mem-k">Guardrail Stripping / Retraining</div>
+                <div class="mem-v">Blocked <small>(abliteration &amp; fine-tuning fail)</small></div>
               </div>
               <div class="mem-item">
-                <div class="mem-k">GPU Driver Trace Recovery</div>
-                <div class="mem-v">Noise floor <small>(cos &asymp; 0.00)</small></div>
+                <div class="mem-k">GPU Memory &amp; Driver Sniffing</div>
+                <div class="mem-v">Blocked <small>(noise floor, cos &asymp; 0.00)</small></div>
               </div>
               <div class="mem-item">
-                <div class="mem-k">Cross-Build Exploit Transfer</div>
+                <div class="mem-k">Exploit Reuse Across Sites</div>
                 <div class="mem-v lime">0% <small>(unique per deployment)</small></div>
               </div>
             </div>
@@ -290,7 +290,7 @@
               <span class="badge-lime">SELF-HOSTED VPC</span>
             </div>
             <div class="ctrl-flow">
-              <div class="cf-box"><strong>Customer Model</strong><small>Leaves never unsealed</small></div>
+              <div class="cf-box"><strong>Customer Model</strong><small>Never ships raw weights</small></div>
               <span class="cf-arr">&rarr;</span>
               <div class="cf-box accent-box"><strong>On-Prem Seal Service</strong><small>Unique per-deploy seed</small></div>
               <span class="cf-arr">&rarr;</span>
@@ -319,7 +319,7 @@
         </div>
         <div class="deploy-diagram">
           <span class="dd-pill">ONNX App</span><span class="dd-arrow">&rarr;</span>
-          <span class="dd-pill active">ModelShield EP</span><span class="dd-arrow">&rarr;</span>
+          <span class="dd-pill active">Seal Runtime EP</span><span class="dd-arrow">&rarr;</span>
           <span class="dd-pill">GPU / CUDA</span>
         </div>
       </div>
@@ -328,7 +328,7 @@
         <div class="deploy-text">
           <span class="meta-purple">02 / EDGE &amp; WORKSTATION</span>
           <h3>Public Zero-Secret Runtime SDK</h3>
-          <p>Distribute <code>seal_runtime.py</code> or hardened executables to field hosts without shipping compiler tooling, transformation matrices, or private keys.</p>
+          <p>Distribute <code>seal_runtime.py</code> or hardened executables to field hosts without shipping compiler tools, keys, or raw model weights.</p>
         </div>
         <div class="deploy-diagram">
           <span class="dd-pill">tinyllm.seal</span><span class="dd-arrow">&rarr;</span>
@@ -383,10 +383,10 @@
         <div class="std-col">
           <h4>CRYPTOGRAPHY</h4>
           <ul>
-            <li>RFC Standard AEAD / Stream</li>
+            <li>Standard AEAD Stream Encryption</li>
             <li>HKDF / HMAC-SHA256</li>
             <li>Ed25519 Signed Audit Logs</li>
-            <li>Patent-Pending Binding</li>
+            <li>Patent-Pending Anti-Tamper</li>
           </ul>
         </div>
         <div class="std-col">
@@ -395,7 +395,7 @@
             <li>Zero-TEE Commodity Ready</li>
             <li>Optional SEV-SNP / TDX</li>
             <li>Optional NVIDIA H100 CC</li>
-            <li>SQLite WAL / SIEM Export</li>
+            <li>SIEM &amp; Audit Log Export</li>
           </ul>
         </div>
       </div>
