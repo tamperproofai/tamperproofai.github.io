@@ -162,18 +162,38 @@
   simTabs.forEach((b) => b.addEventListener("click", () => showSim(b.dataset.sim)));
   showSim("allow");
 
-  const copyBtn = document.getElementById("copy-sdk-btn");
-  const codeEl = document.getElementById("sdk-quickstart");
-  if (copyBtn && codeEl) {
-    copyBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(codeEl.textContent);
-        const orig = copyBtn.textContent;
-        copyBtn.textContent = "Copied";
-        setTimeout(() => { copyBtn.textContent = orig; }, 1400);
-      } catch (_e) {}
-    });
+  async function copyElementText(el, btn) {
+    if (!el || !btn) return;
+    const text = el.textContent.trim();
+    let ok = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      }
+    } catch (_e) {}
+    if (!ok) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { ok = document.execCommand("copy"); } catch (_e2) {}
+      document.body.removeChild(ta);
+    }
+    const orig = btn.textContent;
+    btn.textContent = ok ? "Copied ✓" : "Select & Cmd+C";
+    setTimeout(() => { btn.textContent = orig; }, 1500);
   }
+
+  const copyBtn = document.getElementById("copy-sdk-btn");
+  const copyTopBtn = document.getElementById("copy-sdk-top-btn");
+  const copySimBtn = document.getElementById("copy-sim-btn");
+  const codeEl = document.getElementById("sdk-quickstart");
+  if (copyBtn && codeEl) copyBtn.addEventListener("click", () => copyElementText(codeEl, copyBtn));
+  if (copyTopBtn && codeEl) copyTopBtn.addEventListener("click", () => copyElementText(codeEl, copyTopBtn));
+  if (copySimBtn && simOut) copySimBtn.addEventListener("click", () => copyElementText(simOut, copySimBtn));
 
   // FAQ accordion
   document.querySelectorAll("#faq-list .faq-q").forEach((btn) => {
@@ -183,4 +203,102 @@
       btn.setAttribute("aria-expanded", String(open));
     });
   });
+
+  // Cryptanalysis suite filter & verification sweep animation
+  const caTabs = document.querySelectorAll(".ca-tab");
+  const caGroups = document.querySelectorAll("#ca-groups .ca-group");
+  const caRerunBtn = document.getElementById("ca-rerun-btn");
+  const caSummary = document.getElementById("ca-summary-pill");
+  const caProgress = document.getElementById("ca-progress-fill");
+  let caTimers = [];
+
+  function visibleRows() {
+    const rows = [];
+    caGroups.forEach((g) => {
+      if (!g.classList.contains("is-hidden")) {
+        g.querySelectorAll(".ca-row").forEach((r) => rows.push(r));
+      }
+    });
+    return rows;
+  }
+
+  function runCaSweep(animate) {
+    caTimers.forEach(clearTimeout);
+    caTimers = [];
+    const rows = visibleRows();
+    const total = rows.length || 1;
+    if (!animate || reduced) {
+      rows.forEach((r) => {
+        r.classList.remove("is-scanning");
+        r.classList.add("is-passed");
+        const b = r.querySelector(".ca-badge");
+        if (b) { b.textContent = r.dataset.verdict || "PASS"; b.className = "ca-badge pill-ok"; }
+      });
+      if (caSummary) caSummary.textContent = `${total} / ${total} DEFENDED · 0 BREAKS`;
+      if (caProgress) caProgress.style.width = "100%";
+      return;
+    }
+
+    rows.forEach((r) => {
+      r.classList.remove("is-passed", "is-scanning");
+      const b = r.querySelector(".ca-badge");
+      if (b) { b.textContent = "QUEUED"; b.className = "ca-badge pill-scan"; }
+    });
+    if (caSummary) caSummary.textContent = `0 / ${total} DEFENDED · RUNNING SUITE`;
+    if (caProgress) caProgress.style.width = "0%";
+
+    rows.forEach((r, idx) => {
+      const startMs = idx * 65;
+      caTimers.push(setTimeout(() => {
+        r.classList.add("is-scanning");
+        const b = r.querySelector(".ca-badge");
+        if (b) { b.textContent = "TESTING"; b.className = "ca-badge pill-scan"; }
+      }, startMs));
+
+      caTimers.push(setTimeout(() => {
+        r.classList.remove("is-scanning");
+        r.classList.add("is-passed");
+        const b = r.querySelector(".ca-badge");
+        if (b) { b.textContent = r.dataset.verdict || "PASS"; b.className = "ca-badge pill-ok"; }
+        const done = idx + 1;
+        if (caProgress) caProgress.style.width = `${Math.round((done / total) * 100)}%`;
+        if (caSummary) {
+          caSummary.textContent = done === total
+            ? `${total} / ${total} DEFENDED · 0 BREAKS`
+            : `${done} / ${total} DEFENDED · RUNNING SUITE`;
+        }
+      }, startMs + 95));
+    });
+  }
+
+  caTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const cat = tab.dataset.ca;
+      caTabs.forEach((t) => t.classList.toggle("is-active", t === tab));
+      caGroups.forEach((g) => {
+        const show = cat === "all" || g.dataset.group === cat;
+        g.classList.toggle("is-hidden", !show);
+      });
+      runCaSweep(true);
+    });
+  });
+
+  if (caRerunBtn) {
+    caRerunBtn.addEventListener("click", () => runCaSweep(true));
+  }
+
+  const caSection = document.getElementById("cryptanalysis");
+  if (caSection && "IntersectionObserver" in window && !reduced) {
+    let triggered = false;
+    const obs = new IntersectionObserver((entries) => {
+      if (!triggered && entries.some((e) => e.isIntersecting)) {
+        triggered = true;
+        runCaSweep(true);
+        obs.disconnect();
+      }
+    }, { threshold: 0.15 });
+    obs.observe(caSection);
+  } else {
+    runCaSweep(false);
+  }
 })();
