@@ -480,15 +480,8 @@ cd seal_demo_macos_arm64
         <p>What Seal can protect and where the evidence ends.</p>
       </div>
       <div class="faq-list" id="faq-list">
-        <div class="faq-item is-open" id="frontier-models">
-          <button type="button" class="faq-q" aria-expanded="true" aria-controls="frontier-answer"><span class="faq-text">Could a frontier AI model break Seal? What about tomorrow’s models?</span><span class="faq-icon" aria-hidden="true"></span></button>
-          <div class="faq-a" id="frontier-answer">
-            <p>Yes, it’s possible. A safeguard that holds up today could fail against a more capable model tomorrow. Even a successful test tells us only what happened with a particular build, set of tools and time budget.</p>
-            <p>That’s why we treat red teaming as continuous work. As stronger models become available, our aim is to repeat the assessment, investigate failures, improve the safeguards and test the revised build again. We can’t promise that an older release will stay secure.</p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button type="button" class="faq-q" aria-expanded="false"><span class="faq-text">How is a <code>.seal</code> binary different from obfuscated Python?</span><span class="faq-icon" aria-hidden="true"></span></button>
+        <div class="faq-item is-open">
+          <button type="button" class="faq-q" aria-expanded="true"><span class="faq-text">How is a <code>.seal</code> binary different from obfuscated Python?</span><span class="faq-icon" aria-hidden="true"></span></button>
           <div class="faq-a"><p>A Python wrapper runs a safety check separately from the model. Seal packages them together so that replacing the wrapper alone is less useful. The protection still needs testing in the target environment.</p></div>
         </div>
         <div class="faq-item">
