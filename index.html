@@ -586,19 +586,78 @@ cd seal_demo_macos_arm64
     </div>
   </section>
 
-  <!-- BOTTOM CONVERSION CTA -->
+  <!-- TALK TO SALES / CONTACT -->
   <section class="bottom-cta grid-bg" id="contact" aria-labelledby="cta-title">
-    <div class="wrap cta-inner">
-      <div class="cta-badge">
-        <img src="favicon.svg?v=3" alt="" width="44" height="44">
-        <span class="meta-lime">TAMPERPROOF.IO &middot; ON-PREM &amp; EDGE</span>
+    <div class="wrap contact-wrap">
+      <div class="contact-header">
+        <div class="cta-badge">
+          <img src="favicon.svg?v=3" alt="" width="40" height="40">
+          <span class="meta-lime">TAMPERPROOF.IO &middot; ON-PREM &amp; EDGE</span>
+        </div>
+        <h2 id="cta-title">Talk to sales</h2>
+        <p>Tell us what models and guardrails you deploy locally or on-premise, and our team will follow up from <a class="sales-link" href="mailto:sales@tamperproof.io">sales@tamperproof.io</a>.</p>
       </div>
-      <h2 id="cta-title">Seal your models before they leave the lab.</h2>
-      <p>Built in Halifax, Nova Scotia for regulated enterprise, clinical, and public-sector AI teams.</p>
-      <div class="actions cta-actions">
-        <a class="btn-primary btn-lg" href="mailto:research@tamperproof.io">Contact: research@tamperproof.io &rarr;</a>
-        <a class="btn-outline btn-lg" href="#demo">Download Public SDK</a>
-      </div>
+
+      <form class="sales-card" id="sales-form">
+        <div class="sales-grid">
+          <label class="sf-field">
+            <span>FULL NAME</span>
+            <input type="text" name="name" placeholder="Jane Smith" required>
+          </label>
+          <label class="sf-field">
+            <span>WORK EMAIL</span>
+            <input type="email" name="email" placeholder="jane@company.com" required>
+          </label>
+          <label class="sf-field">
+            <span>JOB TITLE</span>
+            <input type="text" name="title" placeholder="VP Engineering / CISO">
+          </label>
+          <label class="sf-field">
+            <span>COMPANY</span>
+            <input type="text" name="company" placeholder="Acme Inc.">
+          </label>
+          <label class="sf-field">
+            <span>PHONE NUMBER (OPTIONAL)</span>
+            <input type="tel" name="phone" placeholder="+1 555 000 0000">
+          </label>
+          <label class="sf-field">
+            <span>WHAT ARE YOU INTERESTED IN?</span>
+            <select name="interest" required>
+              <option value="" disabled selected>Select one</option>
+              <option value="Product demo">Product demo</option>
+              <option value="On-prem enterprise deployment">On-prem enterprise deployment</option>
+              <option value="ONNX / custom model compilation">ONNX / custom model compilation</option>
+              <option value="Healthcare / fintech / gov pilot">Healthcare / fintech / gov pilot</option>
+              <option value="Partnership opportunity">Partnership opportunity</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <label class="sf-field sf-full">
+            <span>TARGET RUNTIME / DEPLOYMENT</span>
+            <select name="runtime">
+              <option value="Linux + NVIDIA CUDA / On-Prem VPC">Linux + NVIDIA CUDA / On-Prem VPC</option>
+              <option value="macOS Apple Silicon (Metal)">macOS Apple Silicon (Metal)</option>
+              <option value="Air-gapped Server / Regulated Facility">Air-gapped Server / Regulated Facility</option>
+              <option value="ONNX Runtime / Edge CPU & GPU">ONNX Runtime / Edge CPU &amp; GPU</option>
+            </select>
+          </label>
+          <label class="sf-field sf-full">
+            <span>HOW CAN WE HELP?</span>
+            <textarea name="message" rows="3" placeholder="e.g. We need to ship compiled ONNX or open-weight models on-premise with embedded safety guardrails and distillation protection."></textarea>
+          </label>
+        </div>
+
+        <div class="sales-foot">
+          <div class="sales-note">
+            Direct email: <a class="sales-link" href="mailto:sales@tamperproof.io">sales@tamperproof.io</a> &middot; Built in Halifax, Nova Scotia
+          </div>
+          <div class="sales-actions">
+            <button type="button" class="btn-outline" id="copy-inquiry-btn">Copy details</button>
+            <button type="submit" class="btn-primary btn-lg">Send to sales@tamperproof.io &rarr;</button>
+          </div>
+        </div>
+        <div class="sales-status" id="sales-status" role="status" aria-live="polite"></div>
+      </form>
     </div>
   </section>
 </main>
@@ -631,7 +690,7 @@ cd seal_demo_macos_arm64
       <h5>RESEARCH</h5>
       <a href="#research">UT Austin SpecDef</a>
       <a href="#research">Publications</a>
-      <a href="mailto:research@tamperproof.io">Contact CEO / Lab</a>
+      <a href="mailto:sales@tamperproof.io">sales@tamperproof.io</a>
     </div>
   </div>
 </footer>

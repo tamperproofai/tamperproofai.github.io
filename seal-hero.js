@@ -301,4 +301,56 @@
   } else {
     runCaSweep(false);
   }
+
+  // Sales inquiry form routing to sales@tamperproof.io
+  const salesForm = document.getElementById("sales-form");
+  const salesStatus = document.getElementById("sales-status");
+  const copyInquiryBtn = document.getElementById("copy-inquiry-btn");
+  function buildSalesText(fd) {
+    return [
+      `Name: ${fd.get("name") || "-"}`,
+      `Work Email: ${fd.get("email") || "-"}`,
+      `Job Title: ${fd.get("title") || "-"}`,
+      `Company: ${fd.get("company") || "-"}`,
+      `Phone: ${fd.get("phone") || "-"}`,
+      `Interest: ${fd.get("interest") || "-"}`,
+      `Runtime: ${fd.get("runtime") || "-"}`,
+      "",
+      `Details:\n${fd.get("message") || "-"}`,
+    ].join("\n");
+  }
+  if (salesForm) {
+    salesForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fd = new FormData(salesForm);
+      const interest = fd.get("interest") || "Product Inquiry";
+      const company = fd.get("company") || fd.get("name") || "Team";
+      const subject = `[Tamper Proof AI] ${interest} — ${company}`;
+      const body = buildSalesText(fd);
+      window.location.href = `mailto:sales@tamperproof.io?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      if (salesStatus) {
+        salesStatus.textContent = "Opening email client to sales@tamperproof.io (or click 'Copy details' to paste into webmail).";
+      }
+    });
+  }
+  if (copyInquiryBtn && salesForm) {
+    copyInquiryBtn.addEventListener("click", async () => {
+      const body = `To: sales@tamperproof.io\n\n${buildSalesText(new FormData(salesForm))}`;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(body);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = body;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        if (salesStatus) salesStatus.textContent = "Copied inquiry details to clipboard for sales@tamperproof.io ✓";
+      } catch (_err) {
+        if (salesStatus) salesStatus.textContent = "Send directly to sales@tamperproof.io.";
+      }
+    });
+  }
 })();
