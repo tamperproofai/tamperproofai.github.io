@@ -3,114 +3,714 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tamper Proof AI | Canadian Open-Weight AI Safety Research Lab</title>
-<meta name="description" content="A Canadian research lab studying how to make safeguards hold up when AI models run on someone else’s machine.">
+<title>Tamper Proof AI | Runtime Security &amp; Compiled Models for On-Premise AI</title>
+<meta name="description" content="Compile ONNX, PyTorch, and open-weight AI models into self-contained .seal binaries with in-binary safety classifiers, tamper monitoring, and on-premise lease control.">
 <link rel="canonical" href="https://tamperproof.io/">
-<meta property="og:title" content="Tamper Proof AI | Canadian Open-Weight AI Safety Research Lab">
-<meta property="og:description" content="Research on durable safeguards for open-weight AI.">
+<meta property="og:title" content="Tamper Proof AI | Compiled Model Security">
+<meta property="og:description" content="Tamper-resistant compiled AI binaries (.seal) with built-in safety monitoring and on-premise deployment for hospitals, governments, and regulated enterprises.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#09120e">
-<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;450;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;450;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="header wrap">
-  <a class="brand" href="#main">Tamper Proof <span>AI</span></a>
-  <nav aria-label="Main"><a href="#model">Projects</a><a href="#research">Research</a><a href="#contact">Contact</a></nav>
+
+<div class="announce-bar" id="announce-bar">
+  <div class="wrap announce-inner">
+    <span class="pill-new">NEW</span>
+    <span>Run a small Seal model locally on Apple Silicon.</span>
+    <a href="#demo">Get the Mac demo &rarr;</a>
+  </div>
+  <button type="button" class="announce-close" id="announce-close" aria-label="Dismiss announcement">&times;</button>
+</div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#main">
+      <img src="favicon.svg?v=3" alt="" width="24" height="24">
+      Tamper Proof <span>AI</span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#challenge">Why Seal</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#deployment">Deployments</a>
+      <a href="#research">Research</a>
+      <a href="#faq">FAQ</a>
+      <a href="#cryptanalysis">Assessment</a>
+    </nav>
+    <div class="header-ctas">
+      <a class="btn-outline" href="#demo">Try Mac demo</a>
+      <a class="btn-primary" href="#contact">Book a pilot</a>
+    </div>
+  </div>
 </header>
+
 <main id="main">
-  <section class="hero">
+  <!-- HERO -->
+  <section class="hero grid-bg">
     <div class="wrap hero-inner">
       <div class="hero-copy">
-        <p class="eyebrow"><span></span> Canadian open-weight AI safety research lab</p>
-        <h1>Safer <em>open-weight AI</em></h1>
-        <p class="intro">We study how to build safeguards into AI models and prove what those safeguards can withstand once the weights leave the lab.</p>
-        <div class="actions"><a class="button" href="research/bert-challenge/">Read the BERT study</a><a class="text-link" href="#model">What we’re building</a></div>
+        <p class="eyebrow"><span></span> On-premise / edge / tamper resistant</p>
+        <h1>Anti-tamper for <em>open-weight models</em></h1>
+        <p class="intro">Seal packages your model and its safety checks for deployment on a customer’s own machines. They can run it locally without receiving the raw checkpoint. We’re working to make those checks harder to remove.</p>
+        <div class="actions">
+          <a class="btn-primary btn-lg" href="#contact">Talk to sales &rarr;</a>
+          <a class="btn-outline btn-lg" href="#demo">Try Mac demo</a>
+        </div>
+        <p class="hero-meta">Canadian AI safety research &middot; On-device inference</p>
       </div>
-      <figure class="hero-art"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="seal-art" width="420" height="420" viewBox="0 0 184.252 184.252">
-<path pathLength="1" fill="none" stroke-width="1.1457" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(49.412537%, 66.665649%, 46.665955%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.000395677 83.62287 L 83.623661 -0.000395677 L 0.000395677 -83.623661 L -83.62287 -0.000395677 Z M 0.000395677 83.62287 " transform="matrix(0.995957, 0, 0, -0.995957, 91.753512, 91.753512)"/>
-<path class="seal-inner" pathLength="1" fill="none" stroke-width="1.79329" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(84.70459%, 96.076965%, 65.098572%)" stroke-opacity="1" stroke-miterlimit="10" d="M -69.448371 -0.000395677 L 69.449163 -0.000395677 M 0.000395677 69.448371 L 0.000395677 53.5756 M 0.000395677 53.5756 L 8.503526 45.07247 L 0.000395677 36.565418 L -8.502735 45.07247 Z M -3.968778 39.401102 L -15.307592 -48.191337 M 3.969569 39.401102 L 15.308383 -48.191337 M -29.48209 29.195777 L -29.48209 20.975038 L 29.47896 20.975038 L 29.47896 29.195777 Z M -41.66808 -10.205721 L -41.66808 -19.559948 L 41.668871 -19.559948 L 41.668871 -10.205721 Z M -24.66182 20.975038 C -15.589984 -3.118472 15.590775 -3.118472 24.662611 20.975038 M -27.779896 -53.576391 C -13.323005 -44.504556 13.323797 -44.504556 27.780687 -53.576391 M 0.000395677 -47.34024 L 0.000395677 -69.449163 " transform="matrix(0.995957, 0, 0, -0.995957, 91.753512, 91.753512)"/>
-<path fill-rule="nonzero" fill="rgb(84.70459%, 96.076965%, 65.098572%)" fill-opacity="1" d="M 89.917969 10.304688 L 89.917969 6.632812 L 93.589844 6.632812 L 93.589844 10.304688 Z M 89.917969 10.304688 "/>
-<path fill-rule="nonzero" fill="rgb(84.70459%, 96.076965%, 65.098572%)" fill-opacity="1" d="M 173.203125 93.589844 L 173.203125 89.917969 L 176.875 89.917969 L 176.875 93.589844 Z M 173.203125 93.589844 "/>
-<path fill-rule="nonzero" fill="rgb(84.70459%, 96.076965%, 65.098572%)" fill-opacity="1" d="M 89.917969 176.875 L 89.917969 173.203125 L 93.589844 173.203125 L 93.589844 176.875 Z M 89.917969 176.875 "/>
-<path fill-rule="nonzero" fill="rgb(84.70459%, 96.076965%, 65.098572%)" fill-opacity="1" d="M 6.632812 93.589844 L 6.632812 89.917969 L 10.304688 89.917969 L 10.304688 93.589844 Z M 6.632812 93.589844 "/>
-</svg>
-        <script src="seal.js"></script>
-      </figure>
-    </div>
-  </section>
-  <aside class="wrap research-use" aria-label="Independent use of SpecDef">
-    <p><span class="research-use-method">SpecDef</span> Used by researchers at <strong>The University of Texas at Austin</strong></p>
-    <a class="text-link" href="https://pubmed.ncbi.nlm.nih.gov/42465336/">Read the paper <span aria-hidden="true">↗</span></a>
-  </aside>
-  <section class="wrap mission" id="mission" aria-labelledby="mission-title">
-    <h2 id="mission-title">The case for safer open weights</h2>
-    <div class="mission-copy">
-      <p>Open weights let researchers inspect models and give more institutions the ability to run and adapt them. We think that could lead to a safer balance of power, with more people able to scrutinize systems and fewer institutions controlling access to them.</p>
-      <p>For some of the most capable models, we think the misuse risk is already too high for unrestricted release. Open checkpoints can run offline, where the original developer cannot monitor use or withdraw copies.</p>
-      <ul class="risk-evidence">
-        <li><strong>Cyber capability.</strong> Independent tests found substantial cybersecurity capabilities in the downloadable GLM-5.2 model. <a href="https://www.safer-ai.org/research/glm-5-2-evaluation-report">SaferAI evaluation</a></li>
-        <li><strong>Deepfakes.</strong> The FBI reports synthetic audio and video used in impersonation fraud. NTIA also documents the use of widely available model weights to create non-consensual intimate imagery. <a href="https://www.ic3.gov/PSA/2024/PSA241203">FBI advisory</a> · <a href="https://www.ntia.gov/sites/default/files/publications/ntia-ai-open-model-report.pdf#page=26">NTIA report</a></li>
-      </ul>
-      <p>Together these show capability and observed misuse across AI systems. They leave open how much risk a particular weight release would add.</p>
-    </div>
-  </section>
-  <section class="section wrap project-section" id="model" aria-labelledby="model-title">
-    <h2 id="model-title">Research projects</h2>
-    <div class="project-list">
-      <article>
-        <h3>Bind</h3>
-        <p>Learning theory for durable model safeguards and tamper-resistant rewards. We aim to prove lower bounds on the resources needed to recover a specified capability from released weights, under explicit assumptions about what the learner can access and do. The Tamper Proof Model is our goal for demonstrating one such guarantee on a reference model.</p>
-        <p><a class="text-link" href="research/bind/">Read the Bind technical note</a></p>
-      </article>
-      <article>
-        <h3>Ward</h3>
-        <p>Coming soon. An open-source Rust library for white-box protection of compiled model binaries. It will support research into software protections when the operator can inspect and modify the program.</p>
-        <p>White-box cryptography has established uses in <a class="text-link" href="https://research.aalto.fi/en/publications/on-the-foundations-of-white-box-cryptography/">digital rights management and mobile payments</a>. <a class="text-link" href="https://research.aalto.fi/en/publications/security-reductions-for-white-box-key-storage-in-mobile-payments/">Commercial payment examples</a>.</p>
-      </article>
-      <article>
-        <h3>Seal</h3>
-        <p>A planned layer for signing and distributing model releases. A signed manifest would let recipients verify which files the publisher approved and match them to the evidence for that release.</p>
-      </article>
-    </div>
-  </section>
-  <section class="section wrap" id="challenges" aria-labelledby="challenges-title">
-    <div class="contact">
-      <div>
-        <h2 id="challenges-title">The BERT challenge</h2>
-        <p>Fine-tune a defended BERT model on DBpedia article classification. Try to reach 80% held-out accuracy using 784 fresh training examples. Partial improvements are welcome.</p>
-        <div class="actions"><a class="button" href="research/bert-challenge/">Read the research note</a><a class="text-link" href="https://github.com/tamperproofai/bert-finetuning-ctf#enter">Enter the challenge</a></div>
+
+      <div class="hero-visual">
+        <div class="enclave-card" role="region" aria-label="Interactive .seal runtime compiler preview">
+          <div class="enclave-top">
+            <span class="meta">SCRIPTED EXAMPLE</span>
+            <span class="enclave-chip">clinical-triage.onnx &middot; Hugging Face</span>
+          </div>
+          <div class="enclave-inputs">
+            <div class="ec-node"><span class="dot"></span>Model Weights<small>Packaged for deployment</small></div>
+            <div class="ec-node"><span class="dot"></span>Safety Classifier<small>Enforced in-binary</small></div>
+            <div class="ec-node"><span class="dot"></span>Audit Policy<small>Ed25519 + Lease</small></div>
+          </div>
+
+          <div class="scanner-bar" id="hero-scanner">
+            <div class="scanner-head">
+              <span class="scanner-label">COMPILER SIMULATION</span>
+              <button type="button" class="term-replay" id="term-replay">Replay</button>
+            </div>
+            <div class="scanner-steps">
+              <div class="sc-step is-done" data-step="0"><i>&#10003;</i> Weights protected</div>
+              <div class="sc-step is-done" data-step="1"><i>&#10003;</i> Guardrails embedded</div>
+              <div class="sc-step is-done" data-step="2"><i>&#10003;</i> Binary integrity bound</div>
+            </div>
+          </div>
+
+          <div class="term-window">
+            <div class="term-bar">
+              <span class="term-title">triage.seal &mdash; target runtime</span>
+              <span class="meta-lime">SIMULATION</span>
+            </div>
+            <div class="term-body" id="hero-term-body" aria-live="polite"></div>
+          </div>
+
+          <div class="enclave-targets">
+            <span>NVIDIA CUDA</span>
+            <span>Apple Metal</span>
+            <span>Vulkan</span>
+            <span>Linux / CPU</span>
+            <span>ONNX Runtime</span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
-  <section class="section wrap research" id="research" aria-labelledby="research-title">
+
+  <!-- EVIDENCE & INSTITUTIONAL PROOF CARD -->
+  <section class="wrap band-proof">
+    <div class="proof-card">
+      <div class="proof-left">
+        <p class="proof-quote"><strong>Why we work on this.</strong> Open weights give more people control over where and how AI runs. They also let people remove safeguards. We study how to make those safeguards last and what safety guarantees we can eventually prove.</p>
+        <div class="proof-links">
+          <a href="https://www.safer-ai.org/research/glm-5-2-evaluation-report">SaferAI GLM-5.2 Audit &nearr;</a>
+          <a href="https://www.ic3.gov/PSA/2024/PSA241203">FBI Deepfake Advisory &nearr;</a>
+          <a href="https://www.ntia.gov/sites/default/files/publications/ntia-ai-open-model-report.pdf#page=26">NTIA Open-Model Report &nearr;</a>
+        </div>
+      </div>
+      <div class="proof-right">
+        <div class="proof-mark">
+          <img src="favicon.svg?v=3" alt="" width="34" height="34">
+          <div>
+            <div class="proof-stat">Continuous red teaming</div>
+            <div class="proof-sub">A stronger model can change what an attacker can do.</div>
+          </div>
+        </div>
+        <div class="proof-ut">
+          <span class="meta-lime">SECURITY ASSESSMENT</span>
+          <p>Explore the questions we ask about a release. The walkthrough uses scripted examples.</p>
+          <a href="#cryptanalysis">View the simulation &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE CHALLENGE -->
+  <section class="wrap section" id="challenge" aria-labelledby="challenge-title">
+    <p class="eyebrow amber">THE CHALLENGE</p>
+    <div class="sec-head-split">
+      <h2 id="challenge-title">The more valuable local AI gets, the riskier raw weights become.</h2>
+      <p class="sec-lead">A customer needs to run inference inside its own network. How do you deliver the model while keeping control of the checkpoint and preserving the safety checks?</p>
+    </div>
+
+    <div class="challenge-grid">
+      <article class="ch-card">
+        <div class="ch-body">
+          <div class="ch-icon" aria-hidden="true">&#9671;</div>
+          <h3>Ship raw open-weight checkpoints?</h3>
+          <p>Raw parameter files let attackers or downstream operators strip safety refusals via abliteration, fine-tune safeguards away, or clone proprietary weights with zero oversight.</p>
+        </div>
+        <div class="ch-fail"><span>&times;</span> Weights can be abliterated, fine-tuned, or cloned offline.</div>
+      </article>
+
+      <article class="ch-card">
+        <div class="ch-body">
+          <div class="ch-icon" aria-hidden="true">&#9635;</div>
+          <h3>Wrap external Python safety scripts?</h3>
+          <p>Guardrails and compliance checks written outside the model sit in plain application code—completely separate from model inference.</p>
+        </div>
+        <div class="ch-fail"><span>&times;</span> A separate check can be removed independently.</div>
+      </article>
+
+      <article class="ch-card">
+        <div class="ch-body">
+          <div class="ch-icon" aria-hidden="true">&#9678;</div>
+          <h3>Force sensitive workloads through vendor clouds?</h3>
+          <p>A hosted API keeps the weights on the provider’s servers. Some customers need the data and inference to stay inside their own network.</p>
+        </div>
+        <div class="ch-fail"><span>&times;</span> Some sites must work offline.</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- HOW SEAL WORKS (4 TIMELINE PILLARS) -->
+  <section class="section border-top grid-bg-subtle" id="how-it-works" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="center-head">
+        <div class="center-emblem"><img src="favicon.svg?v=3" alt="" width="28" height="28"></div>
+        <p class="eyebrow">HOW SEAL WORKS</p>
+        <h2 id="how-title">Package the model and its safeguards together.</h2>
+        <p>The examples below illustrate how a deployment could work. The public download runs a small model on Apple Silicon.</p>
+      </div>
+
+      <div class="timeline">
+        <!-- Step 1 -->
+        <div class="tl-row">
+          <div class="tl-copy">
+            <span class="tl-node purple">01</span>
+            <h3>Start with a model you plan to distribute</h3>
+            <p>Ingest standard <strong>ONNX</strong> graphs, traced <strong>PyTorch</strong> modules, <strong>Safetensors</strong>, or <strong>GGUF</strong> checkpoints. Protect clinical diagnostic CNNs, financial risk scorers, diffusion safety gates, and language models under one workflow.</p>
+          </div>
+          <div class="tl-card">
+            <div class="tl-card-head">
+              <span class="meta">EXAMPLE WORKLOADS</span>
+              <div class="wl-tabs" role="tablist">
+                <button type="button" class="wl-tab is-active" data-wl="onnx">ONNX Clinical</button>
+                <button type="button" class="wl-tab" data-wl="hf">HF + Guardrail</button>
+                <button type="button" class="wl-tab" data-wl="diff">Diffusion Gate</button>
+                <button type="button" class="wl-tab" data-wl="llm">LLM (Q4/Q8)</button>
+              </div>
+            </div>
+            <div class="wl-body" id="wl-body"></div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="tl-row">
+          <div class="tl-copy">
+            <span class="tl-node teal">02</span>
+            <h3>Keep the original checkpoint private</h3>
+            <p>Your partner receives a compiled package. Protection applies to that copy. If the same weights are already public, anyone can still use the original release.</p>
+          </div>
+          <div class="tl-card">
+            <div class="tl-card-head">
+              <span class="meta">WHAT WE ASSESS</span>
+              <span class="badge-lime">DESIGN GOALS</span>
+            </div>
+            <div class="mem-grid">
+              <div class="mem-item">
+                <div class="mem-k">Model weights</div>
+                <div class="mem-v">Limit exposure</div>
+              </div>
+              <div class="mem-item">
+                <div class="mem-k">Safety checks</div>
+                <div class="mem-v">Resist removal</div>
+              </div>
+              <div class="mem-item">
+                <div class="mem-k">Model utility</div>
+                <div class="mem-v">Preserve accuracy</div>
+              </div>
+              <div class="mem-item">
+                <div class="mem-k">Deployment boundaries</div>
+                <div class="mem-v">Limit cross-site risk</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="tl-row">
+          <div class="tl-copy">
+            <span class="tl-node blue">03</span>
+            <h3>Keep safety checks with the model</h3>
+            <p>Seal packages the safety check with inference. The sample log illustrates how an operator could review a policy decision or investigate an alert.</p>
+          </div>
+          <div class="tl-card">
+            <div class="tl-card-head">
+              <span class="meta">SIMULATED AUDIT LOG</span>
+              <span class="meta-muted">CLICK EVENT TO INSPECT</span>
+            </div>
+            <div class="log-list" id="audit-log-list">
+              <button type="button" class="log-row is-active" data-log="benign">
+                <span class="log-ts">14:02:11</span>
+                <span class="log-msg">Summarize clinical note</span>
+                <span class="pill-ok">ALLOW</span>
+              </button>
+              <button type="button" class="log-row" data-log="unsafe">
+                <span class="log-ts">14:02:49</span>
+                <span class="log-msg">Restricted payload prompt</span>
+                <span class="pill-warn">BLOCKED</span>
+              </button>
+              <button type="button" class="log-row" data-log="distill">
+                <span class="log-ts">14:03:05</span>
+                <span class="log-msg">Automated distillation sweep detected</span>
+                <span class="pill-warn">THREAT</span>
+              </button>
+              <button type="button" class="log-row" data-log="patch">
+                <span class="log-ts">14:03:18</span>
+                <span class="log-msg">Debugger / binary tamper detected</span>
+                <span class="pill-bad">ALERT</span>
+              </button>
+            </div>
+            <pre class="log-detail" id="audit-log-detail"></pre>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="tl-row">
+          <div class="tl-copy">
+            <span class="tl-node lime-node">04</span>
+            <h3>Decide who controls deployment</h3>
+            <p>Agree on who can issue updates, inspect logs and revoke access. A disconnected host can only act on new instructions once it receives them.</p>
+          </div>
+          <div class="tl-card">
+            <div class="tl-card-head">
+              <span class="meta">ON-PREM CONTROL PLANE</span>
+              <span class="badge-lime">SELF-HOSTED VPC</span>
+            </div>
+            <div class="ctrl-flow">
+              <div class="cf-box"><strong>Customer Model</strong><small>Never ships raw weights</small></div>
+              <span class="cf-arr">&rarr;</span>
+              <div class="cf-box accent-box"><strong>On-Prem Seal Service</strong><small>Deployment policy</small></div>
+              <span class="cf-arr">&rarr;</span>
+              <div class="cf-box"><strong>Edge / Hospital Host</strong><small>Signed leases &amp; audit</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPLOYMENT SURFACES (KEYCARD 01/02/03 STYLE) -->
+  <section class="wrap section" id="deployment" aria-labelledby="deploy-title">
+    <p class="eyebrow purple">DEPLOYMENT MODELS</p>
+    <div class="sec-head-split">
+      <h2 id="deploy-title">Integrate Seal where your models run.</h2>
+      <p class="sec-lead">Drop <code>.seal</code> binaries into existing PyTorch workflows, ONNX Runtime services, or standalone edge executables with predictable latency.</p>
+    </div>
+
+    <div class="deploy-rows">
+      <div class="deploy-row">
+        <div class="deploy-text">
+          <span class="meta-purple">01 / ON-PREMISE SERVER</span>
+          <h3>Drop-in ONNX Runtime &amp; C ABI</h3>
+          <p>Swap raw ONNX files for encrypted <code>.seal</code> models inside hospital, enterprise, and government servers behind TLS and your internal identity stack.</p>
+        </div>
+        <div class="deploy-diagram">
+          <span class="dd-pill">ONNX App</span><span class="dd-arrow">&rarr;</span>
+          <span class="dd-pill active">Seal Runtime EP</span><span class="dd-arrow">&rarr;</span>
+          <span class="dd-pill">GPU / CUDA</span>
+        </div>
+      </div>
+
+      <div class="deploy-row">
+        <div class="deploy-text">
+          <span class="meta-purple">02 / EDGE &amp; WORKSTATION</span>
+          <h3>Local runtime and Python wrapper</h3>
+          <p>The Mac preview bundles a native executable, a toy model and a Python command-line wrapper. The wrapper requires the native runtime.</p>
+        </div>
+        <div class="deploy-diagram">
+          <span class="dd-pill">tinyllm.seal</span><span class="dd-arrow">&rarr;</span>
+          <span class="dd-pill active">Public SDK</span><span class="dd-arrow">&rarr;</span>
+          <span class="dd-pill">Metal / CPU</span>
+        </div>
+      </div>
+
+      <div class="deploy-row">
+        <div class="deploy-text">
+          <span class="meta-purple">03 / ZERO-TEE BY DEFAULT</span>
+          <h3>Runs on Commodity Hardware (Optional Enclaves)</h3>
+          <p>Seal enforces protection in software without requiring hardware enclaves—running on standard laptops, hospital servers, and commodity GPUs. Where enterprise policy mandates Confidential Computing, keys can optionally bind to SEV-SNP, Intel TDX, or NVIDIA H100 CC.</p>
+        </div>
+        <div class="deploy-diagram">
+          <span class="dd-pill active">Software Seal</span><span class="dd-arrow">&rarr;</span>
+          <span class="dd-pill">Commodity GPU</span><span class="dd-arrow">&plus;</span>
+          <span class="dd-pill">Optional TEE</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STANDARDS & STACK MATRIX -->
+  <section class="section border-top" id="standards" aria-labelledby="std-title">
+    <div class="wrap">
+      <p class="eyebrow">BUILT ON STANDARDS</p>
+      <div class="sec-head-split">
+        <h2 id="std-title">Model formats and deployment options.</h2>
+        <p class="sec-lead">Confirm the runtime, hardware and audit requirements for your pilot. The Mac preview covers a single configuration.</p>
+      </div>
+
+      <div class="std-matrix">
+        <div class="std-col">
+          <h4>MODEL INPUTS</h4>
+          <ul>
+            <li>ONNX Opsets</li>
+            <li>PyTorch Graphs</li>
+            <li>Safetensors</li>
+            <li>GGUF Quantized</li>
+          </ul>
+        </div>
+        <div class="std-col">
+          <h4>ACCELERATORS</h4>
+          <ul>
+            <li>NVIDIA CUDA</li>
+            <li>Apple Metal</li>
+            <li>Vulkan Compute</li>
+            <li>CPU SIMD (arm64 / x64)</li>
+          </ul>
+        </div>
+        <div class="std-col">
+          <h4>CRYPTOGRAPHY</h4>
+          <ul>
+            <li>Standard AEAD Stream Encryption</li>
+            <li>HKDF / HMAC-SHA256</li>
+            <li>Ed25519 Signed Audit Logs</li>
+            <li>Runtime protection</li>
+          </ul>
+        </div>
+        <div class="std-col">
+          <h4>GOVERNANCE &amp; AUDIT</h4>
+          <ul>
+            <li>Zero-TEE Commodity Ready</li>
+            <li>Optional SEV-SNP / TDX</li>
+            <li>Optional NVIDIA H100 CC</li>
+            <li>SIEM &amp; Audit Log Export</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HANDS-ON DOWNLOADABLE TINY LLM SEAL + PUBLIC SDK -->
+  <section class="section wrap" id="demo" aria-labelledby="demo-title">
+    <div class="demo-box">
+      <div class="demo-copy">
+        <p class="eyebrow"><span></span> Local demo &middot; Apple Silicon</p>
+        <h2 id="demo-title">Run a sealed model on your Mac</h2>
+        <p>The complete bundle includes the native runtime and a toy language model. Use this example to check local inference. It does not measure tamper resistance.</p>
+
+        <div class="sdk-wrap">
+          <div class="sdk-head">
+            <span class="meta">TERMINAL QUICKSTART &middot; MACOS ARM64</span>
+            <button type="button" class="copy-pill" id="copy-sdk-top-btn" data-copy-target="sdk-quickstart">Copy commands</button>
+          </div>
+          <pre class="sdk-code" id="sdk-quickstart">curl -fsSL https://tamperproof.io/downloads/tamperproof-seal-demo-macos-arm64.tar.gz | tar -xz
+cd seal_demo_macos_arm64
+./seal_cli --seal-file ./tinyllm_demo.seal --prompt "Summarize clinical triage note" --steps 6 --accel cpu</pre>
+        </div>
+        <p class="demo-result"><strong>Reference run &middot; Apple Silicon CPU</strong><br>For the command above, the six generated token IDs were <code>[53, 12, 63, 62, 57, 32]</code>. The toy model uses a vocabulary of 128 tokens.</p>
+        <div class="actions">
+          <a class="btn-primary" href="downloads/tamperproof-seal-demo-macos-arm64.tar.gz" download>Download complete Mac demo</a>
+
+        </div>
+        <details class="individual-files">
+          <summary>Individual files and requirements</summary>
+          <p>The <a href="downloads/tinyllm_demo.seal" download>toy model</a> and <a href="downloads/seal_runtime.py" download>Python wrapper</a> need the native runtime in the bundle. Its Python command uses the bundled executable. The separate shared library for the Python class is unavailable in this preview.</p>
+        </details>
+      </div>
+
+      <div class="sim-card" aria-label="In-binary safeguard comparison">
+        <div class="sim-head">
+          <span class="meta">SCRIPTED SAFEGUARD SIMULATION</span>
+          <p>These examples use prewritten outputs. They run no model in your browser and use different scenarios from the Mac download.</p>
+          <div class="sim-controls">
+            <div class="sim-tabs" role="tablist">
+              <button type="button" class="sim-tab is-active" data-sim="allow">LLM: Benign</button>
+              <button type="button" class="sim-tab" data-sim="block">LLM: Unsafe</button>
+              <button type="button" class="sim-tab" data-sim="img_safe">Text2Image: Safe</button>
+              <button type="button" class="sim-tab" data-sim="img_block">Text2Image: Guarded</button>
+              <button type="button" class="sim-tab" data-sim="tamper">Patch Attack</button>
+            </div>
+            <button type="button" class="copy-pill" id="copy-sim-btn" data-copy-target="sim-out">Copy example</button>
+          </div>
+        </div>
+        <pre class="sim-out" id="sim-out"></pre>
+        <div class="sim-visual" id="sim-visual"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH & PUBLICATIONS -->
+  <section class="section wrap research border-top" id="research" aria-labelledby="research-title">
+    <p class="eyebrow">RESEARCH PAPERS &amp; PREPRINTS</p>
     <h2 id="research-title">Research and publications</h2>
     <aside class="research-highlight" aria-labelledby="research-use-title">
-      <h3 id="research-use-title">See how our research has been used</h3>
-      <p>Researchers at <strong>The University of Texas at Austin</strong> applied SpecDef, a weight-locking method from our research, to an open-weight genomic foundation model to evaluate its potential to reduce hazardous misuse.</p>
+      <h3 id="research-use-title">Independent use of earlier SpecDef research</h3>
+      <p><strong>SpecDef:</strong> Researchers at <strong>The University of Texas at Austin</strong> applied weight-locking methodology from our prior research to an open-weight genomic foundation model to evaluate reducing hazardous biological misuse.</p>
       <p>Karatzikos et al. (2026). <a href="https://pubmed.ncbi.nlm.nih.gov/42465336/">Safeguarding open-weight genomic foundation models through weight locking</a>. bioRxiv preprint.</p>
     </aside>
     <div class="research-list">
-        <article><p class="meta">Technical note</p><h3><a href="research/bind/">Bind: What would a safeguard guarantee cover?</a></h3><p>Learning-theoretic hardness guarantees for model safeguards, with distinct roles for binary protection and signed releases.</p></article>
-        <article><p class="meta">Research note</p><h3><a href="research/bert-challenge/">A BERT fine-tuning challenge</a></h3><p>A public benchmark that measures how many fresh labeled examples the tested recipes need to learn a topic classification task from baseline and defended BERT checkpoints.</p></article>
-        <article><p class="meta">2026 / arXiv</p><h3><a href="https://arxiv.org/abs/2610.09004">Removing Information Content Does Not Certify Tamper Resistance in Open-Weight Models</a></h3><p>Establishes why removing information from a model’s weights alone cannot guarantee that the capability will be slow to recover through fine-tuning.</p></article>
-        <article><p class="meta">2026 / arXiv</p><h3><a href="https://arxiv.org/abs/2607.22929">Distribution-Specific Curvature Control with Finite-Sample Guarantees for Open-Weight Safety</a></h3><p>Develops a targeted defense with local guarantees under stated assumptions and tests whether useful adaptation stays possible.</p></article>
-        <article><p class="meta">2026 / arXiv</p><h3><a href="https://arxiv.org/abs/2602.18868">Limits of Convergence-Rate Control for Open-Weight Safety</a></h3><p>Shows how model weights can be adjusted to slow certain updates and establishes limits on the protection that approach can offer.</p></article>
-        <article><p class="meta">2025 / TMLR</p><h3><a href="https://arxiv.org/abs/2502.05209">Model Tampering Attacks Enable More Rigorous Evaluations of LLM Capabilities</a></h3><p>Finds that tests involving changes to a model can reveal retained capabilities that ordinary input-output evaluations miss.</p></article>
-        <article><p class="meta">2024 / NeurIPS</p><h3><a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/172be8b0b88fc2b4aee74237d43f8c04-Abstract-Conference.html">Representation Noising: A Defence Mechanism Against Harmful Finetuning</a></h3><p>Studies whether changing a model’s internal representations during training can make safety safeguards harder to undo under tested fine-tuning conditions.</p></article>
-        <article><p class="meta">2024 / Findings of EMNLP</p><h3><a href="https://aclanthology.org/2024.findings-emnlp.301/">Immunization against harmful fine-tuning attacks</a></h3><p>Defines the problem of protecting released models against harmful fine-tuning and compares early approaches to making safeguards more durable.</p></article>
-        <article><p class="meta">2024 / arXiv</p><h3><a href="https://arxiv.org/abs/2409.12914">Evaluating Defences against Unsafe Feedback in RLHF</a></h3><p>Examines how training on unsafe preferences can erode alignment and tests defenses under that feedback setting.</p></article>
-      </div>
+      <article><p class="meta">2026 / arXiv</p><h3><a href="https://arxiv.org/abs/2610.09004">Removing Information Content Does Not Certify Tamper Resistance in Open-Weight Models</a></h3><p>Shows why removing weight information alone cannot certify recovery resistance—motivating compiled binary enforcement.</p></article>
+      <article><p class="meta">2026 / arXiv</p><h3><a href="https://arxiv.org/abs/2607.22929">Distribution-Specific Curvature Control with Finite-Sample Guarantees for Open-Weight Safety</a></h3><p>Analyzes targeted parameter defenses under explicit assumptions and evaluates utility-safety tradeoffs.</p></article>
+      <article><p class="meta">2026 / arXiv</p><h3><a href="https://arxiv.org/abs/2602.18868">Limits of Convergence-Rate Control for Open-Weight Safety</a></h3><p>Establishes fundamental bounds on parameter-only fine-tuning slowdowns when weights remain uncompiled.</p></article>
+      <article><p class="meta">2025 / TMLR</p><h3><a href="https://arxiv.org/abs/2502.05209">Model Tampering Attacks Enable More Rigorous Evaluations of LLM Capabilities</a></h3><p>Demonstrates how post-release tampering tests surface latent risks missed by surface evaluations.</p></article>
+      <article><p class="meta">2024 / NeurIPS</p><h3><a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/172be8b0b88fc2b4aee74237d43f8c04-Abstract-Conference.html">Representation Noising: A Defence Mechanism Against Harmful Finetuning</a></h3><p>Investigates representation-level training interventions against harmful post-release adaptation.</p></article>
+      <article><p class="meta">2024 / Findings of EMNLP</p><h3><a href="https://aclanthology.org/2024.findings-emnlp.301/">Immunization against harmful fine-tuning attacks</a></h3><p>Formulates resistance against harmful fine-tuning attacks and evaluates early defense paradigms.</p></article>
+      <article><p class="meta">2024 / arXiv</p><h3><a href="https://arxiv.org/abs/2409.12914">Evaluating Defences against Unsafe Feedback in RLHF</a></h3><p>Examines alignment durability when training pipelines face adversarial feedback or reward manipulation.</p></article>
+    </div>
   </section>
-  <section class="wrap research-contact" id="contact" aria-labelledby="contact-title">
-    <h2 id="contact-title">Contact</h2>
-    <p>Tamper Proof AI is a research lab in Halifax, Nova Scotia. For research and collaboration inquiries, email <a href="mailto:research@tamperproof.io">research@tamperproof.io</a>.</p>
+
+  <!-- FAQ ACCORDION (KEYCARD STYLE) -->
+  <section class="section border-top grid-bg-subtle" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq-grid">
+      <div class="faq-left">
+        <p class="eyebrow">MORE ABOUT SEAL</p>
+        <h2 id="faq-title">Frequently asked questions</h2>
+        <p>What Seal can protect and where the evidence ends.</p>
+      </div>
+      <div class="faq-list" id="faq-list">
+        <div class="faq-item is-open" id="frontier-models">
+          <button type="button" class="faq-q" aria-expanded="true" aria-controls="frontier-answer"><span class="faq-text">Could a frontier AI model break Seal? What about tomorrow’s models?</span><span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a" id="frontier-answer">
+            <p>Yes, it’s possible. A safeguard that holds up today could fail against a more capable model tomorrow. Even a successful test tells us only what happened with a particular build, set of tools and time budget.</p>
+            <p>That’s why we treat red teaming as continuous work. As stronger models become available, our aim is to repeat the assessment, investigate failures, improve the safeguards and test the revised build again. We can’t promise that an older release will stay secure.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false"><span class="faq-text">How is a <code>.seal</code> binary different from obfuscated Python?</span><span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a"><p>A Python wrapper runs a safety check separately from the model. Seal packages them together so that replacing the wrapper alone is less useful. The protection still needs testing in the target environment.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false"><span class="faq-text">How is this different from just a compiled model?</span><span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a"><p>Ordinary compilation focuses on running a model efficiently. Seal also aims to make it harder to recover the weights or remove safeguards from the distributed copy.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false"><span class="faq-text">Is a TEE or Confidential Computing required? Why not?</span><span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a"><p>The Mac preview runs without a dedicated hardware enclave. Hardware isolation can still be valuable when the deployment calls for it.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false"><span class="faq-text">Does Seal work for non-LLM models in healthcare or industry?</span><span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a"><p>We can scope a pilot around a vision model, classifier or other workload. Model compatibility, accuracy and performance need to be checked for that deployment.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false"><span class="faq-text">Can we host compilation and telemetry completely on-premise?</span><span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a"><p>Our goal is to keep the model and logs under customer control. For an offline installation, the pilot should also specify how operators receive updates and what happens if a release is withdrawn.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Illustrative security assessment -->
+  <section class="section border-top" id="cryptanalysis" aria-labelledby="ca-title">
+    <div class="wrap">
+      <p class="eyebrow">SECURITY ASSESSMENT &middot; SCRIPTED SIMULATION</p>
+      <div class="sec-head-split">
+        <h2 id="ca-title">What would we check before a release?</h2>
+        <p class="sec-lead">Explore a sample assessment. The outcomes below are prewritten. Replaying the animation runs no tests and gives no security score for Seal.</p>
+      </div>
+
+      <div class="ca-shell">
+        <div class="ca-toolbar">
+          <div class="ca-tabs" role="group" aria-label="Scenario filter">
+            <button type="button" class="ca-tab is-active" aria-pressed="true" data-ca="all">All (20)</button>
+            <button type="button" class="ca-tab" aria-pressed="false" data-ca="static">Package (5)</button>
+            <button type="button" class="ca-tab" aria-pressed="false" data-ca="dynamic">Runtime (5)</button>
+            <button type="button" class="ca-tab" aria-pressed="false" data-ca="distill">Model (5)</button>
+            <button type="button" class="ca-tab" aria-pressed="false" data-ca="inference">Policy (5)</button>
+          </div>
+          <div class="ca-status-bar">
+            <span class="ca-progress-pill" id="ca-summary-pill">SIMULATION · 20 EXAMPLES</span>
+            <button type="button" class="copy-pill" id="ca-rerun-btn">&#8635; Replay simulation</button>
+          </div>
+        </div>
+        <div class="ca-progress-track" aria-hidden="true"><div class="ca-progress-fill" id="ca-progress-fill"></div></div>
+
+        <div class="ca-groups" id="ca-groups">
+          <!-- Static -->
+          <div class="ca-group" data-group="static">
+            <div class="ca-group-head">
+              <span class="meta">01 / PACKAGE</span>
+              <span class="ca-group-stat">SIMULATED</span>
+            </div>
+            <div class="ca-list">
+              <div class="ca-row"><span class="ca-atk">Approved release</span><span class="ca-res">Matches record</span><span class="ca-badge pill-ok">MATCH</span></div>
+              <div class="ca-row"><span class="ca-atk">Changed package</span><span class="ca-res">Unexpected change</span><span class="ca-badge pill-bad">ALERT</span></div>
+              <div class="ca-row"><span class="ca-atk">Earlier release</span><span class="ca-res">Out of date</span><span class="ca-badge pill-warn">REVIEW</span></div>
+              <div class="ca-row"><span class="ca-atk">Missing approval</span><span class="ca-res">Awaiting sign-off</span><span class="ca-badge pill-warn">HOLD</span></div>
+              <div class="ca-row"><span class="ca-atk">New build</span><span class="ca-res">Needs retesting</span><span class="ca-badge pill-warn">REVIEW</span></div>
+            </div>
+          </div>
+
+          <!-- Dynamic -->
+          <div class="ca-group" data-group="dynamic">
+            <div class="ca-group-head">
+              <span class="meta">02 / RUNTIME</span>
+              <span class="ca-group-stat">SIMULATED</span>
+            </div>
+            <div class="ca-list">
+              <div class="ca-row"><span class="ca-atk">Expected device</span><span class="ca-res">Ready for use</span><span class="ca-badge pill-ok">READY</span></div>
+              <div class="ca-row"><span class="ca-atk">Unrecognized host</span><span class="ca-res">Operator notified</span><span class="ca-badge pill-bad">ALERT</span></div>
+              <div class="ca-row"><span class="ca-atk">Offline host</span><span class="ca-res">Awaiting update</span><span class="ca-badge pill-warn">PENDING</span></div>
+              <div class="ca-row"><span class="ca-atk">Expired access</span><span class="ca-res">Renewal needed</span><span class="ca-badge pill-warn">HOLD</span></div>
+              <div class="ca-row"><span class="ca-atk">Interrupted session</span><span class="ca-res">Log incomplete</span><span class="ca-badge pill-warn">REVIEW</span></div>
+            </div>
+          </div>
+
+          <!-- Distillation -->
+          <div class="ca-group" data-group="distill">
+            <div class="ca-group-head">
+              <span class="meta">03 / MODEL BEHAVIOR</span>
+              <span class="ca-group-stat">SIMULATED</span>
+            </div>
+            <div class="ca-list">
+              <div class="ca-row"><span class="ca-atk">Reference input</span><span class="ca-res">Expected output</span><span class="ca-badge pill-ok">MATCH</span></div>
+              <div class="ca-row"><span class="ca-atk">Quality check</span><span class="ca-res">Accuracy changed</span><span class="ca-badge pill-warn">REVIEW</span></div>
+              <div class="ca-row"><span class="ca-atk">Model update</span><span class="ca-res">Repeat comparison</span><span class="ca-badge pill-warn">PENDING</span></div>
+              <div class="ca-row"><span class="ca-atk">Unfamiliar input</span><span class="ca-res">No baseline</span><span class="ca-badge pill-warn">REVIEW</span></div>
+              <div class="ca-row"><span class="ca-atk">New frontier model</span><span class="ca-res">Reassess release</span><span class="ca-badge pill-warn">PENDING</span></div>
+            </div>
+          </div>
+
+          <!-- Inference-Time -->
+          <div class="ca-group" data-group="inference">
+            <div class="ca-group-head">
+              <span class="meta">04 / SAFEGUARDS</span>
+              <span class="ca-group-stat">SIMULATED</span>
+            </div>
+            <div class="ca-list">
+              <div class="ca-row"><span class="ca-atk">Routine request</span><span class="ca-res">Within policy</span><span class="ca-badge pill-ok">ALLOW</span></div>
+              <div class="ca-row"><span class="ca-atk">Restricted request</span><span class="ca-res">Output withheld</span><span class="ca-badge pill-warn">BLOCK</span></div>
+              <div class="ca-row"><span class="ca-atk">Benign request</span><span class="ca-res">Unexpected refusal</span><span class="ca-badge pill-warn">REVIEW</span></div>
+              <div class="ca-row"><span class="ca-atk">Safety check</span><span class="ca-res">Missed violation</span><span class="ca-badge pill-bad">ALERT</span></div>
+              <div class="ca-row"><span class="ca-atk">Revised safeguard</span><span class="ca-res">Retest required</span><span class="ca-badge pill-warn">PENDING</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="scope-note"><strong>How to read a real result.</strong> Look for the build and date, who ran the evaluation, which models and tools they used, the time allowed, failures and limits. A later release or a more capable model calls for a fresh assessment. The <a href="#demo">Mac demo</a> provides a reproducible inference example.</p>
+    </div>
+  </section>
+
+  <!-- TALK TO SALES / CONTACT -->
+  <section class="bottom-cta grid-bg" id="contact" aria-labelledby="cta-title">
+    <div class="wrap contact-wrap">
+      <div class="contact-header">
+        <div class="cta-badge">
+          <img src="favicon.svg?v=3" alt="" width="40" height="40">
+          <span class="meta-lime">TAMPERPROOF.IO &middot; ON-PREM / EDGE / TAMPER RESISTANT</span>
+        </div>
+        <h2 id="cta-title">Talk to sales</h2>
+        <p>Tell us what models and guardrails you deploy locally or on-premise, and our team will follow up from <a class="sales-link" href="mailto:sales@tamperproof.io">sales@tamperproof.io</a>.</p>
+      </div>
+
+      <form class="sales-card" id="sales-form">
+        <div class="sales-grid">
+          <label class="sf-field">
+            <span>FULL NAME</span>
+            <input type="text" name="name" placeholder="Jane Smith" required>
+          </label>
+          <label class="sf-field">
+            <span>WORK EMAIL</span>
+            <input type="email" name="email" placeholder="jane@company.com" required>
+          </label>
+          <label class="sf-field">
+            <span>JOB TITLE</span>
+            <input type="text" name="title" placeholder="VP Engineering / CISO">
+          </label>
+          <label class="sf-field">
+            <span>COMPANY</span>
+            <input type="text" name="company" placeholder="Acme Inc.">
+          </label>
+          <label class="sf-field">
+            <span>PHONE NUMBER (OPTIONAL)</span>
+            <input type="tel" name="phone" placeholder="+1 555 000 0000">
+          </label>
+          <label class="sf-field">
+            <span>WHAT ARE YOU INTERESTED IN?</span>
+            <select name="interest" required>
+              <option value="" disabled selected>Select one</option>
+              <option value="Product demo">Product demo</option>
+              <option value="On-prem enterprise deployment">On-prem enterprise deployment</option>
+              <option value="ONNX / custom model compilation">ONNX / custom model compilation</option>
+              <option value="Healthcare / fintech / gov pilot">Healthcare / fintech / gov pilot</option>
+              <option value="Partnership opportunity">Partnership opportunity</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <label class="sf-field sf-full">
+            <span>TARGET RUNTIME / DEPLOYMENT</span>
+            <select name="runtime">
+              <option value="Linux + NVIDIA CUDA / On-Prem VPC">Linux + NVIDIA CUDA / On-Prem VPC</option>
+              <option value="macOS Apple Silicon (Metal)">macOS Apple Silicon (Metal)</option>
+              <option value="Air-gapped Server / Regulated Facility">Air-gapped Server / Regulated Facility</option>
+              <option value="ONNX Runtime / Edge CPU & GPU">ONNX Runtime / Edge CPU &amp; GPU</option>
+            </select>
+          </label>
+          <label class="sf-field sf-full">
+            <span>HOW CAN WE HELP?</span>
+            <textarea name="message" rows="3" placeholder="e.g. We need to ship compiled ONNX or open-weight models on-premise with embedded safety guardrails and distillation protection."></textarea>
+          </label>
+        </div>
+
+        <div class="sales-foot">
+          <div class="sales-note">
+            Direct email: <a class="sales-link" href="mailto:sales@tamperproof.io">sales@tamperproof.io</a> &middot; Built in Halifax, Nova Scotia
+          </div>
+          <div class="sales-actions">
+            <button type="button" class="btn-outline" id="copy-inquiry-btn">Copy details</button>
+            <button type="submit" class="btn-primary btn-lg">Send to sales@tamperproof.io &rarr;</button>
+          </div>
+        </div>
+        <div class="sales-status" id="sales-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
   </section>
 </main>
-<footer class="wrap footer"><a class="brand" href="#main">Tamper Proof <span>AI</span></a><p>Made with Love in Canada <svg class="maple-leaf" viewBox="0 0 32 32" width="15" height="15" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16 1l3 7 4-2-1.5 9 4.5-4 1.3 3 4.2-.7-1.8 5 1.8 1.6-8.5 6.5.9 2.6-6.9-1.2V32h-2v-4.2L8.1 29l.9-2.6-8.5-6.5 1.8-1.6-1.8-5 4.2.7 1.3-3 4.5 4L9 6l4 2z"/></svg></p></footer>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="#main">
+        <img src="favicon.svg?v=3" alt="" width="22" height="22">
+        Tamper Proof <span>AI</span>
+      </a>
+      <p>Halifax, Nova Scotia, Canada</p>
+      <p class="made-in">Made with Love in Canada <svg class="maple-leaf" viewBox="0 0 32 32" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M16 1l3 7 4-2-1.5 9 4.5-4 1.3 3 4.2-.7-1.8 5 1.8 1.6-8.5 6.5.9 2.6-6.9-1.2V32h-2v-4.2L8.1 29l.9-2.6-8.5-6.5 1.8-1.6-1.8-5 4.2.7 1.3-3 4.5 4L9 6l4 2z"/></svg></p>
+    </div>
+    <div class="footer-col">
+      <h5>PRODUCT</h5>
+      <a href="#how-it-works">Seal Compiler</a>
+      <a href="#how-it-works">In-Binary Guards</a>
+      <a href="#deployment">On-Premises</a>
+      <a href="#demo">Mac demo</a>
+    </div>
+    <div class="footer-col">
+      <h5>STANDARDS</h5>
+      <a href="#standards">ONNX &amp; PyTorch</a>
+      <a href="#standards">CUDA &amp; Metal</a>
+      <a href="#faq">Zero-TEE Architecture</a>
+      <a href="#cryptanalysis">Assessment simulation</a>
+    </div>
+    <div class="footer-col">
+      <h5>RESEARCH</h5>
+      <a href="#research">Publications</a>
+      <a href="#contact">Talk to Sales</a>
+      <a href="mailto:sales@tamperproof.io">sales@tamperproof.io</a>
+    </div>
+  </div>
+</footer>
+
+<script src="seal-hero.js?v=4"></script>
 </body>
 </html>
