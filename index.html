@@ -330,13 +330,13 @@
       <div class="deploy-row">
         <div class="deploy-text">
           <span class="meta-purple">01 / ON-PREMISE SERVER</span>
-          <h3>Drop-in ONNX Runtime &amp; C ABI</h3>
-          <p>Swap raw ONNX files for encrypted <code>.seal</code> models inside hospital, enterprise, and government servers behind TLS and your internal identity stack.</p>
+          <h3>Containerized Control Plane &amp; ONNX Runtime</h3>
+          <p>Deploy the Seal compiler and Ed25519 telemetry collector inside your VPC via our Docker Compose TLS/OIDC stack, and swap raw ONNX/PyTorch files for encrypted <code>.seal</code> models behind your internal identity stack.</p>
         </div>
         <div class="deploy-diagram">
-          <span class="dd-pill">ONNX App</span><span class="dd-arrow">&rarr;</span>
+          <span class="dd-pill">On-Prem Docker</span><span class="dd-arrow">&rarr;</span>
           <span class="dd-pill active">Seal Runtime EP</span><span class="dd-arrow">&rarr;</span>
-          <span class="dd-pill">GPU / CUDA</span>
+          <span class="dd-pill">A100 CUDA / Metal</span>
         </div>
       </div>
 
@@ -417,16 +417,16 @@
       </div>
 
       <div class="std-verified" aria-label="Verified model families">
-        <span class="std-ver-k">VERIFIED ARCHITECTURES (DEC 2026 AUDIT &middot; &ge;0.999 PARITY)</span>
+        <span class="std-ver-k">VERIFIED CHECKPOINTS &amp; ARCHITECTURES (DEC 2026 &middot; 10-SUITE RED TEAM + A100 CUDA + METAL + ROOT DOCKER)</span>
         <div class="std-ver-pills">
-          <span class="dd-pill">Muse MoE</span>
-          <span class="dd-pill">Gemma 2 / 3 VLM</span>
-          <span class="dd-pill">Cohere Transcribe</span>
-          <span class="dd-pill">Apple OpenELM &amp; FastVLM</span>
-          <span class="dd-pill">all-MiniLM-L6-v2</span>
-          <span class="dd-pill">Cloudflare Clef-2</span>
-          <span class="dd-pill">DeepSeek-V4.1</span>
-          <span class="dd-pill">LTX-2.5 Video DiT</span>
+          <span class="dd-pill">SmolLM2-135M (1.84&times; Metal)</span>
+          <span class="dd-pill">all-MiniLM-L6-v2 (0.9994 cos)</span>
+          <span class="dd-pill">Hospital Radiology ResNet</span>
+          <span class="dd-pill">Fintech Fraud / AML</span>
+          <span class="dd-pill">Biotech DNA 1D-CNN</span>
+          <span class="dd-pill">Gov SAR ViT + Policy Gate</span>
+          <span class="dd-pill">Muse MoE &middot; Gemma 2/3</span>
+          <span class="dd-pill">Cohere Transcribe &middot; Clef-2</span>
         </div>
       </div>
     </div>
