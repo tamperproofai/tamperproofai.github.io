@@ -234,11 +234,12 @@
     setTimeout(() => { btn.textContent = orig; }, 1500);
   }
 
-  // Platform quickstart switcher (Linux / Docker / macOS)
+  // Platform quickstart switcher (Linux / Docker / macOS / Rust SDK)
   const platCmds = {
     linux:  "curl -fsSL https://tamperproof.io/downloads/tamperproof-seal-demo-linux-x86_64.tar.gz | tar -xz\ncd seal_demo_linux_x86_64\n./seal_cli --seal-file ./tinyllm_demo.seal --prompt \"Summarize clinical triage note\" --steps 6 --accel cpu",
     docker: "docker build -t seal-demo https://github.com/tamperproofai/seal-docker.git\ndocker run --rm seal-demo\n# Or via GitHub Container Registry (tamperproofai/seal-docker):\ndocker run --rm ghcr.io/tamperproofai/seal-demo:latest",
     macos:  "curl -fsSL https://tamperproof.io/downloads/tamperproof-seal-demo-macos-arm64.tar.gz | tar -xz\ncd seal_demo_macos_arm64\n./seal_cli --seal-file ./tinyllm_demo.seal --prompt \"Summarize clinical triage note\" --steps 6 --accel cpu",
+    rust:   "cargo add --git https://github.com/tamperproofai/seal-rs seal-runtime\n# Inside an unpacked demo directory (uses ./seal_cli or SEAL_RUNTIME_LIB):\ngit clone https://github.com/tamperproofai/seal-rs.git\ncargo run --manifest-path seal-rs/Cargo.toml --example run_sealed_llm -- ./tinyllm_demo.seal \"Summarize clinical triage note\"",
   };
   const codeEl = document.getElementById("sdk-quickstart");
   const platTabs = document.querySelectorAll(".plat-tab");

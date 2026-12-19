@@ -99,13 +99,15 @@ code { font-family: var(--mono); font-size: .9em; color: var(--text); }
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 11px;
   text-decoration: none;
-  font-size: 1.12rem;
+  font-size: 1.2rem;
   letter-spacing: -.02em;
   white-space: nowrap;
 }
 .brand span { color: var(--accent); }
+.seal-nav-logo { width: 44px; height: 44px; flex-shrink: 0; overflow: visible; }
+.seal-spark { fill: #f1ffd4; filter: drop-shadow(0 0 4px #d8f5a6); }
 .main-nav { display: flex; gap: 24px; align-items: center; }
 .main-nav a {
   text-decoration: none;
@@ -412,14 +414,15 @@ h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); letter-spacing: -.045em; }
 /* How Seal Works Timeline */
 .center-head { text-align: center; max-width: 680px; margin-inline: auto; margin-bottom: 52px; }
 .center-emblem {
-  width: 48px;
-  height: 48px;
-  margin: 0 auto 14px;
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 18px;
   border: 1px solid var(--line-bright);
-  background: var(--panel);
+  background: radial-gradient(circle at 50% 50%, #152b1e 0%, var(--panel) 78%);
   display: grid;
   place-items: center;
 }
+.seal-emblem-svg { width: 64px; height: 64px; display: block; }
 .center-head p:last-child { margin-top: 14px; font-size: 1.04rem; }
 
 .timeline { display: flex; flex-direction: column; gap: 38px; position: relative; }
@@ -609,6 +612,17 @@ h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); letter-spacing: -.045em; }
 .std-col h4 { font: 600 .74rem/1 var(--mono); color: var(--accent); letter-spacing: .08em; margin-bottom: 12px; }
 .std-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
 .std-col li { font-size: .9rem; color: var(--text); border-bottom: 1px solid #18271e; padding-bottom: 6px; }
+.std-verified {
+  margin-top: 26px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  background: #09120d;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.std-ver-k { font: 600 .72rem/1 var(--mono); color: var(--accent); letter-spacing: .08em; }
+.std-ver-pills { display: flex; flex-wrap: wrap; gap: 8px; }
 
 /* Demo Box */
 .demo-box {
