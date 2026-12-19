@@ -44,9 +44,9 @@
     <nav class="main-nav" aria-label="Main navigation">
       <a href="#challenge">Why Seal</a>
       <a href="#how-it-works">How It Works</a>
+      <a href="use-cases.html">Use Cases</a>
       <a href="#deployment">Deployments</a>
       <a href="#research">Research</a>
-      <a href="#faq">FAQ</a>
       <a href="#cryptanalysis">Cryptanalysis</a>
     </nav>
     <div class="header-ctas">
@@ -365,6 +365,99 @@
           <span class="dd-pill">Commodity GPU</span><span class="dd-arrow">&plus;</span>
           <span class="dd-pill">Optional TEE</span>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- USE CASES OVERVIEW -->
+  <section class="section border-top grid-bg-subtle" id="use-cases" aria-labelledby="uc-title">
+    <div class="wrap">
+      <p class="eyebrow"><span></span> INDUSTRY &amp; POLICY USE CASES</p>
+      <div class="sec-head-split">
+        <h2 id="uc-title">Built for high-stakes sovereignty, safety &amp; compliance.</h2>
+        <p class="sec-lead">Explore how Seal enforces tamper-proof durable safeguards across sovereign intelligence, CBRN/biorisk defense, regulated finance, and open-weight developer duty of care. <a class="sales-link" href="use-cases.html">View all use cases &amp; citations &rarr;</a></p>
+      </div>
+
+      <div class="uc-grid">
+        <article class="uc-card">
+          <div>
+            <div class="uc-card-top">
+              <span class="uc-tag">GOVERNMENT &amp; INTELLIGENCE</span>
+              <span class="meta-muted">SOVEREIGNTY &middot; CYBERRISK</span>
+            </div>
+            <h3>Air-Gapped Private LLMs &amp; Intelligence Models</h3>
+            <p>Deploy classified LLMs and ISR models inside sovereign on-premise enclaves with insider-threat resistance, non-bypassable cyberrisk guardrails, and remote Ed25519 epoch revocation.</p>
+            <div class="uc-pills">
+              <span class="uc-pill">100% Air-Gapped</span>
+              <span class="uc-pill">0% Cross-Node Reuse</span>
+              <span class="uc-pill">Optional SEV/TDX/H100 CC</span>
+            </div>
+          </div>
+          <div class="uc-actions">
+            <a class="btn-outline" href="use-cases.html#government">Read Analysis &rarr;</a>
+            <a class="sales-link" href="reports/Seal_UseCase_Government_Intelligence.pdf" target="_blank" rel="noopener">Executive Brief (PDF) &nearr;</a>
+          </div>
+        </article>
+
+        <article class="uc-card">
+          <div>
+            <div class="uc-card-top">
+              <span class="uc-tag">HOSPITALS &amp; BIOTECH</span>
+              <span class="meta-muted">CBRN &middot; BIORISK &middot; VIROLOGY</span>
+            </div>
+            <h3>Clinical AI &amp; Genomic / Bio Foundation Models</h3>
+            <p>Prevent dual-use CBRN and virology misuse via tamper-resistant weight locking (building on our UT Austin SpecDef genomic evaluation) while keeping clinical PHI 100% on-premise under HIPAA.</p>
+            <div class="uc-pills">
+              <span class="uc-pill">UT Austin SpecDef</span>
+              <span class="uc-pill">Fused Bio-Safety Guard</span>
+              <span class="uc-pill">0.56&times; FP32 RAM</span>
+            </div>
+          </div>
+          <div class="uc-actions">
+            <a class="btn-outline" href="use-cases.html#healthcare">Read Analysis &rarr;</a>
+            <a class="sales-link" href="reports/Seal_UseCase_Healthcare_Biotech.pdf" target="_blank" rel="noopener">Executive Brief (PDF) &nearr;</a>
+          </div>
+        </article>
+
+        <article class="uc-card">
+          <div>
+            <div class="uc-card-top">
+              <span class="uc-tag">FINANCIAL SERVICES &amp; FINTECH</span>
+              <span class="meta-muted">SR 11-7 &middot; OSFI E-23</span>
+            </div>
+            <h3>Time-Series, Tabular AML/Fraud &amp; Financial LLMs</h3>
+            <p>Protect proprietary quantitative alpha, credit-scoring, and AML models from IP extraction, threshold tampering, and Jacobian stealing—with cryptographic Ed25519 receipts for model risk audits.</p>
+            <div class="uc-pills">
+              <span class="uc-pill">ONNX Tabular &amp; Time-Series</span>
+              <span class="uc-pill">Jacobian Blocked</span>
+              <span class="uc-pill">1.89&times; A100 CUDA</span>
+            </div>
+          </div>
+          <div class="uc-actions">
+            <a class="btn-outline" href="use-cases.html#fintech">Read Analysis &rarr;</a>
+            <a class="sales-link" href="reports/Seal_UseCase_Financial_Services.pdf" target="_blank" rel="noopener">Executive Brief (PDF) &nearr;</a>
+          </div>
+        </article>
+
+        <article class="uc-card">
+          <div>
+            <div class="uc-card-top">
+              <span class="uc-tag">OPEN-WEIGHT DEVELOPERS</span>
+              <span class="meta-muted">LIABILITY &middot; DUTY OF CARE</span>
+            </div>
+            <h3>Demonstrating &ldquo;Duty of Care&rdquo; Across Global AI Law</h3>
+            <p>Replace irrevocable raw weight drops with tamper-resistant <code>.seal</code> binaries and durable safeguards—aligned with EU AI Act, CA SB 53, Canada, UK AISI, and Australia/NZ governance.</p>
+            <div class="uc-pills">
+              <span class="uc-pill">EU / US / CA / UK / AU&amp;NZ</span>
+              <span class="uc-pill">Blocks Abliteration</span>
+              <span class="uc-pill">Revocable Leases</span>
+            </div>
+          </div>
+          <div class="uc-actions">
+            <a class="btn-outline" href="use-cases.html#open-weight">Read Analysis &rarr;</a>
+            <a class="sales-link" href="reports/Seal_UseCase_OpenWeight_Developers.pdf" target="_blank" rel="noopener">Executive Brief (PDF) &nearr;</a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -703,10 +796,10 @@ cd seal_demo_linux_x86_64
     </div>
     <div class="footer-col">
       <h5>PRODUCT</h5>
-      <a href="#products">Seal Compiler</a>
       <a href="#how-it-works">In-Binary Guards</a>
-      <a href="#deployment">On-Premises</a>
-      <a href="#demo">Public SDK Demo</a>
+      <a href="use-cases.html">Enterprise Use Cases</a>
+      <a href="reports/Seal_Datasheet_2026.pdf" target="_blank" rel="noopener">Enterprise Datasheet (PDF)</a>
+      <a href="reports/Seal_Whitepaper_2026.pdf" target="_blank" rel="noopener">4-Page White Paper (PDF)</a>
     </div>
     <div class="footer-col">
       <h5>STANDARDS</h5>
