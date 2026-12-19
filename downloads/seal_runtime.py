@@ -54,10 +54,15 @@ def _default_lib_path() -> Optional[Path]:
     if env and Path(env).exists():
         return Path(env)
     here = Path(__file__).resolve().parent
-    name = "libmodelshield.dylib" if sys.platform == "darwin" else ("modelshield.dll" if os.name == "nt" else "libmodelshield.so")
-    for cand in (here / name, here.parent / "build" / name, here.parent / "build" / "linux_x64" / name):
-        if cand.exists():
-            return cand
+    names = (
+        ("libseal.dylib", "libmodelshield.dylib")
+        if sys.platform == "darwin"
+        else (("seal.dll", "modelshield.dll") if os.name == "nt" else ("libseal.so", "libmodelshield.so"))
+    )
+    for name in names:
+        for cand in (here / name, here.parent / "build" / name, here.parent / "build" / "linux_x64" / name):
+            if cand.exists():
+                return cand
     return None
 
 
