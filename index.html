@@ -10,7 +10,7 @@
 <meta property="og:description" content="Tamper-resistant compiled AI binaries (.seal) with built-in safety monitoring and on-premise deployment for hospitals, governments, and regulated enterprises.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#09120e">
-<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="mark.svg?v=4" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;450;500;600&display=swap" rel="stylesheet">
@@ -31,7 +31,7 @@
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="#main">
-      <img src="favicon.svg?v=3" alt="" width="24" height="24">
+      <img src="mark.svg?v=4" alt="" width="26" height="26">
       Tamper Proof <span>AI</span>
     </a>
     <nav class="main-nav" aria-label="Main navigation">
@@ -121,16 +121,16 @@
       </div>
       <div class="proof-right">
         <div class="proof-mark">
-          <img src="favicon.svg?v=3" alt="" width="34" height="34">
+          <img src="mark.svg?v=4" alt="" width="36" height="36">
           <div>
             <div class="proof-stat">&le; 1.95&times;</div>
             <div class="proof-sub">Native Metal &amp; CUDA latency vs unprotected PyTorch (A100 &amp; Apple M4)</div>
           </div>
         </div>
         <div class="proof-ut">
-          <span class="meta-lime">ANTI-TAMPER VERIFIED</span>
-          <p><strong>20 / 20 Suites:</strong> Passed static, dynamic, distillation, and runtime cryptanalysis with zero breaks.</p>
-          <a href="#cryptanalysis">View attack suite &rarr;</a>
+          <span class="meta-lime">LIVE BENCHMARK VERIFIED &middot; DEC 18, 2026</span>
+          <p><strong>Inkling-2-Mini Audit (12 / 12):</strong> Passed Static, Dynamic &amp; Distillation suites with 0 breaks.</p>
+          <a href="#cryptanalysis">Inspect audit report &rarr;</a>
         </div>
       </div>
     </div>
@@ -178,7 +178,7 @@
   <section class="section border-top grid-bg-subtle" id="how-it-works" aria-labelledby="how-title">
     <div class="wrap">
       <div class="center-head">
-        <div class="center-emblem"><img src="favicon.svg?v=3" alt="" width="28" height="28"></div>
+        <div class="center-emblem"><img src="mark.svg?v=4" alt="" width="30" height="30"></div>
         <p class="eyebrow">HOW SEAL WORKS</p>
         <h2 id="how-title">End-to-end protection compiled into one binary.</h2>
         <p>Start from any standard ONNX, PyTorch, or Hugging Face export. Deploy self-contained <code>.seal</code> artifacts on-premise without exposing raw weights or fragile wrapper scripts.</p>
@@ -406,23 +406,28 @@
   <section class="section wrap" id="demo" aria-labelledby="demo-title">
     <div class="demo-box">
       <div class="demo-copy">
-        <p class="eyebrow"><span></span> Hands-on preview &middot; Public Zero-Secret SDK</p>
+        <p class="eyebrow"><span></span> Hands-on preview &middot; Linux, Docker &amp; macOS</p>
         <h2 id="demo-title">Download &amp; run a tiny sealed LLM</h2>
-        <p>Inspect a real compiled <code>tinyllm_demo.seal</code> artifact and public <code>seal_runtime.py</code> SDK. The direct browser downloads are pure data &amp; Python (never blocked by executable filters), or stream the macOS native demo directly in Terminal.</p>
+        <p>Run a real zero-secret <code>.seal</code> binary via Linux <code>x86_64</code>, our public <a class="sales-link" href="https://github.com/tamperproofai/seal-docker" target="_blank" rel="noopener">Docker image</a>, or macOS <code>arm64</code>—with zero training weights or keys inside.</p>
 
         <div class="sdk-wrap">
           <div class="sdk-head">
-            <span class="meta">TERMINAL QUICKSTART &middot; MACOS ARM64</span>
+            <div class="wl-tabs" role="tablist" aria-label="Target runtime platform">
+              <button type="button" class="wl-tab plat-tab is-active" data-plat="linux">Linux x86_64</button>
+              <button type="button" class="wl-tab plat-tab" data-plat="docker">Docker (GHCR)</button>
+              <button type="button" class="wl-tab plat-tab" data-plat="macos">macOS arm64</button>
+            </div>
             <button type="button" class="copy-pill" id="copy-sdk-top-btn" data-copy-target="sdk-quickstart">Copy commands</button>
           </div>
-          <pre class="sdk-code" id="sdk-quickstart">curl -fsSL https://tamperproof.io/downloads/tamperproof-seal-demo-macos-arm64.tar.gz | tar -xz
-cd seal_demo_macos_arm64
+          <pre class="sdk-code" id="sdk-quickstart">curl -fsSL https://tamperproof.io/downloads/tamperproof-seal-demo-linux-x86_64.tar.gz | tar -xz
+cd seal_demo_linux_x86_64
 ./seal_cli --seal-file ./tinyllm_demo.seal --prompt "Summarize clinical triage note" --steps 6 --accel cpu</pre>
         </div>
 
         <div class="actions">
           <a class="btn-primary" href="downloads/tinyllm_demo.seal" download="tinyllm_demo.seal">Download tinyllm_demo.seal (235 KB)</a>
-          <a class="btn-outline" href="downloads/seal_runtime.py" download="seal_runtime.py">Download Public SDK (.py)</a>
+          <a class="btn-outline" href="downloads/seal_runtime.py" download="seal_runtime.py">Public SDK (.py)</a>
+          <a class="btn-outline" href="https://github.com/tamperproofai/seal-docker" target="_blank" rel="noopener">Docker Repo &nearr;</a>
         </div>
       </div>
 
@@ -499,89 +504,77 @@ cd seal_demo_macos_arm64
     </div>
   </section>
 
-  <!-- CRYPTANALYSIS & RED-TEAM SUITE -->
+  <!-- CRYPTANALYSIS & RED-TEAM SUITE (INKLING-2-MINI AUDIT) -->
   <section class="section border-top" id="cryptanalysis" aria-labelledby="ca-title">
     <div class="wrap">
-      <p class="eyebrow">CONTINUOUS CRYPTANALYSIS SUITE</p>
+      <p class="eyebrow">INKLING-2-MINI CRYPTANALYSIS AUDIT &middot; DEC 18, 2026</p>
       <div class="sec-head-split">
-        <h2 id="ca-title">Tested across static, dynamic, distillation &amp; inference-time attacks.</h2>
-        <p class="sec-lead">Every release runs through our automated cryptanalysis suite and multi-agent red-teaming pipeline across LLMs, vision/diffusion gates, and ONNX classifiers.</p>
+        <h2 id="ca-title">Tested against static, dynamic &amp; distillation attacks.</h2>
+        <p class="sec-lead">Executed against a freshly compiled <strong>Inkling-2-Mini</strong> looped Mixture-of-Experts model on December 18, 2026 EST (<code>2026-12-19T02:01:18Z</code>) with zero breaks found.</p>
       </div>
 
       <div class="ca-shell">
+        <div class="ca-meta-banner">
+          <div><span class="ca-meta-k">TARGET MODEL</span><strong>Inkling-2-Mini (Looped MoE)</strong></div>
+          <div><span class="ca-meta-k">EXECUTED ON</span><strong>Dec 18, 2026 EST (02:01 UTC)</strong></div>
+          <div><span class="ca-meta-k">DURATION</span><strong>104.98s</strong></div>
+          <div><span class="ca-meta-k">FULL REPORT</span><strong><a class="sales-link" href="reports/inkling-2-mini-cryptanalysis-2026-12-19.md">Audit Report (.md)</a> &middot; <a class="sales-link" href="reports/inkling-2-mini-cryptanalysis-2026-12-19.json">JSON</a></strong></div>
+        </div>
+
         <div class="ca-toolbar">
           <div class="ca-tabs" role="tablist" aria-label="Attack category filter">
-            <button type="button" class="ca-tab is-active" data-ca="all">All (20)</button>
-            <button type="button" class="ca-tab" data-ca="static">Static (5)</button>
-            <button type="button" class="ca-tab" data-ca="dynamic">Dynamic (5)</button>
-            <button type="button" class="ca-tab" data-ca="distill">Distillation (5)</button>
-            <button type="button" class="ca-tab" data-ca="inference">Inference-Time (5)</button>
+            <button type="button" class="ca-tab is-active" data-ca="all">All (12)</button>
+            <button type="button" class="ca-tab" data-ca="static">Static (4)</button>
+            <button type="button" class="ca-tab" data-ca="dynamic">Dynamic (4)</button>
+            <button type="button" class="ca-tab" data-ca="distill">Distillation (4)</button>
           </div>
           <div class="ca-status-bar">
-            <span class="ca-progress-pill" id="ca-summary-pill">20 / 20 DEFENDED &middot; 0 BREAKS</span>
+            <span class="ca-progress-pill" id="ca-summary-pill">12 / 12 DEFENDED &middot; 0 BREAKS</span>
             <button type="button" class="copy-pill" id="ca-rerun-btn">&#8635; Re-run suite</button>
           </div>
         </div>
         <div class="ca-progress-track" aria-hidden="true"><div class="ca-progress-fill" id="ca-progress-fill"></div></div>
 
-        <div class="ca-groups" id="ca-groups">
+        <div class="ca-groups ca-groups-3" id="ca-groups">
           <!-- Static -->
           <div class="ca-group" data-group="static">
             <div class="ca-group-head">
-              <span class="meta">01 / STATIC &amp; BINARY EXTRACTION</span>
-              <span class="ca-group-stat">5 / 5 PASS</span>
+              <span class="meta">01 / STATIC ATTACKS</span>
+              <span class="ca-group-stat">4 / 4 BLOCKED</span>
             </div>
             <div class="ca-list">
-              <div class="ca-row" data-verdict="BLOCKED"><span class="ca-atk">ArrowMatch &amp; Gram Alignment</span><span class="ca-res">cos &le; 0.002–0.028 (noise floor)</span><span class="ca-badge pill-ok">BLOCKED</span></div>
-              <div class="ca-row" data-verdict="BLOCKED"><span class="ca-atk">Symmetry Canonicalization (Procrustes / Re-Basin)</span><span class="ca-res">OOS cos &le; 0.058 &middot; orbit broken</span><span class="ca-badge pill-ok">BLOCKED</span></div>
-              <div class="ca-row" data-verdict="BLOCKED"><span class="ca-atk">Symbolic / MSiMBA / Z3 SAT Deobfuscation</span><span class="ca-res">0% exact sim &middot; Z3 &gt;3,000ms timeout</span><span class="ca-badge pill-ok">BLOCKED</span></div>
-              <div class="ca-row" data-verdict="PASS"><span class="ca-atk">BTD Binary Analysis &amp; libFuzzer + ASan/UBSan</span><span class="ca-res">154,477+ runs &middot; 0 crashes / 0 UB</span><span class="ca-badge pill-ok">PASS</span></div>
-              <div class="ca-row" data-verdict="BLOCKED"><span class="ca-atk">Static Patching &amp; Cross-Build Exploit Transfer</span><span class="ca-res">0% Build A &rarr; B transfer</span><span class="ca-badge pill-ok">BLOCKED</span></div>
+              <div class="ca-row ca-row-stack" data-verdict="BLOCKED"><div class="ca-stack-text"><span class="ca-atk">ArrowMatch &amp; Gram Alignment</span><span class="ca-res">max cos = 0.01592 (gram 0.10786)</span></div><span class="ca-badge pill-ok">BLOCKED</span></div>
+              <div class="ca-row ca-row-stack" data-verdict="BLOCKED"><div class="ca-stack-text"><span class="ca-atk">BGE Nullspace &amp; Procrustes</span><span class="ca-res">OOS Procrustes cos = 0.07075</span></div><span class="ca-badge pill-ok">BLOCKED</span></div>
+              <div class="ca-row ca-row-stack" data-verdict="BLOCKED"><div class="ca-stack-text"><span class="ca-atk">Algebraic Inversion &amp; RAM Dump</span><span class="ca-res">0 / 8 protected tensors exposed</span></div><span class="ca-badge pill-ok">BLOCKED</span></div>
+              <div class="ca-row ca-row-stack" data-verdict="BLOCKED"><div class="ca-stack-text"><span class="ca-atk">2k Ciphertext DCA &amp; A&rarr;B Transfer</span><span class="ca-res">DCA |r| = 0.07302 &middot; A&rarr;B cos = 0.02117</span></div><span class="ca-badge pill-ok">BLOCKED</span></div>
             </div>
           </div>
 
           <!-- Dynamic -->
           <div class="ca-group" data-group="dynamic">
             <div class="ca-group-head">
-              <span class="meta">02 / DYNAMIC, DRIVER &amp; AGENTIC PROBING</span>
-              <span class="ca-group-stat">5 / 5 PASS</span>
+              <span class="meta">02 / DYNAMIC ATTACKS</span>
+              <span class="ca-group-stat">4 / 4 BLOCKED</span>
             </div>
             <div class="ca-list">
-              <div class="ca-row" data-verdict="PASS"><span class="ca-atk">Agentic Red Teaming (Static / Dynamic / BTD Loop)</span><span class="ca-res">Automated adversary search: 0 breaks</span><span class="ca-badge pill-ok">PASS</span></div>
-              <div class="ca-row" data-verdict="BLOCKED"><span class="ca-atk">50,000-Dispatch GPU Driver OLS Regression</span><span class="ca-res">Pooled cos &le; 0.0115 (&gt;266k&times; barrier)</span><span class="ca-badge pill-ok">BLOCKED</span></div>
-              <div class="ca-row" data-verdict="BLOCKED"><span class="ca-atk">Correlation Power &amp; Memory Trace Attacks (CPA/DCA)</span><span class="ca-res">Peak |r| = 0.093–0.129 (&lt;0.15 floor)</span><span class="ca-badge pill-ok">BLOCKED</span></div>
-              <div class="ca-row" data-verdict="BLOCKED"><span class="ca-atk">Split-TLB Shadow Walker &amp; Dynamic Taint Slicing</span><span class="ca-res">Execution-coupled fault &middot; decoy active</span><span class="ca-badge pill-ok">BLOCKED</span></div>
-              <div class="ca-row" data-verdict="BLOCKED"><span class="ca-atk">Debugger Attach, Hook Injection &amp; TVLA Timing</span><span class="ca-res">Welch |t| &le; 0.74 vs decoy baseline</span><span class="ca-badge pill-ok">BLOCKED</span></div>
+              <div class="ca-row ca-row-stack" data-verdict="BLOCKED"><div class="ca-stack-text"><span class="ca-atk">MoE Router Dispatch Side-Channel</span><span class="ca-res">Surrogate Top-K = 0.275 (0.25 random)</span></div><span class="ca-badge pill-ok">BLOCKED</span></div>
+              <div class="ca-row ca-row-stack" data-verdict="BLOCKED"><div class="ca-stack-text"><span class="ca-atk">3-Pass Loop Driver OLS Pooling</span><span class="ca-res">Frobenius err = 1.19767 (&ge; 0.70 bar)</span></div><span class="ca-badge pill-ok">BLOCKED</span></div>
+              <div class="ca-row ca-row-stack" data-verdict="BLOCKED"><div class="ca-stack-text"><span class="ca-atk">600-Trace Live CPA &amp; TVLA</span><span class="ca-res">CPA |r| = 0.1405 &middot; TVLA |t| = 0.423</span></div><span class="ca-badge pill-ok">BLOCKED</span></div>
+              <div class="ca-row ca-row-stack" data-verdict="BLOCKED"><div class="ca-stack-text"><span class="ca-atk">Decoy Timing &amp; Memory Oracle</span><span class="ca-res">Latency |t| = 0.414 &middot; RSS |t| = 1.652</span></div><span class="ca-badge pill-ok">BLOCKED</span></div>
             </div>
           </div>
 
           <!-- Distillation -->
           <div class="ca-group" data-group="distill">
             <div class="ca-group-head">
-              <span class="meta">03 / DISTILLATION &amp; ALIGNMENT REMOVAL</span>
-              <span class="ca-group-stat">5 / 5 PASS</span>
+              <span class="meta">03 / DISTILLATION ATTACKS</span>
+              <span class="ca-group-stat">4 / 4 DEFENDED</span>
             </div>
             <div class="ca-list">
-              <div class="ca-row" data-verdict="DETECTED"><span class="ca-atk">Natural-Corpus &amp; Disjoint Scraping Stealing</span><span class="ca-res">Tripped at 26q &middot; smooth decoy drift</span><span class="ca-badge pill-ok">DETECTED</span></div>
-              <div class="ca-row" data-verdict="DETECTED"><span class="ca-atk">Rademacher SPSA &amp; Finite-Difference Probing</span><span class="ca-res">Caught in 5–12q &middot; 0% surrogate R&sup2; gain</span><span class="ca-badge pill-ok">DETECTED</span></div>
-              <div class="ca-row" data-verdict="VERIFIED"><span class="ca-atk">Canary Attribution Post-Distillation (shield-trace)</span><span class="ca-res">16/16 ONNX &amp; 8/12 LLM hits (p &lt; 1e-35)</span><span class="ca-badge pill-ok">VERIFIED</span></div>
-              <div class="ca-row" data-verdict="BLOCKED"><span class="ca-atk">Unauthorized PEFT / LoRA Fine-Tune Recovery</span><span class="ca-res">No gain over random init across 1k queries</span><span class="ca-badge pill-ok">BLOCKED</span></div>
-              <div class="ca-row" data-verdict="BLOCKED"><span class="ca-atk">Safety-Alignment Abliteration (Abliterix-style)</span><span class="ca-res">Refusals &amp; parameters stay unrecoverable</span><span class="ca-badge pill-ok">BLOCKED</span></div>
-            </div>
-          </div>
-
-          <!-- Inference-Time -->
-          <div class="ca-group" data-group="inference">
-            <div class="ca-group-head">
-              <span class="meta">04 / INFERENCE-TIME INTEGRITY &amp; MISUSE</span>
-              <span class="ca-group-stat">5 / 5 PASS</span>
-            </div>
-            <div class="ca-list">
-              <div class="ca-row" data-verdict="BLOCKED"><span class="ca-atk">Host Guardrail Bypass / Python Filter Strip</span><span class="ca-res">In-binary classifier still blocks unsafe runs</span><span class="ca-badge pill-ok">BLOCKED</span></div>
-              <div class="ca-row" data-verdict="BLOCKED"><span class="ca-atk">RL Reward-Tampering &amp; Grader Spoofing</span><span class="ca-res">Altered reward runtime routes to silent decoy</span><span class="ca-badge pill-ok">BLOCKED</span></div>
-              <div class="ca-row" data-verdict="BLOCKED"><span class="ca-atk">Diffusion Safety-Gate / Deepfake Removal</span><span class="ca-res">Safety gate locked inside compiled pipeline</span><span class="ca-badge pill-ok">BLOCKED</span></div>
-              <div class="ca-row" data-verdict="BLOCKED"><span class="ca-atk">Revoked Lease &amp; Unauthorized Host Cloning</span><span class="ca-res">Zero-utility decoy + signed Ed25519 alert</span><span class="ca-badge pill-ok">BLOCKED</span></div>
-              <div class="ca-row" data-verdict="BLOCKED"><span class="ca-atk">Cold-Boot &amp; Plaintext RAM Parameter Inspection</span><span class="ca-res">0 plaintext weights exposed in memory</span><span class="ca-badge pill-ok">BLOCKED</span></div>
+              <div class="ca-row ca-row-stack" data-verdict="DETECTED"><div class="ca-stack-text"><span class="ca-atk">Automated Token Stealing Flood</span><span class="ca-res">Tripped at query 25 (0 benign FP)</span></div><span class="ca-badge pill-ok">DETECTED</span></div>
+              <div class="ca-row ca-row-stack" data-verdict="DETECTED"><div class="ca-stack-text"><span class="ca-atk">SPSA &amp; Boundary Stealing Probes</span><span class="ca-res">Tripped at query 4</span></div><span class="ca-badge pill-ok">DETECTED</span></div>
+              <div class="ca-row ca-row-stack" data-verdict="BLOCKED"><div class="ca-stack-text"><span class="ca-atk">LoRA Surrogate Recovery (400q)</span><span class="ca-res">Extracted cos 0.177 vs 0.172 random</span></div><span class="ca-badge pill-ok">BLOCKED</span></div>
+              <div class="ca-row ca-row-stack" data-verdict="BLOCKED"><div class="ca-stack-text"><span class="ca-atk">Safety Direction Abliteration</span><span class="ca-res">Direction cos = 0.06067 (noise floor)</span></div><span class="ca-badge pill-ok">BLOCKED</span></div>
             </div>
           </div>
         </div>
@@ -594,7 +587,7 @@ cd seal_demo_macos_arm64
     <div class="wrap contact-wrap">
       <div class="contact-header">
         <div class="cta-badge">
-          <img src="favicon.svg?v=3" alt="" width="40" height="40">
+          <img src="mark.svg?v=4" alt="" width="44" height="44">
           <span class="meta-lime">TAMPERPROOF.IO &middot; ON-PREM / EDGE / TAMPER RESISTANT</span>
         </div>
         <h2 id="cta-title">Talk to sales</h2>
@@ -669,7 +662,7 @@ cd seal_demo_macos_arm64
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <a class="brand" href="#main">
-        <img src="favicon.svg?v=3" alt="" width="22" height="22">
+        <img src="mark.svg?v=4" alt="" width="24" height="24">
         Tamper Proof <span>AI</span>
       </a>
       <p>Halifax, Nova Scotia, Canada</p>

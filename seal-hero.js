@@ -234,10 +234,24 @@
     setTimeout(() => { btn.textContent = orig; }, 1500);
   }
 
+  // Platform quickstart switcher (Linux / Docker / macOS)
+  const platCmds = {
+    linux:  "curl -fsSL https://tamperproof.io/downloads/tamperproof-seal-demo-linux-x86_64.tar.gz | tar -xz\ncd seal_demo_linux_x86_64\n./seal_cli --seal-file ./tinyllm_demo.seal --prompt \"Summarize clinical triage note\" --steps 6 --accel cpu",
+    docker: "docker build -t seal-demo https://github.com/tamperproofai/seal-docker.git\ndocker run --rm seal-demo\n# Or via GitHub Container Registry (tamperproofai/seal-docker):\ndocker run --rm ghcr.io/tamperproofai/seal-demo:latest",
+    macos:  "curl -fsSL https://tamperproof.io/downloads/tamperproof-seal-demo-macos-arm64.tar.gz | tar -xz\ncd seal_demo_macos_arm64\n./seal_cli --seal-file ./tinyllm_demo.seal --prompt \"Summarize clinical triage note\" --steps 6 --accel cpu",
+  };
+  const codeEl = document.getElementById("sdk-quickstart");
+  const platTabs = document.querySelectorAll(".plat-tab");
+  function showPlat(k) {
+    if (codeEl) codeEl.textContent = platCmds[k] || platCmds.linux;
+    platTabs.forEach((b) => b.classList.toggle("is-active", b.dataset.plat === k));
+  }
+  platTabs.forEach((b) => b.addEventListener("click", () => showPlat(b.dataset.plat)));
+  showPlat("linux");
+
   const copyBtn = document.getElementById("copy-sdk-btn");
   const copyTopBtn = document.getElementById("copy-sdk-top-btn");
   const copySimBtn = document.getElementById("copy-sim-btn");
-  const codeEl = document.getElementById("sdk-quickstart");
   if (copyBtn && codeEl) copyBtn.addEventListener("click", () => copyElementText(codeEl, copyBtn));
   if (copyTopBtn && codeEl) copyTopBtn.addEventListener("click", () => copyElementText(codeEl, copyTopBtn));
   if (copySimBtn && simOut) copySimBtn.addEventListener("click", () => copyElementText(simOut, copySimBtn));

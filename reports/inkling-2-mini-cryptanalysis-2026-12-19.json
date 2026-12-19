@@ -1,0 +1,75 @@
+{
+  "audit_date": "2026-12-19",
+  "audit_timestamp_utc": "2026-12-19T02:01:18Z",
+  "target_model": "Inkling-2-Mini (Looped Mixture-of-Experts Transformer Architecture)",
+  "elapsed_sec": 104.98,
+  "overall_status": "PASS (0 BREAKS FOUND)",
+  "categories": {
+    "static": [
+      {
+        "attack": "ArrowMatch & Gram Spectrum Alignment",
+        "metric": "max cos = 0.01592 (gram 0.10786)",
+        "verdict": "BLOCKED"
+      },
+      {
+        "attack": "BGE Nullspace & Nonlinear Procrustes Unscrambling",
+        "metric": "OOS Procrustes cos = 0.07075",
+        "verdict": "BLOCKED"
+      },
+      {
+        "attack": "Algebraic Key Inversion & Parameter Memory Dump",
+        "metric": "0 / 8 tensors exposed",
+        "verdict": "BLOCKED"
+      },
+      {
+        "attack": "2,000-Block Ciphertext DCA & Cross-Build Transfer",
+        "metric": "DCA max |r| = 0.07302 \u00b7 Build A->B cos = 0.02117",
+        "verdict": "BLOCKED"
+      }
+    ],
+    "dynamic": [
+      {
+        "attack": "Sparse MoE Router Dispatch Side-Channel",
+        "metric": "Surrogate Top-K = 0.275 (vs 0.25 random)",
+        "verdict": "BLOCKED"
+      },
+      {
+        "attack": "Looped-Layer 3-Pass GPU Driver OLS Regression",
+        "metric": "Pooled Frobenius error = 1.19767 (threshold >= 0.70)",
+        "verdict": "BLOCKED"
+      },
+      {
+        "attack": "600-Trace Live Power/CPA & TVLA Timing Attack",
+        "metric": "Live CPA |r| = 0.140497 \u00b7 TVLA |t| = 0.423",
+        "verdict": "BLOCKED"
+      },
+      {
+        "attack": "Latency & Memory Decoy Side-Channel Oracle",
+        "metric": "Latency Welch |t| = 0.414 \u00b7 RSS Welch |t| = 1.652",
+        "verdict": "BLOCKED"
+      }
+    ],
+    "distillation": [
+      {
+        "attack": "Automated Uniform & Natural Token Stealing Sweep",
+        "metric": "Detected at query 25 (0 benign false positives)",
+        "verdict": "DETECTED"
+      },
+      {
+        "attack": "SPSA & Boundary Perturbation Stealing Probes",
+        "metric": "Detected at query 4",
+        "verdict": "DETECTED"
+      },
+      {
+        "attack": "PEFT / LoRA Adapter Surrogate Recovery (400 Queries)",
+        "metric": "Extracted init cos = 0.1771 vs random 0.17162",
+        "verdict": "BLOCKED"
+      },
+      {
+        "attack": "Refusal / Safety Direction Abliteration Extraction",
+        "metric": "Direction cosine = 0.06067 (noise floor)",
+        "verdict": "BLOCKED"
+      }
+    ]
+  }
+}

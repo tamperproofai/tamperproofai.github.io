@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="10" fill="#09120e" />
-  <path fill="none" stroke="#7ea977" stroke-width="4" stroke-linejoin="miter" d="M 32 7 L 57 32 L 32 57 L 7 32 Z" />
-  <path fill="none" stroke="#d8f5a6" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter" d="M 16 32 L 48 32 M 32 16 L 32 48 M 24 24 L 40 24" />
-  <rect x="29" y="14" width="6" height="6" fill="#d8f5a6" />
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 184.252 184.252">
+<rect width="184.252" height="184.252" rx="28" fill="#09120e"/>
+<path fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(49.412537%, 66.665649%, 46.665955%)" stroke-miterlimit="10" d="M 0.000395677 83.62287 L 83.623661 -0.000395677 L 0.000395677 -83.623661 L -83.62287 -0.000395677 Z M 0.000395677 83.62287 " transform="matrix(0.995957, 0, 0, -0.995957, 91.753512, 91.753512)"/>
+<path fill="none" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(84.70459%, 96.076965%, 65.098572%)" stroke-miterlimit="10" d="M -69.448371 -0.000395677 L 69.449163 -0.000395677 M 0.000395677 69.448371 L 0.000395677 53.5756 M 0.000395677 53.5756 L 8.503526 45.07247 L 0.000395677 36.565418 L -8.502735 45.07247 Z M -3.968778 39.401102 L -15.307592 -48.191337 M 3.969569 39.401102 L 15.308383 -48.191337 M -29.48209 29.195777 L -29.48209 20.975038 L 29.47896 20.975038 L 29.47896 29.195777 Z M -41.66808 -10.205721 L -41.66808 -19.559948 L 41.668871 -19.559948 L 41.668871 -10.205721 Z M -24.66182 20.975038 C -15.589984 -3.118472 15.590775 -3.118472 24.662611 20.975038 M -27.779896 -53.576391 C -13.323005 -44.504556 13.323797 -44.504556 27.780687 -53.576391 M 0.000395677 -47.34024 L 0.000395677 -69.449163 " transform="matrix(0.995957, 0, 0, -0.995957, 91.753512, 91.753512)"/>
+<path fill-rule="nonzero" fill="rgb(84.70459%, 96.076965%, 65.098572%)" d="M 88.5 11.5 L 88.5 5.5 L 94.5 5.5 L 94.5 11.5 Z"/>
+<path fill-rule="nonzero" fill="rgb(84.70459%, 96.076965%, 65.098572%)" d="M 172 95 L 172 89 L 178 89 L 178 95 Z"/>
+<path fill-rule="nonzero" fill="rgb(84.70459%, 96.076965%, 65.098572%)" d="M 88.5 178 L 88.5 172 L 94.5 172 L 94.5 178 Z"/>
+<path fill-rule="nonzero" fill="rgb(84.70459%, 96.076965%, 65.098572%)" d="M 5.5 95 L 5.5 89 L 11.5 89 L 11.5 95 Z"/>
 </svg>
