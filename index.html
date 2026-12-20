@@ -117,19 +117,19 @@
 
       <section class="voice-preview" aria-labelledby="voice-title">
         <div class="voice-label"><span class="meta-lime">WITH vs WITHOUT SEAL</span><span class="meta" id="world-artifact">model.seal</span></div>
-        <h2 id="voice-title">One app. World with Seal vs. without.</h2>
-        <p>Compare what happens when a local AI app runs raw open weights versus a compiled <code>.seal</code> binary.</p>
+        <h2 id="voice-title">Your model. With Seal vs. without.</h2>
+        <p>Compare shipping raw open weights versus a compiled <code>.seal</code> binary for on-premise, edge, or optional TEE deployments.</p>
         <div class="voice-cases" role="group" aria-label="Compare deployment without Seal versus with Seal">
           <button type="button" aria-pressed="false" data-world="raw">Without Seal (raw weights)</button>
           <button type="button" aria-pressed="true" data-world="seal">With Seal (.seal binary)</button>
         </div>
         <div class="voice-flow">
-          <div class="voice-app-single">Local AI Application</div>
-          <svg class="voice-traces" aria-hidden="true" viewBox="0 0 400 28" preserveAspectRatio="none">
-            <path d="M200 0 V28"/>
-            <path class="signal" pathLength="1" d="M200 0 V28"/>
+          <div class="voice-app-single">On-Premise / Edge / Optional TEE Host</div>
+          <svg class="voice-traces" aria-hidden="true" viewBox="0 0 400 22" preserveAspectRatio="none">
+            <path d="M200 0 V22"/>
+            <path class="signal" pathLength="1" d="M200 0 V22"/>
           </svg>
-          <div class="voice-package" id="world-package"><img src="/mark.svg?v=5" width="32" height="32" alt=""><span id="world-package-label">Encrypted model + fused safety guard</span></div>
+          <div class="voice-package" id="world-package"><img src="/mark.svg?v=5" width="28" height="28" alt=""><span id="world-package-label">Encrypted model + fused safeguards</span></div>
         </div>
         <ul class="world-checks" id="world-checks" aria-live="polite">
           <li>
@@ -137,14 +137,23 @@
             <em data-badge="theft">BLOCKED</em>
           </li>
           <li>
-            <div><strong>Distillation</strong><span data-desc="distill">Extraction sweeps detected &amp; routed to decoy</span></div>
+            <div><strong>Distillation &amp; threat detection</strong><span data-desc="distill">Scraping sweeps detected &amp; routed to decoy</span></div>
             <em data-badge="distill">BLOCKED</em>
           </li>
           <li>
-            <div><strong>Safety guard removal</strong><span data-desc="safety">Fused in execution — stripping it breaks the model</span></div>
+            <div><strong>Safety guard removal</strong><span data-desc="safety">Fused in execution — stripping breaks the model</span></div>
             <em data-badge="safety">LOCKED IN</em>
           </li>
+          <li>
+            <div><strong>Birthmarking &amp; watermarking</strong><span data-desc="watermark">Per-build cryptographic fingerprint traces leaks</span></div>
+            <em data-badge="watermark">EMBEDDED</em>
+          </li>
+          <li>
+            <div><strong>Attestation &amp; remote revocation</strong><span data-desc="revoke">Signed receipts, live telemetry &amp; instant kill-switch</span></div>
+            <em data-badge="revoke">ENFORCED</em>
+          </li>
         </ul>
+        <div class="world-footnote">Runs on standard CPUs/GPUs &middot; Optional AMD SEV-SNP, Intel TDX &amp; NVIDIA Confidential GPU</div>
       </section>
     </div>
   </section>

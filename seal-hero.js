@@ -4,12 +4,14 @@
   const worlds = {
     seal: {
       artifact: "model.seal",
-      pkg: "Encrypted model + fused safety guard",
+      pkg: "Encrypted model + fused safeguards",
       restricted: false,
       checks: {
         theft: ["Weights never exist in plaintext on disk or RAM", "BLOCKED"],
-        distill: ["Extraction sweeps detected & routed to decoy", "BLOCKED"],
-        safety: ["Fused in execution — stripping it breaks the model", "LOCKED IN"],
+        distill: ["Scraping sweeps detected & routed to decoy", "BLOCKED"],
+        safety: ["Fused in execution — stripping breaks the model", "LOCKED IN"],
+        watermark: ["Per-build cryptographic fingerprint traces leaks", "EMBEDDED"],
+        revoke: ["Signed receipts, live telemetry & instant kill-switch", "ENFORCED"],
       },
     },
     raw: {
@@ -20,6 +22,8 @@
         theft: ["Weights copied directly from disk or RAM", "EXPOSED"],
         distill: ["Unlimited scraping trains a clone silently", "EXPOSED"],
         safety: ["Safety guard stripped or abliterated in one edit", "REMOVABLE"],
+        watermark: ["Anonymous files — impossible to trace leaks", "NONE"],
+        revoke: ["No proof of integrity, no remote revoke", "NONE"],
       },
     },
   };
