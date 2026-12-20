@@ -60,6 +60,31 @@
     return topics.has(key) ? key : 'general';
   }
   const here = new URL(location.href);
+  // Only shared, public labels. Never forward the query, click IDs or free text.
+  const sources = new Set(['linkedin', 'github', 'huggingface', 'lesswrong', 'alignmentforum',
+    'newsletter', 'conference', 'partner', 'reddit', 'x', 'bluesky']);
+  const media = new Set(['social', 'profile', 'community', 'email', 'referral', 'qr', 'docs']);
+  const campaigns = new Set([...topics, 'model-protection', 'model-locking', 'seal-sdk',
+    'whitepaper', 'safeguard-durability', 'open-weight-safety']);
+  function campaign(read) {
+    function label(key, allowed) {
+      const value = read(key);
+      if (typeof value !== 'string' || !/^[a-zA-Z0-9-]{1,48}$/.test(value)) return;
+      const normalized = value.toLowerCase();
+      if (allowed.has(normalized)) return normalized;
+    }
+    const source = label('utm_source', sources);
+    if (!source) return {};
+    return {
+      utm_source: source,
+      utm_medium: label('utm_medium', media),
+      utm_campaign: label('utm_campaign', campaigns)
+    };
+  }
+  const entryTags = campaign(key => {
+    const values = here.searchParams.getAll(key);
+    return values.length === 1 ? values[0] : undefined;
+  });
   function channel() {
     if (!document.referrer) return 'direct_or_unknown';
     try {
@@ -79,28 +104,34 @@
     const random = crypto.randomUUID();
     return time.slice(0, 8) + '-' + time.slice(8) + '-7' + random.slice(15);
   }
-  function visit() {
+  function visit(isView) {
     const now = Date.now();
     let previous;
     try { previous = JSON.parse(sessionStorage.getItem(tabKey)); } catch {}
     const current = previous && previous.time > now - ttl && previous.time <= now &&
       previous.began <= previous.time && now - previous.began < 86400000 &&
+      typeof previous.id === 'string' &&
       /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(previous.id);
     const id = current ? previous.id : visitId(now);
     const began = current ? previous.began : now;
     const start = current && paths.has(previous.start) ? previous.start : page;
-    sessionStorage.setItem(tabKey, JSON.stringify({ id, start, began, time: now }));
-    return { id, start };
+    // First touch only. Revalidate stored labels on every read, including clicks.
+    const tags = current ? campaign(key => previous.tags?.[key]) : isView ? entryTags : {};
+    sessionStorage.setItem(tabKey, JSON.stringify({ id, start, began, time: now, tags }));
+    return { id, start, tags };
   }
   function capture(event, extra = {}) {
     if (disabled() || document.prerendering) return;
     try {
-      const { id, start } = visit();
+      const isView = event === '$pageview';
+      const { id, start, tags } = visit(isView);
       const properties = {
-        $process_person_profile: false, $geoip_disable: true, $ip: null,
+        $process_person_profile: false, $geoip_disable: !isView,
+        // Project GeoIP transformation emits country only. IP discard is enabled.
+        ...(isView ? { geo_scope: 'country' } : {}),
         $session_id: id, $host: location.hostname, $pathname: page,
         $current_url: location.origin + page, landing_page: start,
-        channel: channel(), ...extra
+        channel: channel(), ...tags, ...extra
       };
       // Public ingestion token only. Never send private keys or arbitrary URL/form data.
       const body = JSON.stringify({ api_key: 'phc_rPi5VYkug8gADKVJX2ij3pgtP2VdCkqcPZKk68DUtWZy',

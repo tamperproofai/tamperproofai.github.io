@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/style.css?v=scope1">
 <script defer src="/navigation.js?v=1"></script>
-<script defer src="/site-metrics.js?v=2"></script>
+<script defer src="/site-metrics.js?v=3"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -60,8 +60,9 @@
       </section>
       <section id="events"><h2>What we count</h2>
         <p>We send page views, clicks on research, reports, SDK downloads and contact links, and whether our form provider confirmed a submission. A download click tells us nothing about whether you installed or ran a model.</p>
-        <p>We include public page paths, a broad referral category and, where relevant, the document type, platform, inquiry type or guide topic. We omit query strings, full referring URLs and form contents. We use no analytics cookies, visitor profiles or session recordings.</p>
-        <p>A random ID connects events in the same browser tab. It changes after 30 minutes of inactivity or 24 hours, whichever comes first. PostHog processes requests in the United States. Like other web services it receives network information such as IP address and browser headers. We disable location lookup. As of December 20, 2026, we have configured PostHog to discard client IP addresses before storing new events. See <a href="https://posthog.com/privacy">PostHog’s privacy policy</a>.</p>
+        <p>We record public page paths and broad referral categories such as search or developer sites. Some links we share have campaign labels. We keep only approved values for the source, medium and campaign, such as GitHub, docs and Seal SDK. We ignore other tracking parameters. We never send PostHog raw query strings, referring URLs or form contents.</p>
+        <p>A random ID connects events in one browser tab. We keep the first page and its approved campaign labels for that visit so we can tell which links lead to downloads or inquiries. The visit expires after 30 minutes of inactivity or 24 hours, whichever comes first. We use no analytics cookies, visitor profiles or session recordings.</p>
+        <p>PostHog processes requests in the United States. It receives your IP address and browser headers. On page views, it uses the IP address to estimate your country. We’ve configured PostHog to discard the IP address before storing new events and to keep only the country name and code for location. We don’t store cities, regions, postal codes or coordinates in analytics. See <a href="https://posthog.com/privacy">PostHog’s privacy policy</a>.</p>
       </section>
       <section id="contact-data"><h2>When you contact us</h2>
         <p><a href="https://formsubmit.co/">FormSubmit</a> forwards your email, organization, deployment details and inquiry topic to us so we can reply. <a href="https://formsubmit.co/help">FormSubmit retains submissions for 30 days</a>. Messages in our inbox are separate. Keep model files, credentials and confidential details out of the form. You can also write directly to <a href="mailto:sales@tamperproof.io">sales@tamperproof.io</a> about a project or a privacy question.</p>
