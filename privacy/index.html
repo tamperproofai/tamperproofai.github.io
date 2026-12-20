@@ -9,9 +9,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#09120e">
 <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;450;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/style.css?v=scope1">
 <script defer src="/navigation.js?v=1"></script>
 <script defer src="/site-metrics.js?v=2"></script>
@@ -63,13 +61,13 @@
       <section id="events"><h2>What we count</h2>
         <p>We send page views, clicks on research, reports, SDK downloads and contact links, and whether our form provider confirmed a submission. A download click tells us nothing about whether you installed or ran a model.</p>
         <p>We include public page paths, a broad referral category and, where relevant, the document type, platform, inquiry type or guide topic. We omit query strings, full referring URLs and form contents. We use no analytics cookies, visitor profiles or session recordings.</p>
-        <p>A random visit ID in the tab’s session storage connects these events. After 30 minutes of inactivity, the next event starts a new visit. PostHog processes requests in the United States. Like other web services it receives network information such as IP address and browser headers. We disable location lookup. See <a href="https://posthog.com/privacy">PostHog’s privacy policy</a>.</p>
+        <p>A random ID connects events in the same browser tab. It changes after 30 minutes of inactivity or 24 hours, whichever comes first. PostHog processes requests in the United States. Like other web services it receives network information such as IP address and browser headers. We disable location lookup. As of December 20, 2026, we have configured PostHog to discard client IP addresses before storing new events. See <a href="https://posthog.com/privacy">PostHog’s privacy policy</a>.</p>
       </section>
       <section id="contact-data"><h2>When you contact us</h2>
-        <p><a href="https://formsubmit.co/">FormSubmit</a> forwards your email, organization, deployment details and inquiry topic to us so we can reply. Keep model files, credentials and confidential details out of the form. You can also write directly to <a href="mailto:sales@tamperproof.io">sales@tamperproof.io</a> about a project or a privacy question.</p>
+        <p><a href="https://formsubmit.co/">FormSubmit</a> forwards your email, organization, deployment details and inquiry topic to us so we can reply. <a href="https://formsubmit.co/help">FormSubmit retains submissions for 30 days</a>. Messages in our inbox are separate. Keep model files, credentials and confidential details out of the form. You can also write directly to <a href="mailto:sales@tamperproof.io">sales@tamperproof.io</a> about a project or a privacy question.</p>
       </section>
       <section id="services"><h2>Other services</h2>
-        <p>GitHub Pages hosts this site. We load typefaces from Google Fonts. Your browser contacts these services to display the site, even when analytics are off.</p>
+        <p>GitHub Pages hosts this site and the fonts it uses. Your browser requests these files from tamperproof.io even when analytics are off. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages logs visitor IP addresses for security</a>.</p>
       </section>
     </div>
   </div>
