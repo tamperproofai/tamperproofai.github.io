@@ -5,6 +5,11 @@
   const licensing = params.get('interest') === 'licensing';
   const inquiry = form.elements.interest;
   const topics = {
+    'yolo-model-protection': 'YOLO',
+    'tensorrt-engine-protection': 'TensorRT',
+    'jetson-model-protection': 'Jetson',
+    'ai-model-drm': 'Model DRM',
+    'model-protection-comparison': 'Comparison',
     'onnx-model-protection': 'ONNX',
     'pytorch-model-protection': 'PyTorch',
     'ai-model-ip-protection': 'Model IP',

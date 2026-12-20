@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI model DRM and software licensing for offline deployments | Tamper Proof AI</title>
+<meta name="description" content="Choose a licensing unit for local AI inference, plan renewals and replacements, and distinguish model licensing from protection against copying.">
+<link rel="canonical" href="https://tamperproof.io/ai-model-drm/">
+<meta property="og:site_name" content="Tamper Proof AI">
+<meta property="og:title" content="AI model DRM and software licensing for offline deployments | Tamper Proof AI">
+<meta property="og:description" content="Choose a licensing unit for local AI inference, plan renewals and replacements, and distinguish model licensing from protection against copying.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tamperproof.io/ai-model-drm/">
+<meta property="og:image" content="https://tamperproof.io/share.png?v=seal2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tamper Proof AI — Protect model weights and safeguards.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tamperproof.io/share.png?v=seal2">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://tamperproof.io/#organization",
+      "name": "Tamper Proof AI",
+      "url": "https://tamperproof.io/",
+      "logo": "https://tamperproof.io/mark.svg",
+      "sameAs": [
+        "https://github.com/tamperproofai",
+        "https://huggingface.co/tamperproofai"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://tamperproof.io/#site",
+      "url": "https://tamperproof.io/",
+      "name": "Tamper Proof AI",
+      "publisher": {
+        "@id": "https://tamperproof.io/#organization"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "url": "https://tamperproof.io/ai-model-drm/",
+      "name": "AI model DRM and software licensing for offline deployments | Tamper Proof AI",
+      "description": "Choose a licensing unit for local AI inference, plan renewals and replacements, and distinguish model licensing from protection against copying.",
+      "isPartOf": {
+        "@id": "https://tamperproof.io/#site"
+      },
+      "publisher": {
+        "@id": "https://tamperproof.io/#organization"
+      },
+      "headline": "AI model DRM starts with what you sell",
+      "author": {
+        "@id": "https://tamperproof.io/#organization"
+      },
+      "image": "https://tamperproof.io/share.png?v=seal2"
+    }
+  ]
+}</script>
+<meta name="theme-color" content="#09120e">
+<link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;450;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=scope1">
+<script defer src="/navigation.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><svg aria-hidden="true" class="seal-art seal-nav-logo" width="44" height="44" viewBox="0 0 184.252 184.252">
+        <path fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke="#7ea977" d="M 0.000395677 83.62287 L 83.623661 -0.000395677 L 0.000395677 -83.623661 L -83.62287 -0.000395677 Z M 0.000395677 83.62287" transform="matrix(0.995957, 0, 0, -0.995957, 91.753512, 91.753512)"/>
+        <path class="seal-inner" pathLength="1" fill="none" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" stroke="#d8f5a6" d="M -69.448371 -0.000395677 L 69.449163 -0.000395677 M 0.000395677 69.448371 L 0.000395677 53.5756 M 0.000395677 53.5756 L 8.503526 45.07247 L 0.000395677 36.565418 L -8.502735 45.07247 Z M -3.968778 39.401102 L -15.307592 -48.191337 M 3.969569 39.401102 L 15.308383 -48.191337 M -29.48209 29.195777 L -29.48209 20.975038 L 29.47896 20.975038 L 29.47896 29.195777 Z M -41.66808 -10.205721 L -41.66808 -19.559948 L 41.668871 -19.559948 L 41.668871 -10.205721 Z M -24.66182 20.975038 C -15.589984 -3.118472 15.590775 -3.118472 24.662611 20.975038 M -27.779896 -53.576391 C -13.323005 -44.504556 13.323797 -44.504556 27.780687 -53.576391 M 0.000395677 -47.34024 L 0.000395677 -69.449163" transform="matrix(0.995957, 0, 0, -0.995957, 91.753512, 91.753512)"/>
+        <rect x="88" y="5" width="8" height="8" fill="#e2ffad"/>
+        <rect x="171" y="88" width="8" height="8" fill="#e2ffad"/>
+        <rect x="88" y="171" width="8" height="8" fill="#e2ffad"/>
+        <rect x="5" y="88" width="8" height="8" fill="#e2ffad"/>
+      </svg> Tamper Proof <span>AI</span></a>
+    <button class="menu-toggle" type="button" aria-label="Navigation menu" aria-controls="main-nav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <a href="/#how-it-works">How Seal works</a>
+      <a href="/use-cases.html">Use cases</a>
+      <a href="/field-notes/">Field notes</a>
+      <a href="/#research">Research</a>
+      <a href="/#cryptanalysis">Results</a>
+      <a href="/#faq">FAQ</a>
+      <a class="btn-outline" href="/#demo">Try the SDK</a>
+    </nav>
+    <div class="header-ctas">
+      <a class="btn-primary" href="/#contact">Get in touch</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <article>
+    <header class="grid-bg note-hero">
+      <div class="wrap note-lead">
+        <div>
+          <p class="eyebrow"><a href="/field-notes/">Field notes</a> / 12</p>
+          <p class="note-topic">AI model DRM</p>
+          <h1>AI model DRM starts with <em>what you sell</em></h1>
+          <p class="intro">The customer bought one inspection line. It has four cameras, two computers and a spare. How many licences do they need?</p>
+        </div>
+        <aside class="note-sketch" aria-label="Example">
+          <p class="meta-lime">Example / Commercial terms</p>
+          <div class="trace"><span>One line</span><svg aria-hidden="true" class="seal-art note-mark" width="44" height="44" viewBox="0 0 184.252 184.252">
+        <path fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke="#7ea977" d="M 0.000395677 83.62287 L 83.623661 -0.000395677 L 0.000395677 -83.623661 L -83.62287 -0.000395677 Z M 0.000395677 83.62287" transform="matrix(0.995957, 0, 0, -0.995957, 91.753512, 91.753512)"/>
+        <path class="seal-inner" pathLength="1" fill="none" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" stroke="#d8f5a6" d="M -69.448371 -0.000395677 L 69.449163 -0.000395677 M 0.000395677 69.448371 L 0.000395677 53.5756 M 0.000395677 53.5756 L 8.503526 45.07247 L 0.000395677 36.565418 L -8.502735 45.07247 Z M -3.968778 39.401102 L -15.307592 -48.191337 M 3.969569 39.401102 L 15.308383 -48.191337 M -29.48209 29.195777 L -29.48209 20.975038 L 29.47896 20.975038 L 29.47896 29.195777 Z M -41.66808 -10.205721 L -41.66808 -19.559948 L 41.668871 -19.559948 L 41.668871 -10.205721 Z M -24.66182 20.975038 C -15.589984 -3.118472 15.590775 -3.118472 24.662611 20.975038 M -27.779896 -53.576391 C -13.323005 -44.504556 13.323797 -44.504556 27.780687 -53.576391 M 0.000395677 -47.34024 L 0.000395677 -69.449163" transform="matrix(0.995957, 0, 0, -0.995957, 91.753512, 91.753512)"/>
+        <rect x="88" y="5" width="8" height="8" fill="#e2ffad"/>
+        <rect x="171" y="88" width="8" height="8" fill="#e2ffad"/>
+        <rect x="88" y="171" width="8" height="8" fill="#e2ffad"/>
+        <rect x="5" y="88" width="8" height="8" fill="#e2ffad"/>
+      </svg><span>Four cameras</span></div>
+          <p>What counts as one licence?</p>
+        </aside>
+      </div>
+    </header>
+    <div class="wrap note-body">
+      <aside><nav aria-label="In this note"><p class="meta">In this note</p><a href="#part0">01 &nbsp; Choose the unit the buyer recognizes</a><a href="#part1">02 &nbsp; Separate permission from protection</a><a href="#part2">03 &nbsp; Agree on the last day</a><a class="sales-link" href="/#demo">Try the Seal SDK ↗</a></nav></aside>
+      <div><section id="part0"><h2>Choose the unit the buyer recognizes</h2>
+<p>AI model digital rights management (DRM) governs who can use a model, where and for how long. Start by describing one authorized deployment in a sentence that both the buyer and the field engineer understand.</p>
+<p>For this factory, you might license one named line, including a cold spare, for a year. A second production line requires another licence. A replacement camera doesn’t. A device vendor might instead include a perpetual licence with each unit sold.</p>
+<p>If you charge per inference, agree on what happens when a frame is retried, a job fails or the site loses connectivity. If neither side can reconcile the count, a site licence may be simpler.</p>
+</section>
+<section id="part1"><h2>Separate permission from protection</h2>
+<p>A licence can say that one line may run the model. A local application can check that permission. If you also deliver an unrestricted checkpoint that runs independently, the licence check covers only the application.</p>
+<p>Decide which risks matter to you. Accidental installation on the wrong machine, deliberate reuse of the model and removal of a safety check each call for different tests. A licence alone gives you no evidence about the last two.</p>
+</section>
+<section id="part2"><h2>Agree on the last day</h2>
+<p>Suppose the contract expires on Sunday and the site reconnects on Wednesday. Should the operator finish an active job? Can they start another? Who can authorize a grace period? Specify what happens to the equipment if inference is unavailable.</p>
+<p>One common approach uses a licence file that the device can validate locally. See <a href="https://keygen.sh/docs/choosing-a-licensing-model/offline-licenses/">Keygen’s offline licensing example</a>. Expiry can be agreed in advance. A new revocation has to reach the device.</p>
+<p>Before rolling out, walk through a renewal, a failed renewal and a machine swap with the customer. For Seal, those decisions define the licensing requirements we would evaluate with you.</p>
+</section>
+      <section class="note-ask">
+        <h2>What does one licence cover?</h2>
+        <p>Describe one normal installation and one exception your customer needs. Include how long the site can go without a connection. Please leave out private files and confidential information.</p>
+        <div class="actions"><a class="btn-primary" href="/?interest=licensing&amp;topic=ai-model-drm#contact">Discuss licensing →</a><a class="btn-outline" href="/#demo">Try the SDK</a></div>
+      </section></div>
+    </div>
+  </article>
+  <section class="wrap note-index"><h2>Related field notes</h2><div class="note-list"><a href="/field-notes/offline-model-licensing/"><span class="meta-lime">06 / Offline model licensing</span><strong>What happens when the licence expires at sea?</strong><span aria-hidden="true">↗</span></a><a href="/ai-model-ip-protection/"><span class="meta-lime">03 / AI model IP protection</span><strong>Which part of your model is worth protecting?</strong><span aria-hidden="true">↗</span></a><a href="/jetson-model-protection/"><span class="meta-lime">11 / NVIDIA Jetson model protection</span><strong>Protecting a model on NVIDIA Jetson</strong><span aria-hidden="true">↗</span></a></div><a class="sales-link" href="/field-notes/">All field notes →</a></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="/#main">
+        <img src="/mark.svg?v=5" alt="" width="32" height="32">
+        Tamper Proof <span>AI</span>
+      </a>
+      <p class="made-in">Made with Love in Canada <svg class="maple-leaf" viewBox="0 0 32 32" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M16 1l3 7 4-2-1.5 9 4.5-4 1.3 3 4.2-.7-1.8 5 1.8 1.6-8.5 6.5.9 2.6-6.9-1.2V32h-2v-4.2L8.1 29l.9-2.6-8.5-6.5 1.8-1.6-1.8-5 4.2.7 1.3-3 4.5 4L9 6l4 2z"/></svg></p>
+    </div>
+    <div class="footer-col">
+      <h5>PRODUCT</h5>
+      <a href="/#how-it-works">How Seal works</a>
+      <a href="/use-cases.html">Enterprise Use Cases</a>
+      <a href="/reports/Seal_Datasheet_2026.pdf" target="_blank" rel="noopener">Enterprise Datasheet (PDF)</a>
+      <a href="/reports/Seal_Whitepaper_2026.pdf" target="_blank" rel="noopener">4-Page White Paper (PDF)</a>
+    </div>
+    <div class="footer-col">
+      <h5>GUIDES</h5>
+      <a href="/onnx-model-protection/">ONNX model protection</a>
+      <a href="/model-encryption/">AI model encryption</a>
+      <a href="/ai-model-ip-protection/">AI model IP protection</a>
+      <a href="/on-premise-model-protection/">On-premises model protection</a>
+      <a href="/pytorch-model-protection/">PyTorch model protection</a>
+    </div>
+    <div class="footer-col">
+      <h5>LAB</h5>
+      <a href="/field-notes/">Field notes</a>
+      <a href="/#research">Publications</a>
+      <a href="/#faq">FAQ</a>
+      <a href="/#contact">Contact</a>
+      <a href="mailto:sales@tamperproof.io">sales@tamperproof.io</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/seal.js"></script>
+
+</body>
+</html>
