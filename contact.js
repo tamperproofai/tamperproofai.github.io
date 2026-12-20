@@ -3,7 +3,7 @@
   if (!form) return;
   const params = new URLSearchParams(location.search);
   const licensing = params.get('interest') === 'licensing';
-  const subject = licensing ? 'Enterprise licensing' : 'Technical evaluation';
+  const inquiry = form.elements.interest;
   const topics = {
     'onnx-model-protection': 'ONNX',
     'pytorch-model-protection': 'PyTorch',
@@ -15,9 +15,26 @@
     'tamper-resistance': 'Safeguard durability'
   };
   const topic = Object.hasOwn(topics, params.get('topic')) ? topics[params.get('topic')] : '';
-  if (['ONNX', 'PyTorch'].includes(topic)) form.elements.format.value = topic;
-  form.elements._subject.value = 'Tamper Proof AI | ' + subject + (topic ? ' / ' + topic : '');
-  if (licensing) document.querySelector('#cta-title').textContent = 'Discuss enterprise licensing';
+  const title = document.querySelector('#cta-title');
+  const intro = document.querySelector('.contact-header p');
+  const evaluationTitle = title.textContent;
+  const evaluationIntro = intro.textContent;
+  function syncInquiry() {
+    const wantsLicence = inquiry.value === 'Enterprise licensing';
+    form.elements._subject.value = 'Tamper Proof AI | ' + inquiry.value + (topic ? ' / ' + topic : '');
+    title.textContent = wantsLicence ? 'How will you distribute the model?' : evaluationTitle;
+    intro.textContent = wantsLicence
+      ? 'Tell us how many sites or devices need the model, how long they run offline and who approves updates. Leave out private files and customer data.'
+      : evaluationIntro;
+  }
+  function setDefaults() {
+    if (['ONNX', 'PyTorch'].includes(topic)) form.elements.format.value = topic;
+    if (licensing) inquiry.value = 'Enterprise licensing';
+    syncInquiry();
+  }
+  setDefaults();
+  inquiry.addEventListener('change', syncInquiry);
+  window.addEventListener('pageshow', syncInquiry);
   const submit = form.querySelector('[type=submit]');
   const copy = document.querySelector('#copy-inquiry-btn');
   const status = document.querySelector('#sales-status');
@@ -58,6 +75,7 @@
       const data = await res.json();
       if (!res.ok || ![true, 'true'].includes(data.success)) throw new Error('Submission unconfirmed');
       form.reset();
+      setDefaults();
       status.textContent = 'Thanks. Your inquiry was submitted. We’ll reply to the email you provided.';
     } catch {
       status.textContent = 'We couldn’t confirm delivery. Your details are still here. Please try again or email sales@tamperproof.io.';

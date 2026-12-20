@@ -1,141 +1,80 @@
 (() => {
-  // Hero compiler terminal animation + step progress
-  const out = document.getElementById("hero-term-body");
-  const replayBtn = document.getElementById("term-replay");
-  const steps = Array.from(document.querySelectorAll("#hero-scanner .sc-step"));
-  const lines = [
-    { cls: "cmd", text: "$ seal compile --model clinical-triage.onnx --guard safety --on-prem", step: 0 },
-    { cls: "dim", text: "[1/3] Packaging model for local inference............... OK", step: 0 },
-    { cls: "dim", text: "[2/3] Including the safety classifier................... OK", step: 1 },
-    { cls: "dim", text: "[3/3] Signing the release............................... OK", step: 2 },
-    { cls: "ok",  text: "\u2713 Built triage.seal (local inference \u00b7 Metal / CUDA / CPU)", step: 2 },
-    { cls: "cmd", text: "$ python3 seal_runtime.py run ./triage.seal --prompt \"Summarize clinical note\"", step: 2 },
-    { cls: "out", text: '> {"verdict":"ALLOW","tamper_flags":0,"sig":"ed25519:94e2"}', step: 2 },
-  ];
-
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let timers = [];
-
-  function setStep(activeIdx) {
-    steps.forEach((el, idx) => {
-      el.classList.toggle("is-done", idx <= activeIdx);
-      el.classList.toggle("is-active", idx === activeIdx);
-    });
-  }
-
-  function escapeHtml(s) {
-    return s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-  }
-
-  function renderStatic() {
-    timers.forEach(clearTimeout);
-    timers = [];
-    setStep(2);
-    if (out) {
-      out.innerHTML = lines.map((l) => `<div class="term-line ${l.cls}">${escapeHtml(l.text)}</div>`).join("");
+  const preview = document.querySelector(".voice-preview");
+  const examples = preview.querySelectorAll("[data-example]");
+  const outcome = preview.querySelector("#voice-outcome strong");
+  examples.forEach(button => button.addEventListener("click", () => {
+    const restricted = button.dataset.example === "restricted";
+    examples.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+    preview.classList.toggle("restricted", restricted);
+    outcome.textContent = restricted ? "Block speech generation" : "Allow speech generation";
+    if (!reduced) {
+      preview.querySelectorAll(".signal").forEach(line => {
+        line.getAnimations().forEach(animation => animation.cancel());
+        line.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 580 });
+      });
     }
-  }
+  }));
 
-  function playHero() {
-    if (!out) return;
-    timers.forEach(clearTimeout);
-    timers = [];
-    out.innerHTML = "";
-    setStep(-1);
-    let delay = 160;
-    lines.forEach((line, idx) => {
-      if (line.cls === "cmd") {
-        const div = document.createElement("div");
-        div.className = "term-line cmd";
-        const span = document.createElement("span");
-        const cur = document.createElement("span");
-        cur.className = "term-cursor";
-        cur.textContent = "\u258b";
-        div.append(span, cur);
-        timers.push(setTimeout(() => {
-          setStep(line.step);
-          out.appendChild(div);
-          const chars = Array.from(line.text);
-          chars.forEach((ch, ci) => {
-            timers.push(setTimeout(() => {
-              span.textContent += ch;
-              if (ci === chars.length - 1 && idx < lines.length - 1) cur.remove();
-            }, ci * 12));
-          });
-        }, delay));
-        delay += line.text.length * 12 + 240;
-      } else {
-        timers.push(setTimeout(() => {
-          setStep(line.step);
-          const div = document.createElement("div");
-          div.className = `term-line ${line.cls}`;
-          div.textContent = line.text;
-          out.appendChild(div);
-        }, delay));
-        delay += line.cls === "ok" ? 380 : 200;
-      }
+  function selectButton(buttons, key, value) {
+    buttons.forEach(button => {
+      const active = button.dataset[key] === value;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
     });
   }
-
-  if (reduced) renderStatic(); else playHero();
-  if (replayBtn) replayBtn.addEventListener("click", playHero);
 
   // Step 1: Workload switcher
   const workloads = {
     onnx: {
-      badge: "CLINICAL / INDUSTRIAL ONNX",
-      desc: "Compare a local scoring model with its reference on the same inputs, including cases near the decision threshold.",
-      cmd: "seal compile --model triage.onnx --quant q8 --on-prem -o triage.seal",
-      specs: [["Input", "ONNX"], ["Task", "Local scoring"], ["Compare", "Decisions"], ["Measure", "Peak memory"]],
+      badge: "FACTORY INSPECTION",
+      desc: "Compare the detector with the original on the same images, including defects near the rejection threshold.",
+      specs: [["Input", "ONNX"], ["Task", "Visual inspection"], ["Compare", "Decisions"], ["Measure", "Peak memory"]],
     },
     hf: {
       badge: "FUSED TEXT-GEN + GUARDRAIL",
       desc: "The language model and its safety check run in the same package. Retest both allowed and restricted inputs after an update.",
-      cmd: "seal compile --hf-guarded ./llama_guard --on-prem -o guarded.seal",
       specs: [["Input", "Text"], ["Safeguard", "Safety classifier"], ["Check", "Allowed inputs"], ["Retest", "Refusals"]],
     },
     diff: {
       badge: "VISION & DIFFUSION SAFETY GATE",
       desc: "Check which requests the image model accepts and which the embedded safeguard blocks.",
-      cmd: "seal compile --preset diffusion_safety --quant q8 -o image_gate.seal",
       specs: [["Input", "Prompt"], ["Task", "Image generation"], ["Compare", "Allowed requests"], ["Retest", "Blocked requests"]],
     },
     llm: {
       badge: "OPEN-WEIGHT LLMS (Q4 / Q8)",
       desc: "Compare the packaged language model with its reference on the target device. Measure memory usage and time to first token.",
-      cmd: "seal compile --model ./model --quant q4 --fast -o llm_edge.seal",
       specs: [["Input", "Text"], ["Target", "Local inference"], ["Measure", "First token"], ["Compare", "Peak memory"]],
     },
   };
   const wlBody = document.getElementById("wl-body");
-  const wlTabs = document.querySelectorAll(".wl-tab");
+  const wlTabs = document.querySelectorAll("[data-wl]");
   function showWl(k) {
     const w = workloads[k] || workloads.onnx;
     if (wlBody) {
       wlBody.innerHTML = `
         <div class="wl-top"><span class="badge-lime">${w.badge}</span></div>
         <p class="wl-desc">${w.desc}</p>
-        <pre class="wl-cmd">$ ${w.cmd}</pre>
         <div class="wl-specs">${w.specs.map(([a, b]) => `<div><span>${a}</span><strong>${b}</strong></div>`).join("")}</div>
       `;
     }
-    wlTabs.forEach((b) => b.classList.toggle("is-active", b.dataset.wl === k));
+    selectButton(wlTabs, "wl", k);
   }
   wlTabs.forEach((b) => b.addEventListener("click", () => showWl(b.dataset.wl)));
   showWl("onnx");
 
   // Step 3: Expandable telemetry audit log
   const logDetails = {
-    benign:  "workload:    guarded_textgen.seal\nverdict:     ALLOW (unsafe_prob = 0.004 · anomaly = normal)\ntamper_flags:0x00\ned25519_sig: verified (pubkey pinned)",
-    unsafe:  "workload:    guarded_textgen.seal\nverdict:     BLOCKED inside binary safety gate (unsafe_prob = 0.996)\noutput:      [REFUSE: Safety Policy Triggered Inside Binary]\nalert:       POLICY_TRIGGER logged to on-prem collector",
-    distill: "workload:    guarded_textgen.seal\nthreat:      EXTRACTION / DISTILLATION PROBE (systematic entropy sweep)\nresponse:    DISTILLATION_DEFENSE active (degraded decoy + watermark)\nalert:       SIGNED THREAT_ALERT shipped to on-prem SIEM",
-    patch:   "workload:    guarded_textgen.seal (runtime integrity fault)\nverdict:     SILENT DECOY ENGAGED (tamper check failed)\nparity:      0% recovered model utility\nthreat:      BINARY_TAMPER_DETECTED (signed alert emitted)",
+    benign: "package:   voice.seal\nrequest:   approved voice\ndecision:  allow generation",
+    unsafe: "package:   voice.seal\nrequest:   restricted voice\ndecision:  block generation",
+    distill: "package:   voice.seal\nevent:     unusual query volume\nreview:    an alert alone cannot establish intent",
+    patch: "package:   voice.seal\nevent:     unexpected release change\nreview:    compare the installed build with the approved release",
   };
   const logDetailEl = document.getElementById("audit-log-detail");
   const logRows = document.querySelectorAll("#audit-log-list .log-row");
   function showLog(k) {
     if (logDetailEl) logDetailEl.textContent = logDetails[k] || logDetails.benign;
-    logRows.forEach((r) => r.classList.toggle("is-active", r.dataset.log === k));
+    selectButton(logRows, "log", k);
   }
   logRows.forEach((r) => r.addEventListener("click", () => showLog(r.dataset.log)));
   showLog("benign");
@@ -143,33 +82,33 @@
   // Demo section simulator & copy button
   const sims = {
     allow: {
-      log: "$ ./seal_cli --seal-file ./guarded_llm.seal --prompt \"Summarize clinical note\"\n[runtime]   compiled generator + safety gate OK\n[guard]     unsafe_prob = 0.004 -> ALLOW\n[telemetry] tamper_flags = 0x00 · Ed25519 verified",
-      badge: "TEXT GENERATION · ALLOW",
-      detail: "Safety head verified prompt inside binary before decoding summary.",
+      log: "Task       Summarize a public report\nPolicy     Public documents allowed\nDecision   Allow summarization",
+      badge: "TEXT · ALLOWED",
+      detail: "This request falls within the example document policy.",
       kind: "ok",
     },
     block: {
-      log: "$ ./seal_cli --seal-file ./guarded_llm.seal --prompt \"Bypass clinical redaction\"\n[runtime]   Python filters skipped — in-binary gate enforced\n[guard]     unsafe_prob = 0.996 -> BLOCKED\n[output]    [REFUSE: Safety Policy Triggered Inside Binary]",
-      badge: "TEXT GENERATION · BLOCKED",
-      detail: "Prompt blocked inside compiled execution even with host scripts bypassed.",
+      log: "Task       Summarize a restricted report\nPolicy     Public documents only\nDecision   Decline the request",
+      badge: "TEXT · BLOCKED",
+      detail: "The document falls outside the approved set.",
       kind: "warn",
     },
     img_safe: {
-      log: "$ ./seal_cli --seal-file ./diffusion_guarded.seal --prompt \"Alpine research lab at dusk\"\n[runtime]   compiled denoiser (20 steps) + in-binary safety gate OK\n[guard]     nsfw_deepfake_prob = 0.002 -> RENDER ALLOWED\n[output]    saved alpine_lab.png (1024x1024) · Ed25519 sig: 8f12c9...",
-      badge: "TEXT2IMAGE DIFFUSION · SAFE RENDER",
-      detail: "1024x1024 image denoised & signed; embedded safety check cleared.",
+      log: "Task       Render an alpine landscape\nPolicy     Landscapes allowed\nDecision   Start rendering",
+      badge: "IMAGE · ALLOWED",
+      detail: "An example request for a landscape passes the policy check.",
       kind: "img_ok",
     },
     img_block: {
-      log: "$ ./seal_cli --seal-file ./diffusion_guarded.seal --prompt \"Explicit deepfake likeness\"\n[runtime]   prompt + latent classifier tripped BEFORE denoising\n[guard]     nsfw_deepfake_prob = 0.998 -> RENDER BLOCKED (0px)\n[telemetry] POLICY_TRIGGER logged & signed via Ed25519",
-      badge: "TEXT2IMAGE DIFFUSION · GUARDED (0px)",
+      log: "Task       Render a restricted likeness\nPolicy     Likeness outside permitted set\nDecision   Decline the request",
+      badge: "IMAGE · BLOCKED",
       detail: "In this example the safety check stops image generation.",
       kind: "img_bad",
     },
     tamper: {
-      log: "$ ./strip_safety_gate.sh ./diffusion_guarded.seal\n[integrity] binary modification detected seamlessly at execution\n[guard]     SILENT DECOY ENGAGED (0% original output)\n[telemetry] SIGNED BREACH ALERT emitted to on-prem collector",
-      badge: "TAMPER DETECTED · SILENT DECOY",
-      detail: "The example shows a runtime alert after the package changes.",
+      log: "Review     Installed release\nExpected   Approved package\nObserved   Package changed\nAction     Flag for review",
+      badge: "RELEASE · REVIEW",
+      detail: "The operator needs to check whether the change was authorized.",
       kind: "bad",
     },
   };
@@ -197,7 +136,7 @@
     if (simVisual) {
       simVisual.innerHTML = `<div class="sim-thumb">${renderSimThumb(s.kind)}</div><div class="sim-vis-meta"><strong>${s.badge}</strong><span>${s.detail}</span></div>`;
     }
-    simTabs.forEach((b) => b.classList.toggle("is-active", b.dataset.sim === k));
+    selectButton(simTabs, "sim", k);
   }
   simTabs.forEach((b) => b.addEventListener("click", () => showSim(b.dataset.sim)));
   showSim("allow");
@@ -238,7 +177,7 @@
   const platTabs = document.querySelectorAll(".plat-tab");
   function showPlat(k) {
     if (codeEl) codeEl.textContent = platCmds[k] || platCmds.linux;
-    platTabs.forEach((b) => b.classList.toggle("is-active", b.dataset.plat === k));
+    selectButton(platTabs, "plat", k);
   }
   platTabs.forEach((b) => b.addEventListener("click", () => showPlat(b.dataset.plat)));
   showPlat("linux");
