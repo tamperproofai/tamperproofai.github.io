@@ -3,18 +3,69 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Enterprise Use Cases | Tamper Proof AI — Seal v13</title>
-<meta name="description" content="Tamper-resistant compiled AI binaries (.seal) for Government & Intelligence, Hospitals & Biotech (CBRN/biorisk), Financial Services & Fintech, and Open-Weight Model Developers demonstrating duty of care.">
+<title>On-Premises AI Deployment Use Cases | Tamper Proof AI</title>
+<meta name="description" content="What to check before deploying AI on a restricted network, a research workstation or a partner’s infrastructure. Four examples of a Seal evaluation.">
 <link rel="canonical" href="https://tamperproof.io/use-cases.html">
-<meta property="og:title" content="Enterprise Use Cases | Tamper Proof AI">
-<meta property="og:description" content="Durable safeguards, CBRN/biorisk mitigation, sovereign on-prem intelligence deployments, financial model risk integrity, and global duty-of-care compliance.">
+<meta property="og:site_name" content="Tamper Proof AI">
+<meta property="og:title" content="On-Premises AI Deployment Use Cases | Tamper Proof AI">
+<meta property="og:description" content="What to check before deploying AI on a restricted network, a research workstation or a partner’s infrastructure. Four examples of a Seal evaluation.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://tamperproof.io/use-cases.html">
+<meta property="og:image" content="https://tamperproof.io/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tamper Proof AI — Model protection for on-premises and edge AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tamperproof.io/share.png">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://tamperproof.io/#organization",
+      "name": "Tamper Proof AI",
+      "url": "https://tamperproof.io/",
+      "logo": "https://tamperproof.io/mark.svg",
+      "sameAs": [
+        "https://github.com/tamperproofai",
+        "https://huggingface.co/tamperproofai"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Halifax",
+        "addressRegion": "NS",
+        "addressCountry": "CA"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://tamperproof.io/#site",
+      "url": "https://tamperproof.io/",
+      "name": "Tamper Proof AI",
+      "publisher": {
+        "@id": "https://tamperproof.io/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "url": "https://tamperproof.io/use-cases.html",
+      "name": "On-Premises AI Deployment Use Cases | Tamper Proof AI",
+      "description": "What to check before deploying AI on a restricted network, a research workstation or a partner’s infrastructure. Four examples of a Seal evaluation.",
+      "isPartOf": {
+        "@id": "https://tamperproof.io/#site"
+      },
+      "publisher": {
+        "@id": "https://tamperproof.io/#organization"
+      }
+    }
+  ]
+}</script>
 <meta name="theme-color" content="#09120e">
-<link rel="icon" href="favicon.svg?v=5" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;450;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/style.css?v=notes1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -26,264 +77,129 @@
     <a href="reports/Seal_Whitepaper_2026.pdf" target="_blank" rel="noopener">See our whitepaper &rarr;</a>
   </div>
 </div>
-
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">
-      <svg aria-hidden="true" class="seal-art seal-nav-logo" width="44" height="44" viewBox="0 0 184.252 184.252">
+    <a class="brand" href="/"><svg aria-hidden="true" class="seal-art seal-nav-logo" width="44" height="44" viewBox="0 0 184.252 184.252">
         <path fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke="#7ea977" d="M 0.000395677 83.62287 L 83.623661 -0.000395677 L 0.000395677 -83.623661 L -83.62287 -0.000395677 Z M 0.000395677 83.62287" transform="matrix(0.995957, 0, 0, -0.995957, 91.753512, 91.753512)"/>
         <path class="seal-inner" pathLength="1" fill="none" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" stroke="#d8f5a6" d="M -69.448371 -0.000395677 L 69.449163 -0.000395677 M 0.000395677 69.448371 L 0.000395677 53.5756 M 0.000395677 53.5756 L 8.503526 45.07247 L 0.000395677 36.565418 L -8.502735 45.07247 Z M -3.968778 39.401102 L -15.307592 -48.191337 M 3.969569 39.401102 L 15.308383 -48.191337 M -29.48209 29.195777 L -29.48209 20.975038 L 29.47896 20.975038 L 29.47896 29.195777 Z M -41.66808 -10.205721 L -41.66808 -19.559948 L 41.668871 -19.559948 L 41.668871 -10.205721 Z M -24.66182 20.975038 C -15.589984 -3.118472 15.590775 -3.118472 24.662611 20.975038 M -27.779896 -53.576391 C -13.323005 -44.504556 13.323797 -44.504556 27.780687 -53.576391 M 0.000395677 -47.34024 L 0.000395677 -69.449163" transform="matrix(0.995957, 0, 0, -0.995957, 91.753512, 91.753512)"/>
         <rect x="88" y="5" width="8" height="8" fill="#e2ffad"/>
         <rect x="171" y="88" width="8" height="8" fill="#e2ffad"/>
         <rect x="88" y="171" width="8" height="8" fill="#e2ffad"/>
         <rect x="5" y="88" width="8" height="8" fill="#e2ffad"/>
-      </svg>
-      Tamper Proof <span>AI</span>
-    </a>
+      </svg> Tamper Proof <span>AI</span></a>
     <nav class="main-nav" aria-label="Main navigation">
-      <a href="index.html#challenge">Why Seal</a>
-      <a href="index.html#how-it-works">How It Works</a>
-      <a href="use-cases.html" style="color: var(--accent);">Use Cases</a>
-      <a href="index.html#research">Research</a>
-      <a href="index.html#cryptanalysis">Cryptanalysis</a>
+      <a href="/#how-it-works">How Seal works</a>
+      <a href="/use-cases.html">Use cases</a>
+      <a href="/field-notes/">Field notes</a>
+      <a href="/#research">Research</a>
+      <a href="/#cryptanalysis">Results</a>
     </nav>
     <div class="header-ctas">
-      <a class="btn-outline" href="reports/Seal_Datasheet_2026.pdf" target="_blank" rel="noopener">Datasheet (PDF)</a>
-      <a class="btn-primary" href="index.html#contact">Book a pilot</a>
+      <a class="btn-outline" href="/#demo">Try the SDK</a>
+      <a class="btn-primary" href="/#contact">Get in touch</a>
     </div>
   </div>
 </header>
-
 <main id="main">
   <!-- HERO -->
   <section class="uc-hero grid-bg">
     <div class="wrap">
       <p class="eyebrow"><span></span> Enterprise &amp; Policy Use Cases &middot; Tamper-Resistant AI</p>
-      <h1>Durable safeguards &amp; <em>tamper-proof</em> local AI across high-stakes sectors.</h1>
-      <p class="intro" style="max-width: 720px;">As documented in the <strong>International AI Safety Report (2025/2026)</strong>, raw open-weight deployments suffer from irrevocable weight exposure, trivial abliteration, and silent guardrail removal. Seal compiles models and safety classifiers into tamper-resistant <code>.seal</code> binaries—enabling sovereign on-premise AI with verifiable duty of care.</p>
+      <h1>Model protection <em>in practice</em></h1>
+      <p class="intro">Four examples of how we’d evaluate Seal with a deployment partner. Each starts with a question the operator needs answered before signing off.</p>
       <div class="uc-jump">
         <a class="btn-outline" href="#government">01 / Government &amp; Intelligence</a>
-        <a class="btn-outline" href="#healthcare">02 / Hospitals &amp; Biotech (CBRN)</a>
+        <a class="btn-outline" href="#healthcare">02 / Hospitals &amp; Biotech</a>
         <a class="btn-outline" href="#fintech">03 / Financial Services &amp; Fintech</a>
         <a class="btn-outline" href="#open-weight">04 / Open-Weight Developers</a>
         <a class="btn-primary" href="reports/Seal_Whitepaper_2026.pdf" target="_blank" rel="noopener">4-Page White Paper (PDF) &nearr;</a>
       </div>
     </div>
   </section>
-
   <!-- 01 GOVERNMENT & INTELLIGENCE -->
   <section class="uc-section" id="government" aria-labelledby="gov-title">
     <div class="wrap">
       <p class="eyebrow">01 / SOVEREIGNTY, AIR-GAPPED ON-PREM &amp; CYBERRISK</p>
       <div class="sec-head-split">
         <h2 id="gov-title">Government &amp; Intelligence</h2>
-        <p class="sec-lead">Deploy private LLMs, ISR classifiers, and classified intelligence models inside sovereign air-gapped infrastructure with insider-threat resistance, remote epoch revocation, and cryptographic auditability.</p>
+        <p class="sec-lead">How do you maintain a model on a network that can’t reach the publisher?</p>
       </div>
-
       <div class="uc-detail-grid">
         <div>
           <div class="uc-panel">
-            <h3>Threat Landscape &amp; Cyberrisk Failure Modes</h3>
-            <ul>
-              <li><strong>Dual-Use Cyberrisk Escalation:</strong> The <em>International AI Safety Report (2025/2026)</em> and UK/US AISI evaluations warn that open-weight models lower barriers to automated vulnerability discovery, reconnaissance, and exploit scaffolding once refusal guardrails are stripped.</li>
-              <li><strong>Abliteration &amp; Fine-Tuning Removal:</strong> Representation-engineering abliteration (Arditi et al., NeurIPS '24) and minimal harmful fine-tuning (Qi et al., ICLR '24) erase safety alignment in minutes on raw checkpoints.</li>
-              <li><strong>Insider Exfiltration &amp; Tactical Capture:</strong> Standard network perimeters do not protect the artifact itself—a raw <code>.safetensors</code> or <code>.onnx</code> checkpoint copied from a forward edge server or coalition enclave cannot be revoked, attributed, or defended against BTD binary decompilation (Liu et al., USENIX Security '23).</li>
-            </ul>
-          </div>
-
-          <table class="uc-table">
-            <thead>
-              <tr><th>Sovereign Requirement</th><th>Raw Checkpoint / Wrapper</th><th>Seal v13 Compiled Binary</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>Air-gapped on-prem execution</strong></td><td>Raw weights exposed on disk &amp; RAM</td><td><strong>Zero raw weights</strong> on disk; GPU-private VRAM pools</td></tr>
-              <tr><td><strong>Durable safeguards vs. abliteration</strong></td><td>Stripped in 1 edit or LoRA run</td><td><strong>Fused in encrypted graph</strong>; patching routes to decoy</td></tr>
-              <tr><td><strong>Captured tactical node defense</strong></td><td>Vulnerable to BTD &amp; RAM dumps</td><td><strong>Blocked</strong> (0 BTD op syms, 0 Ring-1 RAM hits)</td></tr>
-              <tr><td><strong>Coalition leak attribution &amp; kill-switch</strong></td><td>Irrevocable once copied</td><td><strong>Per-node canary</strong> + Ed25519 epoch lease revocation</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="uc-panel">
-          <h3>How Seal Secures Sovereign Deployments</h3>
-          <ul>
-            <li><strong>100% On-Premise Compiler:</strong> Run the containerized Seal compiler (<code>read_only: true</code>, <code>cap_drop: ALL</code>) entirely inside classified or air-gapped VPCs—raw weights never leave your enclave.</li>
-            <li><strong>Per-Node Polymorphism (0% Transfer):</strong> Every tactical or partner deployment is compiled with an independent 256-bit seed and HWID-bound ticket; compromising one node yields 0% exploit reuse against any other.</li>
-            <li><strong>Cryptographic SIEM Audit Trails:</strong> Emits RFC 8032 Ed25519 receipts binding model build nonce, tamper flags, and policy state.</li>
-            <li><strong>Optional Hardware TEE Binding:</strong> Pairs with AMD SEV-SNP, Intel TDX, and NVIDIA H100/B200 Confidential Computing via <code>TEEAttestorGate</code> where hardware-rooted attestation is mandated.</li>
-          </ul>
-          <div class="uc-citations">
-            <strong>Key Citations:</strong> Y. Bengio et al., <em>International AI Safety Report</em> (2025/2026); NTIA, <em>Dual-Use Foundation Models with Widely Available Model Weights</em> (2024); X. Qi et al., ICLR (2024); A. Arditi et al., NeurIPS (2024); Z. Liu et al., USENIX Security (2023).
-          </div>
+            <h3>A restricted network</h3><p>A team wants local inference and a record of every approved release. The publisher wants to keep its checkpoint private. Both need a way to replace a release when a network connection isn’t available.</p>
+            <p class="uc-citations"><a class="sales-link" href="/on-premise-model-protection/">How to deploy a model on a customer’s own hardware →</a></p></div></div><div class="uc-panel"><h3>What we’d check in a pilot</h3><ul><li>Agree on how the operator imports an approved release and checks its identity.</li><li>Test the offline window and document when a change of policy can take effect.</li><li>Rehearse recovery on a spare host using only the materials available on site.</li></ul>
           <div class="actions" style="margin-top: 18px;">
             <a class="btn-primary" href="reports/Seal_UseCase_Government_Intelligence.pdf" target="_blank" rel="noopener">Download Government Brief (PDF) &nearr;</a>
-            <a class="btn-outline" href="index.html#contact">Request Sovereign Pilot</a>
+            <a class="btn-outline" href="/#contact">Request Sovereign Pilot</a>
           </div>
         </div>
       </div>
     </div>
   </section>
-
   <!-- 02 HOSPITALS, HEALTHCARE & BIOTECH -->
   <section class="uc-section grid-bg-subtle" id="healthcare" aria-labelledby="health-title">
     <div class="wrap">
       <p class="eyebrow">02 / CBRN BIORISK, VIROLOGY &amp; CLINICAL SOVEREIGNTY</p>
       <div class="sec-head-split">
         <h2 id="health-title">Hospitals, Healthcare &amp; Biotech</h2>
-        <p class="sec-lead">Protect clinical LLMs, pathology/radiology classifiers, and biological/genomic foundation models with HIPAA on-premise sovereignty and tamper-resistant biosecurity safeguards.</p>
+        <p class="sec-lead">Can the team reproduce the same results on a local workstation?</p>
       </div>
-
       <div class="uc-detail-grid">
         <div>
           <div class="uc-panel">
-            <h3>Dual-Use CBRN Biorisk, Virology &amp; Clinical Risks</h3>
-            <ul>
-              <li><strong>CBRN &amp; Pathogen Design Risks:</strong> The <em>International AI Safety Report (2025/2026)</em> and RAND biosecurity evaluations highlight that unprotected biological design tools (BDTs) and virology/genomic foundation models can lower barriers to hazardous pathogen synthesis or screening evasion if safety filters are stripped.</li>
-              <li><strong>Independent UT Austin SpecDef Evaluation:</strong> Researchers at <strong>The University of Texas at Austin</strong> independently applied weight-locking methodology from our prior research (<em>SpecDef</em>, Karatzikos et al., bioRxiv 2026) to an open-weight genomic foundation model to evaluate reducing hazardous biological misuse.</li>
-              <li><strong>HIPAA / PHI Sovereignty &amp; Clinical Liability:</strong> Hospitals cannot send patient records to external cloud APIs, yet local clinical triage LLMs and diagnostic ONNX models must guarantee medical disclaimers, dosage guardrails, and proprietary wet-lab assay models cannot be disabled or distilled.</li>
-            </ul>
-          </div>
-
-          <table class="uc-table">
-            <thead>
-              <tr><th>Clinical / Bio Workload</th><th>Standard Local Deployment</th><th>Seal v13 Protected Deployment</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>Genomic / Virology Foundation Model</strong></td><td>Raw weights fine-tunable for biorisk</td><td><strong>Weight-locked <code>.seal</code></strong> — blocks LoRA &amp; weight export</td></tr>
-              <tr><td><strong>Clinical Triage &amp; EHR LLM</strong></td><td>External Python guard strippable</td><td><strong>Fused in-binary classifier</strong> — tamper routes to decoy</td></tr>
-              <tr><td><strong>Proprietary Drug-Discovery ONNX</strong></td><td>Vulnerable to distillation/Jacobian</td><td><strong><code>DistillGuard</code> + split shares</strong> — trips in 4–20 queries</td></tr>
-              <tr><td><strong>HIPAA / GxP Compliance Audit</strong></td><td>Unverified local log files</td><td><strong>RFC 8032 Ed25519 receipts</strong> — tamper-evident logs</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="uc-panel">
-          <h3>From Weight-Locking Research to Production Anti-Tamper</h3>
-          <ul>
-            <li><strong>Fused Biosecurity &amp; Clinical Classifiers:</strong> Compile CBRN sequence-screening classifiers or clinical policy gates directly into the model's encrypted execution graph—patching out the safeguard corrupts downstream decryption keys.</li>
-            <li><strong>Low Footprint for Hospital Workstations:</strong> Single-copy encrypted shards cut memory to <strong>0.56&times; FP32</strong> so clinical and bio models run on standard on-premise hospital GPUs without specialized TEE hardware.</li>
-            <li><strong>Verified Vertical Parity:</strong> Empirically validated on Clinical/BioBERT encoders, PubMed NLP, radiology ResNets, and DNA 1D-CNN models with &ge;0.999 output parity.</li>
-            <li><strong>Adaptive Distillation Defense:</strong> Protects expensive wet-lab assay and protein-folding models from systematic query scraping and surrogate stealing.</li>
-          </ul>
-          <div class="uc-citations">
-            <strong>Key Citations:</strong> Y. Bengio et al., <em>International AI Safety Report</em> (2025/2026); C. A. Mouton et al., <em>The Operational Risks of AI in Large-Scale Biological Attacks</em>, RAND (2024); Karatzikos et al. (UT Austin), <em>SpecDef: Safeguarding open-weight genomic foundation models through weight locking</em>, bioRxiv (2026); R. Tamirisa et al., <em>Tamper-Resistant Safeguards (TAR)</em> (2024).
-          </div>
+            <h3>A research workstation</h3><p>A research group needs to run a classifier on site. It wants evidence that changing the packaging leaves the decisions it relies on intact. The first evaluation can use a synthetic dataset.</p>
+            <p class="uc-citations"><a class="sales-link" href="/pytorch-model-protection/">What should you ship from a PyTorch project? →</a></p></div></div><div class="uc-panel"><h3>What we’d check in a pilot</h3><ul><li>Record the original preprocessing and output on agreed examples.</li><li>Compare the results, including examples near the decision boundary.</li><li>Document who can inspect the logs and what leaves the workstation. This comparison cannot establish clinical suitability.</li></ul>
           <div class="actions" style="margin-top: 18px;">
             <a class="btn-primary" href="reports/Seal_UseCase_Healthcare_Biotech.pdf" target="_blank" rel="noopener">Download Healthcare &amp; Biotech Brief (PDF) &nearr;</a>
-            <a class="btn-outline" href="index.html#contact">Schedule Clinical/Bio Review</a>
+            <a class="btn-outline" href="/#contact">Schedule Clinical/Bio Review</a>
           </div>
         </div>
       </div>
     </div>
   </section>
-
   <!-- 03 FINANCIAL SERVICES & FINTECH -->
   <section class="uc-section" id="fintech" aria-labelledby="fin-title">
     <div class="wrap">
       <p class="eyebrow">03 / TIME-SERIES, TABULAR AML/FRAUD &amp; MODEL RISK INTEGRITY</p>
       <div class="sec-head-split">
         <h2 id="fin-title">Financial Services, Banking &amp; Fintech</h2>
-        <p class="sec-lead">Protect proprietary quantitative time-series models, tabular credit/AML/fraud detectors, and private financial LLMs against IP theft, parameter tampering, and Jacobian stealing—aligned with SR 11-7 and OSFI E-23.</p>
+        <p class="sec-lead">How do you know which scoring model produced a decision?</p>
       </div>
-
       <div class="uc-detail-grid">
         <div>
           <div class="uc-panel">
-            <h3>Model Risk Governance &amp; Quantitative IP Threats</h3>
-            <ul>
-              <li><strong>Regulatory Model Integrity (SR 11-7 &amp; OSFI E-23):</strong> The Federal Reserve's <em>SR 11-7</em>, Canada's <em>OSFI Guideline E-23</em>, and the <em>EU AI Act</em> Annex III creditworthiness rules require banks to prove deployed production models have not drifted or been silently altered from validated versions.</li>
-              <li><strong>Proprietary Alpha &amp; Underwriting Extraction:</strong> Shipping raw <code>.onnx</code> or PyTorch tabular/time-series checkpoints to regional branches, partner fintechs, or edge terminals exposes multi-million-dollar IP to instant copying and competitor reverse engineering.</li>
-              <li><strong>Chosen-Input Jacobian &amp; Oracle Scraping:</strong> Competitors can probe scoring or trading endpoints with finite-difference queries to clone proprietary decision boundaries without ever touching disk weights.</li>
-            </ul>
-          </div>
-
-          <table class="uc-table">
-            <thead>
-              <tr><th>Financial Workload</th><th>Key Risk Addressed</th><th>Seal v13 Mechanism &amp; Measured Result</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>Tabular AML / Fraud / Credit ONNX</strong></td><td>Jacobian extraction &amp; threshold tampering</td><td><code>DistillGuard</code> trips coord 2 (<code>|cos|=0.064</code>) + <code>.text</code> anchor</td></tr>
-              <tr><td><strong>Quantitative Time-Series Models</strong></td><td>Proprietary weight IP theft at edge/branch</td><td>Non-isometric mixing + split shares (Gram <code>0.009</code>, 0% X-build)</td></tr>
-              <tr><td><strong>Private Financial / Advisory LLMs</strong></td><td>Compliance filter stripping &amp; PII egress</td><td>Air-gapped on-prem + fused compliance classifier + Ed25519 logs</td></tr>
-              <tr><td><strong>Partner / SaaS Model Distribution</strong></td><td>Unlicensed copying &amp; expired usage</td><td>HWID-bound tickets + per-partner canary + signed epoch leases</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="uc-panel">
-          <h3>Cryptographic Proof for Model Risk Management</h3>
-          <ul>
-            <li><strong>Native Non-LLM Support:</strong> Directly compiles ONNX tabular MLPs, gradient-boosted/neural fraud detectors, time-series forecasters, and financial LLMs via our ONNX Runtime EP, Rust <code>seal-rs</code>, or Python SDK.</li>
-            <li><strong>Stops Finite-Difference Jacobian Stealing:</strong> Collapses chosen-input Jacobian cosine recovery from <code>1.000</code> (unprotected) to <code>0.064</code> by tripping <code>DistillGuard</code> at coordinate 2, while rotating GPU gauges block driver OLS (<code>|cos|=0.020</code>).</li>
-            <li><strong>Turnkey Audit Receipts:</strong> Every inference batch emits an RFC 8032 Ed25519 receipt binding model build nonce, integrity posture, and policy state for automated SR 11-7 / OSFI E-23 evidence.</li>
-            <li><strong>Production Throughput:</strong> Measured at <strong>1.89&times;</strong> native PyTorch on NVIDIA A100 CUDA with 100% parity.</li>
-          </ul>
-          <div class="uc-citations">
-            <strong>Key Citations:</strong> Federal Reserve / OCC, <em>Supervisory Guidance on Model Risk Management (SR 11-7)</em> (2011); OSFI Canada, <em>Guideline E-23: Model Risk Management</em> (2024/2025); European Union, <em>AI Act (Reg. 2024/1689)</em> Annex III; Tamper Proof AI, <em>Seal v13 Technical White Paper</em> (2026).
-          </div>
+            <h3>A scoring model at a partner institution</h3><p>A vendor needs to deliver a proprietary scoring model. The customer needs a record of which version ran and a way to reproduce a disputed result.</p>
+            <p class="uc-citations"><a class="sales-link" href="/ai-model-ip-protection/">Which part of your model is worth protecting? →</a></p></div></div><div class="uc-panel"><h3>What we’d check in a pilot</h3><ul><li>Agree on the release identifier, input schema and numerical tolerances.</li><li>Use a fixed set of synthetic cases to compare decisions on both sides of a threshold.</li><li>Repeat the exercise with an updated model. Check that the operator can identify which release produced each score.</li></ul>
           <div class="actions" style="margin-top: 18px;">
             <a class="btn-primary" href="reports/Seal_UseCase_Financial_Services.pdf" target="_blank" rel="noopener">Download Financial Services Brief (PDF) &nearr;</a>
-            <a class="btn-outline" href="index.html#contact">Book Fintech Pilot</a>
+            <a class="btn-outline" href="/#contact">Book Fintech Pilot</a>
           </div>
         </div>
       </div>
     </div>
   </section>
-
   <!-- 04 OPEN-WEIGHT MODEL DEVELOPERS -->
   <section class="uc-section grid-bg-subtle" id="open-weight" aria-labelledby="ow-title">
     <div class="wrap">
       <p class="eyebrow">04 / LIABILITY, GLOBAL LEGISLATION &amp; DEMONSTRATING &ldquo;DUTY OF CARE&rdquo;</p>
       <div class="sec-head-split">
         <h2 id="ow-title">Open-Weight Model Developers</h2>
-        <p class="sec-lead">Resolve the open-weight liability dilemma: ship locally runnable models with tamper-resistant durable safeguards, revocable distribution, and auditable technical &ldquo;duty of care&rdquo; across the EU, US, Canada, UK, and Australia/NZ.</p>
+        <p class="sec-lead">Which parts of a model have to be editable for local use?</p>
       </div>
-
       <div class="uc-detail-grid">
         <div>
           <div class="uc-panel">
-            <h3>The Open-Weight Liability Dilemma &amp; Why Alignment Alone Fails</h3>
-            <ul>
-              <li><strong>Irrevocability &amp; Downstream Misuse:</strong> Both the <em>International AI Safety Report (2025/2026)</em> and the <em>NTIA Open-Weight Report (2024)</em> emphasize that raw weight releases are irrevocable: once published, developers cannot patch vulnerabilities, revoke compromised checkpoints, or prevent CBRN, cyber, or non-consensual deepfake misuse.</li>
-              <li><strong>Limits of Weight-Space Alignment:</strong> Peer-reviewed work (Qi et al. ICLR '24; Arditi et al. NeurIPS '24; Tamirisa et al. TAR; and our own 2026 arXiv impossibility results) demonstrates that parameter-only safety training cannot certify tamper resistance when weights remain exposed to white-box fine-tuning or abliteration.</li>
-              <li><strong>Demonstrating Reasonable &ldquo;Duty of Care&rdquo;:</strong> Across global statutory regimes and common-law product liability, regulators increasingly distinguish between uncontrolled raw weight dumps and developers who implement verifiable weight security, durable safeguards, and post-release risk controls.</li>
-            </ul>
-          </div>
-
-          <table class="uc-table">
-            <thead>
-              <tr><th>Jurisdiction</th><th>Key Act / Policy Framework</th><th>How Seal Demonstrates Technical &ldquo;Duty of Care&rdquo;</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>European Union</strong></td><td>EU AI Act (Reg. 2024/1689, Arts. 53/55) &amp; Product Liability Directive</td><td>Tamper-resistant durable safeguards, systemic-risk mitigation &amp; downstream deployer audit receipts</td></tr>
-              <tr><td><strong>United States</strong></td><td>California SB 53 (TFAIA 2025), NTIA Report, NIST AI 800-1</td><td>Weight-security controls against theft/modification, incident telemetry &amp; non-bypassable guardrails</td></tr>
-              <tr><td><strong>Canada</strong></td><td>Voluntary Code of Conduct, PIPEDA, OSFI E-23, Common-Law Negligence (post-Bill C-27/AIDA)</td><td>Verifiable technical due diligence, local privacy preservation &amp; revocable epoch leases</td></tr>
-              <tr><td><strong>United Kingdom</strong></td><td>UK AISI &amp; DSIT Sector-Regulator Pro-Innovation Framework</td><td>Pre- &amp; post-deployment risk mitigation preserving local/on-premise model adoption</td></tr>
-              <tr><td><strong>Australia &amp; NZ</strong></td><td>AU Voluntary AI Safety Standard / Mandatory Guardrails &amp; NZ AI Framework</td><td>Embedded safety classifiers, tamper-evident audit trails &amp; high-risk deployment controls</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="uc-panel">
-          <h3>A Better Equilibrium for Local Model Distribution</h3>
-          <ul>
-            <li><strong>Replace Raw Weight Drops with Sealed Binaries:</strong> Ship locally runnable <code>.seal</code> models via our public zero-secret Rust (<code>seal-rs</code>), Python, and Docker SDKs—preserving user privacy and local speed (&le;1.95&times; GPU) without exposing raw weights to 5-line abliteration scripts.</li>
-            <li><strong>Per-Download Polymorphism &amp; Watermarking:</strong> Every download receives an independent 256-bit seed and subtle traitor-tracing watermark, eliminating universal crack scripts (0% cross-build transfer).</li>
-            <li><strong>Revocable Epoch Leases:</strong> Issue renewable signed leases for research or commercial tiers so severe zero-day safety flaws can actually be revoked post-release.</li>
-            <li><strong>Evidence-Backed Risk Artifacts:</strong> Every build ships with automated cryptanalysis reports (BTD USENIX '23, Differential &amp; Algebraic cryptanalysis, 5-week pentest) providing concrete documentation for regulators, insurers, and enterprise buyers.</li>
-          </ul>
-          <div class="uc-citations">
-            <strong>Key Citations:</strong> Y. Bengio et al., <em>International AI Safety Report</em> (2025/2026); NTIA (2024); X. Qi et al., ICLR (2024); A. Arditi et al., NeurIPS (2024); R. Tamirisa et al., <em>TAR</em> (2024); European Union, <em>Regulation (EU) 2024/1689 (EU AI Act)</em> (2024); California Legislature, <em>SB 53 (TFAIA)</em> (2025).
-          </div>
+            <h3>A model with a private adaptation</h3><p>Some users need to fine-tune the weights. Others just want to run the model on their own machines. A compiled inference package serves the second group. It cannot make a checkpoint that’s already public private again.</p>
+            <p class="uc-citations"><a class="sales-link" href="/field-notes/tamper-resistance/">What would a guarantee of tamper resistance actually say? →</a></p></div></div><div class="uc-panel"><h3>What we’d check in a pilot</h3><ul><li>Define the behaviours the publisher wants to preserve, including useful responses.</li><li>Evaluate a particular release under agreed access and resource limits. Record what remains untested.</li><li>Repeat the checks for changes to the model and runtime. Treat each result as evidence about that build.</li></ul>
           <div class="actions" style="margin-top: 18px;">
             <a class="btn-primary" href="reports/Seal_UseCase_OpenWeight_Developers.pdf" target="_blank" rel="noopener">Download Open-Weight Developers Brief (PDF) &nearr;</a>
-            <a class="btn-outline" href="index.html#contact">Discuss Sealed Releases</a>
+            <a class="btn-outline" href="/#contact">Discuss Sealed Releases</a>
           </div>
         </div>
       </div>
     </div>
   </section>
-
   <!-- EXECUTIVE DOWNLOAD BUNDLE CTA -->
   <section class="section wrap">
     <div class="uc-panel" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;">
@@ -295,43 +211,47 @@
       <div class="actions" style="margin-top: 0;">
         <a class="btn-primary btn-lg" href="reports/Seal_Datasheet_2026.pdf" target="_blank" rel="noopener">Enterprise Datasheet (PDF)</a>
         <a class="btn-outline btn-lg" href="reports/Seal_Whitepaper_2026.pdf" target="_blank" rel="noopener">4-Page White Paper (PDF)</a>
-        <a class="btn-outline btn-lg" href="index.html#contact">Talk to Sales &rarr;</a>
+        <a class="btn-outline btn-lg" href="/#contact">Request a technical evaluation &rarr;</a>
       </div>
     </div>
   </section>
 </main>
-
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="footer-brand">
-      <a class="brand" href="index.html">
-        <img src="mark.svg?v=5" alt="" width="32" height="32">
+      <a class="brand" href="/#main">
+        <img src="/mark.svg?v=5" alt="" width="32" height="32">
         Tamper Proof <span>AI</span>
       </a>
       <p>Halifax, Nova Scotia, Canada</p>
       <p class="made-in">Made with Love in Canada <svg class="maple-leaf" viewBox="0 0 32 32" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M16 1l3 7 4-2-1.5 9 4.5-4 1.3 3 4.2-.7-1.8 5 1.8 1.6-8.5 6.5.9 2.6-6.9-1.2V32h-2v-4.2L8.1 29l.9-2.6-8.5-6.5 1.8-1.6-1.8-5 4.2.7 1.3-3 4.5 4L9 6l4 2z"/></svg></p>
     </div>
     <div class="footer-col">
-      <h5>USE CASES</h5>
-      <a href="#government">Government &amp; Intelligence</a>
-      <a href="#healthcare">Healthcare &amp; Biotech</a>
-      <a href="#fintech">Financial Services</a>
-      <a href="#open-weight">Open-Weight Developers</a>
+      <h5>PRODUCT</h5>
+      <a href="/#how-it-works">How Seal works</a>
+      <a href="/use-cases.html">Enterprise Use Cases</a>
+      <a href="/reports/Seal_Datasheet_2026.pdf" target="_blank" rel="noopener">Enterprise Datasheet (PDF)</a>
+      <a href="/reports/Seal_Whitepaper_2026.pdf" target="_blank" rel="noopener">4-Page White Paper (PDF)</a>
     </div>
     <div class="footer-col">
-      <h5>RESOURCES</h5>
-      <a href="reports/Seal_Whitepaper_2026.pdf" target="_blank" rel="noopener">4-Page White Paper (PDF)</a>
-      <a href="reports/Seal_Datasheet_2026.pdf" target="_blank" rel="noopener">Enterprise Datasheet (PDF)</a>
-      <a href="index.html#cryptanalysis">Cryptanalysis Suite</a>
-      <a href="index.html#demo">Public SDK Demo</a>
+      <h5>GUIDES</h5>
+      <a href="/onnx-model-protection/">ONNX model protection</a>
+      <a href="/model-encryption/">AI model encryption</a>
+      <a href="/ai-model-ip-protection/">AI model IP protection</a>
+      <a href="/on-premise-model-protection/">On-premises model protection</a>
+      <a href="/pytorch-model-protection/">PyTorch model protection</a>
     </div>
     <div class="footer-col">
-      <h5>COMPANY</h5>
-      <a href="index.html#research">Publications</a>
-      <a href="index.html#contact">Talk to Sales</a>
+      <h5>LAB</h5>
+      <a href="/field-notes/">Field notes</a>
+      <a href="/#research">Publications</a>
+      <a href="/#contact">Contact</a>
       <a href="mailto:sales@tamperproof.io">sales@tamperproof.io</a>
     </div>
   </div>
 </footer>
+
+<script src="/seal.js"></script>
+
 </body>
 </html>

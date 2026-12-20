@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tamper resistance in AI | Tamper Proof AI</title>
+<meta name="description" content="How to read an AI safeguard evaluation. Define the behaviour, access, budget and success criterion before interpreting an empirical result.">
+<link rel="canonical" href="https://tamperproof.io/field-notes/tamper-resistance/">
+<meta property="og:site_name" content="Tamper Proof AI">
+<meta property="og:title" content="Tamper resistance in AI | Tamper Proof AI">
+<meta property="og:description" content="How to read an AI safeguard evaluation. Define the behaviour, access, budget and success criterion before interpreting an empirical result.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tamperproof.io/field-notes/tamper-resistance/">
+<meta property="og:image" content="https://tamperproof.io/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tamper Proof AI — Model protection for on-premises and edge AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tamperproof.io/share.png">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://tamperproof.io/#organization",
+      "name": "Tamper Proof AI",
+      "url": "https://tamperproof.io/",
+      "logo": "https://tamperproof.io/mark.svg",
+      "sameAs": [
+        "https://github.com/tamperproofai",
+        "https://huggingface.co/tamperproofai"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Halifax",
+        "addressRegion": "NS",
+        "addressCountry": "CA"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://tamperproof.io/#site",
+      "url": "https://tamperproof.io/",
+      "name": "Tamper Proof AI",
+      "publisher": {
+        "@id": "https://tamperproof.io/#organization"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "url": "https://tamperproof.io/field-notes/tamper-resistance/",
+      "name": "Tamper resistance in AI | Tamper Proof AI",
+      "description": "How to read an AI safeguard evaluation. Define the behaviour, access, budget and success criterion before interpreting an empirical result.",
+      "isPartOf": {
+        "@id": "https://tamperproof.io/#site"
+      },
+      "publisher": {
+        "@id": "https://tamperproof.io/#organization"
+      },
+      "headline": "What would a guarantee of tamper resistance actually say?",
+      "author": {
+        "@id": "https://tamperproof.io/#organization"
+      },
+      "image": "https://tamperproof.io/share.png"
+    }
+  ]
+}</script>
+<meta name="theme-color" content="#09120e">
+<link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;450;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=notes1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><svg aria-hidden="true" class="seal-art seal-nav-logo" width="44" height="44" viewBox="0 0 184.252 184.252">
+        <path fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke="#7ea977" d="M 0.000395677 83.62287 L 83.623661 -0.000395677 L 0.000395677 -83.623661 L -83.62287 -0.000395677 Z M 0.000395677 83.62287" transform="matrix(0.995957, 0, 0, -0.995957, 91.753512, 91.753512)"/>
+        <path class="seal-inner" pathLength="1" fill="none" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" stroke="#d8f5a6" d="M -69.448371 -0.000395677 L 69.449163 -0.000395677 M 0.000395677 69.448371 L 0.000395677 53.5756 M 0.000395677 53.5756 L 8.503526 45.07247 L 0.000395677 36.565418 L -8.502735 45.07247 Z M -3.968778 39.401102 L -15.307592 -48.191337 M 3.969569 39.401102 L 15.308383 -48.191337 M -29.48209 29.195777 L -29.48209 20.975038 L 29.47896 20.975038 L 29.47896 29.195777 Z M -41.66808 -10.205721 L -41.66808 -19.559948 L 41.668871 -19.559948 L 41.668871 -10.205721 Z M -24.66182 20.975038 C -15.589984 -3.118472 15.590775 -3.118472 24.662611 20.975038 M -27.779896 -53.576391 C -13.323005 -44.504556 13.323797 -44.504556 27.780687 -53.576391 M 0.000395677 -47.34024 L 0.000395677 -69.449163" transform="matrix(0.995957, 0, 0, -0.995957, 91.753512, 91.753512)"/>
+        <rect x="88" y="5" width="8" height="8" fill="#e2ffad"/>
+        <rect x="171" y="88" width="8" height="8" fill="#e2ffad"/>
+        <rect x="88" y="171" width="8" height="8" fill="#e2ffad"/>
+        <rect x="5" y="88" width="8" height="8" fill="#e2ffad"/>
+      </svg> Tamper Proof <span>AI</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="/#how-it-works">How Seal works</a>
+      <a href="/use-cases.html">Use cases</a>
+      <a href="/field-notes/">Field notes</a>
+      <a href="/#research">Research</a>
+      <a href="/#cryptanalysis">Results</a>
+    </nav>
+    <div class="header-ctas">
+      <a class="btn-outline" href="/#demo">Try the SDK</a>
+      <a class="btn-primary" href="/#contact">Get in touch</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <article>
+    <header class="grid-bg note-hero">
+      <div class="wrap note-lead">
+        <div>
+          <p class="eyebrow"><a href="/field-notes/">Field notes</a> / 08</p>
+          <p class="note-topic">Tamper resistance in AI</p>
+          <h1>What would a guarantee of tamper <em>resistance actually say?</em></h1>
+          <p class="intro">If I tell you a safeguard survived twelve tests, you should ask me what the thirteenth was. That’s roughly the gap between a result I can report today and the sort of guarantee I’d like us to be able to give.</p>
+        </div>
+        <aside class="note-sketch" aria-label="Example">
+          <p class="meta-lime">Example / Safety research</p>
+          <div class="trace"><span>Tested behaviour</span><svg aria-hidden="true" class="seal-art note-mark" width="44" height="44" viewBox="0 0 184.252 184.252">
+        <path fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke="#7ea977" d="M 0.000395677 83.62287 L 83.623661 -0.000395677 L 0.000395677 -83.623661 L -83.62287 -0.000395677 Z M 0.000395677 83.62287" transform="matrix(0.995957, 0, 0, -0.995957, 91.753512, 91.753512)"/>
+        <path class="seal-inner" pathLength="1" fill="none" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" stroke="#d8f5a6" d="M -69.448371 -0.000395677 L 69.449163 -0.000395677 M 0.000395677 69.448371 L 0.000395677 53.5756 M 0.000395677 53.5756 L 8.503526 45.07247 L 0.000395677 36.565418 L -8.502735 45.07247 Z M -3.968778 39.401102 L -15.307592 -48.191337 M 3.969569 39.401102 L 15.308383 -48.191337 M -29.48209 29.195777 L -29.48209 20.975038 L 29.47896 20.975038 L 29.47896 29.195777 Z M -41.66808 -10.205721 L -41.66808 -19.559948 L 41.668871 -19.559948 L 41.668871 -10.205721 Z M -24.66182 20.975038 C -15.589984 -3.118472 15.590775 -3.118472 24.662611 20.975038 M -27.779896 -53.576391 C -13.323005 -44.504556 13.323797 -44.504556 27.780687 -53.576391 M 0.000395677 -47.34024 L 0.000395677 -69.449163" transform="matrix(0.995957, 0, 0, -0.995957, 91.753512, 91.753512)"/>
+        <rect x="88" y="5" width="8" height="8" fill="#e2ffad"/>
+        <rect x="171" y="88" width="8" height="8" fill="#e2ffad"/>
+        <rect x="88" y="171" width="8" height="8" fill="#e2ffad"/>
+        <rect x="5" y="88" width="8" height="8" fill="#e2ffad"/>
+      </svg><span>Scope of claim</span></div>
+          <p>What’s still unknown?</p>
+        </aside>
+      </div>
+    </header>
+    <div class="wrap note-body">
+      <aside><nav aria-label="In this note"><p class="meta">In this note</p><a href="#part0">01 &nbsp; Start with an ordinary example</a><a href="#part1">02 &nbsp; Say what you measured</a><a href="#part2">03 &nbsp; Why we work on this</a><a class="sales-link" href="/#demo">Try the Seal SDK ↗</a></nav></aside>
+      <div><section id="part0"><h2>Start with an ordinary example</h2><p>Suppose an inspection model rejects an image when the lens is covered. The publisher wants that check to keep working after installation. First measure whether it works on the original release. Include clear images too. A model that rejects every frame would otherwise look excellent.</p><p>Now specify what can change. Does the operator control the calling application, the model package or the whole computer? Is the goal to protect this particular release, or should the property survive a permitted update?</p></section>
+<section id="part1"><h2>Say what you measured</h2><p>An informative report names the release, the evaluation examples, the resources available and what the reviewer would count as failure. It includes changes in useful behaviour. If the reviewer stops at an agreed budget, say so.</p><p>A software package can make a particular change harder. A signed release can help identify what was approved. Neither observation, on its own, tells you what every future version of the model will do.</p></section>
+<section id="part2"><h2>Why we work on this</h2><p>We’d like more people to be able to run capable models locally. And we worry about releasing a safeguard that disappears as soon as someone has access to the model. Those two views are why we work on tamper resistance.</p><p>Our research goal is to prove useful statements about which safeguards hold, under explicit assumptions. Our <a href='/#research'>research papers</a> and the <a href='/#cryptanalysis'>product evaluation</a> answer different questions. We don’t have a general proof that a deployed model will remain safe.</p></section>
+
+      <section class="note-ask">
+        <h2>Which behaviour do you need to persist after deployment?</h2>
+        <p>Tell us about the deployment. Please leave out model files and confidential information.</p>
+        <div class="actions"><a class="btn-primary" href="/?interest=evaluation&amp;topic=tamper-resistance#contact">Request a technical evaluation →</a><a class="btn-outline" href="/#demo">Try the SDK</a></div>
+      </section></div>
+    </div>
+  </article>
+  <section class="wrap note-index"><h2>Related field notes</h2><div class="note-list"><a href="/model-encryption/"><span class="meta-lime">02 / AI model encryption</span><strong>What does encrypting a model protect?</strong><span aria-hidden="true">↗</span></a><a href="/pytorch-model-protection/"><span class="meta-lime">05 / PyTorch model protection</span><strong>What should you ship from a PyTorch project?</strong><span aria-hidden="true">↗</span></a></div><a class="sales-link" href="/field-notes/">All field notes →</a></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="/#main">
+        <img src="/mark.svg?v=5" alt="" width="32" height="32">
+        Tamper Proof <span>AI</span>
+      </a>
+      <p>Halifax, Nova Scotia, Canada</p>
+      <p class="made-in">Made with Love in Canada <svg class="maple-leaf" viewBox="0 0 32 32" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M16 1l3 7 4-2-1.5 9 4.5-4 1.3 3 4.2-.7-1.8 5 1.8 1.6-8.5 6.5.9 2.6-6.9-1.2V32h-2v-4.2L8.1 29l.9-2.6-8.5-6.5 1.8-1.6-1.8-5 4.2.7 1.3-3 4.5 4L9 6l4 2z"/></svg></p>
+    </div>
+    <div class="footer-col">
+      <h5>PRODUCT</h5>
+      <a href="/#how-it-works">How Seal works</a>
+      <a href="/use-cases.html">Enterprise Use Cases</a>
+      <a href="/reports/Seal_Datasheet_2026.pdf" target="_blank" rel="noopener">Enterprise Datasheet (PDF)</a>
+      <a href="/reports/Seal_Whitepaper_2026.pdf" target="_blank" rel="noopener">4-Page White Paper (PDF)</a>
+    </div>
+    <div class="footer-col">
+      <h5>GUIDES</h5>
+      <a href="/onnx-model-protection/">ONNX model protection</a>
+      <a href="/model-encryption/">AI model encryption</a>
+      <a href="/ai-model-ip-protection/">AI model IP protection</a>
+      <a href="/on-premise-model-protection/">On-premises model protection</a>
+      <a href="/pytorch-model-protection/">PyTorch model protection</a>
+    </div>
+    <div class="footer-col">
+      <h5>LAB</h5>
+      <a href="/field-notes/">Field notes</a>
+      <a href="/#research">Publications</a>
+      <a href="/#contact">Contact</a>
+      <a href="mailto:sales@tamperproof.io">sales@tamperproof.io</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/seal.js"></script>
+
+</body>
+</html>

@@ -1067,3 +1067,71 @@ h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); letter-spacing: -.045em; }
   html { scroll-behavior: auto; }
   .term-cursor { animation: none; }
 }
+
+/* Field notes share the typography, seal and palettes of the product page. */
+[hidden] { display:none !important }
+button:disabled { cursor:wait; opacity:.7 }
+.sf-field span { text-transform:uppercase }
+.sf-field input::placeholder,.sf-field textarea::placeholder { color:#92a698 }
+.sf-field input,.sf-field textarea,.sf-field select { font-size:1rem }
+.sf-field textarea { resize:vertical }
+.sales-status { font: .95rem/1.45 "DM Sans",sans-serif }
+.note-hero { padding-block:clamp(46px,6vw,90px);border-bottom:1px solid var(--line) }
+.note-hero h1 {font-size:clamp(2.35rem,4.3vw,4rem);letter-spacing:-.046em;max-width:21ch;text-wrap:balance}
+.note-hero .intro {max-width:60ch}
+.note-hero em {font-style:normal;color:var(--accent)}
+.note-hero .eyebrow a {text-decoration:none}
+.note-topic {font: .84rem var(--mono);color:var(--muted);margin-bottom:20px}
+.note-lead {display:grid;grid-template-columns:minmax(0,1.65fr) minmax(330px,1fr);gap:6%;align-items:center}
+.note-sketch {text-align:center;border:1px solid var(--line-bright);background:linear-gradient(145deg,#0c1915ee,#06100cdd);padding:24px 20px}
+.note-sketch p:last-child {font-size:1.1rem;color:var(--text)}
+.trace {display:grid;align-items:center;grid-template-columns:1fr 30% 1fr;margin-block:24px;gap:6px;justify-content:center;font:.87rem/1.45 var(--mono);color:var(--muted)}
+.trace span {display:grid;gap:12px;text-wrap:balance}
+.trace span:before {content:"";width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--accent))}
+.trace span:last-child:before {transform:scaleX(-1)}
+.note-mark {width:100%;height:auto;filter:drop-shadow(0 0 10px #adff7540)}
+.note-body {display:grid;grid-template-columns: minmax(0,280px) minmax(0,690px);gap:9%;margin-block:68px}
+.note-body nav {position:sticky;top:36px;display:grid;gap:18px}
+.note-body nav a {font-size:.94rem;text-decoration:none;color:var(--muted)}
+.note-body nav a:hover,.note-body nav .sales-link,.note-body section a:not(.btn-primary,.btn-outline) {color:var(--accent);text-underline-offset:4px}
+.note-body section + section {margin-top:48px}
+.note-body h2,.note-index h2,.note-contact h2 {font-size:clamp(1.55rem,2.6vw,2.2rem);letter-spacing:-.035em;text-wrap:balance}
+.note-body section p {margin-top:18px;color:#c2d1c4;line-height:1.75;font-size:1.12rem}
+.note-body section {scroll-margin-top:2rem}
+.note-ask,.note-index {border-top:1px solid var(--line);padding-block:40px}
+.note-index {padding-block:clamp(48px,6vw,84px)}
+.note-index h2:not(:first-of-type) {margin-top:60px}
+.note-list {margin:28px 0}
+.note-list a {display:grid;grid-template-columns: minmax(180px,30%) 1fr auto;align-items:center;gap:22px;padding:24px 0;border-top:1px solid var(--line);text-decoration:none}
+.note-list a:last-child {border-bottom:1px solid var(--line)}
+.note-list a:hover,.note-list a:focus-visible {background:var(--bg2);color:var(--accent)}
+.note-list strong {font:500 clamp(1.12rem,2vw,1.45rem)/1.35 "Space Grotesk",sans-serif;letter-spacing:-.025em}
+.note-list span:last-child {color:var(--accent-dim);font-size:1.4rem}
+.note-contact {padding-block:55px;background:var(--bg2);border-top:1px solid var(--line)}
+@media (max-width:1120px) {
+  .main-nav {gap:14px}
+  .header-inner {flex-wrap:wrap;padding-block:12px}
+}
+@media (max-width:1020px) {
+  .main-nav {display:flex;order:3;width:100%;flex-wrap:wrap;padding:6px 0;gap:14px 20px}
+  .note-body {grid-template-columns:1fr;gap:30px;max-width:690px}
+  .note-body nav {position:static;gap:9px;border-bottom:1px solid var(--line);padding-bottom:22px}
+  .note-lead {grid-template-columns:1fr;gap:28px}
+  .note-sketch {max-width:430px}
+}
+@media(max-width:660px){
+  .note-list a {grid-template-columns:1fr auto;gap:8px 14px}
+  .note-list strong {grid-column:1}
+  .note-list span:last-child {grid-area:1 / 2 / 3}
+  .note-body {margin-block:32px}
+  .note-sketch {padding:18px 10px}
+  .note-body section p {font-size:1.04rem}
+  .main-nav a {font-size:.81rem}
+  .main-nav {gap:14px;justify-content:space-between}
+  .main-nav a:nth-child(4),.main-nav a:nth-child(5) {display:none}
+  .header-inner {gap:12px 5px}
+  .brand {gap:6px;font-size:1.08rem}
+  .seal-nav-logo {width:34px;height:34px}
+  .header-ctas .btn-primary {padding:10px;font-size:.8rem}
+  .trace {font-size:.78rem}
+}
