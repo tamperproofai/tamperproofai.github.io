@@ -73,15 +73,23 @@
     return 'other';
   }
   // No durable user ID. Keep one random visit ID per tab until 30 minutes of inactivity.
+  // PostHog session aggregation requires a UUIDv7 whose timestamp starts the visit.
+  function visitId(now) {
+    const time = now.toString(16).padStart(12, '0');
+    const random = crypto.randomUUID();
+    return time.slice(0, 8) + '-' + time.slice(8) + '-7' + random.slice(15);
+  }
   function visit() {
     const now = Date.now();
     let previous;
     try { previous = JSON.parse(sessionStorage.getItem(tabKey)); } catch {}
     const current = previous && previous.time > now - ttl && previous.time <= now &&
-      /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(previous.id);
-    const id = current ? previous.id : crypto.randomUUID();
+      previous.began <= previous.time && now - previous.began < 86400000 &&
+      /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(previous.id);
+    const id = current ? previous.id : visitId(now);
+    const began = current ? previous.began : now;
     const start = current && paths.has(previous.start) ? previous.start : page;
-    sessionStorage.setItem(tabKey, JSON.stringify({ id, start, time: now }));
+    sessionStorage.setItem(tabKey, JSON.stringify({ id, start, began, time: now }));
     return { id, start };
   }
   function capture(event, extra = {}) {
@@ -96,10 +104,10 @@
       };
       // Public ingestion token only. Never send private keys or arbitrary URL/form data.
       const body = JSON.stringify({ api_key: 'phc_rPi5VYkug8gADKVJX2ij3pgtP2VdCkqcPZKk68DUtWZy',
-        distinct_id: id, event, properties });
+        distinct_id: id, timestamp: new Date().toISOString(), event, properties });
       void fetch('https://us.i.posthog.com/i/v0/e/', {
         method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true,
-        headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body
+        headers: { 'Content-Type': 'application/json' }, body
       }).catch(() => {});
     } catch { /* Analytics must never interfere with navigation or form delivery. */ }
   }
