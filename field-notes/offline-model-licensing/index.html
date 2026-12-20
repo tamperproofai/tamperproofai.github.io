@@ -29,13 +29,7 @@
       "sameAs": [
         "https://github.com/tamperproofai",
         "https://huggingface.co/tamperproofai"
-      ],
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Halifax",
-        "addressRegion": "NS",
-        "addressCountry": "CA"
-      }
+      ]
     },
     {
       "@type": "WebSite",
@@ -70,7 +64,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;450;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=notes1">
+<link rel="stylesheet" href="/style.css?v=seal-nav2">
+<script defer src="/navigation.js?v=1"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -85,15 +80,19 @@
         <rect x="88" y="171" width="8" height="8" fill="#e2ffad"/>
         <rect x="5" y="88" width="8" height="8" fill="#e2ffad"/>
       </svg> Tamper Proof <span>AI</span></a>
-    <nav class="main-nav" aria-label="Main navigation">
+    <button class="menu-toggle" type="button" aria-label="Navigation menu" aria-controls="main-nav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
       <a href="/#how-it-works">How Seal works</a>
       <a href="/use-cases.html">Use cases</a>
       <a href="/field-notes/">Field notes</a>
       <a href="/#research">Research</a>
       <a href="/#cryptanalysis">Results</a>
+      <a href="/#faq">FAQ</a>
+      <a class="btn-outline" href="/#demo">Try the SDK</a>
     </nav>
     <div class="header-ctas">
-      <a class="btn-outline" href="/#demo">Try the SDK</a>
       <a class="btn-primary" href="/#contact">Get in touch</a>
     </div>
   </div>
@@ -124,9 +123,9 @@
     </header>
     <div class="wrap note-body">
       <aside><nav aria-label="In this note"><p class="meta">In this note</p><a href="#part0">01 &nbsp; Price the thing the customer uses</a><a href="#part1">02 &nbsp; Rehearse the worst Tuesday</a><a href="#part2">03 &nbsp; Separate the questions in the report</a><a class="sales-link" href="/#demo">Try the Seal SDK ↗</a></nav></aside>
-      <div><section id="part0"><h2>Price the thing the customer uses</h2><p>If a customer runs one inspection at a time, a licence for one named laptop and a licence for one survey crew sound similar. They stop being similar the day the laptop fails. Ask what the customer is buying before deciding what to tie the licence to.</p><p>We’d put the definition of a spare, a replacement and a second active installation in the same document. A field technician should be able to tell which of the three they’re dealing with.</p></section>
+      <div><section id="part0"><h2>Price the thing the customer uses</h2><p>If a customer runs one inspection at a time, a licence for one named laptop and a licence for one survey crew sound similar. They stop being similar the day the laptop fails. Ask what the customer is buying before deciding what to tie the licence to.</p><p>Put the definition of a spare, a replacement and a second active installation in the same document. A field technician should be able to tell which of the three they’re dealing with.</p></section>
 <section id="part1"><h2>Rehearse the worst Tuesday</h2><p>In a rehearsal, start with the spare powered off and the network unavailable. Ask the operator to restore the approved application, confirm which version they’re running and explain what record they’ll bring back to shore. Decide who can authorize the switch and how long it lasts.</p><p>Do the same exercise with a licence that expires during the trip. An offline machine can enforce a rule it already has. It can’t learn about a decision you just made at headquarters until there’s a way to deliver it.</p></section>
-<section id="part2"><h2>Separate the questions in the report</h2><p>Record whether the crew was entitled to use the spare, whether they loaded the approved build and whether the rest of the survey can be completed. A valid licence alone doesn’t tell you which model produced a particular inspection result.</p><p>For a first pilot we’d ask the operator to produce a sample inspection report with the release identifier and the time of the changeover. That gives both sides a concrete record to review.</p></section>
+<section id="part2"><h2>Separate the questions in the report</h2><p>Record whether the crew was entitled to use the spare, whether they loaded the approved build and whether the rest of the survey can be completed. A valid licence alone doesn’t tell you which model produced a particular inspection result.</p><p>Ask the operator to produce a sample inspection report with the release identifier and the time of the changeover. That gives both sides a concrete record to review.</p></section>
 
       <section class="note-ask">
         <h2>How do your operators handle machine replacement?</h2>
@@ -144,7 +143,6 @@
         <img src="/mark.svg?v=5" alt="" width="32" height="32">
         Tamper Proof <span>AI</span>
       </a>
-      <p>Halifax, Nova Scotia, Canada</p>
       <p class="made-in">Made with Love in Canada <svg class="maple-leaf" viewBox="0 0 32 32" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M16 1l3 7 4-2-1.5 9 4.5-4 1.3 3 4.2-.7-1.8 5 1.8 1.6-8.5 6.5.9 2.6-6.9-1.2V32h-2v-4.2L8.1 29l.9-2.6-8.5-6.5 1.8-1.6-1.8-5 4.2.7 1.3-3 4.5 4L9 6l4 2z"/></svg></p>
     </div>
     <div class="footer-col">
@@ -166,6 +164,7 @@
       <h5>LAB</h5>
       <a href="/field-notes/">Field notes</a>
       <a href="/#research">Publications</a>
+      <a href="/#faq">FAQ</a>
       <a href="/#contact">Contact</a>
       <a href="mailto:sales@tamperproof.io">sales@tamperproof.io</a>
     </div>

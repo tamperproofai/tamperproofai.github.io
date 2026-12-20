@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Field Notes on AI Model Protection | Tamper Proof AI</title>
-<meta name="description" content="Practical notes from our Halifax lab on distributing models, measuring safeguard durability and running inference on customer hardware.">
+<meta name="description" content="Engineering notes on protecting model weights, testing safeguards, licensing offline devices and running inference on local hardware.">
 <link rel="canonical" href="https://tamperproof.io/field-notes/">
 <meta property="og:site_name" content="Tamper Proof AI">
 <meta property="og:title" content="Field Notes on AI Model Protection | Tamper Proof AI">
-<meta property="og:description" content="Practical notes from our Halifax lab on distributing models, measuring safeguard durability and running inference on customer hardware.">
+<meta property="og:description" content="Engineering notes on protecting model weights, testing safeguards, licensing offline devices and running inference on local hardware.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tamperproof.io/field-notes/">
 <meta property="og:image" content="https://tamperproof.io/share.png">
@@ -29,13 +29,7 @@
       "sameAs": [
         "https://github.com/tamperproofai",
         "https://huggingface.co/tamperproofai"
-      ],
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Halifax",
-        "addressRegion": "NS",
-        "addressCountry": "CA"
-      }
+      ]
     },
     {
       "@type": "WebSite",
@@ -50,7 +44,7 @@
       "@type": "WebPage",
       "url": "https://tamperproof.io/field-notes/",
       "name": "Field Notes on AI Model Protection | Tamper Proof AI",
-      "description": "Practical notes from our Halifax lab on distributing models, measuring safeguard durability and running inference on customer hardware.",
+      "description": "Engineering notes on protecting model weights, testing safeguards, licensing offline devices and running inference on local hardware.",
       "isPartOf": {
         "@id": "https://tamperproof.io/#site"
       },
@@ -65,7 +59,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;450;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=notes1">
+<link rel="stylesheet" href="/style.css?v=seal-nav2">
+<script defer src="/navigation.js?v=1"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -80,24 +75,28 @@
         <rect x="88" y="171" width="8" height="8" fill="#e2ffad"/>
         <rect x="5" y="88" width="8" height="8" fill="#e2ffad"/>
       </svg> Tamper Proof <span>AI</span></a>
-    <nav class="main-nav" aria-label="Main navigation">
+    <button class="menu-toggle" type="button" aria-label="Navigation menu" aria-controls="main-nav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
       <a href="/#how-it-works">How Seal works</a>
       <a href="/use-cases.html">Use cases</a>
       <a href="/field-notes/">Field notes</a>
       <a href="/#research">Research</a>
       <a href="/#cryptanalysis">Results</a>
+      <a href="/#faq">FAQ</a>
+      <a class="btn-outline" href="/#demo">Try the SDK</a>
     </nav>
     <div class="header-ctas">
-      <a class="btn-outline" href="/#demo">Try the SDK</a>
       <a class="btn-primary" href="/#contact">Get in touch</a>
     </div>
   </div>
 </header>
 <main id="main">
   <section class="grid-bg note-hero"><div class="wrap">
-    <p class="eyebrow"><span></span> Tamper Proof AI / Halifax, Canada</p>
+    <p class="eyebrow"><span></span> Tamper Proof AI / Engineering and research</p>
     <h1>Field <em>notes</em></h1>
-    <p class="intro">We work on a fairly specific question. How much control can you keep over a model once it’s running on someone else’s computer?</p>
+    <p class="intro">How do you keep a safeguard in place through a software update? What happens to a licence when a field laptop fails offline? These notes cover the decisions behind a local deployment.</p>
   </div></section>
   <section class="wrap note-index"><h2>Shipping a model</h2><div class="note-list"><a href="/onnx-model-protection/"><span class="meta-lime">01 / ONNX model protection</span><strong>How to ship an ONNX model without handing over the weights</strong><span aria-hidden="true">↗</span></a><a href="/model-encryption/"><span class="meta-lime">02 / AI model encryption</span><strong>What does encrypting a model protect?</strong><span aria-hidden="true">↗</span></a><a href="/ai-model-ip-protection/"><span class="meta-lime">03 / AI model IP protection</span><strong>Which part of your model is worth protecting?</strong><span aria-hidden="true">↗</span></a><a href="/on-premise-model-protection/"><span class="meta-lime">04 / On-premises model protection</span><strong>How to deploy a model on a customer’s own hardware</strong><span aria-hidden="true">↗</span></a><a href="/pytorch-model-protection/"><span class="meta-lime">05 / PyTorch model protection</span><strong>What should you ship from a PyTorch project?</strong><span aria-hidden="true">↗</span></a></div>
   <h2>From the lab</h2><div class="note-list"><a href="/field-notes/offline-model-licensing/"><span class="meta-lime">06 / Offline model licensing</span><strong>What happens when the licence expires at sea?</strong><span aria-hidden="true">↗</span></a><a href="/field-notes/edge-ai-security/"><span class="meta-lime">07 / Edge AI security</span><strong>Protecting a vision model on a factory line</strong><span aria-hidden="true">↗</span></a><a href="/field-notes/tamper-resistance/"><span class="meta-lime">08 / Tamper resistance in AI</span><strong>What would a guarantee of tamper resistance actually say?</strong><span aria-hidden="true">↗</span></a></div></section>
@@ -110,7 +109,6 @@
         <img src="/mark.svg?v=5" alt="" width="32" height="32">
         Tamper Proof <span>AI</span>
       </a>
-      <p>Halifax, Nova Scotia, Canada</p>
       <p class="made-in">Made with Love in Canada <svg class="maple-leaf" viewBox="0 0 32 32" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M16 1l3 7 4-2-1.5 9 4.5-4 1.3 3 4.2-.7-1.8 5 1.8 1.6-8.5 6.5.9 2.6-6.9-1.2V32h-2v-4.2L8.1 29l.9-2.6-8.5-6.5 1.8-1.6-1.8-5 4.2.7 1.3-3 4.5 4L9 6l4 2z"/></svg></p>
     </div>
     <div class="footer-col">
@@ -132,6 +130,7 @@
       <h5>LAB</h5>
       <a href="/field-notes/">Field notes</a>
       <a href="/#research">Publications</a>
+      <a href="/#faq">FAQ</a>
       <a href="/#contact">Contact</a>
       <a href="mailto:sales@tamperproof.io">sales@tamperproof.io</a>
     </div>

@@ -29,13 +29,7 @@
       "sameAs": [
         "https://github.com/tamperproofai",
         "https://huggingface.co/tamperproofai"
-      ],
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Halifax",
-        "addressRegion": "NS",
-        "addressCountry": "CA"
-      }
+      ]
     },
     {
       "@type": "WebSite",
@@ -70,7 +64,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;450;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=notes1">
+<link rel="stylesheet" href="/style.css?v=seal-nav2">
+<script defer src="/navigation.js?v=1"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -85,15 +80,19 @@
         <rect x="88" y="171" width="8" height="8" fill="#e2ffad"/>
         <rect x="5" y="88" width="8" height="8" fill="#e2ffad"/>
       </svg> Tamper Proof <span>AI</span></a>
-    <nav class="main-nav" aria-label="Main navigation">
+    <button class="menu-toggle" type="button" aria-label="Navigation menu" aria-controls="main-nav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
       <a href="/#how-it-works">How Seal works</a>
       <a href="/use-cases.html">Use cases</a>
       <a href="/field-notes/">Field notes</a>
       <a href="/#research">Research</a>
       <a href="/#cryptanalysis">Results</a>
+      <a href="/#faq">FAQ</a>
+      <a class="btn-outline" href="/#demo">Try the SDK</a>
     </nav>
     <div class="header-ctas">
-      <a class="btn-outline" href="/#demo">Try the SDK</a>
       <a class="btn-primary" href="/#contact">Get in touch</a>
     </div>
   </div>
@@ -126,7 +125,7 @@
       <aside><nav aria-label="In this note"><p class="meta">In this note</p><a href="#part0">01 &nbsp; Start with an ordinary example</a><a href="#part1">02 &nbsp; Say what you measured</a><a href="#part2">03 &nbsp; Why we work on this</a><a class="sales-link" href="/#demo">Try the Seal SDK ↗</a></nav></aside>
       <div><section id="part0"><h2>Start with an ordinary example</h2><p>Suppose an inspection model rejects an image when the lens is covered. The publisher wants that check to keep working after installation. First measure whether it works on the original release. Include clear images too. A model that rejects every frame would otherwise look excellent.</p><p>Now specify what can change. Does the operator control the calling application, the model package or the whole computer? Is the goal to protect this particular release, or should the property survive a permitted update?</p></section>
 <section id="part1"><h2>Say what you measured</h2><p>An informative report names the release, the evaluation examples, the resources available and what the reviewer would count as failure. It includes changes in useful behaviour. If the reviewer stops at an agreed budget, say so.</p><p>A software package can make a particular change harder. A signed release can help identify what was approved. Neither observation, on its own, tells you what every future version of the model will do.</p></section>
-<section id="part2"><h2>Why we work on this</h2><p>We’d like more people to be able to run capable models locally. And we worry about releasing a safeguard that disappears as soon as someone has access to the model. Those two views are why we work on tamper resistance.</p><p>Our research goal is to prove useful statements about which safeguards hold, under explicit assumptions. Our <a href='/#research'>research papers</a> and the <a href='/#cryptanalysis'>product evaluation</a> answer different questions. We don’t have a general proof that a deployed model will remain safe.</p></section>
+<section id="part2"><h2>Why we work on this</h2><p>Local inference gives people more control over their data and the systems they depend on. It also gives the machine’s operator more control over the model. We study how to preserve the benefits of local use while making safeguards harder to remove.</p><p>Our research goal is to prove useful statements about which safeguards hold, under explicit assumptions. Our <a href='/#research'>research papers</a> and the <a href='/#cryptanalysis'>product evaluation</a> answer different questions. We don’t have a general proof that a deployed model will remain safe.</p></section>
 
       <section class="note-ask">
         <h2>Which behaviour do you need to persist after deployment?</h2>
@@ -144,7 +143,6 @@
         <img src="/mark.svg?v=5" alt="" width="32" height="32">
         Tamper Proof <span>AI</span>
       </a>
-      <p>Halifax, Nova Scotia, Canada</p>
       <p class="made-in">Made with Love in Canada <svg class="maple-leaf" viewBox="0 0 32 32" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M16 1l3 7 4-2-1.5 9 4.5-4 1.3 3 4.2-.7-1.8 5 1.8 1.6-8.5 6.5.9 2.6-6.9-1.2V32h-2v-4.2L8.1 29l.9-2.6-8.5-6.5 1.8-1.6-1.8-5 4.2.7 1.3-3 4.5 4L9 6l4 2z"/></svg></p>
     </div>
     <div class="footer-col">
@@ -166,6 +164,7 @@
       <h5>LAB</h5>
       <a href="/field-notes/">Field notes</a>
       <a href="/#research">Publications</a>
+      <a href="/#faq">FAQ</a>
       <a href="/#contact">Contact</a>
       <a href="mailto:sales@tamperproof.io">sales@tamperproof.io</a>
     </div>

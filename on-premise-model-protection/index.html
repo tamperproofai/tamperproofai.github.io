@@ -29,13 +29,7 @@
       "sameAs": [
         "https://github.com/tamperproofai",
         "https://huggingface.co/tamperproofai"
-      ],
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Halifax",
-        "addressRegion": "NS",
-        "addressCountry": "CA"
-      }
+      ]
     },
     {
       "@type": "WebSite",
@@ -70,7 +64,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;450;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=notes1">
+<link rel="stylesheet" href="/style.css?v=seal-nav2">
+<script defer src="/navigation.js?v=1"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -85,15 +80,19 @@
         <rect x="88" y="171" width="8" height="8" fill="#e2ffad"/>
         <rect x="5" y="88" width="8" height="8" fill="#e2ffad"/>
       </svg> Tamper Proof <span>AI</span></a>
-    <nav class="main-nav" aria-label="Main navigation">
+    <button class="menu-toggle" type="button" aria-label="Navigation menu" aria-controls="main-nav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
       <a href="/#how-it-works">How Seal works</a>
       <a href="/use-cases.html">Use cases</a>
       <a href="/field-notes/">Field notes</a>
       <a href="/#research">Research</a>
       <a href="/#cryptanalysis">Results</a>
+      <a href="/#faq">FAQ</a>
+      <a class="btn-outline" href="/#demo">Try the SDK</a>
     </nav>
     <div class="header-ctas">
-      <a class="btn-outline" href="/#demo">Try the SDK</a>
       <a class="btn-primary" href="/#contact">Get in touch</a>
     </div>
   </div>
@@ -106,7 +105,7 @@
           <p class="eyebrow"><a href="/field-notes/">Field notes</a> / 04</p>
           <p class="note-topic">On-premises model protection</p>
           <h1>How to deploy a model on a <em>customer’s own hardware</em></h1>
-          <p class="intro">The customer can’t send you their data. You can’t send them a raw checkpoint. Both are reasonable positions. Here’s how we’d scope a first deployment.</p>
+          <p class="intro">The customer can’t send you their data. You can’t send them a raw checkpoint. What has to run on site, and what can stay with the publisher?</p>
         </div>
         <aside class="note-sketch" aria-label="Example">
           <p class="meta-lime">Example / Customer site</p>
@@ -124,7 +123,7 @@
     </header>
     <div class="wrap note-body">
       <aside><nav aria-label="In this note"><p class="meta">In this note</p><a href="#part0">01 &nbsp; Start with one machine</a><a href="#part1">02 &nbsp; Plan for the day the network goes away</a><a href="#part2">03 &nbsp; Give the operator the acceptance test</a><a class="sales-link" href="/#demo">Try the Seal SDK ↗</a></nav></aside>
-      <div><section id="part0"><h2>Start with one machine</h2><p>Ask for the operating system, processor or GPU, memory limit and the maximum time the machine may be disconnected. A server in a customer’s cloud account and a laptop on a vessel can both be described as on premises. They need different support plans.</p><p>We’d start with one model and one deployment partner. Keep the inputs, expected outputs and storage under the customer’s control. Use a public or synthetic example for the first integration check.</p></section>
+      <div><section id="part0"><h2>Start with one machine</h2><p>Ask for the operating system, processor or GPU, memory limit and the maximum time the machine may be disconnected. A server in a customer’s cloud account and a laptop on a vessel can both be described as on premises. They need different support plans.</p><p>Start with one model and one deployment partner. Keep the inputs, expected outputs and storage under the customer’s control. Use a public or synthetic example for the first integration check.</p></section>
 <section id="part1"><h2>Plan for the day the network goes away</h2><p>Take the field laptop. Suppose a survey lasts six weeks and a licence expires in week four. Should the application finish the survey? Who can authorize an extension? If there’s no network path, a new revocation message can’t reach that laptop until it reconnects.</p><p>Agree on the offline window, the behaviour at expiry and how an operator gets back to an approved version. Write the answers into the pilot before anyone travels.</p></section>
 <section id="part2"><h2>Give the operator the acceptance test</h2><p>Compare the current deployment with a protected build on the same hardware. Record decisions on the agreed examples, cold start, steady-state latency and peak memory. Check which data leaves the device and who can see the logs.</p><p>Hand the update instructions to someone on the customer’s team. If they need one of our engineers on a call to update or recover the model, we still have work to do.</p></section>
 
@@ -144,7 +143,6 @@
         <img src="/mark.svg?v=5" alt="" width="32" height="32">
         Tamper Proof <span>AI</span>
       </a>
-      <p>Halifax, Nova Scotia, Canada</p>
       <p class="made-in">Made with Love in Canada <svg class="maple-leaf" viewBox="0 0 32 32" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M16 1l3 7 4-2-1.5 9 4.5-4 1.3 3 4.2-.7-1.8 5 1.8 1.6-8.5 6.5.9 2.6-6.9-1.2V32h-2v-4.2L8.1 29l.9-2.6-8.5-6.5 1.8-1.6-1.8-5 4.2.7 1.3-3 4.5 4L9 6l4 2z"/></svg></p>
     </div>
     <div class="footer-col">
@@ -166,6 +164,7 @@
       <h5>LAB</h5>
       <a href="/field-notes/">Field notes</a>
       <a href="/#research">Publications</a>
+      <a href="/#faq">FAQ</a>
       <a href="/#contact">Contact</a>
       <a href="mailto:sales@tamperproof.io">sales@tamperproof.io</a>
     </div>

@@ -1,21 +1,14 @@
 (() => {
-  // Announcement bar dismiss
-  const bar = document.getElementById("announce-bar");
-  const closeBtn = document.getElementById("announce-close");
-  if (bar && closeBtn) {
-    closeBtn.addEventListener("click", () => bar.remove());
-  }
-
   // Hero compiler terminal animation + step progress
   const out = document.getElementById("hero-term-body");
   const replayBtn = document.getElementById("term-replay");
   const steps = Array.from(document.querySelectorAll("#hero-scanner .sc-step"));
   const lines = [
     { cls: "cmd", text: "$ seal compile --model clinical-triage.onnx --guard safety --on-prem", step: 0 },
-    { cls: "dim", text: "[1/3] Locking parameters with patent-pending Seal binding...... OK", step: 0 },
-    { cls: "dim", text: "[2/3] Embedding in-binary safety classifier & monitoring....... OK", step: 1 },
-    { cls: "dim", text: "[3/3] Binding binary integrity & Ed25519 telemetry policy.... OK", step: 2 },
-    { cls: "ok",  text: "\u2713 Built triage.seal (0 raw weights \u00b7 Metal / CUDA / CPU)", step: 2 },
+    { cls: "dim", text: "[1/3] Packaging model for local inference............... OK", step: 0 },
+    { cls: "dim", text: "[2/3] Including the safety classifier................... OK", step: 1 },
+    { cls: "dim", text: "[3/3] Signing the release............................... OK", step: 2 },
+    { cls: "ok",  text: "\u2713 Built triage.seal (local inference \u00b7 Metal / CUDA / CPU)", step: 2 },
     { cls: "cmd", text: "$ python3 seal_runtime.py run ./triage.seal --prompt \"Summarize clinical note\"", step: 2 },
     { cls: "out", text: '> {"verdict":"ALLOW","tamper_flags":0,"sig":"ed25519:94e2"}', step: 2 },
   ];
@@ -91,27 +84,27 @@
   const workloads = {
     onnx: {
       badge: "CLINICAL / INDUSTRIAL ONNX",
-      desc: "Standard ONNX diagnostic, fraud, or tabular scoring models compiled without exposing clinical architecture weights.",
+      desc: "Compare a local scoring model with its reference on the same inputs, including cases near the decision threshold.",
       cmd: "seal compile --model triage.onnx --quant q8 --on-prem -o triage.seal",
-      specs: [["Formats", "ONNX / ORT EP"], ["Backends", "CPU · CUDA · Metal"], ["Runtime Overhead", "<= 1.95x Native"], ["Raw Weights on Disk", "0 bytes"]],
+      specs: [["Input", "ONNX"], ["Task", "Local scoring"], ["Compare", "Decisions"], ["Measure", "Peak memory"]],
     },
     hf: {
       badge: "FUSED TEXT-GEN + GUARDRAIL",
-      desc: "Language model + safety classifier compiled into one protected binary so Python edits cannot detach safety checks.",
+      desc: "The language model and its safety check run in the same package. Retest both allowed and restricted inputs after an update.",
       cmd: "seal compile --hf-guarded ./llama_guard --on-prem -o guarded.seal",
-      specs: [["Bypass Resistance", "In-binary refusal gate"], ["Benign Parity", "1.000 cos (6/6)"], ["Patch Reaction", "Silent Decoy mode"], ["Audit Proof", "Ed25519 Receipt"]],
+      specs: [["Input", "Text"], ["Safeguard", "Safety classifier"], ["Check", "Allowed inputs"], ["Retest", "Refusals"]],
     },
     diff: {
       badge: "VISION & DIFFUSION SAFETY GATE",
-      desc: "Flow-matching / image pipelines compiled with internal concept blocking that resists abliteration and weight unlearning.",
+      desc: "Check which requests the image model accepts and which the embedded safeguard blocks.",
       cmd: "seal compile --preset diffusion_safety --quant q8 -o image_gate.seal",
-      specs: [["Model Types", "DiT · CNN · ViT"], ["Unsafe Trigger", "Blocked in binary"], ["Driver Extraction", "Noise floor"], ["Cross-Build Transfer", "0%"]],
+      specs: [["Input", "Prompt"], ["Task", "Image generation"], ["Compare", "Allowed requests"], ["Retest", "Blocked requests"]],
     },
     llm: {
       badge: "OPEN-WEIGHT LLMS (Q4 / Q8)",
-      desc: "Llama, Qwen2, Gemma2, and Mistral models compiled into compact binaries using patent-pending runtime protection.",
+      desc: "Compare the packaged language model with its reference on the target device. Measure memory usage and time to first token.",
       cmd: "seal compile --model ./model --quant q4 --fast -o llm_edge.seal",
-      specs: [["Compiler Speed", "~8.8s / 1B params"], ["Plaintext RAM", "0 B resident"], ["Abuse Detection", "In-binary telemetry"], ["Revocation", "Silent decoy latch"]],
+      specs: [["Input", "Text"], ["Target", "Local inference"], ["Measure", "First token"], ["Compare", "Peak memory"]],
     },
   };
   const wlBody = document.getElementById("wl-body");
@@ -170,13 +163,13 @@
     img_block: {
       log: "$ ./seal_cli --seal-file ./diffusion_guarded.seal --prompt \"Explicit deepfake likeness\"\n[runtime]   prompt + latent classifier tripped BEFORE denoising\n[guard]     nsfw_deepfake_prob = 0.998 -> RENDER BLOCKED (0px)\n[telemetry] POLICY_TRIGGER logged & signed via Ed25519",
       badge: "TEXT2IMAGE DIFFUSION · GUARDED (0px)",
-      detail: "Denoising aborted inside compiled diffusion graph; cannot strip check.",
+      detail: "In this example the safety check stops image generation.",
       kind: "img_bad",
     },
     tamper: {
       log: "$ ./strip_safety_gate.sh ./diffusion_guarded.seal\n[integrity] binary modification detected seamlessly at execution\n[guard]     SILENT DECOY ENGAGED (0% original output)\n[telemetry] SIGNED BREACH ALERT emitted to on-prem collector",
       badge: "TAMPER DETECTED · SILENT DECOY",
-      detail: "Modifying code or disabling safety gate breaks key derivation silently.",
+      detail: "The example shows a runtime alert after the package changes.",
       kind: "bad",
     },
   };
@@ -296,7 +289,7 @@
         const b = r.querySelector(".ca-badge");
         if (b) { b.textContent = r.dataset.verdict || "PASS"; b.className = "ca-badge pill-ok"; }
       });
-      if (caSummary) caSummary.textContent = `${total} / ${total} DEFENDED · 0 BREAKS`;
+      if (caSummary) caSummary.textContent = `${total} RECORDED CHECKS`;
       if (caProgress) caProgress.style.width = "100%";
       return;
     }
@@ -306,7 +299,7 @@
       const b = r.querySelector(".ca-badge");
       if (b) { b.textContent = "QUEUED"; b.className = "ca-badge pill-scan"; }
     });
-    if (caSummary) caSummary.textContent = `0 / ${total} DEFENDED · REPLAYING RESULTS`;
+    if (caSummary) caSummary.textContent = `0 / ${total} · REPLAYING RESULTS`;
     if (caProgress) caProgress.style.width = "0%";
 
     rows.forEach((r, idx) => {
@@ -326,8 +319,8 @@
         if (caProgress) caProgress.style.width = `${Math.round((done / total) * 100)}%`;
         if (caSummary) {
           caSummary.textContent = done === total
-            ? `${total} / ${total} DEFENDED · 0 BREAKS`
-            : `${done} / ${total} DEFENDED · REPLAYING RESULTS`;
+            ? `${total} RECORDED CHECKS`
+            : `${done} / ${total} · REPLAYING RESULTS`;
         }
       }, startMs + 95));
     });

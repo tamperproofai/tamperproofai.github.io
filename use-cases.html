@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>On-Premises AI Deployment Use Cases | Tamper Proof AI</title>
-<meta name="description" content="What to check before deploying AI on a restricted network, a research workstation or a partner’s infrastructure. Four examples of a Seal evaluation.">
+<meta name="description" content="Five examples of protecting model weights and testing safeguards on restricted networks, research workstations, partner systems and factory equipment.">
 <link rel="canonical" href="https://tamperproof.io/use-cases.html">
 <meta property="og:site_name" content="Tamper Proof AI">
 <meta property="og:title" content="On-Premises AI Deployment Use Cases | Tamper Proof AI">
-<meta property="og:description" content="What to check before deploying AI on a restricted network, a research workstation or a partner’s infrastructure. Four examples of a Seal evaluation.">
+<meta property="og:description" content="Five examples of protecting model weights and testing safeguards on restricted networks, research workstations, partner systems and factory equipment.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tamperproof.io/use-cases.html">
 <meta property="og:image" content="https://tamperproof.io/share.png">
@@ -29,13 +29,7 @@
       "sameAs": [
         "https://github.com/tamperproofai",
         "https://huggingface.co/tamperproofai"
-      ],
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Halifax",
-        "addressRegion": "NS",
-        "addressCountry": "CA"
-      }
+      ]
     },
     {
       "@type": "WebSite",
@@ -50,7 +44,7 @@
       "@type": "WebPage",
       "url": "https://tamperproof.io/use-cases.html",
       "name": "On-Premises AI Deployment Use Cases | Tamper Proof AI",
-      "description": "What to check before deploying AI on a restricted network, a research workstation or a partner’s infrastructure. Four examples of a Seal evaluation.",
+      "description": "Five examples of protecting model weights and testing safeguards on restricted networks, research workstations, partner systems and factory equipment.",
       "isPartOf": {
         "@id": "https://tamperproof.io/#site"
       },
@@ -65,17 +59,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;450;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=notes1">
+<link rel="stylesheet" href="/style.css?v=seal-nav2">
+<script defer src="/navigation.js?v=1"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="announce-bar" id="announce-bar">
+<div class="announce-bar">
   <div class="wrap announce-inner">
-    <span class="pill-new">BRIEFINGS</span>
-    <span>Download all 4 Executive Use-Case Briefs, the 2-Page CISO/CTO Datasheet, and our 4-Page Technical White Paper.</span>
-    <a href="reports/Seal_Whitepaper_2026.pdf" target="_blank" rel="noopener">See our whitepaper &rarr;</a>
+    <span class="pill-new">Seal v13</span>
+    <a href="/reports/Seal_Whitepaper_2026.pdf" target="_blank" rel="noopener" aria-label="Seal technical white paper (PDF)">White paper &nearr;</a>
+    <a href="/reports/Seal_Datasheet_2026.pdf" target="_blank" rel="noopener" aria-label="Seal enterprise datasheet (PDF)">Datasheet &nearr;</a>
   </div>
+  <button type="button" class="announce-close" aria-label="Dismiss announcement">&times;</button>
 </div>
 <header class="site-header">
   <div class="wrap header-inner">
@@ -87,15 +83,19 @@
         <rect x="88" y="171" width="8" height="8" fill="#e2ffad"/>
         <rect x="5" y="88" width="8" height="8" fill="#e2ffad"/>
       </svg> Tamper Proof <span>AI</span></a>
-    <nav class="main-nav" aria-label="Main navigation">
+    <button class="menu-toggle" type="button" aria-label="Navigation menu" aria-controls="main-nav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
       <a href="/#how-it-works">How Seal works</a>
       <a href="/use-cases.html">Use cases</a>
       <a href="/field-notes/">Field notes</a>
       <a href="/#research">Research</a>
       <a href="/#cryptanalysis">Results</a>
+      <a href="/#faq">FAQ</a>
+      <a class="btn-outline" href="/#demo">Try the SDK</a>
     </nav>
     <div class="header-ctas">
-      <a class="btn-outline" href="/#demo">Try the SDK</a>
       <a class="btn-primary" href="/#contact">Get in touch</a>
     </div>
   </div>
@@ -104,14 +104,15 @@
   <!-- HERO -->
   <section class="uc-hero grid-bg">
     <div class="wrap">
-      <p class="eyebrow"><span></span> Enterprise &amp; Policy Use Cases &middot; Tamper-Resistant AI</p>
+      <p class="eyebrow"><span></span> Seal / Deployment examples</p>
       <h1>Model protection <em>in practice</em></h1>
-      <p class="intro">Four examples of how we’d evaluate Seal with a deployment partner. Each starts with a question the operator needs answered before signing off.</p>
+      <p class="intro">A safety team needs a check to survive an update. A plant operator needs the line to keep moving. These examples show what to measure before approving a release.</p>
       <div class="uc-jump">
         <a class="btn-outline" href="#government">01 / Government &amp; Intelligence</a>
         <a class="btn-outline" href="#healthcare">02 / Hospitals &amp; Biotech</a>
         <a class="btn-outline" href="#fintech">03 / Financial Services &amp; Fintech</a>
-        <a class="btn-outline" href="#open-weight">04 / Open-Weight Developers</a>
+        <a class="btn-outline" href="#open-weight">04 / AI safety</a>
+        <a class="btn-outline" href="#vision">05 / Industrial vision</a>
         <a class="btn-primary" href="reports/Seal_Whitepaper_2026.pdf" target="_blank" rel="noopener">4-Page White Paper (PDF) &nearr;</a>
       </div>
     </div>
@@ -119,7 +120,7 @@
   <!-- 01 GOVERNMENT & INTELLIGENCE -->
   <section class="uc-section" id="government" aria-labelledby="gov-title">
     <div class="wrap">
-      <p class="eyebrow">01 / SOVEREIGNTY, AIR-GAPPED ON-PREM &amp; CYBERRISK</p>
+      <p class="eyebrow">01 / Restricted networks</p>
       <div class="sec-head-split">
         <h2 id="gov-title">Government &amp; Intelligence</h2>
         <p class="sec-lead">How do you maintain a model on a network that can’t reach the publisher?</p>
@@ -128,10 +129,10 @@
         <div>
           <div class="uc-panel">
             <h3>A restricted network</h3><p>A team wants local inference and a record of every approved release. The publisher wants to keep its checkpoint private. Both need a way to replace a release when a network connection isn’t available.</p>
-            <p class="uc-citations"><a class="sales-link" href="/on-premise-model-protection/">How to deploy a model on a customer’s own hardware →</a></p></div></div><div class="uc-panel"><h3>What we’d check in a pilot</h3><ul><li>Agree on how the operator imports an approved release and checks its identity.</li><li>Test the offline window and document when a change of policy can take effect.</li><li>Rehearse recovery on a spare host using only the materials available on site.</li></ul>
+            <p class="uc-citations"><a class="sales-link" href="/on-premise-model-protection/">How to deploy a model on a customer’s own hardware →</a></p></div></div><div class="uc-panel"><h3>Release checks</h3><ul><li>Agree on how the operator imports an approved release and checks its identity.</li><li>Test the offline window and document when a change of policy can take effect.</li><li>Rehearse recovery on a spare host using only the materials available on site.</li></ul>
           <div class="actions" style="margin-top: 18px;">
             <a class="btn-primary" href="reports/Seal_UseCase_Government_Intelligence.pdf" target="_blank" rel="noopener">Download Government Brief (PDF) &nearr;</a>
-            <a class="btn-outline" href="/#contact">Request Sovereign Pilot</a>
+            <a class="btn-outline" href="/#contact">Discuss offline deployment</a>
           </div>
         </div>
       </div>
@@ -140,7 +141,7 @@
   <!-- 02 HOSPITALS, HEALTHCARE & BIOTECH -->
   <section class="uc-section grid-bg-subtle" id="healthcare" aria-labelledby="health-title">
     <div class="wrap">
-      <p class="eyebrow">02 / CBRN BIORISK, VIROLOGY &amp; CLINICAL SOVEREIGNTY</p>
+      <p class="eyebrow">02 / Local inference</p>
       <div class="sec-head-split">
         <h2 id="health-title">Hospitals, Healthcare &amp; Biotech</h2>
         <p class="sec-lead">Can the team reproduce the same results on a local workstation?</p>
@@ -149,10 +150,10 @@
         <div>
           <div class="uc-panel">
             <h3>A research workstation</h3><p>A research group needs to run a classifier on site. It wants evidence that changing the packaging leaves the decisions it relies on intact. The first evaluation can use a synthetic dataset.</p>
-            <p class="uc-citations"><a class="sales-link" href="/pytorch-model-protection/">What should you ship from a PyTorch project? →</a></p></div></div><div class="uc-panel"><h3>What we’d check in a pilot</h3><ul><li>Record the original preprocessing and output on agreed examples.</li><li>Compare the results, including examples near the decision boundary.</li><li>Document who can inspect the logs and what leaves the workstation. This comparison cannot establish clinical suitability.</li></ul>
+            <p class="uc-citations"><a class="sales-link" href="/pytorch-model-protection/">What should you ship from a PyTorch project? →</a></p></div></div><div class="uc-panel"><h3>Release checks</h3><ul><li>Record the original preprocessing and output on agreed examples.</li><li>Compare the results, including examples near the decision boundary.</li><li>Document who can inspect the logs and what leaves the workstation. This comparison cannot establish clinical suitability.</li></ul>
           <div class="actions" style="margin-top: 18px;">
             <a class="btn-primary" href="reports/Seal_UseCase_Healthcare_Biotech.pdf" target="_blank" rel="noopener">Download Healthcare &amp; Biotech Brief (PDF) &nearr;</a>
-            <a class="btn-outline" href="/#contact">Schedule Clinical/Bio Review</a>
+            <a class="btn-outline" href="/#contact">Discuss a local evaluation</a>
           </div>
         </div>
       </div>
@@ -161,7 +162,7 @@
   <!-- 03 FINANCIAL SERVICES & FINTECH -->
   <section class="uc-section" id="fintech" aria-labelledby="fin-title">
     <div class="wrap">
-      <p class="eyebrow">03 / TIME-SERIES, TABULAR AML/FRAUD &amp; MODEL RISK INTEGRITY</p>
+      <p class="eyebrow">03 / Scoring and traceability</p>
       <div class="sec-head-split">
         <h2 id="fin-title">Financial Services, Banking &amp; Fintech</h2>
         <p class="sec-lead">How do you know which scoring model produced a decision?</p>
@@ -170,10 +171,10 @@
         <div>
           <div class="uc-panel">
             <h3>A scoring model at a partner institution</h3><p>A vendor needs to deliver a proprietary scoring model. The customer needs a record of which version ran and a way to reproduce a disputed result.</p>
-            <p class="uc-citations"><a class="sales-link" href="/ai-model-ip-protection/">Which part of your model is worth protecting? →</a></p></div></div><div class="uc-panel"><h3>What we’d check in a pilot</h3><ul><li>Agree on the release identifier, input schema and numerical tolerances.</li><li>Use a fixed set of synthetic cases to compare decisions on both sides of a threshold.</li><li>Repeat the exercise with an updated model. Check that the operator can identify which release produced each score.</li></ul>
+            <p class="uc-citations"><a class="sales-link" href="/ai-model-ip-protection/">Which part of your model is worth protecting? →</a></p></div></div><div class="uc-panel"><h3>Release checks</h3><ul><li>Agree on the release identifier, input schema and numerical tolerances.</li><li>Use a fixed set of synthetic cases to compare decisions on both sides of a threshold.</li><li>Repeat the exercise with an updated model. Check that the operator can identify which release produced each score.</li></ul>
           <div class="actions" style="margin-top: 18px;">
             <a class="btn-primary" href="reports/Seal_UseCase_Financial_Services.pdf" target="_blank" rel="noopener">Download Financial Services Brief (PDF) &nearr;</a>
-            <a class="btn-outline" href="/#contact">Book Fintech Pilot</a>
+            <a class="btn-outline" href="/#contact">Discuss scoring models</a>
           </div>
         </div>
       </div>
@@ -182,25 +183,50 @@
   <!-- 04 OPEN-WEIGHT MODEL DEVELOPERS -->
   <section class="uc-section grid-bg-subtle" id="open-weight" aria-labelledby="ow-title">
     <div class="wrap">
-      <p class="eyebrow">04 / LIABILITY, GLOBAL LEGISLATION &amp; DEMONSTRATING &ldquo;DUTY OF CARE&rdquo;</p>
+      <p class="eyebrow">04 / Safeguard durability</p>
       <div class="sec-head-split">
-        <h2 id="ow-title">Open-Weight Model Developers</h2>
-        <p class="sec-lead">Which parts of a model have to be editable for local use?</p>
+        <h2 id="ow-title">Keeping safeguards in place</h2>
+        <p class="sec-lead">Does a safety check still run when another application calls the model?</p>
       </div>
       <div class="uc-detail-grid">
         <div>
           <div class="uc-panel">
-            <h3>A model with a private adaptation</h3><p>Some users need to fine-tune the weights. Others just want to run the model on their own machines. A compiled inference package serves the second group. It cannot make a checkpoint that’s already public private again.</p>
-            <p class="uc-citations"><a class="sales-link" href="/field-notes/tamper-resistance/">What would a guarantee of tamper resistance actually say? →</a></p></div></div><div class="uc-panel"><h3>What we’d check in a pilot</h3><ul><li>Define the behaviours the publisher wants to preserve, including useful responses.</li><li>Evaluate a particular release under agreed access and resource limits. Record what remains untested.</li><li>Repeat the checks for changes to the model and runtime. Treat each result as evidence about that build.</li></ul>
+            <h3>A voice model used by two apps</h3><p>A publisher requires a safety check before generating speech. If the check lives only in the first app, a second integration can omit it. Seal packages the check with inference. An existing public checkpoint remains outside that protection.</p>
+            <p class="uc-citations"><a class="sales-link" href="/field-notes/tamper-resistance/">What would a guarantee of tamper resistance actually say? →</a></p></div></div><div class="uc-panel"><h3>Release checks</h3><ul><li>Define the behaviours the publisher wants to preserve, including useful responses.</li><li>Evaluate a particular release under agreed access and resource limits. Record what remains untested.</li><li>Repeat the checks for changes to the model and runtime. Treat each result as evidence about that build.</li></ul>
           <div class="actions" style="margin-top: 18px;">
             <a class="btn-primary" href="reports/Seal_UseCase_OpenWeight_Developers.pdf" target="_blank" rel="noopener">Download Open-Weight Developers Brief (PDF) &nearr;</a>
-            <a class="btn-outline" href="/#contact">Discuss Sealed Releases</a>
+            <a class="btn-outline" href="/#contact">Discuss safeguards</a>
           </div>
         </div>
       </div>
     </div>
   </section>
   <!-- EXECUTIVE DOWNLOAD BUNDLE CTA -->
+  <section class="uc-section" id="vision" aria-labelledby="vision-title">
+    <div class="wrap">
+      <p class="eyebrow">05 / Industrial vision</p>
+      <div class="sec-head-split">
+        <h2 id="vision-title">Inspection on a factory line</h2>
+        <p class="sec-lead">Can a plant run a proprietary detector offline and replace a failed PC without interrupting production?</p>
+      </div>
+      <div class="uc-detail-grid">
+        <div class="uc-panel">
+          <h3>One line, two machines</h3>
+          <p>A camera checks parts as they pass. The plant needs fast local predictions and a spare computer ready to go. The supplier needs to deliver updates without distributing an editable copy of the detector.</p>
+          <p class="uc-citations"><a class="sales-link" href="/onnx-model-protection/">Protecting an ONNX model on the line &rarr;</a></p>
+        </div>
+        <div class="uc-panel">
+          <h3>Release checks</h3>
+          <ul>
+            <li>Compare accept and reject decisions on the same set of borderline parts.</li>
+            <li>Measure cold start, peak memory and time per frame with and without the runtime cache.</li>
+            <li>Switch to the spare offline. Confirm which release ran before and after the switch.</li>
+          </ul>
+          <div class="actions"><a class="btn-primary" href="/?topic=onnx-model-protection#contact">Discuss an inspection model</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
   <section class="section wrap">
     <div class="uc-panel" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;">
       <div>
@@ -223,7 +249,6 @@
         <img src="/mark.svg?v=5" alt="" width="32" height="32">
         Tamper Proof <span>AI</span>
       </a>
-      <p>Halifax, Nova Scotia, Canada</p>
       <p class="made-in">Made with Love in Canada <svg class="maple-leaf" viewBox="0 0 32 32" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M16 1l3 7 4-2-1.5 9 4.5-4 1.3 3 4.2-.7-1.8 5 1.8 1.6-8.5 6.5.9 2.6-6.9-1.2V32h-2v-4.2L8.1 29l.9-2.6-8.5-6.5 1.8-1.6-1.8-5 4.2.7 1.3-3 4.5 4L9 6l4 2z"/></svg></p>
     </div>
     <div class="footer-col">
@@ -245,6 +270,7 @@
       <h5>LAB</h5>
       <a href="/field-notes/">Field notes</a>
       <a href="/#research">Publications</a>
+      <a href="/#faq">FAQ</a>
       <a href="/#contact">Contact</a>
       <a href="mailto:sales@tamperproof.io">sales@tamperproof.io</a>
     </div>
