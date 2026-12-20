@@ -132,6 +132,7 @@
 <p>In the hospital example, ask whether the approved environment covers the CPU, accelerator and the path between them. Agree on who approves software updates and what happens when the hardware changes. This approach can be a good fit when both parties can specify the platform.</p>
 </section>
 <section id="part2"><h2>Software protection for a distributed model</h2>
+<p>When someone asks for model locking, find out whether they mean limiting who can run a release or limiting how someone can change it. For the first, start with <a href="/field-notes/offline-model-licensing/">offline licensing</a>. For the second, ask whether you plan to distribute <a href="/open-weight-ai-safety/#locking">trainable weights</a> or a <a href="/white-box-cryptography-for-ai/">compiled runtime</a>.</p>
 <p>If the model has to run on machines the customer already owns, consider what goes into the application. Seal packages supported models for local inference and aims to make it harder to recover the weights or remove safeguards. This is a software approach. It supplies no hardware attestation.</p>
 <p>Ask for evidence on a specific build and machine. Compare outputs, startup, memory and latency against the original. Assess resistance to modification separately. Neither a fast benchmark nor a successful launch establishes that a safeguard will hold.</p>
 </section>

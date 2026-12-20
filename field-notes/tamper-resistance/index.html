@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tamper resistance in AI | Tamper Proof AI</title>
-<meta name="description" content="How to read an AI safeguard evaluation. Define the behaviour, access, budget and success criterion before interpreting an empirical result.">
+<title>AI tamper resistance and safeguard durability | Tamper Proof AI</title>
+<meta name="description" content="How to evaluate safeguard durability in open-weight AI models and compiled software. What resistance to safeguard removal means and what a test can show.">
 <link rel="canonical" href="https://tamperproof.io/field-notes/tamper-resistance/">
 <meta property="og:site_name" content="Tamper Proof AI">
-<meta property="og:title" content="Tamper resistance in AI | Tamper Proof AI">
-<meta property="og:description" content="How to read an AI safeguard evaluation. Define the behaviour, access, budget and success criterion before interpreting an empirical result.">
+<meta property="og:title" content="AI tamper resistance and safeguard durability | Tamper Proof AI">
+<meta property="og:description" content="How to evaluate safeguard durability in open-weight AI models and compiled software. What resistance to safeguard removal means and what a test can show.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://tamperproof.io/field-notes/tamper-resistance/">
 <meta property="og:image" content="https://tamperproof.io/share.png?v=seal2">
@@ -43,8 +43,8 @@
     {
       "@type": "TechArticle",
       "url": "https://tamperproof.io/field-notes/tamper-resistance/",
-      "name": "Tamper resistance in AI | Tamper Proof AI",
-      "description": "How to read an AI safeguard evaluation. Define the behaviour, access, budget and success criterion before interpreting an empirical result.",
+      "name": "AI tamper resistance and safeguard durability | Tamper Proof AI",
+      "description": "How to evaluate safeguard durability in open-weight AI models and compiled software. What resistance to safeguard removal means and what a test can show.",
       "isPartOf": {
         "@id": "https://tamperproof.io/#site"
       },
@@ -122,9 +122,9 @@
       </div>
     </header>
     <div class="wrap note-body">
-      <aside><nav aria-label="In this note"><p class="meta">In this note</p><a href="#part0">01 &nbsp; Start with an ordinary example</a><a href="#part1">02 &nbsp; Say what you measured</a><a href="#part2">03 &nbsp; Why we work on this</a><a class="sales-link" href="/#demo">Try the Seal SDK ↗</a></nav></aside>
+      <aside><nav aria-label="In this note"><p class="meta">In this note</p><a href="#part0">01 &nbsp; Start with an ordinary example</a><a href="#part1">02 &nbsp; Safeguard durability</a><a href="#part2">03 &nbsp; Why we work on this</a><a class="sales-link" href="/#demo">Try the Seal SDK ↗</a></nav></aside>
       <div><section id="part0"><h2>Start with an ordinary example</h2><p>Suppose an inspection model rejects an image when the lens is covered. The publisher wants that check to keep working after installation. First measure whether it works on the original release. Include clear images too. A model that rejects every frame would otherwise look excellent.</p><p>Now specify what can change. Does the operator control the calling application, the model package or the whole computer? Is the goal to protect this particular release, or should the property survive a permitted update?</p></section>
-<section id="part1"><h2>Say what you measured</h2><p>An informative report names the release, the evaluation examples, the resources available and what the reviewer would count as failure. It includes changes in useful behaviour. If the reviewer stops at an agreed budget, say so.</p><p>A software package can make a particular change harder. A signed release can help identify what was approved. Neither observation, on its own, tells you what every future version of the model will do.</p></section>
+<section id="part1"><h2>How do you measure safeguard durability?</h2><p>For an open-weight model, you might ask whether a safety behaviour persists after fine-tuning. For a compiled model, you might ask whether an operator can change a check in the deployed application. Those are different tests of tamper resistance. Our <a href="/open-weight-ai-safety/">guide to open-weight safety</a> covers model immunization, weight locking and the separate question of preventing abliteration.</p><p>Our <a href="https://aclanthology.org/2024.findings-emnlp.301/">research on harmful fine-tuning</a> concerns the first question. Our work on <a href="/white-box-cryptography-for-ai/">white-box cryptography for AI</a> concerns software running under the operator’s control. A result in one setting does not establish a guarantee in the other.</p><p>An informative report names the release, the evaluation examples, the resources available and what the reviewer would count as failure. It includes changes in useful behaviour. If the reviewer stops at an agreed budget, say so.</p><p>A software package can make a particular change harder. A signed release can help identify what was approved. Neither observation, on its own, tells you what every future version of the model will do.</p></section>
 <section id="part2"><h2>Why we work on this</h2><p>Local inference gives people more control over their data and the systems they depend on. It also gives the machine’s operator more control over the model. We study how to preserve the benefits of local use while making safeguards harder to remove.</p><p>Our research goal is to prove useful statements about which safeguards hold, under explicit assumptions. Our <a href='/#research'>research papers</a> and the <a href='/#cryptanalysis'>product evaluation</a> answer different questions. We don’t have a general proof that a deployed model will remain safe.</p></section>
 
       <section class="note-ask">

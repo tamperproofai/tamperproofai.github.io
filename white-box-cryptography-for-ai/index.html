@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>White-box cryptography for AI models | Tamper Proof AI</title>
+<meta name="description" content="Can you protect model weights during local inference? How white-box cryptography for AI relates to key protection, model theft and safeguard removal.">
+<link rel="canonical" href="https://tamperproof.io/white-box-cryptography-for-ai/">
+<meta property="og:site_name" content="Tamper Proof AI">
+<meta property="og:title" content="White-box cryptography for AI models | Tamper Proof AI">
+<meta property="og:description" content="Can you protect model weights during local inference? How white-box cryptography for AI relates to key protection, model theft and safeguard removal.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tamperproof.io/white-box-cryptography-for-ai/">
+<meta property="og:image" content="https://tamperproof.io/share.png?v=seal2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tamper Proof AI — Protect model weights and safeguards.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tamperproof.io/share.png?v=seal2">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://tamperproof.io/#organization",
+      "name": "Tamper Proof AI",
+      "url": "https://tamperproof.io/",
+      "logo": "https://tamperproof.io/mark.svg",
+      "sameAs": [
+        "https://github.com/tamperproofai",
+        "https://huggingface.co/tamperproofai"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://tamperproof.io/#site",
+      "url": "https://tamperproof.io/",
+      "name": "Tamper Proof AI",
+      "publisher": {
+        "@id": "https://tamperproof.io/#organization"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "url": "https://tamperproof.io/white-box-cryptography-for-ai/",
+      "name": "White-box cryptography for AI models | Tamper Proof AI",
+      "description": "Can you protect model weights during local inference? How white-box cryptography for AI relates to key protection, model theft and safeguard removal.",
+      "isPartOf": {
+        "@id": "https://tamperproof.io/#site"
+      },
+      "publisher": {
+        "@id": "https://tamperproof.io/#organization"
+      },
+      "headline": "White-box cryptography for AI models",
+      "author": {
+        "@id": "https://tamperproof.io/#organization"
+      },
+      "image": "https://tamperproof.io/share.png?v=seal2"
+    }
+  ]
+}</script>
+<meta name="theme-color" content="#09120e">
+<link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;450;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=scope1">
+<script defer src="/navigation.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><svg aria-hidden="true" class="seal-art seal-nav-logo" width="44" height="44" viewBox="0 0 184.252 184.252">
+        <path fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke="#7ea977" d="M 0.000395677 83.62287 L 83.623661 -0.000395677 L 0.000395677 -83.623661 L -83.62287 -0.000395677 Z M 0.000395677 83.62287" transform="matrix(0.995957, 0, 0, -0.995957, 91.753512, 91.753512)"/>
+        <path class="seal-inner" pathLength="1" fill="none" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" stroke="#d8f5a6" d="M -69.448371 -0.000395677 L 69.449163 -0.000395677 M 0.000395677 69.448371 L 0.000395677 53.5756 M 0.000395677 53.5756 L 8.503526 45.07247 L 0.000395677 36.565418 L -8.502735 45.07247 Z M -3.968778 39.401102 L -15.307592 -48.191337 M 3.969569 39.401102 L 15.308383 -48.191337 M -29.48209 29.195777 L -29.48209 20.975038 L 29.47896 20.975038 L 29.47896 29.195777 Z M -41.66808 -10.205721 L -41.66808 -19.559948 L 41.668871 -19.559948 L 41.668871 -10.205721 Z M -24.66182 20.975038 C -15.589984 -3.118472 15.590775 -3.118472 24.662611 20.975038 M -27.779896 -53.576391 C -13.323005 -44.504556 13.323797 -44.504556 27.780687 -53.576391 M 0.000395677 -47.34024 L 0.000395677 -69.449163" transform="matrix(0.995957, 0, 0, -0.995957, 91.753512, 91.753512)"/>
+        <rect x="88" y="5" width="8" height="8" fill="#e2ffad"/>
+        <rect x="171" y="88" width="8" height="8" fill="#e2ffad"/>
+        <rect x="88" y="171" width="8" height="8" fill="#e2ffad"/>
+        <rect x="5" y="88" width="8" height="8" fill="#e2ffad"/>
+      </svg> Tamper Proof <span>AI</span></a>
+    <button class="menu-toggle" type="button" aria-label="Navigation menu" aria-controls="main-nav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <a href="/#how-it-works">How Seal works</a>
+      <a href="/use-cases.html">Use cases</a>
+      <a href="/field-notes/">Field notes</a>
+      <a href="/#research">Research</a>
+      <a href="/#cryptanalysis">Results</a>
+      <a href="/#faq">FAQ</a>
+      <a class="btn-outline" href="/#demo">Try the SDK</a>
+    </nav>
+    <div class="header-ctas">
+      <a class="btn-primary" href="/#contact">Get in touch</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <article>
+    <header class="grid-bg note-hero">
+      <div class="wrap note-lead">
+        <div>
+          <p class="eyebrow"><a href="/field-notes/">Field notes</a> / 14</p>
+          <p class="note-topic">Model protection during inference</p>
+          <h1>White-box cryptography <em>for AI models</em></h1>
+          <p class="intro">Suppose I send you an encrypted model. You have permission to run it, you own the computer, and you can inspect the software. Can I let you run the model without giving you a reusable copy of its weights?</p>
+        </div>
+        <aside class="note-sketch" aria-label="Example">
+          <p class="meta-lime">Example / Local inference</p>
+          <div class="trace"><span>Model file</span><svg aria-hidden="true" class="seal-art note-mark" width="44" height="44" viewBox="0 0 184.252 184.252">
+        <path fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke="#7ea977" d="M 0.000395677 83.62287 L 83.623661 -0.000395677 L 0.000395677 -83.623661 L -83.62287 -0.000395677 Z M 0.000395677 83.62287" transform="matrix(0.995957, 0, 0, -0.995957, 91.753512, 91.753512)"/>
+        <path class="seal-inner" pathLength="1" fill="none" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" stroke="#d8f5a6" d="M -69.448371 -0.000395677 L 69.449163 -0.000395677 M 0.000395677 69.448371 L 0.000395677 53.5756 M 0.000395677 53.5756 L 8.503526 45.07247 L 0.000395677 36.565418 L -8.502735 45.07247 Z M -3.968778 39.401102 L -15.307592 -48.191337 M 3.969569 39.401102 L 15.308383 -48.191337 M -29.48209 29.195777 L -29.48209 20.975038 L 29.47896 20.975038 L 29.47896 29.195777 Z M -41.66808 -10.205721 L -41.66808 -19.559948 L 41.668871 -19.559948 L 41.668871 -10.205721 Z M -24.66182 20.975038 C -15.589984 -3.118472 15.590775 -3.118472 24.662611 20.975038 M -27.779896 -53.576391 C -13.323005 -44.504556 13.323797 -44.504556 27.780687 -53.576391 M 0.000395677 -47.34024 L 0.000395677 -69.449163" transform="matrix(0.995957, 0, 0, -0.995957, 91.753512, 91.753512)"/>
+        <rect x="88" y="5" width="8" height="8" fill="#e2ffad"/>
+        <rect x="171" y="88" width="8" height="8" fill="#e2ffad"/>
+        <rect x="88" y="171" width="8" height="8" fill="#e2ffad"/>
+        <rect x="5" y="88" width="8" height="8" fill="#e2ffad"/>
+      </svg><span>Inference</span></div>
+          <p>What can the operator inspect?</p>
+        </aside>
+      </div>
+    </header>
+    <div class="wrap note-body">
+      <aside><nav aria-label="In this note"><p class="meta">In this note</p>
+        <a href="#meaning">01 &nbsp; What white-box means</a>
+        <a href="#weights">02 &nbsp; Keys and weights</a>
+        <a href="#safety">03 &nbsp; Safeguard removal</a>
+        <a href="#evaluation">04 &nbsp; Evaluating a release</a>
+        <a class="sales-link" href="/#demo">Try the Seal SDK ↗</a></nav></aside>
+      <div>
+        <section id="meaning"><h2>What does white-box mean here?</h2>
+          <p>In white-box cryptography, we assume the person running a program can inspect and modify it. A traditional goal is to let that person use a cryptographic operation while making it difficult to recover the secret key. The word “white-box” describes the access we allow in the analysis. It says nothing about how interpretable the neural network is.</p>
+          <p>At Tamper Proof AI we study how that idea applies to AI model protection. We care about what remains private and which safety checks still work after a model leaves the lab.</p>
+        </section>
+        <section id="weights"><h2>What if the key stays private but the weights don’t?</h2>
+          <p>Imagine a factory that runs a defect detector without an internet connection. The supplier emails an encrypted update. On Monday morning, the inspection software reads the update and loads an ordinary, reusable model into memory.</p>
+          <p>The supplier could have excellent key protection and still have a problem. The operator wants a copy of the detector. They have no particular use for the key.</p>
+          <p>That’s why we ask what the runtime makes available during inference. <a href="/model-encryption/">Encryption at rest</a> addresses a different part of the deployment. A <a href="/model-protection-comparison/">trusted execution environment</a> changes the hardware assumptions. Neither choice alone tells you how much a person could learn from repeated predictions.</p>
+        </section>
+        <section id="safety"><h2>Can someone remove a safeguard without copying the model?</h2>
+          <p>Yes. Suppose the detector reports “unable to inspect” when the camera is obstructed. A separate application decides whether the conveyor stops. If that application can ignore the warning, the model can give the right answer every time and the safety check can still fail.</p>
+          <p><a href="/field-notes/tamper-resistance/">Safeguard durability</a> depends on where the decision is made and what the operator can change. Protecting model weights addresses only part of that question.</p>
+        </section>
+        <section id="evaluation"><h2>What would you ask a model protection vendor?</h2>
+          <p>Ask for a result on the model, hardware and software you intend to ship. Did the evaluation cover recovery of usable weights, changes to a safeguard, or both? How much access and time did the reviewers have? What happened to latency and accuracy?</p>
+          <p>Seal is our software for protecting models that run on someone else’s hardware. We distinguish <a href="/#cryptanalysis">what we measured on a release</a> from <a href="/#research">our research into provable guarantees</a>. We don’t claim that a hidden key makes a model impossible to copy or that its behaviour can never change.</p>
+        </section>
+      <section class="note-ask">
+        <h2>What needs to stay private during inference?</h2>
+        <p>Tell us about the deployment. Please leave out model files and confidential information.</p>
+        <div class="actions"><a class="btn-primary" href="/?interest=evaluation&amp;topic=white-box-cryptography-for-ai#contact">Request a technical evaluation →</a><a class="btn-outline" href="/#demo">Try the SDK</a></div>
+      </section></div>
+    </div>
+  </article>
+  <section class="wrap note-index"><h2>Related field notes</h2><div class="note-list"><a href="/model-protection-comparison/"><span class="meta-lime">13 / AI model protection methods</span><strong>Which kind of model protection do you need?</strong><span aria-hidden="true">↗</span></a><a href="/onnx-model-protection/"><span class="meta-lime">01 / ONNX model protection</span><strong>How to ship an ONNX model without handing over the weights</strong><span aria-hidden="true">↗</span></a><a href="/field-notes/tamper-resistance/"><span class="meta-lime">08 / Tamper resistance in AI</span><strong>What would a guarantee of tamper resistance actually say?</strong><span aria-hidden="true">↗</span></a></div><a class="sales-link" href="/field-notes/">All field notes →</a></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="/#main">
+        <img src="/mark.svg?v=5" alt="" width="32" height="32">
+        Tamper Proof <span>AI</span>
+      </a>
+      <p class="made-in">Made with Love in Canada <svg class="maple-leaf" viewBox="0 0 32 32" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M16 1l3 7 4-2-1.5 9 4.5-4 1.3 3 4.2-.7-1.8 5 1.8 1.6-8.5 6.5.9 2.6-6.9-1.2V32h-2v-4.2L8.1 29l.9-2.6-8.5-6.5 1.8-1.6-1.8-5 4.2.7 1.3-3 4.5 4L9 6l4 2z"/></svg></p>
+    </div>
+    <div class="footer-col">
+      <h5>PRODUCT</h5>
+      <a href="/#how-it-works">How Seal works</a>
+      <a href="/use-cases.html">Enterprise Use Cases</a>
+      <a href="/reports/Seal_Datasheet_2026.pdf" target="_blank" rel="noopener">Enterprise Datasheet (PDF)</a>
+      <a href="/reports/Seal_Whitepaper_2026.pdf" target="_blank" rel="noopener">4-Page White Paper (PDF)</a>
+    </div>
+    <div class="footer-col">
+      <h5>GUIDES</h5>
+      <a href="/onnx-model-protection/">ONNX model protection</a>
+      <a href="/model-encryption/">AI model encryption</a>
+      <a href="/ai-model-ip-protection/">AI model IP protection</a>
+      <a href="/on-premise-model-protection/">On-premises model protection</a>
+      <a href="/pytorch-model-protection/">PyTorch model protection</a>
+    </div>
+    <div class="footer-col">
+      <h5>LAB</h5>
+      <a href="/field-notes/">Field notes</a>
+      <a href="/#research">Publications</a>
+      <a href="/#faq">FAQ</a>
+      <a href="/#contact">Contact</a>
+      <a href="mailto:sales@tamperproof.io">sales@tamperproof.io</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/seal.js"></script>
+
+</body>
+</html>
