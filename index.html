@@ -116,23 +116,35 @@
       </div>
 
       <section class="voice-preview" aria-labelledby="voice-title">
-        <div class="voice-label"><span class="meta-lime">SCRIPTED EXAMPLE</span><span class="meta">voice.seal</span></div>
-        <h2 id="voice-title">Two apps. One voice model.</h2>
-        <p>A studio adds voice synthesis to its mobile editor. A restriction built into the desktop app won’t carry over on its own. Here, both apps use the same packaged check.</p>
+        <div class="voice-label"><span class="meta-lime">WITH vs WITHOUT SEAL</span><span class="meta" id="world-artifact">model.seal</span></div>
+        <h2 id="voice-title">One app. World with Seal vs. without.</h2>
+        <p>Compare what happens when a local AI app runs raw open weights versus a compiled <code>.seal</code> binary.</p>
+        <div class="voice-cases" role="group" aria-label="Compare deployment without Seal versus with Seal">
+          <button type="button" aria-pressed="false" data-world="raw">Without Seal (raw weights)</button>
+          <button type="button" aria-pressed="true" data-world="seal">With Seal (.seal binary)</button>
+        </div>
         <div class="voice-flow">
-          <div class="voice-apps"><span>Desktop editor</span><span>Mobile editor</span></div>
-          <svg class="voice-traces" aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none">
-            <path d="M96 0 V8 L106 18 H190 L200 28 V36 M304 0 V8 L294 18 H210 L200 28 V36"/>
-            <path class="signal" pathLength="1" d="M96 0 V8 L106 18 H190 L200 28 V36"/>
-            <path class="signal" pathLength="1" d="M304 0 V8 L294 18 H210 L200 28 V36"/>
+          <div class="voice-app-single">Local AI Application</div>
+          <svg class="voice-traces" aria-hidden="true" viewBox="0 0 400 28" preserveAspectRatio="none">
+            <path d="M200 0 V28"/>
+            <path class="signal" pathLength="1" d="M200 0 V28"/>
           </svg>
-          <div class="voice-package"><img src="/mark.svg?v=5" width="36" height="36" alt="">Voice model + safety check</div>
+          <div class="voice-package" id="world-package"><img src="/mark.svg?v=5" width="32" height="32" alt=""><span id="world-package-label">Encrypted model + fused safety guard</span></div>
         </div>
-        <div class="voice-cases" role="group" aria-label="Compare two example voice requests">
-          <button type="button" aria-pressed="true" data-example="allowed">Approved voice</button>
-          <button type="button" aria-pressed="false" data-example="restricted">Restricted voice</button>
-        </div>
-        <div id="voice-outcome" role="status"><span>Both apps</span><strong>Allow speech generation</strong></div>
+        <ul class="world-checks" id="world-checks" aria-live="polite">
+          <li>
+            <div><strong>Model theft</strong><span data-desc="theft">Weights never exist in plaintext on disk or RAM</span></div>
+            <em data-badge="theft">BLOCKED</em>
+          </li>
+          <li>
+            <div><strong>Distillation</strong><span data-desc="distill">Extraction sweeps detected &amp; routed to decoy</span></div>
+            <em data-badge="distill">BLOCKED</em>
+          </li>
+          <li>
+            <div><strong>Safety guard removal</strong><span data-desc="safety">Fused in execution — stripping it breaks the model</span></div>
+            <em data-badge="safety">LOCKED IN</em>
+          </li>
+        </ul>
       </section>
     </div>
   </section>

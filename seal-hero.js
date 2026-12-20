@@ -1,20 +1,54 @@
 (() => {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const preview = document.querySelector(".voice-preview");
-  const examples = preview.querySelectorAll("[data-example]");
-  const outcome = preview.querySelector("#voice-outcome strong");
-  examples.forEach(button => button.addEventListener("click", () => {
-    const restricted = button.dataset.example === "restricted";
-    examples.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
-    preview.classList.toggle("restricted", restricted);
-    outcome.textContent = restricted ? "Block speech generation" : "Allow speech generation";
-    if (!reduced) {
-      preview.querySelectorAll(".signal").forEach(line => {
-        line.getAnimations().forEach(animation => animation.cancel());
-        line.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 580 });
+  const worlds = {
+    seal: {
+      artifact: "model.seal",
+      pkg: "Encrypted model + fused safety guard",
+      restricted: false,
+      checks: {
+        theft: ["Weights never exist in plaintext on disk or RAM", "BLOCKED"],
+        distill: ["Extraction sweeps detected & routed to decoy", "BLOCKED"],
+        safety: ["Fused in execution — stripping it breaks the model", "LOCKED IN"],
+      },
+    },
+    raw: {
+      artifact: "model.safetensors / .onnx",
+      pkg: "Raw weights + removable safety filter",
+      restricted: true,
+      checks: {
+        theft: ["Weights copied directly from disk or RAM", "EXPOSED"],
+        distill: ["Unlimited scraping trains a clone silently", "EXPOSED"],
+        safety: ["Safety guard stripped or abliterated in one edit", "REMOVABLE"],
+      },
+    },
+  };
+  if (preview) {
+    const worldBtns = preview.querySelectorAll("[data-world]");
+    const artifactEl = preview.querySelector("#world-artifact");
+    const pkgEl = preview.querySelector("#world-package-label");
+    const setWorld = (key, animate) => {
+      const cfg = worlds[key] || worlds.seal;
+      worldBtns.forEach(item => item.setAttribute("aria-pressed", String(item.dataset.world === key)));
+      preview.classList.toggle("restricted", cfg.restricted);
+      if (artifactEl) artifactEl.textContent = cfg.artifact;
+      if (pkgEl) pkgEl.textContent = cfg.pkg;
+      Object.entries(cfg.checks).forEach(([k, [desc, badge]]) => {
+        const dEl = preview.querySelector(`[data-desc="${k}"]`);
+        const bEl = preview.querySelector(`[data-badge="${k}"]`);
+        if (dEl) dEl.textContent = desc;
+        if (bEl) bEl.textContent = badge;
       });
-    }
-  }));
+      if (animate && !reduced) {
+        preview.querySelectorAll(".signal").forEach(line => {
+          line.getAnimations().forEach(animation => animation.cancel());
+          line.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 520 });
+        });
+      }
+    };
+    worldBtns.forEach(button => button.addEventListener("click", () => setWorld(button.dataset.world, true)));
+    setWorld("seal", false);
+  }
 
   function selectButton(buttons, key, value) {
     buttons.forEach(button => {
