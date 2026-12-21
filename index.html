@@ -21,7 +21,7 @@
 <meta name="theme-color" content="#09120e">
 <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
 <link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/style.css?v=footer1">
+<link rel="stylesheet" href="/style.css?v=mobile1">
 <script defer src="/navigation.js?v=2"></script>
 <script defer src="/site-metrics.js?v=5"></script>
 <script type="application/ld+json">{
@@ -485,12 +485,12 @@ cd seal_demo_linux_x86_64
             <input type="email" name="email" autocomplete="email" placeholder="you@company.com" maxlength="254" required>
           </label>
           <label class="sf-field"><span>Organization</span>
-            <input name="company" autocomplete="organization" maxlength="120" placeholder="Your company, hospital, bank, or agency" pattern=".*\S.*" required>
+            <input name="company" autocomplete="organization" maxlength="120" placeholder="Your organization" pattern=".*\S.*" required>
           </label>
           <label class="sf-field"><span>Inquiry type</span>
             <select name="interest">
               <option value="Executive Pilot">2–4 Week Executive Pilot</option>
-              <option value="CISO / Security Review">CISO / Security Architecture Review</option>
+              <option value="CISO / Security Review">CISO / Security Review</option>
               <option value="Enterprise licensing">Enterprise Licensing</option>
               <option value="Investor Inquiry">Investor Inquiry</option>
             </select>
@@ -501,8 +501,8 @@ cd seal_demo_linux_x86_64
               <option>ONNX</option><option>PyTorch</option><option>Safetensors / Hugging Face</option><option>GGUF</option><option>Other or unsure</option>
             </select>
           </label>
-          <label class="sf-field sf-full"><span>What are you deploying &amp; protecting?</span>
-            <textarea name="message" rows="3" maxlength="2000" placeholder="For example, we need to let partners run our model without letting them remove a safety check." required></textarea>
+          <label class="sf-field sf-full"><span>Deployment and risks</span>
+            <textarea name="message" rows="3" maxlength="2000" placeholder="Where will it run? Which safeguards matter most?" required></textarea>
           </label>
         </div>
         <div class="sales-foot">
@@ -556,6 +556,6 @@ cd seal_demo_linux_x86_64
 
 <script src="/contact.js?v=field4"></script>
 <script src="/seal.js"></script>
-<script src="/seal-hero.js?v=release3"></script>
+<script src="/seal-hero.js?v=mobile1"></script>
 </body>
 </html>

@@ -326,7 +326,20 @@
   }
   function showSim(k) {
     const s = sims[k] || sims.allow;
-    if (simOut) simOut.textContent = s.log;
+    if (simOut) {
+      // Allow each value to wrap independently while preserving the plain-text copy.
+      const rows = s.log.split("\n").map(line => {
+        const row = document.createElement("span");
+        row.className = "sim-row";
+        const label = document.createElement("span");
+        const value = document.createElement("span");
+        label.textContent = line.match(/^\S+\s+/)?.[0] || "";
+        value.textContent = line.slice(label.textContent.length) + "\n";
+        row.append(label, value);
+        return row;
+      });
+      simOut.replaceChildren(...rows);
+    }
     if (simVisual) {
       simVisual.innerHTML = `<div class="sim-thumb">${renderSimThumb(s.kind)}</div><div class="sim-vis-meta"><strong>${s.badge}</strong><span>${s.detail}</span></div>`;
     }
@@ -356,7 +369,7 @@
       document.body.removeChild(ta);
     }
     const orig = btn.textContent;
-    btn.textContent = ok ? "Copied ✓" : "Select & Cmd+C";
+    btn.textContent = ok ? "Copied ✓" : "Copy manually";
     setTimeout(() => { btn.textContent = orig; }, 1500);
   }
 

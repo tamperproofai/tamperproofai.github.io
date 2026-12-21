@@ -19,7 +19,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--bg);
@@ -602,7 +602,10 @@ h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); letter-spacing: -.045em; }
   word-break: break-word;
   user-select: text;
 }
-.sim-out { border: 1px solid var(--line); flex: 1; margin-top: 12px; }
+.sim-out { border: 1px solid var(--line); flex: 1; margin-top: 12px; white-space: normal; }
+.sim-row { display: grid; grid-template-columns: 9ch minmax(0, 1fr); gap: 8px; }
+.sim-row + .sim-row { margin-top: 7px; }
+.sim-row > span:first-child { color: var(--accent-dim); }
 .sim-visual {
   margin-top: 10px;
   padding: 12px 14px;
@@ -805,6 +808,7 @@ h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); letter-spacing: -.045em; }
   border: 1px solid var(--line-bright);
   background: var(--panel);
 }
+.contact-header .actions { justify-content: center; }
 .sales-link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .sales-card {
   border: 1px solid var(--line-bright);
@@ -817,7 +821,7 @@ h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); letter-spacing: -.045em; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px 18px;
 }
-.sf-field { display: flex; flex-direction: column; gap: 6px; text-align: left; }
+.sf-field { min-width: 0; display: flex; flex-direction: column; gap: 6px; text-align: left; }
 .sf-field.sf-full { grid-column: 1 / -1; }
 .sf-field span {
   font: 600 .67rem/1 var(--mono);
@@ -834,7 +838,21 @@ h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); letter-spacing: -.045em; }
   outline: none;
   transition: border-color .15s;
 }
-.sf-field select { min-height: 44px; }
+/* WebKit's native select can ignore min-height and squeeze long choices. */
+.sf-field select {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 46px;
+  padding-right: 34px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--accent) 50%),
+    linear-gradient(135deg, var(--accent) 50%, transparent 50%);
+  background-size: 6px 6px;
+  background-position: right 18px center, right 12px center;
+  background-repeat: no-repeat;
+}
+@media (forced-colors: active) {
+  .sf-field select { appearance: auto; background-image: none; padding-right: 8px; }
+}
 .sf-field input::placeholder, .sf-field textarea::placeholder { color: #567060; }
 .sf-field input:focus, .sf-field select:focus, .sf-field textarea:focus {
   border-color: var(--accent);
@@ -967,7 +985,6 @@ h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); letter-spacing: -.045em; }
 @media (max-width: 600px) {
   .wrap { width: calc(100% - 32px); }
   .tl-copy h3 { text-wrap: balance; }
-  .sim-tab, .plat-tab, .sdk-head .copy-pill { min-height: 44px; }
   .tl-card .wl-tabs {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1075,7 +1092,8 @@ button:disabled { cursor:wait; opacity:.7 }
 }
 @media (max-width:1020px) {
   .note-body {grid-template-columns:1fr;gap:30px;max-width:690px}
-  .note-body nav {position:static;gap:9px;border-bottom:1px solid var(--line);padding-bottom:22px}
+  .note-body nav {position:static;gap:0;border-bottom:1px solid var(--line);padding-bottom:16px}
+  .note-body nav a {display:flex;align-items:center;min-height:44px}
   .note-lead {grid-template-columns:1fr;gap:28px}
   .note-sketch {max-width:430px}
 }
@@ -1417,9 +1435,13 @@ button:disabled { cursor:wait; opacity:.7 }
 .rt-lbl-amber { color: var(--amber); }
 
 @media (max-width: 600px) {
-  .goetic-stage { flex-direction: column; text-align: center; }
+  .goetic-stage { flex-direction: column; text-align: center; gap: 8px; padding: 12px; }
+  .goetic-caption { width: 100%; align-items: center; }
+  .goetic-caption .revoke-pill { align-self: center; margin-top: 0; }
+  .goetic-caption .meta { min-height: 2.6em; text-wrap: balance; }
   .goetic-svg { width: 126px; height: 126px; }
-  .rt-loop-labels { font-size: .56rem; }
+  .rt-loop-labels { font-size: .62rem; letter-spacing: .035em; }
+  .rt-loop-viz svg { height: clamp(20px, 6vw, 36px); }
 }
 
 
@@ -1653,9 +1675,13 @@ button:disabled { cursor:wait; opacity:.7 }
   .hero-compact .cli-body { padding: 14px; min-height: 174px; }
   .cli-body .cli-line .cli-ok { min-width: 10ch; }
   .announce-inner a:last-child { display:none; }
-  .hero-compact .cli-tabs { gap: 2px; }
+  .hero-compact .cli-head { padding: 6px 8px; }
+  .hero-compact .cli-tabs { gap: 4px; width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .hero-compact .cli-tabs button { padding: 6px; }
   .hero-compact .cli-dots { display:none; }
+  .hero-compact .cli-foot { padding: 8px 10px; }
+  .hero-compact .cli-foot .meta-lime { flex: 1; }
+  .sales-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Threat coverage */
@@ -1698,4 +1724,64 @@ button:disabled { cursor:wait; opacity:.7 }
   .coverage-layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .coverage-intro .actions { flex-direction: row; column-gap: 22px; }
   .coverage-intro h2 { text-wrap: pretty; }
+}
+
+/* Make secondary controls as easy to tap as the mobile navigation. */
+@media (max-width: 960px), (pointer: coarse) {
+  .btn-outline, .btn-primary, .cli-tabs button, .cli-foot .copy-pill, .revoke-pill,
+  .sdk-head .copy-pill, .sim-head .copy-pill, .wl-tab, .sim-tab { min-height: 44px; }
+  .actions .sales-link, .sales-note a, .paper-list + .sales-link, .note-index > .sales-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .brand, .main-nav a, .note-hero .eyebrow a, .note-body nav a, .footer-col a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .note-hero .eyebrow a { margin-block: -12px; }
+  .footer-col, .note-body nav { row-gap: 0; }
+  .sales-actions { align-items: stretch; }
+  .sales-foot { gap: 6px; padding-top: 10px; }
+  .sales-card .sf-field span { font-size: .73rem; line-height: 1.3; }
+  .sf-field input { min-height: 46px; }
+  .coverage-intro .actions { row-gap: 0; }
+}
+@media (min-width: 600px) and (max-width: 1120px) and (max-height: 480px) {
+  .main-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .main-nav a:not(.btn-outline) { justify-content: center; }
+}
+@media (max-width: 600px) {
+  .section, .bottom-cta, .uc-section { padding-block: 48px; }
+  .rt-head .section-lead { margin-bottom: 0; }
+  .demo-box { padding: clamp(12px, 4vw, 20px); gap: 20px; }
+  .sdk-head { display: grid; grid-template-columns: minmax(0, 1fr); padding: 10px; gap: 8px; }
+  .sdk-head .wl-tabs, .sim-tabs, .demo-copy .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .wl-tab, .sim-tab { font-size: .75rem; padding-inline: 3px; }
+  .sdk-head .copy-pill, .sim-head .copy-pill, .cli-foot .copy-pill { font-size: .75rem; }
+  .sdk-code, .sim-out { padding: 12px 10px; font-size: .77rem; }
+  .demo-copy .actions { margin-top: 14px; }
+  .demo-copy .actions a { padding-inline: 4px; text-align: center; }
+  .sim-card { padding: 12px; }
+  .sim-head .meta { flex: 1; line-height: 1.45; }
+  .sim-tabs button:last-child { grid-column: 1 / -1; }
+  .sim-visual { padding: 10px; gap: 10px; }
+  .sim-vis-meta span { font-size: .8rem; }
+  .sim-row { grid-template-columns: 8ch minmax(0, 1fr); }
+  .sales-card { padding: 16px; }
+  .sales-actions { width: 100%; }
+  .sales-actions button { flex-grow: 1; }
+  .sales-status:empty { margin: 0; min-height: 0; }
+}
+@media (max-width: 374px) {
+  .sales-card { padding: 12px; }
+  .sales-actions { flex-direction: column; }
+  .sf-field select { padding-left: 8px; }
+  .sim-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .sim-visual { flex-direction: column; text-align: center; }
 }
