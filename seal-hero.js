@@ -12,7 +12,7 @@
         <div class="cli-line" style="animation-delay:0.20s"><span class="cli-ok">&#10003;</span><span>Safety classifier fused into encrypted execution graph</span></div>
         <div class="cli-line" style="animation-delay:0.34s"><span class="cli-ok">&#10003;</span><span>Birthmark + watermark + Ed25519 receipt key bound</span></div>
         <div class="cli-line" style="animation-delay:0.48s"><span class="cli-ok">&#10003;</span><span>Remote revocation lease &amp; optional TEE gate attached</span></div>
-        <div class="cli-line" style="animation-delay:0.62s"><span class="cli-ok">&rarr;</span><span><strong>Ready:</strong> <code>model.seal</code> <span class="cli-dim">(runs on standard CPU/GPU, &le;1.95&times; native)</span></span></div>
+        <div class="cli-line" style="animation-delay:0.62s"><span class="cli-ok">&rarr;</span><span><strong>Ready:</strong> <code>model.seal</code> <span class="cli-dim">(runs on standard CPU/GPU or optional TEE)</span></span></div>
       `,
     },
     attacks: {
@@ -48,6 +48,66 @@
     };
     cliTabs.forEach((b) => b.addEventListener("click", () => showCli(b.dataset.cliTab)));
     showCli("compile");
+  }
+
+  // Goetic Outer Seal Ring: FP32 vector chunks flipping & swapping into encrypted hex
+  const goeticText = document.getElementById("goetic-ring-text");
+  const goeticPhase = document.getElementById("goetic-phase");
+  if (goeticText) {
+    const fpChunks = ["-0.418", "0.910", "-0.027", "1.384", "-0.884", "0.652", "-0.219", "0.774", "-1.105", "0.339", "-0.541", "0.806"];
+    const hexChars = "0123456789ABCDEF";
+    const randHex = () => {
+      let s = "0x";
+      for (let i = 0; i < 4; i++) s += hexChars[(Math.random() * 16) | 0];
+      return s;
+    };
+    const slots = fpChunks.slice();
+    const isHex = fpChunks.map(() => false);
+    let sealedCount = 0;
+    let sealingMode = true;
+
+    const renderRing = () => {
+      goeticText.textContent = "[" + slots.join(" · ") + "]";
+      if (goeticPhase) {
+        goeticPhase.textContent = sealedCount >= slots.length
+          ? "SEALED · ENCRYPTED HEX ACTIVE"
+          : (sealingMode ? "SEALING FP32 WEIGHTS → HEX" : "RE-SCRAMBLING SPLIT SHARES");
+      }
+    };
+    renderRing();
+
+    if (!reduced) {
+      setInterval(() => {
+        if (sealingMode) {
+          // Flip 1-2 random FP32 chunks into hex AND swap two random positions
+          const unsealed = isHex.map((v, i) => (!v ? i : -1)).filter((i) => i >= 0);
+          if (unsealed.length > 0) {
+            const pick = unsealed[(Math.random() * unsealed.length) | 0];
+            slots[pick] = randHex();
+            isHex[pick] = true;
+            sealedCount++;
+          } else {
+            // Shuffle two hex slots + refresh one hex value for continuous permutation feel
+            const a = (Math.random() * slots.length) | 0;
+            const b = (Math.random() * slots.length) | 0;
+            const tmp = slots[a];
+            slots[a] = slots[b];
+            slots[b] = tmp;
+            slots[a] = randHex();
+            if (Math.random() < 0.14) {
+              // Briefly reset a few slots to FP32 to replay the sealing transformation
+              for (let k = 0; k < 4; k++) {
+                const r = (Math.random() * slots.length) | 0;
+                slots[r] = fpChunks[r];
+                isHex[r] = false;
+              }
+              sealedCount = isHex.filter(Boolean).length;
+            }
+          }
+        }
+        renderRing();
+      }, 420);
+    }
   }
 
   // Continuous Red-Teaming Animated Pipeline Loop

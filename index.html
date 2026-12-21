@@ -69,15 +69,81 @@
     <div class="wrap hero-inner">
       <div class="hero-copy">
         <p class="eyebrow"><span></span> Seal &middot; Tamper-Proof AI Deployment</p>
-        <h1>Ship AI on-premise without <em>giving away the model.</em></h1>
-        <p class="intro">Seal compiles any AI model and its safety guardrails into one encrypted, tamper-resistant binary. Prevent weight theft, distillation, and safeguard removal—without a cloud API or mandatory hardware TEE.</p>
+        <h1>Ship AI that can’t be modified, extracted, <em>or stripped of safeguards.</em></h1>
+        <p class="intro">Seal compiles any AI model and its safety guardrails into one encrypted, tamper-resistant binary. Prevent weight theft, distillation, and abliteration—without a cloud API or mandatory hardware TEE.</p>
         <div class="actions">
           <a class="btn-primary btn-lg" href="#contact">Book an executive pilot &rarr;</a>
           <a class="btn-outline btn-lg" href="#demo">Try the live CLI</a>
         </div>
       </div>
 
-      <section class="cli-card" aria-label="Interactive Seal CLI and attack prevention demo">
+      <section class="cli-card" aria-label="Interactive Goetic Seal visual, CLI and attack prevention demo">
+        <div class="goetic-stage" aria-label="Neural network being sealed inside a cryptographic ring">
+          <svg class="goetic-svg" viewBox="0 0 260 260" role="img" aria-label="Deep neural network sealed by a rotating ring of floating-point weights transforming into encrypted hex">
+            <defs>
+              <path id="goetic-ring-path" d="M 130,130 m -101,0 a 101,101 0 1,1 202,0 a 101,101 0 1,1 -202,0"/>
+              <radialGradient id="goetic-glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#d8f5a6" stop-opacity="0.16"/>
+                <stop offset="68%" stop-color="#193424" stop-opacity="0.06"/>
+                <stop offset="100%" stop-color="#09120e" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="130" cy="130" r="122" fill="url(#goetic-glow)"/>
+            <!-- Classic Goetic concentric outer & inner binding circles -->
+            <g class="goetic-outer-spin">
+              <circle cx="130" cy="130" r="120" fill="none" stroke="#4f7a53" stroke-width="1.2"/>
+              <circle cx="130" cy="130" r="114" fill="none" stroke="#8fc088" stroke-width="0.8" stroke-dasharray="3 5"/>
+              <circle cx="130" cy="130" r="88" fill="none" stroke="#5c8a60" stroke-width="1.2"/>
+              <circle cx="130" cy="130" r="83" fill="none" stroke="#2d4c34" stroke-width="0.8"/>
+              <!-- Cardinal seal diamonds -->
+              <rect x="127" y="7" width="6" height="6" transform="rotate(45 130 10)" fill="#d8f5a6"/>
+              <rect x="247" y="127" width="6" height="6" transform="rotate(45 250 130)" fill="#d8f5a6"/>
+              <rect x="127" y="247" width="6" height="6" transform="rotate(45 130 250)" fill="#d8f5a6"/>
+              <rect x="7" y="127" width="6" height="6" transform="rotate(45 10 130)" fill="#d8f5a6"/>
+              <!-- Circular FP32 -> Hex inscription -->
+              <text class="goetic-text" font-size="8.2" letter-spacing="1.15">
+                <textPath id="goetic-ring-text" href="#goetic-ring-path" startOffset="0%">[-0.418, 0.910, 0x9F3A, -0.027, 0xC41E, 1.384, 0x7B02, -0.884, 0xE8D5, 0.652, 0x1A6F, 0x4D90]</textPath>
+              </text>
+            </g>
+            <!-- Inner iconic DNN figure (3 -> 4 -> 4 -> 2) -->
+            <g class="goetic-dnn">
+              <!-- Synaptic edges -->
+              <g class="dnn-edges" stroke="#3c6646" stroke-width="1.1" opacity="0.72">
+                <!-- L1 -> L2 -->
+                <line x1="78" y1="100" x2="112" y2="85"/><line x1="78" y1="100" x2="112" y2="115"/><line x1="78" y1="100" x2="112" y2="145"/><line x1="78" y1="100" x2="112" y2="175"/>
+                <line x1="78" y1="130" x2="112" y2="85"/><line x1="78" y1="130" x2="112" y2="115"/><line x1="78" y1="130" x2="112" y2="145"/><line x1="78" y1="130" x2="112" y2="175"/>
+                <line x1="78" y1="160" x2="112" y2="85"/><line x1="78" y1="160" x2="112" y2="115"/><line x1="78" y1="160" x2="112" y2="145"/><line x1="78" y1="160" x2="112" y2="175"/>
+                <!-- L2 -> L3 -->
+                <line x1="112" y1="85" x2="148" y2="85"/><line x1="112" y1="85" x2="148" y2="115"/><line x1="112" y1="85" x2="148" y2="145"/>
+                <line x1="112" y1="115" x2="148" y2="85"/><line x1="112" y1="115" x2="148" y2="115"/><line x1="112" y1="115" x2="148" y2="145"/><line x1="112" y1="115" x2="148" y2="175"/>
+                <line x1="112" y1="145" x2="148" y2="85"/><line x1="112" y1="145" x2="148" y2="115"/><line x1="112" y1="145" x2="148" y2="145"/><line x1="112" y1="145" x2="148" y2="175"/>
+                <line x1="112" y1="175" x2="148" y2="115"/><line x1="112" y1="175" x2="148" y2="145"/><line x1="112" y1="175" x2="148" y2="175"/>
+                <!-- L3 -> L4 -->
+                <line x1="148" y1="85" x2="182" y2="112"/><line x1="148" y1="85" x2="182" y2="148"/>
+                <line x1="148" y1="115" x2="182" y2="112"/><line x1="148" y1="115" x2="182" y2="148"/>
+                <line x1="148" y1="145" x2="182" y2="112"/><line x1="148" y1="145" x2="182" y2="148"/>
+                <line x1="148" y1="175" x2="182" y2="112"/><line x1="148" y1="175" x2="182" y2="148"/>
+              </g>
+              <!-- Animated active inference paths -->
+              <g class="dnn-pulses" fill="none" stroke="#d8f5a6" stroke-width="1.6" stroke-linecap="round">
+                <path class="dnn-pulse p1" pathLength="1" d="M 78 100 L 112 115 L 148 145 L 182 112"/>
+                <path class="dnn-pulse p2" pathLength="1" d="M 78 160 L 112 145 L 148 115 L 182 148"/>
+                <path class="dnn-pulse p3" pathLength="1" d="M 78 130 L 112 85 L 148 115 L 182 112"/>
+              </g>
+              <!-- Nodes -->
+              <g class="dnn-nodes" fill="#0d1c13" stroke="#d8f5a6" stroke-width="1.6">
+                <circle cx="78" cy="100" r="5"/><circle cx="78" cy="130" r="5"/><circle cx="78" cy="160" r="5"/>
+                <circle cx="112" cy="85" r="5"/><circle cx="112" cy="115" r="5"/><circle cx="112" cy="145" r="5"/><circle cx="112" cy="175" r="5"/>
+                <circle cx="148" cy="85" r="5"/><circle cx="148" cy="115" r="5"/><circle cx="148" cy="145" r="5"/><circle cx="148" cy="175" r="5"/>
+                <circle cx="182" cy="112" r="5.5" fill="#d8f5a6"/><circle cx="182" cy="148" r="5.5" fill="#d8f5a6"/>
+              </g>
+            </g>
+          </svg>
+          <div class="goetic-caption">
+            <span class="meta-lime" id="goetic-phase">SEALING FP32 WEIGHTS &rarr; CIPHERTEXT</span>
+            <span class="meta">0 B PLAINTEXT RESIDENT</span>
+          </div>
+        </div>
         <div class="cli-head">
           <div class="cli-dots" aria-hidden="true"><span></span><span></span><span></span></div>
           <div class="cli-tabs" role="tablist" aria-label="Choose demonstration">
@@ -165,7 +231,7 @@
           <a class="route-card route-tech" href="/reports/Seal_Whitepaper_2026.pdf" target="_blank" rel="noopener">
             <span class="meta">CRYPTOGRAPHY &amp; BENCHMARKS</span>
             <h3>White Paper &amp; CISO Datasheet</h3>
-            <p>13-system literature benchmark, threat boundaries, GPU latency (&le;1.95&times;), and 120+ hr soak evidence.</p>
+            <p>13-system literature benchmark, threat boundaries, hardware benchmarks, and 120+ hr soak evidence.</p>
             <span class="route-go">Open 4-page PDF &nearr;</span>
           </a>
           <a class="route-card route-tech" href="/field-notes/">
@@ -190,6 +256,28 @@
         </div>
         <div class="rt-head-actions">
           <a class="btn-outline" href="/reports/Seal_Datasheet_2026.pdf" target="_blank" rel="noopener">CISO Datasheet (PDF) &nearr;</a>
+        </div>
+      </div>
+
+      <!-- Animated CSS Continuous Red-Teaming Loop Track -->
+      <div class="rt-loop-viz" aria-hidden="true">
+        <svg viewBox="0 0 960 66" preserveAspectRatio="none">
+          <path class="rt-track-base" d="M 60 32 H 900"/>
+          <path class="rt-track-return" d="M 900 32 C 940 32, 940 58, 900 58 H 60 C 20 58, 20 32, 60 32"/>
+          <path class="rt-beam rt-beam-fwd" pathLength="1" d="M 60 32 H 900"/>
+          <path class="rt-beam rt-beam-ret" pathLength="1" d="M 900 32 C 940 32, 940 58, 900 58 H 60 C 20 58, 20 32, 60 32"/>
+          <!-- Attack probes deflecting at Stage 02 -->
+          <path class="rt-probe-hit" pathLength="1" d="M 355 4 L 355 24"/>
+          <circle class="rt-node n1" cx="120" cy="32" r="6"/>
+          <circle class="rt-node n2" cx="355" cy="32" r="6"/>
+          <circle class="rt-node n3" cx="605" cy="32" r="6"/>
+          <circle class="rt-node n4" cx="840" cy="32" r="6"/>
+        </svg>
+        <div class="rt-loop-labels">
+          <span>COMPILE</span>
+          <span class="rt-lbl-amber">ATTACKS DEFLECTED &rarr;</span>
+          <span>PATCH &amp; CI GATE</span>
+          <span>ATTEST &amp; LOOP &#8635;</span>
         </div>
       </div>
 
@@ -297,8 +385,8 @@ cd seal_demo_linux_x86_64
           <p>Standard compilers optimize for speed while leaving plaintext weights, layer topologies, and separate Python safety filters exposed in disk files and runtime memory. Seal encrypts and splits parameters with patent-pending white-box cryptography, fuses safety classifiers directly into execution, and binds signed receipts and remote revocation to every build.</p>
         </details>
         <details>
-          <summary>What is the performance and memory overhead?</summary>
-          <p>Measured on real models (<code>SmolLM2-135M</code>), Seal executes within <code>1.89&times;</code> native PyTorch latency on NVIDIA A100 CUDA and <code>1.95&times;</code> on Apple M4 Metal with 100% greedy token parity and <code>0.56&times;</code> FP32 resident memory footprint.</p>
+          <summary>What is the performance and memory footprint?</summary>
+          <p>Seal compiles directly to native GPU kernels (CUDA / Metal) and quantized CPU execution with 100% greedy token parity and a <code>0.56&times;</code> FP32 resident memory footprint—keeping on-premise inference fast and lightweight.</p>
         </details>
         <details>
           <summary>How fast can we run a pilot on our own model?</summary>
