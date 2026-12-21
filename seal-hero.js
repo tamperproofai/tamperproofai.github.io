@@ -166,6 +166,8 @@
     };
     let slots = fpChunks.slice();
     let isHex = fpChunks.map(() => false);
+    let revoked = false;
+    const revokeBtn = document.getElementById("goetic-revoke-btn");
 
     const renderRing = () => {
       goeticText.textContent = "[" + slots.join(" · ") + "]";
@@ -173,7 +175,13 @@
 
     const setPhaseState = (phase) => {
       if (goeticStage) goeticStage.dataset.phase = String(phase);
-      if (phase === 1) {
+      if (phase === 0) {
+        // Revoked / Kill-Switch state: all 0x0000 and nodes wiped white
+        slots = fpChunks.map(() => "0x0000");
+        isHex = fpChunks.map(() => true);
+        if (goeticPhase) goeticPhase.textContent = "REVOKED · KILL-SWITCH TRIGGERED";
+        if (goeticSub) goeticSub.textContent = "All keys zeroed (0x00) · inference halted";
+      } else if (phase === 1) {
         slots = fpChunks.slice();
         isHex = fpChunks.map(() => false);
         setGeometry(false);
@@ -195,13 +203,28 @@
 
     setPhaseState(1);
 
+    let tick = 0;
+    if (revokeBtn) {
+      revokeBtn.addEventListener("click", () => {
+        revoked = !revoked;
+        revokeBtn.setAttribute("aria-pressed", String(revoked));
+        revokeBtn.textContent = revoked ? "Restore seal" : "Revoke binary";
+        if (revoked) {
+          setPhaseState(0);
+        } else {
+          tick = 0;
+          setPhaseState(1);
+        }
+      });
+    }
+
     if (!reduced) {
-      let tick = 0;
       // 350ms tick -> 32 ticks (~11.2s full story loop)
       // ticks 0..7   (2.8s): Phase 1 — hold raw FP32 + clean DNN so viewers clearly see exposed model
       // ticks 8..16  (3.1s): Phase 2 — add decoy neurons, scramble DNN, flip 1-2 FP32 -> hex per tick
       // ticks 17..31 (5.3s): Phase 3 — fully sealed hex ring, periodic hex swap + active inference pulses
       setInterval(() => {
+        if (revoked) return;
         tick = (tick + 1) % 32;
         if (tick === 0) {
           setPhaseState(1);

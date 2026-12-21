@@ -1423,3 +1423,41 @@ button:disabled { cursor:wait; opacity:.7 }
 .goetic-stage[data-phase="3"] .decoy-edge { opacity: 0.65; }
 .goetic-stage[data-phase="3"] .goetic-text { fill: #d8f5a6; }
 .goetic-stage[data-phase="3"] .dnn-pulses { opacity: 1; }
+
+
+/* === Interactive Revoke Kill-Switch Button & Zeroed State === */
+.revoke-pill {
+  align-self: flex-start;
+  margin-top: 6px;
+  cursor: pointer;
+  background: #1a110c;
+  color: var(--amber);
+  border: 1px solid #7d5227;
+  padding: 5px 10px;
+  font: 600 .7rem/1.1 var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  transition: background .18s, color .18s, border-color .18s;
+}
+.revoke-pill:hover { background: #2c1b10; color: #ffdca8; border-color: var(--amber); }
+.revoke-pill[aria-pressed="true"] {
+  background: #f2f5f3;
+  color: #09120e;
+  border-color: #ffffff;
+}
+
+/* Phase 0: Revoked / Zeroed (0x0000 + stark white nodes + frozen ring) */
+.goetic-stage[data-phase="0"] .goetic-outer-spin { animation-play-state: paused; }
+.goetic-stage[data-phase="0"] .goetic-text { fill: #ffffff; opacity: 0.9; }
+.goetic-stage[data-phase="0"] .goetic-outer-spin circle { stroke: #9aa6a0; }
+.goetic-stage[data-phase="0"] .goetic-outer-spin rect { fill: #ffffff; }
+.goetic-stage[data-phase="0"] .dnn-node,
+.goetic-stage[data-phase="0"] .dnn-node.out-node,
+.goetic-stage[data-phase="0"] .dnn-node.decoy-node {
+  fill: #ffffff;
+  stroke: #ffffff;
+  opacity: 0.92;
+}
+.goetic-stage[data-phase="0"] .dnn-edge { stroke: #6b7670; opacity: 0.4; }
+.goetic-stage[data-phase="0"] .dnn-pulses { opacity: 0; }
+.goetic-stage[data-phase="0"] #goetic-phase { color: #ffffff; }
