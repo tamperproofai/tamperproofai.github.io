@@ -28,7 +28,7 @@
   const evaluationIntro = intro.textContent;
   function syncInquiry() {
     const wantsLicence = inquiry.value === 'Enterprise licensing';
-    form.elements._subject.value = 'Tamper Proof AI | ' + inquiry.value + (topic ? ' / ' + topic : '');
+    form.elements.subject.value = 'Tamper Proof AI | ' + inquiry.value + (topic ? ' / ' + topic : '');
     title.textContent = wantsLicence ? 'How will you distribute the model?' : evaluationTitle;
     intro.textContent = wantsLicence
       ? 'Tell us how many sites or devices need the model, how long they run offline and who approves updates. Leave out private files and customer data.'
@@ -53,7 +53,7 @@
     copy.hidden = false;
     copy.addEventListener('click', async () => {
       const info = new FormData(form);
-      const text = [info.get('_subject'), info.get('email'), info.get('company'), info.get('format'), info.get('message')].join('\n');
+      const text = [info.get('subject'), info.get('email'), info.get('company'), info.get('format'), info.get('message')].join('\n');
       try {
         await navigator.clipboard.writeText(text);
         status.textContent = 'Copied. You can paste this into an email to sales@tamperproof.io.';
@@ -65,37 +65,48 @@
   if (!window.fetch || !window.AbortController) return;
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (submit.disabled || form.elements._honey.value) return;
+    if (submit.disabled || form.elements.botcheck.checked) return;
     if (!message.value.trim()) {
       message.setCustomValidity('Please describe your deployment.');
       message.reportValidity();
       return;
     }
+    syncInquiry();
     const payload = new FormData(form);
+    const fields = [...form.querySelectorAll('.sales-grid input, .sales-grid select, .sales-grid textarea')];
+    fields.forEach(field => field.disabled = true);
     const licensing = inquiry.value === 'Enterprise licensing';
     const report = accepted => document.dispatchEvent(
       new CustomEvent('tp:inquiry', { detail: { accepted, licensing, investor: inquiry.value === "Investor Inquiry", security: inquiry.value === "CISO / Security Review" } })
     );
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 35000);
+    const timer = setTimeout(() => controller.abort(), 20000);
     submit.disabled = true;
+    copy.disabled = true;
     status.textContent = 'Sending your inquiry…';
     try {
-      const res = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+      const res = await fetch(form.action, {
         method: 'POST', headers: { Accept: 'application/json' },
         body: payload, signal: controller.signal, credentials: 'omit', referrerPolicy: 'origin'
       });
       const data = await res.json();
-      if (!res.ok || ![true, 'true'].includes(data.success)) throw new Error('Submission unconfirmed');
+      if (!res.ok || data.success !== true) throw new Error('Submission unconfirmed');
       report(true);
       form.reset();
       setDefaults();
       status.textContent = 'Thanks. Your inquiry was submitted. We’ll reply to the email you provided.';
     } catch {
       report(false);
-      status.textContent = 'We couldn’t confirm delivery. Your details are still here. Please try again or email sales@tamperproof.io.';
+      status.textContent = 'We couldn’t confirm delivery. Your details are still here. You can copy them and email ';
+      const link = document.createElement('a');
+      link.className = 'sales-link';
+      link.textContent = 'sales@tamperproof.io';
+      link.href = 'mailto:sales@tamperproof.io?subject=' + encodeURIComponent(payload.get('subject'));
+      status.append(link, '.');
     } finally {
       clearTimeout(timer);
+      fields.forEach(field => field.disabled = false);
+      copy.disabled = false;
       submit.disabled = false;
     }
   });

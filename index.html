@@ -21,7 +21,7 @@
 <meta name="theme-color" content="#09120e">
 <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
 <link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/style.css?v=release1">
+<link rel="stylesheet" href="/style.css?v=release2">
 <script defer src="/navigation.js?v=2"></script>
 <script defer src="/site-metrics.js?v=5"></script>
 <script type="application/ld+json">{
@@ -152,7 +152,7 @@
         </div>
       </div>
 
-      <section class="cli-card" aria-label="Illustrated example of a Seal release">
+      <section class="cli-card" aria-label="Seal command line examples">
         <div class="goetic-stage" aria-label="Neural network being sealed inside a cryptographic ring">
           <svg class="goetic-svg" viewBox="0 0 260 260" role="img" aria-label="Deep neural network sealed by a rotating ring of floating-point weights transforming into encrypted hex">
             <defs>
@@ -195,16 +195,21 @@
         </div>
         <div class="cli-head">
           <div class="cli-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-          <div class="cli-tabs" role="tablist" aria-label="Choose demonstration">
-            <button type="button" role="tab" aria-selected="true" data-cli-tab="compile">1. Build</button>
-            <button type="button" role="tab" aria-selected="false" data-cli-tab="deploy">2. Deploy</button>
-            <button type="button" role="tab" aria-selected="false" data-cli-tab="update">3. Update</button>
+          <div class="cli-tabs" role="tablist" aria-label="Seal commands">
+            <button type="button" role="tab" aria-selected="true" data-cli-tab="compile" id="tab-compile" aria-controls="cli-panel">Compile</button>
+            <button type="button" role="tab" aria-selected="false" data-cli-tab="cli" id="tab-cli" aria-controls="cli-panel">Run CLI</button>
+            <button type="button" role="tab" aria-selected="false" data-cli-tab="python" id="tab-python" aria-controls="cli-panel">Python</button>
           </div>
         </div>
-        <div class="cli-body" id="cli-panel" role="tabpanel" aria-live="polite"></div>
+        <div class="cli-body" id="cli-panel" role="tabpanel" aria-labelledby="tab-compile" tabindex="0">
+          <div class="cli-cmd"><span class="cli-prompt" aria-hidden="true">$</span><code id="cli-command">seal compile ./model.onnx --guard ./safety.onnx --out model.seal</code></div>
+          <div class="cli-line"><span class="cli-ok">Model</span><span>model.onnx</span></div>
+          <div class="cli-line"><span class="cli-ok">Safeguard</span><span>safety.onnx</span></div>
+          <div class="cli-line"><span class="cli-ok">Output</span><span>model.seal</span></div>
+        </div>
         <div class="cli-foot">
-          <span class="meta-lime" id="cli-status">ILLUSTRATIVE WORKFLOW</span>
-          <span class="meta">Scripted example</span>
+          <span class="meta-lime" id="cli-status">Compiler example</span>
+          <button type="button" class="copy-pill" id="copy-cli-btn" hidden>Copy command</button>
         </div>
       </section>
     </div>
@@ -280,10 +285,36 @@
     <div class="wrap">
       <p class="eyebrow"><span></span> Our research</p>
       <h2 id="research-title">Can safeguards survive a model release?</h2>
-      <p class="section-lead">Our research asks what can be guaranteed when someone else controls the weights. These papers study training and fine-tuning. They do not independently validate Seal.</p>
-      <div class="note-list">
-        <a href="https://aclanthology.org/2024.findings-emnlp.301/"><strong>Immunization against harmful fine-tuning attacks</strong><span>How can we measure whether a safeguard holds up when someone retrains a released model?</span><span aria-hidden="true">↗</span></a>
-        <a href="https://arxiv.org/abs/2602.18868"><strong>Limits of Convergence-Rate Control for Open-Weight Safety</strong><span>When does slowing down learning fall short of a lasting safety guarantee?</span><span aria-hidden="true">↗</span></a>
+      <p class="section-lead">A model can refuse a harmful request today and answer it after a few training updates. We study how to make safeguards harder to remove and what we can prove about how long they hold.</p>
+      <div class="note-list paper-list">
+        <a href="https://arxiv.org/abs/2610.09004">
+          <strong><small class="meta-lime">2026 / arXiv</small>Removing Information Content Does Not Certify Tamper Resistance in Open-Weight Models</strong>
+          <span>How much a model remembers at release doesn’t tell us how quickly fine-tuning can bring a capability back.</span><span aria-hidden="true">↗</span>
+        </a>
+        <a href="https://arxiv.org/abs/2607.22929">
+          <strong><small class="meta-lime">2026 / arXiv</small>Distribution-Specific Curvature Control with Finite-Sample Guarantees for Open-Weight Safety</strong>
+          <span>Can we slow down harmful fine-tuning while keeping the model easy to adapt for useful tasks? We study what can be guaranteed for a specified training distribution.</span><span aria-hidden="true">↗</span>
+        </a>
+        <a href="https://arxiv.org/abs/2602.18868">
+          <strong><small class="meta-lime">2026 / arXiv</small>Limits of Convergence-Rate Control for Open-Weight Safety</strong>
+          <span>We examine how changes to model weights affect the speed of fine-tuning and where that approach runs into limits.</span><span aria-hidden="true">↗</span>
+        </a>
+        <a href="https://arxiv.org/abs/2502.05209">
+          <strong><small class="meta-lime">2025 / TMLR</small>Model Tampering Attacks Enable More Rigorous Evaluations of LLM Capabilities</strong>
+          <span>A model may refuse a request even when it can carry out the task. We test what capability evaluations miss when they rely on prompts alone.</span><span aria-hidden="true">↗</span>
+        </a>
+        <a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/172be8b0b88fc2b4aee74237d43f8c04-Abstract-Conference.html">
+          <strong><small class="meta-lime">2024 / NeurIPS</small>Representation Noising: A Defence Mechanism Against Harmful Finetuning</strong>
+          <span>We train models to make their internal representations of harmful examples less useful, then test how well that defence holds up to fine-tuning.</span><span aria-hidden="true">↗</span>
+        </a>
+        <a href="https://aclanthology.org/2024.findings-emnlp.301/">
+          <strong><small class="meta-lime">2024 / Findings of EMNLP</small>Immunization against harmful fine-tuning attacks</strong>
+          <span>We define what it means for a model to resist harmful fine-tuning and propose tests for measuring that resistance.</span><span aria-hidden="true">↗</span>
+        </a>
+        <a href="https://arxiv.org/abs/2409.12914">
+          <strong><small class="meta-lime">2024 / arXiv</small>Evaluating Defences against Unsafe Feedback in RLHF</strong>
+          <span>What happens when feedback rewards unsafe answers? We compare defences during reinforcement learning from human feedback.</span><span aria-hidden="true">↗</span>
+        </a>
       </div>
       <a class="sales-link" href="/open-weight-ai-safety/">Read the open-weight safety guide &rarr;</a>
     </div>
@@ -323,9 +354,9 @@ cd seal_demo_linux_x86_64
 
         <div class="sim-card" aria-label="In-binary safeguard comparison">
           <div class="sim-head">
-            <span class="meta">SCRIPTED EXAMPLES · NO MODEL RUNS IN THIS PANEL</span>
+            <span class="meta">Illustrative policy decisions</span>
             <div class="sim-controls">
-              <div class="sim-tabs" role="group" aria-label="Scripted example">
+              <div class="sim-tabs" role="group" aria-label="Policy scenarios">
                 <button type="button" class="sim-tab is-active" data-sim="allow">Allowed text</button>
                 <button type="button" class="sim-tab" data-sim="block">Blocked text</button>
                 <button type="button" class="sim-tab" data-sim="img_safe">Safe image</button>
@@ -404,10 +435,10 @@ cd seal_demo_linux_x86_64
         <div class="actions"><a class="sales-link" href="mailto:sales@tamperproof.io">Email sales@tamperproof.io &nearr;</a></div>
       </div>
 
-      <form class="sales-card" id="sales-form" action="https://formsubmit.co/sales@tamperproof.io" method="post">
-        <input type="hidden" name="_subject" value="Tamper Proof AI | Executive Pilot Inquiry">
-        <input type="hidden" name="_url" value="https://tamperproof.io/">
-        <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>
+      <form class="sales-card" id="sales-form" action="https://api.web3forms.com/submit" method="post">
+        <input type="hidden" name="subject" value="Tamper Proof AI | Executive Pilot Inquiry">
+        <input type="hidden" name="access_key" value="3103429d-8f37-4423-8ee6-dd724acb59dd">
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden>
         <div class="sales-grid">
           <label class="sf-field"><span>Work email</span>
             <input type="email" name="email" autocomplete="email" placeholder="you@company.com" maxlength="254" required>
@@ -481,8 +512,8 @@ cd seal_demo_linux_x86_64
   </div>
 </footer>
 
-<script src="/contact.js?v=field3"></script>
+<script src="/contact.js?v=field4"></script>
 <script src="/seal.js"></script>
-<script src="/seal-hero.js?v=release1"></script>
+<script src="/seal-hero.js?v=release2"></script>
 </body>
 </html>

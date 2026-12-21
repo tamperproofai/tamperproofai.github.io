@@ -3,20 +3,51 @@
   const cliPanel = document.getElementById("cli-panel");
   const cliStatus = document.getElementById("cli-status");
   const cliTabs = document.querySelectorAll("[data-cli-tab]");
-  const cliViews = {
-    compile: { status: "BUILD / EXAMPLE", html: `<div class="cli-cmd"><span class="cli-prompt">◇</span>Model developer</div><div class="cli-line"><span class="cli-ok">Source</span><span>Keep the training checkpoint</span></div><div class="cli-line"><span class="cli-ok">Input</span><span>Supported export + safety check</span></div><div class="cli-line"><span class="cli-ok">Output</span><span>inspection.seal</span></div>` },
-    deploy: { status: "LOCAL INFERENCE / EXAMPLE", html: `<div class="cli-cmd"><span class="cli-prompt">◇</span>Factory workstation</div><div class="cli-line"><span class="cli-ok">Package</span><span>inspection.seal + runtime</span></div><div class="cli-line"><span class="cli-ok">Input</span><span>Camera frame</span></div><div class="cli-line"><span class="cli-ok">Prediction</span><span>Defect flagged for review</span></div>` },
-    update: { status: "UPDATE / EXAMPLE", html: `<div class="cli-cmd"><span class="cli-prompt">◇</span>Next release</div><div class="cli-line"><span class="cli-ok">Train</span><span>Update the original model</span></div><div class="cli-line"><span class="cli-ok">Check</span><span>Compare predictions on test images</span></div><div class="cli-line"><span class="cli-ok">Release</span><span>Replace the installed package</span></div>` },
-  };
-  if (cliPanel && cliTabs.length) {
-    const showCli = (key) => {
-      const v = cliViews[key] || cliViews.compile;
-      cliTabs.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.cliTab === key)));
-      cliPanel.innerHTML = v.html;
-      if (cliStatus) cliStatus.textContent = v.status;
+  const command = document.getElementById("cli-command");
+  const copyCommand = document.getElementById("copy-cli-btn");
+  if (cliPanel && command && cliTabs.length) {
+    const lines = [...cliPanel.querySelectorAll(".cli-line")];
+    const demo = './tinyllm_demo.seal --prompt "The sky is blue" --steps 6 --accel cpu';
+    const demoRows = [["Directory", "Unpacked demo bundle"], ["Model", "tinyllm_demo.seal"], ["Runtime", "Local CPU · 6 steps"]];
+    const cliViews = {
+      compile: {
+        status: cliStatus.textContent,
+        command: command.textContent,
+        rows: lines.map(line => [...line.children].map(span => span.textContent))
+      },
+      cli: { status: "Public demo · CLI", command: "./seal_cli --seal-file " + demo, rows: demoRows },
+      python: { status: "Public demo · Python", command: "python3 seal_runtime.py run " + demo, rows: demoRows },
     };
-    cliTabs.forEach((b) => b.addEventListener("click", () => showCli(b.dataset.cliTab)));
-    showCli("compile");
+    const showCli = (tab) => {
+      const view = cliViews[tab.dataset.cliTab];
+      cliTabs.forEach(button => {
+        button.setAttribute("aria-selected", String(button === tab));
+        button.tabIndex = button === tab ? 0 : -1;
+      });
+      cliPanel.setAttribute("aria-labelledby", tab.id);
+      command.textContent = view.command;
+      lines.forEach((line, i) => {
+        line.firstElementChild.textContent = view.rows[i][0];
+        line.lastElementChild.textContent = view.rows[i][1];
+      });
+      cliStatus.textContent = view.status;
+    };
+    cliTabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => showCli(tab));
+      tab.addEventListener("keydown", event => {
+        const n = cliTabs.length;
+        const next = { ArrowLeft: (i + n - 1) % n, ArrowRight: (i + 1) % n, Home: 0, End: n - 1 }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        cliTabs[next].focus();
+        showCli(cliTabs[next]);
+      });
+    });
+    showCli(cliTabs[0]);
+    if (copyCommand) {
+      copyCommand.hidden = false;
+      copyCommand.addEventListener("click", () => copyElementText(command, copyCommand));
+    }
   }
 
   // Goetic Outer Seal Ring + Iconic DNN 4-Phase Choreographed Animation:

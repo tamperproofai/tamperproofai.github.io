@@ -1557,6 +1557,17 @@ button:disabled { cursor:wait; opacity:.7 }
 .hero-compact { padding: 0; }
 .hero-compact .hero-inner { padding-block: clamp(42px,5vw,78px); }
 .hero-compact .cli-body { min-height: 154px; }
+.cli-cmd { display: flex; }
+.cli-cmd code { color: inherit; font: inherit; }
+.cli-prompt { user-select: none; }
+.cli-foot .copy-pill { min-height: 34px; }
+.paper-list small { display: block; margin-bottom: 7px; font-size: .72rem; }
+@media (min-width: 861px) {
+  .note-list.paper-list a { grid-template-columns: minmax(0, 46%) 1fr auto; gap: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cli-line { animation: none; opacity: 1; transform: none; }
+}
 .cli-body .cli-line .cli-ok { min-width: 11ch; }
 .release-flow {
   display: grid;
