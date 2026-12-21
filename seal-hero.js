@@ -1,57 +1,63 @@
 (() => {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const preview = document.querySelector(".voice-preview");
-  const worlds = {
-    seal: {
-      artifact: "model.seal",
-      pkg: "Encrypted model + fused safeguards",
-      restricted: false,
-      checks: {
-        theft: ["Weights never exist in plaintext on disk or RAM", "BLOCKED"],
-        distill: ["Scraping sweeps detected & routed to decoy", "BLOCKED"],
-        safety: ["Fused in execution — stripping breaks the model", "LOCKED IN"],
-        watermark: ["Per-build cryptographic fingerprint traces leaks", "EMBEDDED"],
-        revoke: ["Signed receipts, live telemetry & instant kill-switch", "ENFORCED"],
-      },
+  const cliPanel = document.getElementById("cli-panel");
+  const cliStatus = document.getElementById("cli-status");
+  const cliTabs = document.querySelectorAll("[data-cli-tab]");
+  const cliViews = {
+    compile: {
+      status: "ZERO PLAINTEXT WEIGHTS ON DISK OR RAM",
+      html: `
+        <div class="cli-cmd"><span class="cli-prompt">$</span>seal compile ./model.onnx --guard ./safety.onnx --out model.seal</div>
+        <div class="cli-line" style="animation-delay:0.06s"><span class="cli-ok">&#10003;</span><span>Weights encrypted &amp; split <span class="cli-dim">(0 B plaintext on disk or RAM)</span></span></div>
+        <div class="cli-line" style="animation-delay:0.20s"><span class="cli-ok">&#10003;</span><span>Safety classifier fused into encrypted execution graph</span></div>
+        <div class="cli-line" style="animation-delay:0.34s"><span class="cli-ok">&#10003;</span><span>Birthmark + watermark + Ed25519 receipt key bound</span></div>
+        <div class="cli-line" style="animation-delay:0.48s"><span class="cli-ok">&#10003;</span><span>Remote revocation lease &amp; optional TEE gate attached</span></div>
+        <div class="cli-line" style="animation-delay:0.62s"><span class="cli-ok">&rarr;</span><span><strong>Ready:</strong> <code>model.seal</code> <span class="cli-dim">(runs on standard CPU/GPU, &le;1.95&times; native)</span></span></div>
+      `,
     },
-    raw: {
-      artifact: "model.safetensors / .onnx",
-      pkg: "Raw weights + removable safety filter",
-      restricted: true,
-      checks: {
-        theft: ["Weights copied directly from disk or RAM", "EXPOSED"],
-        distill: ["Unlimited scraping trains a clone silently", "EXPOSED"],
-        safety: ["Safety guard stripped or abliterated in one edit", "REMOVABLE"],
-        watermark: ["Anonymous files — impossible to trace leaks", "NONE"],
-        revoke: ["No proof of integrity, no remote revoke", "NONE"],
-      },
+    attacks: {
+      status: "ALL LIVE STATIC, DYNAMIC & DISTILLATION ATTACKS BLOCKED",
+      html: `
+        <div class="cli-cmd"><span class="cli-prompt">$</span>seal-redteam attack ./model.seal --all</div>
+        <div class="cli-line" style="animation-delay:0.06s"><span class="cli-blk">BLOCKED</span><span>Weight dump &amp; RAM scrape <span class="cli-dim">&rarr; 0 B plaintext recovered</span></span></div>
+        <div class="cli-line" style="animation-delay:0.20s"><span class="cli-blk">BLOCKED</span><span>Distillation / scraping sweep <span class="cli-dim">&rarr; tripped @ q=4, routed to decoy</span></span></div>
+        <div class="cli-line" style="animation-delay:0.34s"><span class="cli-blk">BLOCKED</span><span>Safety guard strip / patch <span class="cli-dim">&rarr; integrity fails, decoy output</span></span></div>
+        <div class="cli-line" style="animation-delay:0.48s"><span class="cli-blk">BLOCKED</span><span>Debugger / ptrace / LD_PRELOAD <span class="cli-dim">&rarr; raw-syscall posture tripped</span></span></div>
+        <div class="cli-line" style="animation-delay:0.62s"><span class="cli-blk">BLOCKED</span><span>Expired / copied deployment <span class="cli-dim">&rarr; revoked via remote kill-switch</span></span></div>
+      `,
+    },
+    compare: {
+      status: "WITHOUT SEAL (RAW WEIGHTS) VS. WITH SEAL (.SEAL BINARY)",
+      html: `
+        <ul class="cli-cmp-list">
+          <li><strong>Model theft</strong><span class="cli-cmp-tags"><span class="tag-bad">RAW: EXPOSED</span><span class="tag-good">SEAL: BLOCKED</span></span></li>
+          <li><strong>Distillation &amp; threat detection</strong><span class="cli-cmp-tags"><span class="tag-bad">RAW: SILENT CLONE</span><span class="tag-good">SEAL: DECOYED</span></span></li>
+          <li><strong>Safety guard removal</strong><span class="cli-cmp-tags"><span class="tag-bad">RAW: 1-EDIT STRIP</span><span class="tag-good">SEAL: LOCKED IN</span></span></li>
+          <li><strong>Birthmarking &amp; watermarking</strong><span class="cli-cmp-tags"><span class="tag-bad">RAW: NONE</span><span class="tag-good">SEAL: EMBEDDED</span></span></li>
+          <li><strong>Attestation &amp; remote revoke</strong><span class="cli-cmp-tags"><span class="tag-bad">RAW: NONE</span><span class="tag-good">SEAL: ENFORCED</span></span></li>
+        </ul>
+      `,
     },
   };
-  if (preview) {
-    const worldBtns = preview.querySelectorAll("[data-world]");
-    const artifactEl = preview.querySelector("#world-artifact");
-    const pkgEl = preview.querySelector("#world-package-label");
-    const setWorld = (key, animate) => {
-      const cfg = worlds[key] || worlds.seal;
-      worldBtns.forEach(item => item.setAttribute("aria-pressed", String(item.dataset.world === key)));
-      preview.classList.toggle("restricted", cfg.restricted);
-      if (artifactEl) artifactEl.textContent = cfg.artifact;
-      if (pkgEl) pkgEl.textContent = cfg.pkg;
-      Object.entries(cfg.checks).forEach(([k, [desc, badge]]) => {
-        const dEl = preview.querySelector(`[data-desc="${k}"]`);
-        const bEl = preview.querySelector(`[data-badge="${k}"]`);
-        if (dEl) dEl.textContent = desc;
-        if (bEl) bEl.textContent = badge;
-      });
-      if (animate && !reduced) {
-        preview.querySelectorAll(".signal").forEach(line => {
-          line.getAnimations().forEach(animation => animation.cancel());
-          line.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 520 });
-        });
-      }
+  if (cliPanel && cliTabs.length) {
+    const showCli = (key) => {
+      const v = cliViews[key] || cliViews.compile;
+      cliTabs.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.cliTab === key)));
+      cliPanel.innerHTML = v.html;
+      if (cliStatus) cliStatus.textContent = v.status;
     };
-    worldBtns.forEach(button => button.addEventListener("click", () => setWorld(button.dataset.world, true)));
-    setWorld("seal", false);
+    cliTabs.forEach((b) => b.addEventListener("click", () => showCli(b.dataset.cliTab)));
+    showCli("compile");
+  }
+
+  // Continuous Red-Teaming Animated Pipeline Loop
+  const rtSteps = document.querySelectorAll("#rt-pipeline [data-rt-step]");
+  if (rtSteps.length && !reduced) {
+    let idx = 0;
+    setInterval(() => {
+      idx = (idx + 1) % rtSteps.length;
+      rtSteps.forEach((el, i) => el.classList.toggle("is-active", i === idx));
+    }, 2400);
   }
 
   function selectButton(buttons, key, value) {
