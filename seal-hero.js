@@ -170,7 +170,7 @@
     const revokeBtn = document.getElementById("goetic-revoke-btn");
 
     const renderRing = () => {
-      goeticText.textContent = "[" + slots.join(" · ") + "]";
+      goeticText.textContent = slots.join(" · ") + " · ";
     };
 
     const setPhaseState = (phase) => {
