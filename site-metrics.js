@@ -40,11 +40,16 @@
     "/field-notes/edge-ai-security/",
     "/field-notes/offline-model-licensing/",
     "/field-notes/tamper-resistance/",
+    "/fintech/",
+    "/government/",
+    "/healthcare/",
+    "/investors/",
     "/jetson-model-protection/",
     "/model-encryption/",
     "/model-protection-comparison/",
     "/on-premise-model-protection/",
     "/onnx-model-protection/",
+    "/open-weight/",
     "/pytorch-model-protection/",
     "/tensorrt-engine-protection/",
     "/use-cases.html",
@@ -165,7 +170,8 @@
     if (downloads.has(url.pathname)) capture('sdk_download_click', { platform: downloads.get(url.pathname) });
     else if (reports.has(url.pathname)) capture('evidence_open', { document_kind: reports.get(url.pathname) });
     else if (url.hash === '#contact') capture('contact_click', {
-      intent: url.searchParams.get('interest') === 'licensing' ? 'licensing' : 'evaluation',
+      intent: page === '/investors/' ? 'investor' :
+        url.searchParams.get('interest') === 'licensing' ? 'licensing' : 'evaluation',
       topic: topic(url)
     });
   }
