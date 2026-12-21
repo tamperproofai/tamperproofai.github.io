@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="EopNiTYeSEthAglrtep2oUzad1oF-vI8aiQFEX6f7eI">
-<title>Cryptographic Model Protection for Local AI | Tamper Proof AI</title>
-<meta name="description" content="Seal compiles supported models and safeguards for local inference. Keep your training checkpoint and deploy a protected build on customer hardware.">
+<title>Cryptographic AI Model Protection | Tamper Proof AI</title>
+<meta name="description" content="Protect AI models wherever they run. Seal uses white-box cryptography to make weight extraction, model tampering and safeguard removal harder after deployment.">
 <link rel="canonical" href="https://tamperproof.io/">
 <meta property="og:site_name" content="Tamper Proof AI">
-<meta property="og:title" content="Cryptographic Model Protection for Local AI | Tamper Proof AI">
-<meta property="og:description" content="Seal compiles supported models and safeguards for local inference. Keep your training checkpoint and deploy a protected build on customer hardware.">
+<meta property="og:title" content="Cryptographic AI Model Protection | Tamper Proof AI">
+<meta property="og:description" content="Protect AI models wherever they run. Seal uses white-box cryptography to make weight extraction, model tampering and safeguard removal harder after deployment.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tamperproof.io/">
 <meta property="og:image" content="https://tamperproof.io/share.png?v=seal2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Tamper Proof AI — Ship AI on-premise without giving away the model.">
+<meta property="og:image:alt" content="Tamper Proof AI — Protect model weights and safeguards.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://tamperproof.io/share.png?v=seal2">
 <meta name="theme-color" content="#09120e">
 <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
 <link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/style.css?v=release2">
+<link rel="stylesheet" href="/style.css?v=release3">
 <script defer src="/navigation.js?v=2"></script>
 <script defer src="/site-metrics.js?v=5"></script>
 <script type="application/ld+json">{
@@ -52,7 +52,7 @@
       "@id": "https://tamperproof.io/#seal",
       "name": "Seal",
       "applicationCategory": "SecurityApplication",
-      "description": "Cryptographic model protection for local inference. Seal compiles supported models and safety checks into a protected release.",
+      "description": "Seal uses white-box cryptography to help protect deployed AI models against weight extraction, tampering and safeguard removal.",
       "url": "https://tamperproof.io/",
       "publisher": {
         "@id": "https://tamperproof.io/#organization"
@@ -65,8 +65,8 @@
       "@type": "WebPage",
       "@id": "https://tamperproof.io/#page",
       "url": "https://tamperproof.io/",
-      "name": "Cryptographic Model Protection for Local AI | Tamper Proof AI",
-      "description": "Seal compiles supported models and safeguards for local inference. Keep your training checkpoint and deploy a protected build on customer hardware.",
+      "name": "Cryptographic AI Model Protection | Tamper Proof AI",
+      "description": "Protect AI models wherever they run. Seal uses white-box cryptography to make weight extraction, model tampering and safeguard removal harder after deployment.",
       "isPartOf": {
         "@id": "https://tamperproof.io/#site"
       },
@@ -80,6 +80,11 @@
         "@id": "https://tamperproof.io/#seal"
       },
       "hasPart": [
+        {
+          "@type": "WebPageElement",
+          "url": "https://tamperproof.io/#threat-coverage",
+          "name": "Threat coverage"
+        },
         {
           "@type": "WebPageElement",
           "url": "https://tamperproof.io/#how-it-works",
@@ -144,11 +149,11 @@
     <div class="wrap hero-inner">
       <div class="hero-copy">
         <p class="eyebrow"><span></span> Cryptographic model protection</p>
-        <h1>Ship the model.<em>Keep the checkpoint.</em></h1>
-        <p class="intro">Seal compiles your model and its safeguards into a package that runs on your customer’s hardware. It’s designed to make the weights harder to recover and the safeguards harder to remove.</p>
+        <h1>Protect AI models <em>wherever they run.</em></h1>
+        <p class="intro">Seal uses white-box cryptography to make it harder to steal your model’s weights, tamper with its behaviour or remove its safeguards after deployment.</p>
         <div class="actions">
-          <a class="btn-primary btn-lg" href="#contact">Discuss a pilot &rarr;</a>
-          <a class="btn-outline btn-lg" href="#how-it-works">How Seal works</a>
+          <a class="btn-primary btn-lg" href="#contact">Request an evaluation &rarr;</a>
+          <a class="btn-outline btn-lg" href="#threat-coverage">Explore the technology</a>
         </div>
       </div>
 
@@ -215,16 +220,52 @@
     </div>
   </section>
 
-  <section class="section" id="how-it-works" aria-labelledby="flow-title">
+  <section class="section" id="threat-coverage" aria-labelledby="coverage-title">
+    <div class="wrap coverage-layout">
+      <div class="coverage-intro">
+        <p class="eyebrow"><span></span> Threat coverage</p>
+        <h2 id="coverage-title">Protect what makes your model valuable.</h2>
+        <p class="section-lead">You can license a model for inference without giving customers its training weights. Seal helps protect the model and the safety checks you ship with it.</p>
+        <div class="actions">
+          <a class="sales-link" href="/security/#limits">Security model &amp; limits &rarr;</a>
+          <a class="sales-link" href="/?interest=licensing#contact">Discuss licensing &rarr;</a>
+        </div>
+      </div>
+      <div class="coverage-groups">
+        <section aria-labelledby="coverage-targets">
+          <h3 id="coverage-targets" class="meta-lime">Threats Seal targets</h3>
+          <dl>
+            <dt>Weight theft and reverse engineering</dt>
+            <dd>Seal encrypts the weights in the deployed package to make it harder to recover a reusable copy of the model.</dd>
+            <dt>Model tampering</dt>
+            <dd>Seal is designed to make unauthorized changes harder. For a fraud model, a test might ask whether someone can change which transactions it flags while keeping the rest of the model working.</dd>
+            <dt>Safeguard removal</dt>
+            <dd>Seal integrates selected checks into inference so they’re harder to disable by editing the application. An operator can still ignore a result or substitute another model.</dd>
+          </dl>
+        </section>
+        <section aria-labelledby="coverage-limits">
+          <h3 id="coverage-limits" class="meta">Where other controls matter</h3>
+          <dl>
+            <dt>Query-based model extraction and distillation</dt>
+            <dd>Someone can use your model’s responses to train a substitute without recovering its weights. Seal alone can’t prevent this. Limit query access and review what each response reveals.</dd>
+            <dt>Harmful fine-tuning and abliteration</dt>
+            <dd>Anyone with editable weights can try to retrain the model or remove its refusal behaviour. Seal’s protection applies only to the packaged release.</dd>
+          </dl>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="section border-top" id="how-it-works" aria-labelledby="flow-title">
     <div class="wrap">
       <p class="eyebrow"><span></span> How Seal works</p>
-      <h2 id="flow-title">What leaves your build environment?</h2>
-      <p class="section-lead">Take a vision model that spots defects on a factory line. Your team keeps training it. The factory gets a release that runs beside the camera, even when the line is offline.</p>
+      <h2 id="flow-title">From training to deployment</h2>
+      <p class="section-lead">Keep training in your existing tools. Use Seal to build a protected version for inference, then check that it still meets your performance and safety requirements.</p>
       <ol class="release-flow">
         <li><span class="meta-lime">01 / Your team</span><h3>Train as usual</h3><p>Keep the original checkpoint, training code and evaluation data in your existing environment.</p></li>
         <li><span class="meta-lime">02 / Seal compiler</span><h3>Build a release</h3><p>Compile a supported export and its safety checks into a protected <code>.seal</code> package.</p></li>
-        <li><span class="meta-lime">03 / Release test</span><h3>Check the output</h3><p>Run the same images through both builds. Compare missed defects, false alarms and latency on the target device.</p></li>
-        <li><span class="meta-lime">04 / Customer site</span><h3>Run locally</h3><p>Ship the package and compatible runtime. The application sends frames and receives predictions without a separate training checkpoint.</p></li>
+        <li><span class="meta-lime">03 / Release test</span><h3>Test both builds</h3><p>Run the same inputs through both versions. Compare predictions, safety decisions and latency on your target hardware.</p></li>
+        <li><span class="meta-lime">04 / Deployment</span><h3>Run the model</h3><p>Deploy the package with a compatible runtime. Your application can request predictions without loading the original checkpoint.</p></li>
       </ol>
       <p class="flow-return"><span aria-hidden="true">↺</span> For the next release, fine-tune the original model, rebuild the package and repeat the checks.</p>
       <div class="actions"><a class="sales-link" href="/security/">See what Seal protects and where the limits are &rarr;</a></div>
@@ -234,7 +275,7 @@
   <section class="section border-top grid-bg-subtle" id="solutions" aria-labelledby="solutions-title">
     <div class="wrap">
       <p class="eyebrow"><span></span> Use cases</p>
-      <h2 id="solutions-title">Who needs to run the model?</h2>
+      <h2 id="solutions-title">Model protection by industry</h2>
       <div class="route-group"><div class="route-grid-4">
         <a class="route-card" href="/government/"><span class="meta-lime">Government</span><h3>Disconnected sites</h3><p>Roll out a model on machines that may spend weeks away from the network.</p><span class="route-go">View deployment &rarr;</span></a>
         <a class="route-card" href="/healthcare/"><span class="meta-lime">Healthcare</span><h3>Hospital networks</h3><p>Run a model locally and compare safety decisions with the approved clinical workflow.</p><span class="route-go">View deployment &rarr;</span></a>
@@ -404,7 +445,7 @@ cd seal_demo_linux_x86_64
         </details>
         <details id="extraction">
           <summary>Does Seal prevent model theft or distillation?</summary>
-          <p>Recovering weights from a package and training a substitute from its outputs are different risks. Seal aims to make the first harder. If a user can collect useful predictions, imitation may still be possible. Review what the application returns and who can query it.</p>
+          <p>Seal targets theft of the model weights. Someone who can collect predictions may still <a class="sales-link" href="https://www.usenix.org/conference/usenixsecurity16/technical-sessions/presentation/tramer">copy model behaviour through queries</a> or train a substitute through distillation. Review who can query the model, how often and what each response reveals. <a class="sales-link" href="#threat-coverage">See threat coverage</a>.</p>
         </details>
         <details id="hardware">
           <summary>Do we need a trusted execution environment?</summary>
@@ -430,8 +471,8 @@ cd seal_demo_linux_x86_64
           <img src="mark.svg?v=5" alt="" width="56" height="56">
           <span class="meta-lime">Tamper Proof AI / Contact</span>
         </div>
-        <h2 id="cta-title">Where will your model run?</h2>
-        <p>Tell us what you need to protect, the model format and who controls the hardware. Please leave out customer data, model files and credentials.</p>
+        <h2 id="cta-title">What do you need to protect?</h2>
+        <p>Tell us which risk matters most, who can access the model and where it runs. We’ll scope an evaluation around that risk. Please leave out customer data, model files and credentials.</p>
         <div class="actions"><a class="sales-link" href="mailto:sales@tamperproof.io">Email sales@tamperproof.io &nearr;</a></div>
       </div>
 
@@ -461,7 +502,7 @@ cd seal_demo_linux_x86_64
             </select>
           </label>
           <label class="sf-field sf-full"><span>What are you deploying &amp; protecting?</span>
-            <textarea name="message" rows="3" maxlength="2000" placeholder="Target environment (on-prem, air-gapped, edge, TEE) and key security or compliance priorities..." required></textarea>
+            <textarea name="message" rows="3" maxlength="2000" placeholder="For example, we need to let partners run our model without letting them remove a safety check." required></textarea>
           </label>
         </div>
         <div class="sales-foot">
@@ -496,6 +537,7 @@ cd seal_demo_linux_x86_64
     <div class="footer-col">
       <h5>TECHNICAL</h5>
       <a href="/security/">Security model &amp; evidence</a>
+      <a href="/#threat-coverage">Threat coverage</a>
       <a href="/#research">Research</a>
       <a href="/field-notes/">Technical Field Notes</a>
       <a href="/model-protection-comparison/">Protection Methods Compared</a>

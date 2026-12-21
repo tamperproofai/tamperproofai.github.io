@@ -1632,3 +1632,45 @@ button:disabled { cursor:wait; opacity:.7 }
   .hero-compact .cli-tabs button { padding: 6px; }
   .hero-compact .cli-dots { display:none; }
 }
+
+/* Threat coverage */
+.coverage-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .83fr) minmax(0, 1.37fr);
+  gap: 42px clamp(44px, 7vw, 100px);
+  align-items: start;
+}
+.coverage-intro h2 { text-wrap: balance; }
+.coverage-intro .section-lead { margin: 20px 0 0; font-size: 1.05rem; }
+.coverage-intro .actions { align-items: flex-start; flex-direction: column; }
+.coverage-groups section + section { margin-top: 36px; }
+.coverage-groups h3 { letter-spacing: .09em; }
+.coverage-groups dl { margin: 14px 0 0; border-top: 1px solid var(--line-bright); }
+.coverage-groups dt {
+  position: relative;
+  padding: 18px 0 0 26px;
+  font: 500 clamp(1.13rem, 1.55vw, 1.35rem)/1.25 "Space Grotesk", sans-serif;
+  letter-spacing: -.026em;
+}
+.coverage-groups dt::before {
+  content: "";
+  position: absolute;
+  top: calc(18px + .62em);
+  left: 3px;
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  transform: translateY(-50%) rotate(45deg);
+}
+.coverage-groups section + section dt::before {
+  background: transparent;
+  border: 1px solid var(--muted);
+}
+.coverage-groups dd { margin: 7px 0 0; padding: 0 0 18px 26px; color: #bbccbf; }
+.coverage-groups dd:not(:last-child) { border-bottom: 1px solid var(--line); }
+.coverage-groups dd:last-child { padding-bottom: 0; }
+@media (max-width: 860px) {
+  .coverage-layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .coverage-intro .actions { flex-direction: row; column-gap: 22px; }
+  .coverage-intro h2 { text-wrap: pretty; }
+}
