@@ -1091,7 +1091,11 @@ button:disabled { cursor:wait; opacity:.7 }
 
 /* === Executive Redesign (Linear / Codex Style) === */
 .hero-compact { padding: clamp(44px, 5vw, 68px) 0 clamp(38px, 4.5vw, 56px); }
+.hero-inner > * { min-width: 0; }
 .cli-card {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   background: linear-gradient(160deg, #0d1b13, #070f0b 70%);
   border: 1px solid var(--line-bright);
   box-shadow: 0 24px 64px #0008;
@@ -1133,13 +1137,14 @@ button:disabled { cursor:wait; opacity:.7 }
   font: .79rem/1.62 var(--mono);
   color: #d6e4d9;
 }
-.cli-cmd { color: #f2f8f3; margin-bottom: 10px; }
+.cli-cmd { color: #f2f8f3; margin-bottom: 10px; overflow-wrap: anywhere; word-break: break-word; }
 .cli-cmd .cli-prompt { color: var(--accent); margin-right: 6px; }
 .cli-line {
   display: flex;
   align-items: baseline;
   gap: 8px;
   margin: 6px 0;
+  overflow-wrap: anywhere;
   opacity: 0;
   transform: translateY(4px);
   animation: cli-fade .28s ease-out forwards;
