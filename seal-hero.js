@@ -190,7 +190,7 @@
       } else if (phase === 2) {
         setGeometry(true);
         if (goeticPhase) goeticPhase.textContent = "2 / COMPILING .SEAL BINARY";
-        if (goeticSub) goeticSub.textContent = "Proprietary white-box hardening (patent pending)";
+        if (goeticSub) goeticSub.textContent = "White-box hardening";
       } else if (phase === 3) {
         for (let i = 0; i < slots.length; i++) {
           if (!isHex[i]) { slots[i] = randHex(); isHex[i] = true; }
