@@ -180,23 +180,23 @@
         slots = fpChunks.map(() => "0x0000");
         isHex = fpChunks.map(() => true);
         if (goeticPhase) goeticPhase.textContent = "REVOKED · KILL-SWITCH TRIGGERED";
-        if (goeticSub) goeticSub.textContent = "All keys zeroed (0x00) · inference halted";
+        if (goeticSub) goeticSub.textContent = "Access zeroed · inference halted";
       } else if (phase === 1) {
         slots = fpChunks.slice();
         isHex = fpChunks.map(() => false);
         setGeometry(false);
-        if (goeticPhase) goeticPhase.textContent = "1 / RAW MODEL · EXPOSED FP32";
-        if (goeticSub) goeticSub.textContent = "Plaintext weights & orderly neural graph";
+        if (goeticPhase) goeticPhase.textContent = "1 / RAW MODEL · EXPOSED WEIGHTS";
+        if (goeticSub) goeticSub.textContent = "Unprotected checkpoint on disk";
       } else if (phase === 2) {
         setGeometry(true);
-        if (goeticPhase) goeticPhase.textContent = "2 / TRANSFORM · DECOY NEURONS + SCRAMBLE";
-        if (goeticSub) goeticSub.textContent = "Injecting decoy units & permuting hidden space";
+        if (goeticPhase) goeticPhase.textContent = "2 / COMPILING .SEAL BINARY";
+        if (goeticSub) goeticSub.textContent = "Proprietary white-box hardening (patent pending)";
       } else if (phase === 3) {
         for (let i = 0; i < slots.length; i++) {
           if (!isHex[i]) { slots[i] = randHex(); isHex[i] = true; }
         }
-        if (goeticPhase) goeticPhase.textContent = "3 / SEALED · ENCRYPTED HEX + FUSED GUARD";
-        if (goeticSub) goeticSub.textContent = "0 B plaintext on disk or RAM · tamper-locked";
+        if (goeticPhase) goeticPhase.textContent = "3 / SEALED · READY TO DEPLOY";
+        if (goeticSub) goeticSub.textContent = "Tamper-resistant binary · safeguards locked in";
       }
       renderRing();
     };
