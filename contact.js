@@ -15,8 +15,10 @@
     'ai-model-ip-protection': 'Model IP',
     'on-premise-model-protection': 'On-premises',
     'model-encryption': 'Encryption',
+    'white-box-cryptography-for-ai': 'White-box cryptography for AI',
     'offline-model-licensing': 'Offline licence',
     'edge-ai-security': 'Edge AI',
+    'open-weight-ai-safety': 'Open-weight AI safety',
     'tamper-resistance': 'Safeguard durability'
   };
   const topic = Object.hasOwn(topics, params.get('topic')) ? topics[params.get('topic')] : '';
@@ -68,6 +70,10 @@
       return;
     }
     const payload = new FormData(form);
+    const licensing = inquiry.value === 'Enterprise licensing';
+    const report = accepted => document.dispatchEvent(
+      new CustomEvent('tp:inquiry', { detail: { accepted, licensing } })
+    );
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 35000);
     submit.disabled = true;
@@ -79,10 +85,12 @@
       });
       const data = await res.json();
       if (!res.ok || ![true, 'true'].includes(data.success)) throw new Error('Submission unconfirmed');
+      report(true);
       form.reset();
       setDefaults();
       status.textContent = 'Thanks. Your inquiry was submitted. We’ll reply to the email you provided.';
     } catch {
+      report(false);
       status.textContent = 'We couldn’t confirm delivery. Your details are still here. Please try again or email sales@tamperproof.io.';
     } finally {
       clearTimeout(timer);
