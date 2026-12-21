@@ -365,6 +365,10 @@ cd seal_demo_linux_x86_64
           <summary>How is a <code>.seal</code> binary different from a standard compiled model (TensorRT / ONNX)?</summary>
           <p>Standard compilers optimize for speed while leaving plaintext weights, layer topologies, and separate Python safety filters exposed in disk files and runtime memory. Seal encrypts and splits parameters with patent-pending white-box cryptography, fuses safety classifiers directly into execution, and binds signed receipts and remote revocation to every build.</p>
         </details>
+        <details id="security-by-obscurity">
+          <summary>Is this “security by obscurity”?</summary>
+          <p>No. We design Seal around Kerckhoffs’ principle. We assume attackers know how our defences work. In our <a class="sales-link" href="/white-box-cryptography-for-ai/">white-box threat model</a>, they can also inspect and modify the software as it runs. Knowing the design alone shouldn’t be enough to recover the model weights or remove a safeguard.</p>
+        </details>
         <details>
           <summary>What is the performance and memory footprint?</summary>
           <p>Seal compiles directly to native GPU kernels (CUDA / Metal) and quantized CPU execution with 100% greedy token parity and a <code>0.56&times;</code> FP32 resident memory footprint—keeping on-premise inference fast and lightweight.</p>
