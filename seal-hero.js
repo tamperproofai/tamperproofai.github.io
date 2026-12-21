@@ -50,10 +50,113 @@
     showCli("compile");
   }
 
-  // Goetic Outer Seal Ring: FP32 vector chunks flipping & swapping into encrypted hex
+  // Goetic Outer Seal Ring + Iconic DNN 4-Phase Choreographed Animation:
+  // Phase 1 (2.8s): Exposed FP32 weights + clean orderly 3->4->4->2 DNN
+  // Phase 2 (2.8s): Add decoy neurons + scramble hidden neurons & rewire edges + start flipping FP32 -> hex
+  // Phase 3 (2.4s): Complete FP32 -> hex swap & permute ring + lock fused safety output gate
+  // Phase 4 (3.0s): Hold glowing sealed state with animated inference pulses, then loop
   const goeticText = document.getElementById("goetic-ring-text");
   const goeticPhase = document.getElementById("goetic-phase");
-  if (goeticText) {
+  const goeticSub = document.getElementById("goetic-sub");
+  const goeticStage = document.querySelector(".goetic-stage");
+  const edgesG = document.getElementById("dnn-edges");
+  const pulsesG = document.getElementById("dnn-pulses");
+  const nodesG = document.getElementById("dnn-nodes");
+
+  if (goeticText && edgesG && nodesG) {
+    const svgNS = "http://www.w3.org/2000/svg";
+    const mk = (tag, attrs) => {
+      const el = document.createElementNS(svgNS, tag);
+      Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+      return el;
+    };
+
+    // Base clean DNN nodes (3 -> 4 -> 4 -> 2) + 3 decoy neurons (hidden in Phase 1, materialized in Phase 2+)
+    const baseNodes = [
+      // Layer 0 (Input, 0..2)
+      { x: 76, y: 100, r: 4.8, layer: 0, decoy: false },
+      { x: 76, y: 130, r: 4.8, layer: 0, decoy: false },
+      { x: 76, y: 160, r: 4.8, layer: 0, decoy: false },
+      // Layer 1 (Hidden 1, 3..6)
+      { x: 112, y: 84, r: 4.8, layer: 1, decoy: false },
+      { x: 112, y: 114, r: 4.8, layer: 1, decoy: false },
+      { x: 112, y: 146, r: 4.8, layer: 1, decoy: false },
+      { x: 112, y: 176, r: 4.8, layer: 1, decoy: false },
+      // Layer 2 (Hidden 2, 7..10)
+      { x: 148, y: 84, r: 4.8, layer: 2, decoy: false },
+      { x: 148, y: 114, r: 4.8, layer: 2, decoy: false },
+      { x: 148, y: 146, r: 4.8, layer: 2, decoy: false },
+      { x: 148, y: 176, r: 4.8, layer: 2, decoy: false },
+      // Layer 3 (Output, 11..12)
+      { x: 184, y: 112, r: 5.4, layer: 3, decoy: false, out: true },
+      { x: 184, y: 148, r: 5.4, layer: 3, decoy: false, out: true },
+      // Decoy / transformed virtual neurons (13..15)
+      { x: 130, y: 74, r: 4.2, layer: 1, decoy: true },
+      { x: 130, y: 130, r: 4.2, layer: 2, decoy: true },
+      { x: 130, y: 186, r: 4.2, layer: 2, decoy: true },
+    ];
+
+    // Scrambled coordinates for hidden layers (illustrating non-isometric mixing + permutation)
+    const scrambledCoords = [
+      [76, 100], [76, 130], [76, 160],
+      [118, 152], [106, 92], [122, 118], [104, 168],
+      [142, 164], [156, 94], [140, 108], [154, 146],
+      [184, 112], [184, 148],
+      [128, 76], [132, 134], [128, 184],
+    ];
+
+    const edgePairs = [
+      [0,3],[0,4],[0,5],[1,3],[1,4],[1,5],[1,6],[2,4],[2,5],[2,6],
+      [3,7],[3,8],[4,7],[4,8],[4,9],[5,8],[5,9],[5,10],[6,9],[6,10],
+      [7,11],[7,12],[8,11],[8,12],[9,11],[9,12],[10,11],[10,12],
+      // Decoy cross-edges (active in Phase 2+)
+      [0,13],[13,8],[4,14],[14,9],[14,11],[6,15],[15,10],[15,12],
+    ];
+
+    const lineEls = edgePairs.map(([a, b]) => {
+      const isDecoyEdge = baseNodes[a].decoy || baseNodes[b].decoy;
+      const el = mk("line", {
+        x1: baseNodes[a].x, y1: baseNodes[a].y,
+        x2: baseNodes[b].x, y2: baseNodes[b].y,
+        class: isDecoyEdge ? "dnn-edge decoy-edge" : "dnn-edge",
+      });
+      edgesG.appendChild(el);
+      return { el, a, b, isDecoyEdge };
+    });
+
+    const nodeEls = baseNodes.map((n) => {
+      const el = mk("circle", {
+        cx: n.x, cy: n.y, r: n.r,
+        class: n.decoy ? "dnn-node decoy-node" : (n.out ? "dnn-node out-node" : "dnn-node"),
+      });
+      nodesG.appendChild(el);
+      return el;
+    });
+
+    const pulsePaths = [
+      mk("path", { class: "dnn-pulse p1", pathLength: "1" }),
+      mk("path", { class: "dnn-pulse p2", pathLength: "1" }),
+    ];
+    if (pulsesG) pulsePaths.forEach((p) => pulsesG.appendChild(p));
+
+    const setGeometry = (scrambled) => {
+      const pts = scrambled ? scrambledCoords : baseNodes.map((n) => [n.x, n.y]);
+      nodeEls.forEach((el, i) => {
+        el.setAttribute("cx", pts[i][0]);
+        el.setAttribute("cy", pts[i][1]);
+      });
+      lineEls.forEach(({ el, a, b }) => {
+        el.setAttribute("x1", pts[a][0]);
+        el.setAttribute("y1", pts[a][1]);
+        el.setAttribute("x2", pts[b][0]);
+        el.setAttribute("y2", pts[b][1]);
+      });
+      if (pulsesG) {
+        pulsePaths[0].setAttribute("d", `M ${pts[0][0]} ${pts[0][1]} L ${pts[4][0]} ${pts[4][1]} L ${pts[9][0]} ${pts[9][1]} L ${pts[11][0]} ${pts[11][1]}`);
+        pulsePaths[1].setAttribute("d", `M ${pts[2][0]} ${pts[2][1]} L ${pts[5][0]} ${pts[5][1]} L ${pts[8][0]} ${pts[8][1]} L ${pts[12][0]} ${pts[12][1]}`);
+      }
+    };
+
     const fpChunks = ["-0.418", "0.910", "-0.027", "1.384", "-0.884", "0.652", "-0.219", "0.774", "-1.105", "0.339", "-0.541", "0.806"];
     const hexChars = "0123456789ABCDEF";
     const randHex = () => {
@@ -61,52 +164,71 @@
       for (let i = 0; i < 4; i++) s += hexChars[(Math.random() * 16) | 0];
       return s;
     };
-    const slots = fpChunks.slice();
-    const isHex = fpChunks.map(() => false);
-    let sealedCount = 0;
-    let sealingMode = true;
+    let slots = fpChunks.slice();
+    let isHex = fpChunks.map(() => false);
 
     const renderRing = () => {
       goeticText.textContent = "[" + slots.join(" · ") + "]";
-      if (goeticPhase) {
-        goeticPhase.textContent = sealedCount >= slots.length
-          ? "SEALED · ENCRYPTED HEX ACTIVE"
-          : (sealingMode ? "SEALING FP32 WEIGHTS → HEX" : "RE-SCRAMBLING SPLIT SHARES");
-      }
     };
-    renderRing();
+
+    const setPhaseState = (phase) => {
+      if (goeticStage) goeticStage.dataset.phase = String(phase);
+      if (phase === 1) {
+        slots = fpChunks.slice();
+        isHex = fpChunks.map(() => false);
+        setGeometry(false);
+        if (goeticPhase) goeticPhase.textContent = "1 / RAW MODEL · EXPOSED FP32";
+        if (goeticSub) goeticSub.textContent = "Plaintext weights & orderly neural graph";
+      } else if (phase === 2) {
+        setGeometry(true);
+        if (goeticPhase) goeticPhase.textContent = "2 / TRANSFORM · DECOY NEURONS + SCRAMBLE";
+        if (goeticSub) goeticSub.textContent = "Injecting decoy units & permuting hidden space";
+      } else if (phase === 3) {
+        for (let i = 0; i < slots.length; i++) {
+          if (!isHex[i]) { slots[i] = randHex(); isHex[i] = true; }
+        }
+        if (goeticPhase) goeticPhase.textContent = "3 / SEALED · ENCRYPTED HEX + FUSED GUARD";
+        if (goeticSub) goeticSub.textContent = "0 B plaintext on disk or RAM · tamper-locked";
+      }
+      renderRing();
+    };
+
+    setPhaseState(1);
 
     if (!reduced) {
+      let tick = 0;
+      // 350ms tick -> 32 ticks (~11.2s full story loop)
+      // ticks 0..7   (2.8s): Phase 1 — hold raw FP32 + clean DNN so viewers clearly see exposed model
+      // ticks 8..16  (3.1s): Phase 2 — add decoy neurons, scramble DNN, flip 1-2 FP32 -> hex per tick
+      // ticks 17..31 (5.3s): Phase 3 — fully sealed hex ring, periodic hex swap + active inference pulses
       setInterval(() => {
-        if (sealingMode) {
-          // Flip 1-2 random FP32 chunks into hex AND swap two random positions
+        tick = (tick + 1) % 32;
+        if (tick === 0) {
+          setPhaseState(1);
+        } else if (tick === 8) {
+          setPhaseState(2);
+        } else if (tick > 8 && tick < 17) {
           const unsealed = isHex.map((v, i) => (!v ? i : -1)).filter((i) => i >= 0);
-          if (unsealed.length > 0) {
-            const pick = unsealed[(Math.random() * unsealed.length) | 0];
+          for (let k = 0; k < 2 && unsealed.length > 0; k++) {
+            const idx = (Math.random() * unsealed.length) | 0;
+            const pick = unsealed.splice(idx, 1)[0];
             slots[pick] = randHex();
             isHex[pick] = true;
-            sealedCount++;
-          } else {
-            // Shuffle two hex slots + refresh one hex value for continuous permutation feel
-            const a = (Math.random() * slots.length) | 0;
-            const b = (Math.random() * slots.length) | 0;
-            const tmp = slots[a];
-            slots[a] = slots[b];
-            slots[b] = tmp;
-            slots[a] = randHex();
-            if (Math.random() < 0.14) {
-              // Briefly reset a few slots to FP32 to replay the sealing transformation
-              for (let k = 0; k < 4; k++) {
-                const r = (Math.random() * slots.length) | 0;
-                slots[r] = fpChunks[r];
-                isHex[r] = false;
-              }
-              sealedCount = isHex.filter(Boolean).length;
-            }
           }
+          renderRing();
+        } else if (tick === 17) {
+          setPhaseState(3);
+        } else if (tick > 17 && tick % 2 === 0) {
+          // Subtle hex re-permutation while sealed
+          const a = (Math.random() * slots.length) | 0;
+          const b = (Math.random() * slots.length) | 0;
+          const tmp = slots[a];
+          slots[a] = slots[b];
+          slots[b] = tmp;
+          slots[a] = randHex();
+          renderRing();
         }
-        renderRing();
-      }, 420);
+      }, 350);
     }
   }
 

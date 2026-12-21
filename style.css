@@ -1396,3 +1396,30 @@ button:disabled { cursor:wait; opacity:.7 }
   .goetic-svg { width: 126px; height: 126px; }
   .rt-loop-labels { font-size: .56rem; }
 }
+
+
+/* === 4-Phase Goetic DNN Transform & Decoy Neuron Transitions === */
+.dnn-node {
+  fill: #0d1c13;
+  stroke: #d8f5a6;
+  stroke-width: 1.6;
+  transition: cx 0.85s cubic-bezier(0.22, 1, 0.36, 1), cy 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease, stroke 0.4s ease, fill 0.4s ease;
+}
+.dnn-node.out-node { fill: #d8f5a6; }
+.dnn-node.decoy-node { opacity: 0; stroke: #8fc088; stroke-dasharray: 2 2; fill: #183222; }
+.dnn-edge { transition: opacity 0.55s ease, stroke 0.4s ease; }
+.dnn-edge.decoy-edge { opacity: 0; stroke: #6a9c72; stroke-dasharray: 2 3; }
+
+/* Phase 1: Raw exposed FP32 (amber tint) */
+.goetic-stage[data-phase="1"] .goetic-text { fill: var(--amber); }
+.goetic-stage[data-phase="1"] .dnn-node { stroke: var(--amber); }
+.goetic-stage[data-phase="1"] .dnn-node.out-node { fill: var(--amber); }
+.goetic-stage[data-phase="1"] .dnn-pulses { opacity: 0.25; }
+
+/* Phase 2 & 3: Decoy neurons materialize & scramble */
+.goetic-stage[data-phase="2"] .decoy-node,
+.goetic-stage[data-phase="3"] .decoy-node { opacity: 1; }
+.goetic-stage[data-phase="2"] .decoy-edge,
+.goetic-stage[data-phase="3"] .decoy-edge { opacity: 0.65; }
+.goetic-stage[data-phase="3"] .goetic-text { fill: #d8f5a6; }
+.goetic-stage[data-phase="3"] .dnn-pulses { opacity: 1; }

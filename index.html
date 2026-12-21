@@ -105,43 +105,16 @@
                 <textPath id="goetic-ring-text" href="#goetic-ring-path" startOffset="0%">[-0.418, 0.910, 0x9F3A, -0.027, 0xC41E, 1.384, 0x7B02, -0.884, 0xE8D5, 0.652, 0x1A6F, 0x4D90]</textPath>
               </text>
             </g>
-            <!-- Inner iconic DNN figure (3 -> 4 -> 4 -> 2) -->
-            <g class="goetic-dnn">
-              <!-- Synaptic edges -->
-              <g class="dnn-edges" stroke="#3c6646" stroke-width="1.1" opacity="0.72">
-                <!-- L1 -> L2 -->
-                <line x1="78" y1="100" x2="112" y2="85"/><line x1="78" y1="100" x2="112" y2="115"/><line x1="78" y1="100" x2="112" y2="145"/><line x1="78" y1="100" x2="112" y2="175"/>
-                <line x1="78" y1="130" x2="112" y2="85"/><line x1="78" y1="130" x2="112" y2="115"/><line x1="78" y1="130" x2="112" y2="145"/><line x1="78" y1="130" x2="112" y2="175"/>
-                <line x1="78" y1="160" x2="112" y2="85"/><line x1="78" y1="160" x2="112" y2="115"/><line x1="78" y1="160" x2="112" y2="145"/><line x1="78" y1="160" x2="112" y2="175"/>
-                <!-- L2 -> L3 -->
-                <line x1="112" y1="85" x2="148" y2="85"/><line x1="112" y1="85" x2="148" y2="115"/><line x1="112" y1="85" x2="148" y2="145"/>
-                <line x1="112" y1="115" x2="148" y2="85"/><line x1="112" y1="115" x2="148" y2="115"/><line x1="112" y1="115" x2="148" y2="145"/><line x1="112" y1="115" x2="148" y2="175"/>
-                <line x1="112" y1="145" x2="148" y2="85"/><line x1="112" y1="145" x2="148" y2="115"/><line x1="112" y1="145" x2="148" y2="145"/><line x1="112" y1="145" x2="148" y2="175"/>
-                <line x1="112" y1="175" x2="148" y2="115"/><line x1="112" y1="175" x2="148" y2="145"/><line x1="112" y1="175" x2="148" y2="175"/>
-                <!-- L3 -> L4 -->
-                <line x1="148" y1="85" x2="182" y2="112"/><line x1="148" y1="85" x2="182" y2="148"/>
-                <line x1="148" y1="115" x2="182" y2="112"/><line x1="148" y1="115" x2="182" y2="148"/>
-                <line x1="148" y1="145" x2="182" y2="112"/><line x1="148" y1="145" x2="182" y2="148"/>
-                <line x1="148" y1="175" x2="182" y2="112"/><line x1="148" y1="175" x2="182" y2="148"/>
-              </g>
-              <!-- Animated active inference paths -->
-              <g class="dnn-pulses" fill="none" stroke="#d8f5a6" stroke-width="1.6" stroke-linecap="round">
-                <path class="dnn-pulse p1" pathLength="1" d="M 78 100 L 112 115 L 148 145 L 182 112"/>
-                <path class="dnn-pulse p2" pathLength="1" d="M 78 160 L 112 145 L 148 115 L 182 148"/>
-                <path class="dnn-pulse p3" pathLength="1" d="M 78 130 L 112 85 L 148 115 L 182 112"/>
-              </g>
-              <!-- Nodes -->
-              <g class="dnn-nodes" fill="#0d1c13" stroke="#d8f5a6" stroke-width="1.6">
-                <circle cx="78" cy="100" r="5"/><circle cx="78" cy="130" r="5"/><circle cx="78" cy="160" r="5"/>
-                <circle cx="112" cy="85" r="5"/><circle cx="112" cy="115" r="5"/><circle cx="112" cy="145" r="5"/><circle cx="112" cy="175" r="5"/>
-                <circle cx="148" cy="85" r="5"/><circle cx="148" cy="115" r="5"/><circle cx="148" cy="145" r="5"/><circle cx="148" cy="175" r="5"/>
-                <circle cx="182" cy="112" r="5.5" fill="#d8f5a6"/><circle cx="182" cy="148" r="5.5" fill="#d8f5a6"/>
-              </g>
+            <!-- Inner iconic DNN figure (JS-driven 4-phase: Clean -> Add Decoy Neurons & Scramble -> Sealed) -->
+            <g class="goetic-dnn" id="goetic-dnn">
+              <g class="dnn-edges" id="dnn-edges" stroke="#3c6646" stroke-width="1.1" opacity="0.72"></g>
+              <g class="dnn-pulses" id="dnn-pulses" fill="none" stroke="#d8f5a6" stroke-width="1.6" stroke-linecap="round"></g>
+              <g class="dnn-nodes" id="dnn-nodes"></g>
             </g>
           </svg>
           <div class="goetic-caption">
-            <span class="meta-lime" id="goetic-phase">SEALING FP32 WEIGHTS &rarr; CIPHERTEXT</span>
-            <span class="meta">0 B PLAINTEXT RESIDENT</span>
+            <span class="meta-lime" id="goetic-phase">1 / RAW MODEL &middot; EXPOSED FP32</span>
+            <span class="meta" id="goetic-sub">Plaintext weights &amp; orderly graph</span>
           </div>
         </div>
         <div class="cli-head">
