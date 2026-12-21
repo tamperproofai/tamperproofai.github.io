@@ -54,22 +54,17 @@ def _default_lib_path() -> Optional[Path]:
     if env and Path(env).exists():
         return Path(env)
     here = Path(__file__).resolve().parent
-    names = (
-        ("libseal.dylib", "libmodelshield.dylib")
-        if sys.platform == "darwin"
-        else (("seal.dll", "modelshield.dll") if os.name == "nt" else ("libseal.so", "libmodelshield.so"))
-    )
-    for name in names:
-        for cand in (here / name, here.parent / "build" / name, here.parent / "build" / "linux_x64" / name):
-            if cand.exists():
-                return cand
+    name = "libseal.dylib" if sys.platform == "darwin" else ("seal.dll" if os.name == "nt" else "libseal.so")
+    for cand in (here / name, here.parent / "build" / name, here.parent / "build" / "linux_x64" / name):
+        if cand.exists():
+            return cand
     return None
 
 
 def _load_lib(lib_path: Optional[Union[str, Path]] = None) -> ctypes.CDLL:
     p = Path(lib_path) if lib_path else _default_lib_path()
     if p is None or not p.exists():
-        raise FileNotFoundError("Seal runtime library (`libmodelshield.dylib`/`.so`) not found next to seal_runtime.py.")
+        raise FileNotFoundError("Seal runtime library (`libseal.dylib`/`.so`) not found next to seal_runtime.py.")
     lib = ctypes.CDLL(str(p))
     lib.ms_open.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_int, ctypes.POINTER(ctypes.c_void_p)]
     lib.ms_open.restype = ctypes.c_int
