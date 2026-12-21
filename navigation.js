@@ -10,7 +10,7 @@
   document.addEventListener('click', event => {
     if (!header.contains(event.target)) setOpen(false);
   });
-  header.addEventListener('keydown', event => {
+  document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
       setOpen(false);
       toggle.focus();

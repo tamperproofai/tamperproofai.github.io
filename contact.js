@@ -37,6 +37,8 @@
   function setDefaults() {
     if (['ONNX', 'PyTorch'].includes(topic)) form.elements.format.value = topic;
     if (licensing) inquiry.value = 'Enterprise licensing';
+    if (params.get('interest') === 'security') inquiry.value = 'CISO / Security Review';
+    if (params.get('interest') === 'investor') inquiry.value = 'Investor Inquiry';
     syncInquiry();
   }
   setDefaults();
@@ -72,7 +74,7 @@
     const payload = new FormData(form);
     const licensing = inquiry.value === 'Enterprise licensing';
     const report = accepted => document.dispatchEvent(
-      new CustomEvent('tp:inquiry', { detail: { accepted, licensing } })
+      new CustomEvent('tp:inquiry', { detail: { accepted, licensing, investor: inquiry.value === "Investor Inquiry", security: inquiry.value === "CISO / Security Review" } })
     );
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 35000);

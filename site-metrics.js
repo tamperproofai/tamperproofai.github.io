@@ -51,6 +51,7 @@
     "/onnx-model-protection/",
     "/open-weight/",
     "/pytorch-model-protection/",
+    "/security/",
     "/tensorrt-engine-protection/",
     "/use-cases.html",
     "/yolo-model-protection/",
@@ -161,6 +162,8 @@
     const a = e.target.closest?.('a[href]');
     if (!a) return;
     const url = new URL(a.href, here);
+    if (url.origin === here.origin && url.pathname === '/security/' && page !== '/security/')
+      return capture('evidence_open', { document_kind: 'security' });
     if (url.protocol === 'mailto:') return capture('contact_click', { intent: 'email' });
     if (url.origin !== here.origin) {
       if (['arxiv.org','aclanthology.org','proceedings.neurips.cc','pubmed.ncbi.nlm.nih.gov'].includes(url.hostname))
@@ -170,7 +173,7 @@
     if (downloads.has(url.pathname)) capture('sdk_download_click', { platform: downloads.get(url.pathname) });
     else if (reports.has(url.pathname)) capture('evidence_open', { document_kind: reports.get(url.pathname) });
     else if (url.hash === '#contact') capture('contact_click', {
-      intent: page === '/investors/' ? 'investor' :
+      intent: page === '/investors/' ? 'investor' : page === '/security/' ? 'security' :
         url.searchParams.get('interest') === 'licensing' ? 'licensing' : 'evaluation',
       topic: topic(url)
     });
@@ -178,7 +181,8 @@
   document.addEventListener('click', click, true);
   document.addEventListener('auxclick', click, true);
   document.addEventListener('tp:inquiry', e => {
-    const intent = e.detail?.licensing === true ? 'licensing' : 'evaluation';
+    const intent = e.detail?.licensing === true ? 'licensing' :
+      e.detail?.investor === true ? 'investor' : e.detail?.security === true ? 'security' : 'evaluation';
     capture(e.detail?.accepted === true ? 'inquiry_accepted' : 'inquiry_error', {intent, topic: topic(here)});
   });
   const view = () => capture('$pageview');

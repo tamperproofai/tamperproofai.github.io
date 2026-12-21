@@ -4,40 +4,9 @@
   const cliStatus = document.getElementById("cli-status");
   const cliTabs = document.querySelectorAll("[data-cli-tab]");
   const cliViews = {
-    compile: {
-      status: "ZERO PLAINTEXT WEIGHTS ON DISK OR RAM",
-      html: `
-        <div class="cli-cmd"><span class="cli-prompt">$</span>seal compile ./model.onnx --guard ./safety.onnx --out model.seal</div>
-        <div class="cli-line" style="animation-delay:0.06s"><span class="cli-ok">&#10003;</span><span>Weights encrypted &amp; split <span class="cli-dim">(0 B plaintext on disk or RAM)</span></span></div>
-        <div class="cli-line" style="animation-delay:0.20s"><span class="cli-ok">&#10003;</span><span>Safety classifier fused into encrypted execution graph</span></div>
-        <div class="cli-line" style="animation-delay:0.34s"><span class="cli-ok">&#10003;</span><span>Birthmark + watermark + Ed25519 receipt key bound</span></div>
-        <div class="cli-line" style="animation-delay:0.48s"><span class="cli-ok">&#10003;</span><span>Remote revocation lease &amp; optional TEE gate attached</span></div>
-        <div class="cli-line" style="animation-delay:0.62s"><span class="cli-ok">&rarr;</span><span><strong>Ready:</strong> <code>model.seal</code> <span class="cli-dim">(runs on standard CPU/GPU or optional TEE)</span></span></div>
-      `,
-    },
-    attacks: {
-      status: "ALL LIVE STATIC, DYNAMIC & DISTILLATION ATTACKS BLOCKED",
-      html: `
-        <div class="cli-cmd"><span class="cli-prompt">$</span>seal-redteam attack ./model.seal --all</div>
-        <div class="cli-line" style="animation-delay:0.06s"><span class="cli-blk">BLOCKED</span><span>Weight dump &amp; RAM scrape <span class="cli-dim">&rarr; 0 B plaintext recovered</span></span></div>
-        <div class="cli-line" style="animation-delay:0.20s"><span class="cli-blk">BLOCKED</span><span>Distillation / scraping sweep <span class="cli-dim">&rarr; tripped @ q=4, routed to decoy</span></span></div>
-        <div class="cli-line" style="animation-delay:0.34s"><span class="cli-blk">BLOCKED</span><span>Safety guard strip / patch <span class="cli-dim">&rarr; integrity fails, decoy output</span></span></div>
-        <div class="cli-line" style="animation-delay:0.48s"><span class="cli-blk">BLOCKED</span><span>Debugger / ptrace / LD_PRELOAD <span class="cli-dim">&rarr; raw-syscall posture tripped</span></span></div>
-        <div class="cli-line" style="animation-delay:0.62s"><span class="cli-blk">BLOCKED</span><span>Expired / copied deployment <span class="cli-dim">&rarr; revoked via remote kill-switch</span></span></div>
-      `,
-    },
-    compare: {
-      status: "WITHOUT SEAL (RAW WEIGHTS) VS. WITH SEAL (.SEAL BINARY)",
-      html: `
-        <ul class="cli-cmp-list">
-          <li><strong>Protection against model theft</strong><span class="cli-cmp-tags"><span class="tag-bad">RAW: EXPOSED</span><span class="tag-good">SEAL: BLOCKED</span></span></li>
-          <li><strong>Distillation &amp; threat detection</strong><span class="cli-cmp-tags"><span class="tag-bad">RAW: SILENT CLONE</span><span class="tag-good">SEAL: DECOYED</span></span></li>
-          <li><strong>Verifiable AI guardrails</strong><span class="cli-cmp-tags"><span class="tag-bad">RAW: 1-EDIT STRIP</span><span class="tag-good">SEAL: VERIFIABLE</span></span></li>
-          <li><strong>Birthmarking &amp; watermarking</strong><span class="cli-cmp-tags"><span class="tag-bad">RAW: NONE</span><span class="tag-good">SEAL: EMBEDDED</span></span></li>
-          <li><strong>Attestation &amp; remote revoke</strong><span class="cli-cmp-tags"><span class="tag-bad">RAW: NONE</span><span class="tag-good">SEAL: ENFORCED</span></span></li>
-        </ul>
-      `,
-    },
+    compile: { status: "BUILD / EXAMPLE", html: `<div class="cli-cmd"><span class="cli-prompt">◇</span>Model developer</div><div class="cli-line"><span class="cli-ok">Source</span><span>Keep the training checkpoint</span></div><div class="cli-line"><span class="cli-ok">Input</span><span>Supported export + safety check</span></div><div class="cli-line"><span class="cli-ok">Output</span><span>inspection.seal</span></div>` },
+    deploy: { status: "LOCAL INFERENCE / EXAMPLE", html: `<div class="cli-cmd"><span class="cli-prompt">◇</span>Factory workstation</div><div class="cli-line"><span class="cli-ok">Package</span><span>inspection.seal + runtime</span></div><div class="cli-line"><span class="cli-ok">Input</span><span>Camera frame</span></div><div class="cli-line"><span class="cli-ok">Prediction</span><span>Defect flagged for review</span></div>` },
+    update: { status: "UPDATE / EXAMPLE", html: `<div class="cli-cmd"><span class="cli-prompt">◇</span>Next release</div><div class="cli-line"><span class="cli-ok">Train</span><span>Update the original model</span></div><div class="cli-line"><span class="cli-ok">Check</span><span>Compare predictions on test images</span></div><div class="cli-line"><span class="cli-ok">Release</span><span>Replace the installed package</span></div>` },
   };
   if (cliPanel && cliTabs.length) {
     const showCli = (key) => {
@@ -179,14 +148,14 @@
         // Revoked / Kill-Switch state: all 0x0000 and nodes wiped white
         slots = fpChunks.map(() => "0x0000");
         isHex = fpChunks.map(() => true);
-        if (goeticPhase) goeticPhase.textContent = "REVOKED · KILL-SWITCH TRIGGERED";
-        if (goeticSub) goeticSub.textContent = "Access zeroed · inference halted";
+        if (goeticPhase) goeticPhase.textContent = "REVOCATION EXAMPLE";
+        if (goeticSub) goeticSub.textContent = "Device receives the update and stops";
       } else if (phase === 1) {
         slots = fpChunks.slice();
         isHex = fpChunks.map(() => false);
         setGeometry(false);
-        if (goeticPhase) goeticPhase.textContent = "1 / RAW MODEL · EXPOSED WEIGHTS";
-        if (goeticSub) goeticSub.textContent = "Unprotected checkpoint on disk";
+        if (goeticPhase) goeticPhase.textContent = "1 / TRAINING CHECKPOINT";
+        if (goeticSub) goeticSub.textContent = "In your build environment";
       } else if (phase === 2) {
         setGeometry(true);
         if (goeticPhase) goeticPhase.textContent = "2 / COMPILING .SEAL BINARY";
@@ -196,7 +165,7 @@
           if (!isHex[i]) { slots[i] = randHex(); isHex[i] = true; }
         }
         if (goeticPhase) goeticPhase.textContent = "3 / SEALED · READY TO DEPLOY";
-        if (goeticSub) goeticSub.textContent = "Tamper-resistant binary · safeguards locked in";
+        if (goeticSub) goeticSub.textContent = "Local inference package with safety checks";
       }
       renderRing();
     };
@@ -208,7 +177,7 @@
       revokeBtn.addEventListener("click", () => {
         revoked = !revoked;
         revokeBtn.setAttribute("aria-pressed", String(revoked));
-        revokeBtn.textContent = revoked ? "Restore seal" : "Revoke binary";
+        revokeBtn.textContent = revoked ? "Reset example" : "Simulate revocation";
         if (revoked) {
           setPhaseState(0);
         } else {
@@ -272,61 +241,6 @@
       button.setAttribute("aria-pressed", String(active));
     });
   }
-
-  // Step 1: Workload switcher
-  const workloads = {
-    onnx: {
-      badge: "FACTORY INSPECTION",
-      desc: "Compare the detector with the original on the same images, including defects near the rejection threshold.",
-      specs: [["Input", "ONNX"], ["Task", "Visual inspection"], ["Compare", "Decisions"], ["Measure", "Peak memory"]],
-    },
-    hf: {
-      badge: "FUSED TEXT-GEN + GUARDRAIL",
-      desc: "The language model and its safety check run in the same package. Retest both allowed and restricted inputs after an update.",
-      specs: [["Input", "Text"], ["Safeguard", "Safety classifier"], ["Check", "Allowed inputs"], ["Retest", "Refusals"]],
-    },
-    diff: {
-      badge: "VISION & DIFFUSION SAFETY GATE",
-      desc: "Check which requests the image model accepts and which the embedded safeguard blocks.",
-      specs: [["Input", "Prompt"], ["Task", "Image generation"], ["Compare", "Allowed requests"], ["Retest", "Blocked requests"]],
-    },
-    llm: {
-      badge: "OPEN-WEIGHT LLMS (Q4 / Q8)",
-      desc: "Compare the packaged language model with its reference on the target device. Measure memory usage and time to first token.",
-      specs: [["Input", "Text"], ["Target", "Local inference"], ["Measure", "First token"], ["Compare", "Peak memory"]],
-    },
-  };
-  const wlBody = document.getElementById("wl-body");
-  const wlTabs = document.querySelectorAll("[data-wl]");
-  function showWl(k) {
-    const w = workloads[k] || workloads.onnx;
-    if (wlBody) {
-      wlBody.innerHTML = `
-        <div class="wl-top"><span class="badge-lime">${w.badge}</span></div>
-        <p class="wl-desc">${w.desc}</p>
-        <div class="wl-specs">${w.specs.map(([a, b]) => `<div><span>${a}</span><strong>${b}</strong></div>`).join("")}</div>
-      `;
-    }
-    selectButton(wlTabs, "wl", k);
-  }
-  wlTabs.forEach((b) => b.addEventListener("click", () => showWl(b.dataset.wl)));
-  showWl("onnx");
-
-  // Step 3: Expandable telemetry audit log
-  const logDetails = {
-    benign: "package:   voice.seal\nrequest:   approved voice\ndecision:  allow generation",
-    unsafe: "package:   voice.seal\nrequest:   restricted voice\ndecision:  block generation",
-    distill: "package:   voice.seal\nevent:     unusual query volume\nreview:    an alert alone cannot establish intent",
-    patch: "package:   voice.seal\nevent:     unexpected release change\nreview:    compare the installed build with the approved release",
-  };
-  const logDetailEl = document.getElementById("audit-log-detail");
-  const logRows = document.querySelectorAll("#audit-log-list .log-row");
-  function showLog(k) {
-    if (logDetailEl) logDetailEl.textContent = logDetails[k] || logDetails.benign;
-    selectButton(logRows, "log", k);
-  }
-  logRows.forEach((r) => r.addEventListener("click", () => showLog(r.dataset.log)));
-  showLog("benign");
 
   // Demo section simulator & copy button
   const sims = {
@@ -417,10 +331,10 @@
 
   // Platform quickstart switcher (Linux / Docker / macOS / Rust SDK)
   const platCmds = {
-    linux:  "curl -fsSL https://tamperproof.io/downloads/tamperproof-seal-demo-linux-x86_64.tar.gz | tar -xz\ncd seal_demo_linux_x86_64\n./seal_cli --seal-file ./tinyllm_demo.seal --prompt \"Summarize clinical triage note\" --steps 6 --accel cpu",
-    docker: "docker build -t seal-demo https://github.com/tamperproofai/seal-docker.git\ndocker run --rm seal-demo\n# Or via GitHub Container Registry (tamperproofai/seal-docker):\ndocker run --rm ghcr.io/tamperproofai/seal-demo:latest",
-    macos:  "curl -fsSL https://tamperproof.io/downloads/tamperproof-seal-demo-macos-arm64.tar.gz | tar -xz\ncd seal_demo_macos_arm64\n./seal_cli --seal-file ./tinyllm_demo.seal --prompt \"Summarize clinical triage note\" --steps 6 --accel cpu",
-    rust:   "cargo add --git https://github.com/tamperproofai/seal-rs seal-runtime\n# Inside an unpacked demo directory (uses ./seal_cli or SEAL_RUNTIME_LIB):\ngit clone https://github.com/tamperproofai/seal-rs.git\ncargo run --manifest-path seal-rs/Cargo.toml --example run_sealed_llm -- ./tinyllm_demo.seal \"Summarize clinical triage note\"",
+    linux:  "curl -fsSL https://tamperproof.io/downloads/tamperproof-seal-demo-linux-x86_64.tar.gz | tar -xz\ncd seal_demo_linux_x86_64\n./seal_cli --seal-file ./tinyllm_demo.seal --prompt \"The sky is blue\" --steps 6 --accel cpu",
+    docker: "docker build -t seal-demo https://github.com/tamperproofai/seal-docker.git\ndocker run --rm seal-demo",
+    macos:  "curl -fsSL https://tamperproof.io/downloads/tamperproof-seal-demo-macos-arm64.tar.gz | tar -xz\ncd seal_demo_macos_arm64\n./seal_cli --seal-file ./tinyllm_demo.seal --prompt \"The sky is blue\" --steps 6 --accel cpu",
+    rust:   "# Inside an unpacked demo directory (uses ./seal_cli or SEAL_RUNTIME_LIB):\ngit clone https://github.com/tamperproofai/seal-rs.git\ncargo run --manifest-path seal-rs/Cargo.toml --example run_sealed_llm -- ./tinyllm_demo.seal \"The sky is blue\"",
   };
   const codeEl = document.getElementById("sdk-quickstart");
   const platTabs = document.querySelectorAll(".plat-tab");
@@ -438,110 +352,4 @@
   if (copyTopBtn && codeEl) copyTopBtn.addEventListener("click", () => copyElementText(codeEl, copyTopBtn));
   if (copySimBtn && simOut) copySimBtn.addEventListener("click", () => copyElementText(simOut, copySimBtn));
 
-  // FAQ accordion
-  document.querySelectorAll("#faq-list .faq-q").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const item = btn.closest(".faq-item");
-      const open = item.classList.toggle("is-open");
-      btn.setAttribute("aria-expanded", String(open));
-    });
-  });
-
-  // Cryptanalysis suite filter & verification sweep animation
-  const caTabs = document.querySelectorAll(".ca-tab");
-  const caGroups = document.querySelectorAll("#ca-groups .ca-group");
-  const caRerunBtn = document.getElementById("ca-rerun-btn");
-  const caSummary = document.getElementById("ca-summary-pill");
-  const caProgress = document.getElementById("ca-progress-fill");
-  let caTimers = [];
-
-  function visibleRows() {
-    const rows = [];
-    caGroups.forEach((g) => {
-      if (!g.classList.contains("is-hidden")) {
-        g.querySelectorAll(".ca-row").forEach((r) => rows.push(r));
-      }
-    });
-    return rows;
-  }
-
-  function runCaSweep(animate) {
-    caTimers.forEach(clearTimeout);
-    caTimers = [];
-    const rows = visibleRows();
-    const total = rows.length || 1;
-    if (!animate || reduced) {
-      rows.forEach((r) => {
-        r.classList.remove("is-scanning");
-        r.classList.add("is-passed");
-        const b = r.querySelector(".ca-badge");
-        if (b) { b.textContent = r.dataset.verdict || "PASS"; b.className = "ca-badge pill-ok"; }
-      });
-      if (caSummary) caSummary.textContent = `${total} RECORDED CHECKS`;
-      if (caProgress) caProgress.style.width = "100%";
-      return;
-    }
-
-    rows.forEach((r) => {
-      r.classList.remove("is-passed", "is-scanning");
-      const b = r.querySelector(".ca-badge");
-      if (b) { b.textContent = "QUEUED"; b.className = "ca-badge pill-scan"; }
-    });
-    if (caSummary) caSummary.textContent = `0 / ${total} · REPLAYING RESULTS`;
-    if (caProgress) caProgress.style.width = "0%";
-
-    rows.forEach((r, idx) => {
-      const startMs = idx * 65;
-      caTimers.push(setTimeout(() => {
-        r.classList.add("is-scanning");
-        const b = r.querySelector(".ca-badge");
-        if (b) { b.textContent = "REPLAY"; b.className = "ca-badge pill-scan"; }
-      }, startMs));
-
-      caTimers.push(setTimeout(() => {
-        r.classList.remove("is-scanning");
-        r.classList.add("is-passed");
-        const b = r.querySelector(".ca-badge");
-        if (b) { b.textContent = r.dataset.verdict || "PASS"; b.className = "ca-badge pill-ok"; }
-        const done = idx + 1;
-        if (caProgress) caProgress.style.width = `${Math.round((done / total) * 100)}%`;
-        if (caSummary) {
-          caSummary.textContent = done === total
-            ? `${total} RECORDED CHECKS`
-            : `${done} / ${total} · REPLAYING RESULTS`;
-        }
-      }, startMs + 95));
-    });
-  }
-
-  caTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const cat = tab.dataset.ca;
-      caTabs.forEach((t) => t.classList.toggle("is-active", t === tab));
-      caGroups.forEach((g) => {
-        const show = cat === "all" || g.dataset.group === cat;
-        g.classList.toggle("is-hidden", !show);
-      });
-      runCaSweep(true);
-    });
-  });
-
-  if (caRerunBtn) {
-    caRerunBtn.addEventListener("click", () => runCaSweep(true));
-  }
-
-  const caSection = document.getElementById("cryptanalysis");
-  if (caSection && "IntersectionObserver" in window && !reduced) {
-    let triggered = false;
-    const obs = new IntersectionObserver((entries) => {
-      if (!triggered && entries.some((e) => e.isIntersecting)) {
-        triggered = true;
-        runCaSweep(true);
-        obs.disconnect();
-      }
-    }, { threshold: 0.15 });
-    obs.observe(caSection);
-  } else {
-    runCaSweep(false);
-  }
 })();
