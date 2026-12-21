@@ -364,7 +364,7 @@
   const platCmds = {
     linux:  "curl -fsSL https://tamperproof.io/downloads/tamperproof-seal-demo-linux-x86_64.tar.gz | tar -xz\ncd seal_demo_linux_x86_64\n./seal_cli --seal-file ./tinyllm_demo.seal --prompt \"The sky is blue\" --steps 6 --accel cpu",
     docker: "docker build -t seal-demo https://github.com/tamperproofai/seal-docker.git\ndocker run --rm seal-demo",
-    macos:  "curl -fsSL https://tamperproof.io/downloads/tamperproof-seal-demo-macos-arm64.tar.gz | tar -xz\ncd seal_demo_macos_arm64\n./seal_cli --seal-file ./tinyllm_demo.seal --prompt \"The sky is blue\" --steps 6 --accel cpu",
+    macos:  "curl -fsSL 'https://tamperproof.io/downloads/tamperproof-seal-demo-macos-arm64.tar.gz?v=3b382d3bd9' -o seal-mac.tar.gz &&\necho '3b382d3bd91ea176df5b96f2f1add0da15dd7df8de357016c58011ca95ec3a9d  seal-mac.tar.gz' | shasum -a 256 -c - &&\ntar -xzf seal-mac.tar.gz &&\ncd seal_demo_macos_arm64 &&\nshasum -a 256 -c SHA256SUMS &&\n./seal_cli --seal-file ./tinyllm_demo.seal --prompt \"The sky is blue\" --steps 6 --accel cpu",
     rust:   "# Inside an unpacked demo directory (uses ./seal_cli or SEAL_RUNTIME_LIB):\ngit clone https://github.com/tamperproofai/seal-rs.git\ncargo run --manifest-path seal-rs/Cargo.toml --example run_sealed_llm -- ./tinyllm_demo.seal \"The sky is blue\"",
   };
   const codeEl = document.getElementById("sdk-quickstart");
