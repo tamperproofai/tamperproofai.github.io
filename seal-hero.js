@@ -30,9 +30,9 @@
       status: "WITHOUT SEAL (RAW WEIGHTS) VS. WITH SEAL (.SEAL BINARY)",
       html: `
         <ul class="cli-cmp-list">
-          <li><strong>Model theft</strong><span class="cli-cmp-tags"><span class="tag-bad">RAW: EXPOSED</span><span class="tag-good">SEAL: BLOCKED</span></span></li>
+          <li><strong>Protection against model theft</strong><span class="cli-cmp-tags"><span class="tag-bad">RAW: EXPOSED</span><span class="tag-good">SEAL: BLOCKED</span></span></li>
           <li><strong>Distillation &amp; threat detection</strong><span class="cli-cmp-tags"><span class="tag-bad">RAW: SILENT CLONE</span><span class="tag-good">SEAL: DECOYED</span></span></li>
-          <li><strong>Safety guard removal</strong><span class="cli-cmp-tags"><span class="tag-bad">RAW: 1-EDIT STRIP</span><span class="tag-good">SEAL: LOCKED IN</span></span></li>
+          <li><strong>Verifiable AI guardrails</strong><span class="cli-cmp-tags"><span class="tag-bad">RAW: 1-EDIT STRIP</span><span class="tag-good">SEAL: VERIFIABLE</span></span></li>
           <li><strong>Birthmarking &amp; watermarking</strong><span class="cli-cmp-tags"><span class="tag-bad">RAW: NONE</span><span class="tag-good">SEAL: EMBEDDED</span></span></li>
           <li><strong>Attestation &amp; remote revoke</strong><span class="cli-cmp-tags"><span class="tag-bad">RAW: NONE</span><span class="tag-good">SEAL: ENFORCED</span></span></li>
         </ul>
