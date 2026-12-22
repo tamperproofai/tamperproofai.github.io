@@ -63,12 +63,13 @@
   .colophon nav a { font-size: .88rem; }
 }
 
-/* An engraved seal sits opposite a short introduction. */
+/* Homepage introduction and comparison. */
 .mast .wrap {
   display: grid;
-  grid-template-columns: minmax(0,1.14fr) minmax(0,1fr);
+  grid-template-columns: minmax(0,53%) minmax(0,1fr);
+  gap: 5%;
   align-items: center;
-  padding-block: clamp(40px,4.4vw,72px);
+  padding-block: clamp(86px,8.65vw,138px) clamp(94px,9.2vw,150px);
 }
 .mast h1, .directory h2 {
   font: 400 min(5.97vw,89px)/1.02 var(--book);
@@ -76,7 +77,6 @@
   word-spacing: .025em;
 }
 .mast h1 em { display: block; color: var(--accent); }
-.pitch { padding-block: 1.45rem 0; }
 .pitch p {
   color: #d1ded5;
   font-size: clamp(1.075rem,1.42vw,1.285rem);
@@ -100,13 +100,10 @@
 .primary:hover { background: var(--paper); }
 .under { text-decoration-thickness: 1px; text-underline-offset: .33em; }
 .under:hover { text-decoration-thickness: 2px; }
-.engraving { position: relative; }
-.engraving img { display: block; width: 100%; height: auto; }
-.emblem { width: 23%; height: auto; position: absolute; inset: 38.5% auto auto 38.5%; }
 .directory { background: var(--paper); color: var(--bg); }
-.directory .wrap { display: grid; grid-template-columns: 42% 1fr; gap: 6%; padding-block: clamp(68px,7vw,108px); }
-.directory h2 { font-size: clamp(3.1rem,4.6vw,4.375rem); }
-.directory p { color: #344e43; max-width: 38ch; line-height: 1.6; font-size: 1.12rem; margin: 1.4rem 0 1rem; }
+.directory .wrap { display: grid; grid-template-columns: 42% 1fr; gap: 6%; padding-block: clamp(64px,6vw,94px); }
+.directory h2 { font-size: clamp(3.1rem,4.6vw,4.375rem); text-wrap: balance; }
+.directory .under { margin-top: 1.1rem; }
 .directory nav { border-top: 1px solid #9fada1; }
 .directory nav a {
   display: grid;
@@ -177,19 +174,24 @@
   .primary { padding: 14px 16px; gap: 12px; }
 }
 @media (max-width:800px) {
-  .mast .wrap, .directory .wrap { display: block; max-width: 590px; }
-  .mast .wrap { padding-block: clamp(48px,10vw,80px) 36px; }
+  .mast .wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    max-width: 590px;
+    padding-block: clamp(30px,6.3vh,52px) clamp(40px,6.5vh,56px);
+  }
   .mast h1 { font-size: min(11.45vw,74px); }
-  .pitch { padding: 0; }
+  /* Show the comparison between the pitch and the two links on phones. */
+  .pitch { display: contents; }
   .pitch p { max-width: 45ch; margin-top: 1.25rem; }
   .next { margin-top: 1.6rem; }
-  .engraving { max-width: min(82%,365px); margin: 30px auto 0; }
-  .directory .wrap { padding-block: 58px; }
+  .mast .next { order: 1; margin-top: clamp(24px,4vh,34px); }
+  .directory .wrap { display: block; max-width: 590px; padding-block: 46px; }
   .directory h2 { font-size: clamp(2.65rem,9vw,3.2rem); }
-  .directory h2 br { display: none; }
   .directory nav { margin-top: 32px; }
   .directory nav a { padding-block: 18px; }
-  .directory p { margin-block: 1rem .5rem; font-size: 1.04rem; }
 }
 @media (max-width:600px) {
   :root { --shell: calc(100% - 40px); }
@@ -212,6 +214,35 @@
   .pitch .next { gap: 6px 12px; }
   .next a { font-size: .87rem; }
   .pitch p { font-size: 1rem; }
+}
+
+@media (min-width:801px) and (max-width:1060px) {
+  .mast .wrap { gap: 3%; }
+  .mast .next { column-gap: 16px; }
+  .mast .next a { font-size: .9rem; }
+}
+@media (max-width:374px), (min-width:801px) and (max-width:980px) {
+  .directory h2 { font-size: clamp(2.25rem,4.8vw,2.9rem); }
+}
+@media (max-width:374px), (max-width:800px) and (max-height:690px) {
+  .pitch p { margin-top: .88rem; }
+}
+@media (min-width:375px) and (max-width:389px) {
+  .pitch .next { column-gap: 14px; }
+  .pitch .next a { font-size: .9rem; }
+  .pitch .primary { padding-inline: 14px; }
+}
+@media (max-width:365px) {
+  .pitch .primary { padding: 12px 10px; gap: 6px; }
+  .pitch .next a { font-size: .84rem; }
+  .pitch .next { column-gap: 10px; }
+}
+@media (max-width:800px) and (max-height:735px) {
+  .mast .wrap { padding-block: clamp(16px,16vh - 75px,42px) 28px; }
+  .mast .next { margin-top: clamp(13px,9vh - 39px,26px); }
+}
+@media (max-width:374px) and (max-height:595px) {
+  .pitch p { font-size: .95rem; line-height: 1.42; margin-top: 12px; }
 }
 
 /* The diagram is a real table. The drawings repeat the text visually. */
