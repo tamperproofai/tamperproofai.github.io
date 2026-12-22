@@ -18,12 +18,51 @@
 <meta property="og:image:alt" content="Tamper Proof AI — Protect model weights and safeguards.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://tamperproof.io/share.png?v=seal2">
-<meta name="theme-color" content="#09120e">
+<meta name="theme-color" content="#061e18">
 <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
 <link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/style.css?v=mobile1">
-<script defer src="/navigation.js?v=2"></script>
-<script defer src="/site-metrics.js?v=5"></script>
+<link rel="stylesheet" href="/style.css?v=edition1">
+<link rel="stylesheet" href="/edition.css">
+<script>
+// Preserve old deep links in SDK documentation and shared evaluations.
+(() => {
+  const routes = {
+    "how-it-works": "/product/",
+    "solutions": "/use-cases.html",
+    "redteam": "/security/#review",
+    "cryptanalysis": "/security/#evidence",
+    "threat-coverage": "/security/#limits",
+    "demo": "/developers/",
+    "sdk": "/developers/",
+    "sdk-quickstart": "/developers/#sdk-quickstart",
+    "research": "/research/",
+    "contact": "/contact/",
+    "sales-form": "/contact/",
+    "faq": "/product/#faq",
+    "security": "/security/",
+    "obfuscation": "/product/#obfuscation",
+    "ownership": "/product/#ownership",
+    "tooling": "/product/#tooling",
+    "portability": "/product/#portability",
+    "independent-review": "/product/#independent-review",
+    "security-by-obscurity": "/product/#security-by-obscurity",
+    "extraction": "/product/#extraction",
+    "hardware": "/product/#hardware",
+    "performance": "/product/#performance",
+    "pilot": "/product/#pilot"
+};
+  function route() {
+    const id = location.hash.slice(1);
+    if (!Object.prototype.hasOwnProperty.call(routes, id)) return;
+    const [path, anchor] = routes[id].split('#');
+    location.replace(path + location.search + (anchor ? '#' + anchor : ''));
+  }
+  route();
+  addEventListener('hashchange', route);
+})();
+</script>
+<script defer src="/navigation.js?v=3"></script>
+<script defer src="/site-metrics.js?v=6"></script>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -78,484 +117,88 @@
       },
       "mainEntity": {
         "@id": "https://tamperproof.io/#seal"
-      },
-      "hasPart": [
-        {
-          "@type": "WebPageElement",
-          "url": "https://tamperproof.io/#threat-coverage",
-          "name": "Threat coverage"
-        },
-        {
-          "@type": "WebPageElement",
-          "url": "https://tamperproof.io/#how-it-works",
-          "name": "How Seal works"
-        },
-        {
-          "@type": "WebPageElement",
-          "url": "https://tamperproof.io/#research",
-          "name": "Research"
-        },
-        {
-          "@type": "WebPageElement",
-          "url": "https://tamperproof.io/#faq",
-          "name": "Frequently asked questions"
-        }
-      ]
+      }
     }
   ]
 }</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-
-<div class="announce-bar">
-  <div class="wrap announce-inner">
-    <span class="pill-new">Seal v15</span>
-    <a href="/security/">Security model &amp; evidence &rarr;</a>
-    <a href="/#demo">Download the demo &darr;</a>
-  </div>
-  <button type="button" class="announce-close" aria-label="Dismiss announcement">&times;</button>
-</div>
-
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/"><svg aria-hidden="true" class="seal-art seal-nav-logo" width="42" height="42" viewBox="0 0 184.252 184.252">
-        <path fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke="#7ea977" d="M 0.000395677 83.62287 L 83.623661 -0.000395677 L 0.000395677 -83.623661 L -83.62287 -0.000395677 Z M 0.000395677 83.62287" transform="matrix(0.995957, 0, 0, -0.995957, 91.753512, 91.753512)"/>
-        <path class="seal-inner" pathLength="1" fill="none" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" stroke="#d8f5a6" d="M -69.448371 -0.000395677 L 69.449163 -0.000395677 M 0.000395677 69.448371 L 0.000395677 53.5756 M 0.000395677 53.5756 L 8.503526 45.07247 L 0.000395677 36.565418 L -8.502735 45.07247 Z M -3.968778 39.401102 L -15.307592 -48.191337 M 3.969569 39.401102 L 15.308383 -48.191337 M -29.48209 29.195777 L -29.48209 20.975038 L 29.47896 20.975038 L 29.47896 29.195777 Z M -41.66808 -10.205721 L -41.66808 -19.559948 L 41.668871 -19.559948 L 41.668871 -10.205721 Z M -24.66182 20.975038 C -15.589984 -3.118472 15.590775 -3.118472 24.662611 20.975038 M -27.779896 -53.576391 C -13.323005 -44.504556 13.323797 -44.504556 27.780687 -53.576391 M 0.000395677 -47.34024 L 0.000395677 -69.449163" transform="matrix(0.995957, 0, 0, -0.995957, 91.753512, 91.753512)"/>
-        <rect x="88" y="5" width="8" height="8" fill="#e2ffad"/>
-        <rect x="171" y="88" width="8" height="8" fill="#e2ffad"/>
-        <rect x="88" y="171" width="8" height="8" fill="#e2ffad"/>
-        <rect x="5" y="88" width="8" height="8" fill="#e2ffad"/>
-      </svg> Tamper Proof <span>AI</span></a>
+    <a class="brand" href="/"><img src="/mark.svg?v=5" alt="" width="38" height="38">Tamper Proof <span>AI</span></a>
     <button class="menu-toggle" type="button" aria-label="Navigation menu" aria-controls="main-nav" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
     <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-      <a href="/#how-it-works">How Seal works</a>
-      <a href="/#solutions">Use cases</a>
-      <a href="/security/">Security &amp; evidence</a>
-      <a href="/#demo">Try Seal</a>
-      <a href="/field-notes/">Field notes</a>
-      <a href="/#faq">FAQ</a>
+      <a href="/product/">Product</a>
+      <a href="/security/">Security</a>
+      <a href="/developers/">Developers</a>
+      <a href="/research/">Research</a>
     </nav>
-    <div class="header-ctas">
-      <a class="btn-primary" href="#contact">Book a pilot</a>
-    </div>
+    <div class="header-ctas"><a href="/contact/">Contact us <span aria-hidden="true">↗</span></a></div>
   </div>
 </header>
 
 <main id="main">
-  <section class="hero hero-compact grid-bg">
-    <div class="wrap hero-inner">
-      <div class="hero-copy">
-        <p class="eyebrow"><span></span> Cryptographic model protection</p>
+  <section class="mast">
+    <div class="wrap">
+      <div class="pitch">
         <h1>Protect AI models <em>wherever they run.</em></h1>
-        <p class="intro">Seal uses white-box cryptography to make it harder to steal your model’s weights, tamper with its behaviour or remove its safeguards after deployment.</p>
-        <div class="actions">
-          <a class="btn-primary btn-lg" href="#contact">Request an evaluation &rarr;</a>
-          <a class="btn-outline btn-lg" href="#threat-coverage">Explore the technology</a>
+        <p>Seal lets customers run your model without receiving an editable copy. It uses cryptography to make the weights harder to extract and the safeguards harder to remove.</p>
+        <div class="next">
+          <a class="primary" href="/contact/">Discuss a deployment <span aria-hidden="true">↗</span></a>
+          <a class="under" href="/product/">How Seal works</a>
         </div>
       </div>
-
-      <section class="cli-card" aria-label="Seal command line examples">
-        <div class="goetic-stage" aria-label="Neural network being sealed inside a cryptographic ring">
-          <svg class="goetic-svg" viewBox="0 0 260 260" role="img" aria-label="Deep neural network sealed by a rotating ring of floating-point weights transforming into encrypted hex">
-            <defs>
-              <path id="goetic-ring-path" d="M 130,130 m -101,0 a 101,101 0 1,1 202,0 a 101,101 0 1,1 -202,0"/>
-              <radialGradient id="goetic-glow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#d8f5a6" stop-opacity="0.16"/>
-                <stop offset="68%" stop-color="#193424" stop-opacity="0.06"/>
-                <stop offset="100%" stop-color="#09120e" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <circle cx="130" cy="130" r="122" fill="url(#goetic-glow)"/>
-            <!-- Classic Goetic concentric outer & inner binding circles -->
-            <g class="goetic-outer-spin">
-              <circle cx="130" cy="130" r="120" fill="none" stroke="#4f7a53" stroke-width="1.2"/>
-              <circle cx="130" cy="130" r="114" fill="none" stroke="#8fc088" stroke-width="0.8" stroke-dasharray="3 5"/>
-              <circle cx="130" cy="130" r="88" fill="none" stroke="#5c8a60" stroke-width="1.2"/>
-              <circle cx="130" cy="130" r="83" fill="none" stroke="#2d4c34" stroke-width="0.8"/>
-              <!-- Cardinal seal diamonds -->
-              <rect x="127" y="7" width="6" height="6" transform="rotate(45 130 10)" fill="#d8f5a6"/>
-              <rect x="247" y="127" width="6" height="6" transform="rotate(45 250 130)" fill="#d8f5a6"/>
-              <rect x="127" y="247" width="6" height="6" transform="rotate(45 130 250)" fill="#d8f5a6"/>
-              <rect x="7" y="127" width="6" height="6" transform="rotate(45 10 130)" fill="#d8f5a6"/>
-              <!-- Circular FP32 -> Hex inscription -->
-              <text class="goetic-text" font-size="8.0" letter-spacing="0.9">
-                <textPath id="goetic-ring-text" href="#goetic-ring-path" startOffset="0%" textLength="630" lengthAdjust="spacing">-0.418 · 0.910 · -0.027 · 1.384 · -0.884 · 0.652 · -0.219 · 0.774 · -1.105 · 0.339 ·</textPath>
-              </text>
-            </g>
-            <!-- Inner iconic DNN figure (JS-driven 4-phase: Clean -> Add Decoy Neurons & Scramble -> Sealed) -->
-            <g class="goetic-dnn" id="goetic-dnn">
-              <g class="dnn-edges" id="dnn-edges" stroke="#3c6646" stroke-width="1.1" opacity="0.72"></g>
-              <g class="dnn-pulses" id="dnn-pulses" fill="none" stroke="#d8f5a6" stroke-width="1.6" stroke-linecap="round"></g>
-              <g class="dnn-nodes" id="dnn-nodes"></g>
-            </g>
-          </svg>
-          <div class="goetic-caption">
-            <span class="meta-lime" id="goetic-phase">1 / TRAINING CHECKPOINT</span>
-            <span class="meta" id="goetic-sub">In your build environment</span>
-            <button type="button" class="revoke-pill" id="goetic-revoke-btn" aria-pressed="false">Simulate revocation</button>
-          </div>
-        </div>
-        <div class="cli-head">
-          <div class="cli-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-          <div class="cli-tabs" role="tablist" aria-label="Seal commands">
-            <button type="button" role="tab" aria-selected="true" data-cli-tab="compile" id="tab-compile" aria-controls="cli-panel">Compile</button>
-            <button type="button" role="tab" aria-selected="false" data-cli-tab="cli" id="tab-cli" aria-controls="cli-panel">Run CLI</button>
-            <button type="button" role="tab" aria-selected="false" data-cli-tab="python" id="tab-python" aria-controls="cli-panel">Python</button>
-          </div>
-        </div>
-        <div class="cli-body" id="cli-panel" role="tabpanel" aria-labelledby="tab-compile" tabindex="0">
-          <div class="cli-cmd"><span class="cli-prompt" aria-hidden="true">$</span><code id="cli-command">seal compile ./model.onnx --guard ./safety.onnx --out model.seal</code></div>
-          <div class="cli-line"><span class="cli-ok">Model</span><span>model.onnx</span></div>
-          <div class="cli-line"><span class="cli-ok">Safeguard</span><span>safety.onnx</span></div>
-          <div class="cli-line"><span class="cli-ok">Output</span><span>model.seal</span></div>
-        </div>
-        <div class="cli-foot">
-          <span class="meta-lime" id="cli-status">Compiler example</span>
-          <button type="button" class="copy-pill" id="copy-cli-btn" hidden>Copy command</button>
-        </div>
-      </section>
-    </div>
-  </section>
-
-  <section class="section" id="threat-coverage" aria-labelledby="coverage-title">
-    <div class="wrap coverage-layout">
-      <div class="coverage-intro">
-        <p class="eyebrow"><span></span> Threat coverage</p>
-        <h2 id="coverage-title">Protect what makes your model valuable.</h2>
-        <p class="section-lead">You can license a model for inference without giving customers its training weights. Seal helps protect the model and the safety checks you ship with it.</p>
-        <div class="actions">
-          <a class="sales-link" href="/security/#limits">Security model &amp; limits &rarr;</a>
-          <a class="sales-link" href="/?interest=licensing#contact">Discuss licensing &rarr;</a>
-        </div>
-      </div>
-      <div class="coverage-groups">
-        <section aria-labelledby="coverage-targets">
-          <h3 id="coverage-targets" class="meta-lime">Threats Seal targets</h3>
-          <dl>
-            <dt>Weight theft and reverse engineering</dt>
-            <dd>Seal encrypts the weights in the deployed package to make it harder to recover a reusable copy of the model.</dd>
-            <dt>Model tampering</dt>
-            <dd>Seal is designed to make unauthorized changes harder. For a fraud model, a test might ask whether someone can change which transactions it flags while keeping the rest of the model working.</dd>
-            <dt>Safeguard removal</dt>
-            <dd>Seal integrates selected checks into inference so they’re harder to disable by editing the application. An operator can still ignore a result or substitute another model.</dd>
-          </dl>
-        </section>
-        <section aria-labelledby="coverage-limits">
-          <h3 id="coverage-limits" class="meta">Where other controls matter</h3>
-          <dl>
-            <dt>Query-based model extraction and distillation</dt>
-            <dd>Someone can use your model’s responses to train a substitute without recovering its weights. Seal alone can’t prevent this. Limit query access and review what each response reveals.</dd>
-            <dt>Harmful fine-tuning and abliteration</dt>
-            <dd>Anyone with editable weights can try to retrain the model or remove its refusal behaviour. Seal’s protection applies only to the packaged release.</dd>
-          </dl>
-        </section>
+      <div class="engraving" aria-hidden="true">
+        <img src="/engraving.svg" width="600" height="600" alt="">
+        <svg aria-hidden="true" class="emblem" width="184" height="184" viewBox="0 0 184.252 184.252">
+        <path fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke="#7ea977" d="M 0.000395677 83.62287 L 83.623661 -0.000395677 L 0.000395677 -83.623661 L -83.62287 -0.000395677 Z M 0.000395677 83.62287" transform="matrix(0.995957, 0, 0, -0.995957, 91.753512, 91.753512)"/>
+        <path class="seal-inner" pathLength="1" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke="#d8f5a6" d="M -69.448371 -0.000395677 L 69.449163 -0.000395677 M 0.000395677 69.448371 L 0.000395677 53.5756 M 0.000395677 53.5756 L 8.503526 45.07247 L 0.000395677 36.565418 L -8.502735 45.07247 Z M -3.968778 39.401102 L -15.307592 -48.191337 M 3.969569 39.401102 L 15.308383 -48.191337 M -29.48209 29.195777 L -29.48209 20.975038 L 29.47896 20.975038 L 29.47896 29.195777 Z M -41.66808 -10.205721 L -41.66808 -19.559948 L 41.668871 -19.559948 L 41.668871 -10.205721 Z M -24.66182 20.975038 C -15.589984 -3.118472 15.590775 -3.118472 24.662611 20.975038 M -27.779896 -53.576391 C -13.323005 -44.504556 13.323797 -44.504556 27.780687 -53.576391 M 0.000395677 -47.34024 L 0.000395677 -69.449163" transform="matrix(0.995957, 0, 0, -0.995957, 91.753512, 91.753512)"/>
+        <rect x="88" y="5" width="8" height="8" fill="#e2ffad"/>
+        <rect x="171" y="88" width="8" height="8" fill="#e2ffad"/>
+        <rect x="88" y="171" width="8" height="8" fill="#e2ffad"/>
+        <rect x="5" y="88" width="8" height="8" fill="#e2ffad"/>
+      </svg>
       </div>
     </div>
   </section>
-
-  <section class="section border-top" id="how-it-works" aria-labelledby="flow-title">
+  <section class="directory" aria-labelledby="example">
     <div class="wrap">
-      <p class="eyebrow"><span></span> How Seal works</p>
-      <h2 id="flow-title">From training to deployment</h2>
-      <p class="section-lead">Keep training in your existing tools. Use Seal to build a protected version for inference, then check that it still meets your performance and safety requirements.</p>
-      <ol class="release-flow">
-        <li><span class="meta-lime">01 / Your team</span><h3>Train as usual</h3><p>Keep the original checkpoint, training code and evaluation data in your existing environment.</p></li>
-        <li><span class="meta-lime">02 / Seal compiler</span><h3>Build a release</h3><p>Compile a supported export and its safety checks into a protected <code>.seal</code> package.</p></li>
-        <li><span class="meta-lime">03 / Release test</span><h3>Test both builds</h3><p>Run the same inputs through both versions. Compare predictions, safety decisions and latency on your target hardware.</p></li>
-        <li><span class="meta-lime">04 / Deployment</span><h3>Run the model</h3><p>Deploy the package with a compatible runtime. Your application can request predictions without loading the original checkpoint.</p></li>
-      </ol>
-      <p class="flow-return"><span aria-hidden="true">↺</span> For the next release, fine-tune the original model, rebuild the package and repeat the checks.</p>
-      <div class="actions"><a class="sales-link" href="/security/">See what Seal protects and where the limits are &rarr;</a></div>
-    </div>
-  </section>
-
-  <section class="section border-top grid-bg-subtle" id="solutions" aria-labelledby="solutions-title">
-    <div class="wrap">
-      <p class="eyebrow"><span></span> Use cases</p>
-      <h2 id="solutions-title">Model protection by industry</h2>
-      <div class="route-group"><div class="route-grid-4">
-        <a class="route-card" href="/government/"><span class="meta-lime">Government</span><h3>Disconnected sites</h3><p>Roll out a model on machines that may spend weeks away from the network.</p><span class="route-go">View deployment &rarr;</span></a>
-        <a class="route-card" href="/healthcare/"><span class="meta-lime">Healthcare</span><h3>Hospital networks</h3><p>Run a model locally and compare safety decisions with the approved clinical workflow.</p><span class="route-go">View deployment &rarr;</span></a>
-        <a class="route-card" href="/fintech/"><span class="meta-lime">Financial services</span><h3>Bank infrastructure</h3><p>Deliver a scoring model to a bank without distributing an editable checkpoint.</p><span class="route-go">View deployment &rarr;</span></a>
-        <a class="route-card" href="/open-weight/"><span class="meta-lime">AI labs</span><h3>Model releases</h3><p>Choose between shipping trainable weights and a protected inference package.</p><span class="route-go">View deployment &rarr;</span></a>
-      </div></div>
-      <div class="actions"><a class="sales-link" href="/use-cases.html">More use cases &rarr;</a><a class="sales-link" href="/model-protection-comparison/">Compare protection options &rarr;</a></div>
-    </div>
-  </section>
-
-  <section class="section border-top" id="redteam" aria-labelledby="redteam-title">
-    <div class="wrap" id="cryptanalysis">
-      <div class="rt-head">
-        <div>
-          <p class="eyebrow"><span></span> Security model &amp; evidence</p>
-          <h2 id="redteam-title">How we test a release</h2>
-          <p class="section-lead">We assume the operator knows how Seal works and can inspect and modify the software. We use continuous red-teaming to look for failures in specific builds. Each result depends on the access, time and hardware available to the reviewers.</p>
-        </div>
-        <div class="rt-head-actions"><a class="btn-outline" href="/security/#evidence">Review the evidence &rarr;</a></div>
+      <div>
+        <h2 id="example">On the<br> factory floor.</h2>
+        <p>A factory needs to spot defects even when the network goes down. You want to sell the inspection software without handing over a model the buyer can retrain or resell.</p>
+        <a class="under" href="/use-cases.html">See more use cases</a>
       </div>
-      <div class="rt-loop-viz" aria-hidden="true">
-        <svg viewBox="0 0 960 66" preserveAspectRatio="none">
-          <path class="rt-track-base" d="M 60 32 H 900"/>
-          <path class="rt-track-return" d="M 900 32 C 940 32, 940 58, 900 58 H 60 C 20 58, 20 32, 60 32"/>
-          <path class="rt-beam rt-beam-fwd" pathLength="1" d="M 60 32 H 900"/>
-          <path class="rt-beam rt-beam-ret" pathLength="1" d="M 900 32 C 940 32, 940 58, 900 58 H 60 C 20 58, 20 32, 60 32"/>
-          <!-- Attack probes deflecting at Stage 02 -->
-          <path class="rt-probe-hit" pathLength="1" d="M 355 4 L 355 24"/>
-          <circle class="rt-node n1" cx="120" cy="32" r="6"/>
-          <circle class="rt-node n2" cx="355" cy="32" r="6"/>
-          <circle class="rt-node n3" cx="605" cy="32" r="6"/>
-          <circle class="rt-node n4" cx="840" cy="32" r="6"/>
-        </svg>
-        <div class="rt-loop-labels">
-          <span>SCOPE</span><span>TEST</span><span>REVIEW</span><span>RETEST</span>
-        </div>
-      </div>
-      <div class="rt-pipeline" id="rt-pipeline" aria-label="Release evaluation">
-        <div class="rt-step is-active" data-rt-step="0"><div class="rt-num">01</div><h3>Define the risk</h3><p>Separate recovery of usable weights, removal of a check and imitation from outputs.</p></div>
-        <div class="rt-step" data-rt-step="1"><div class="rt-num">02</div><h3>Test one build</h3><p>Record the package version, device, access level, time budget and failure criteria.</p></div>
-        <div class="rt-step" data-rt-step="2"><div class="rt-num">03</div><h3>Review the findings</h3><p>Document observed failures and gaps in coverage. A test that ends without a failure has a limit.</p></div>
-        <div class="rt-step" data-rt-step="3"><div class="rt-num">04</div><h3>Repeat after changes</h3><p>Turn confirmed failures into regression tests and rerun them when the model or runtime changes.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section border-top" id="research" aria-labelledby="research-title">
-    <div class="wrap">
-      <p class="eyebrow"><span></span> Our research</p>
-      <h2 id="research-title">Can safeguards survive a model release?</h2>
-      <p class="section-lead">A model can refuse a harmful request today and answer it after a few training updates. We study how to make safeguards harder to remove and what we can prove about how long they hold.</p>
-      <div class="note-list paper-list">
-        <a href="https://arxiv.org/abs/2610.09004">
-          <strong><small class="meta-lime">2026 / arXiv</small>Removing Information Content Does Not Certify Tamper Resistance in Open-Weight Models</strong>
-          <span>How much a model remembers at release doesn’t tell us how quickly fine-tuning can bring a capability back.</span><span aria-hidden="true">↗</span>
-        </a>
-        <a href="https://arxiv.org/abs/2607.22929">
-          <strong><small class="meta-lime">2026 / arXiv</small>Distribution-Specific Curvature Control with Finite-Sample Guarantees for Open-Weight Safety</strong>
-          <span>Can we slow down harmful fine-tuning while keeping the model easy to adapt for useful tasks? We study what can be guaranteed for a specified training distribution.</span><span aria-hidden="true">↗</span>
-        </a>
-        <a href="https://arxiv.org/abs/2602.18868">
-          <strong><small class="meta-lime">2026 / arXiv</small>Limits of Convergence-Rate Control for Open-Weight Safety</strong>
-          <span>We examine how changes to model weights affect the speed of fine-tuning and where that approach runs into limits.</span><span aria-hidden="true">↗</span>
-        </a>
-        <a href="https://arxiv.org/abs/2502.05209">
-          <strong><small class="meta-lime">2025 / TMLR</small>Model Tampering Attacks Enable More Rigorous Evaluations of LLM Capabilities</strong>
-          <span>A model may refuse a request even when it can carry out the task. We test what capability evaluations miss when they rely on prompts alone.</span><span aria-hidden="true">↗</span>
-        </a>
-        <a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/172be8b0b88fc2b4aee74237d43f8c04-Abstract-Conference.html">
-          <strong><small class="meta-lime">2024 / NeurIPS</small>Representation Noising: A Defence Mechanism Against Harmful Finetuning</strong>
-          <span>We train models to make their internal representations of harmful examples less useful, then test how well that defence holds up to fine-tuning.</span><span aria-hidden="true">↗</span>
-        </a>
-        <a href="https://aclanthology.org/2024.findings-emnlp.301/">
-          <strong><small class="meta-lime">2024 / Findings of EMNLP</small>Immunization against harmful fine-tuning attacks</strong>
-          <span>We define what it means for a model to resist harmful fine-tuning and propose tests for measuring that resistance.</span><span aria-hidden="true">↗</span>
-        </a>
-        <a href="https://arxiv.org/abs/2409.12914">
-          <strong><small class="meta-lime">2024 / arXiv</small>Evaluating Defences against Unsafe Feedback in RLHF</strong>
-          <span>What happens when feedback rewards unsafe answers? We compare defences during reinforcement learning from human feedback.</span><span aria-hidden="true">↗</span>
-        </a>
-      </div>
-      <a class="sales-link" href="/open-weight-ai-safety/">Read the open-weight safety guide &rarr;</a>
-    </div>
-  </section>
-
-  <!-- HANDS-ON DOWNLOADABLE TINY LLM SEAL + PUBLIC SDK -->
-  <section class="section border-top grid-bg-subtle" id="demo" aria-labelledby="demo-title">
-    <div class="wrap">
-      <div class="demo-box">
-        <div class="demo-copy">
-          <p class="eyebrow"><span></span> Local demo &amp; SDK</p>
-          <h2 id="demo-title">Run a sample <code>.seal</code> package</h2>
-          <p>Download a small model and run inference on Linux x86-64 or Apple silicon. The demo lets you check the runtime and its outputs. It doesn’t include the compiler or establish how resistant a production build will be.</p>
-
-          <div class="sdk-wrap">
-            <div class="sdk-head">
-              <div class="wl-tabs" role="group" aria-label="Target runtime platform">
-                <button type="button" class="wl-tab plat-tab is-active" data-plat="linux">Linux x86_64</button>
-                <button type="button" class="wl-tab plat-tab" data-plat="docker">Docker</button>
-                <button type="button" class="wl-tab plat-tab" data-plat="macos">macOS arm64</button>
-                <button type="button" class="wl-tab plat-tab" data-plat="rust">Rust SDK</button>
-              </div>
-              <button type="button" class="copy-pill" id="copy-sdk-top-btn" data-copy-target="sdk-quickstart">Copy commands</button>
-            </div>
-            <pre class="sdk-code" id="sdk-quickstart">curl -fsSL https://tamperproof.io/downloads/tamperproof-seal-demo-linux-x86_64.tar.gz | tar -xz
-cd seal_demo_linux_x86_64
-./seal_cli --seal-file ./tinyllm_demo.seal --prompt "The sky is blue" --steps 6 --accel cpu</pre>
-          </div>
-
-          <div class="actions">
-            <a class="btn-outline" href="downloads/tamperproof-seal-demo-linux-x86_64.tar.gz?v=15" download>Linux bundle &darr;</a>
-            <a class="btn-outline" href="downloads/tamperproof-seal-demo-macos-arm64.tar.gz?v=15" download>macOS bundle &darr;</a>
-            <a class="btn-outline" href="https://github.com/tamperproofai/seal-rs" target="_blank" rel="noopener">Rust SDK &nearr;</a>
-            <a class="btn-outline" href="https://github.com/tamperproofai/seal-docker" target="_blank" rel="noopener">Docker &nearr;</a>
-          </div>
-        </div>
-
-        <div class="sim-card" aria-label="In-binary safeguard comparison">
-          <div class="sim-head">
-            <span class="meta">Illustrative policy decisions</span>
-            <div class="sim-controls">
-              <div class="sim-tabs" role="group" aria-label="Policy scenarios">
-                <button type="button" class="sim-tab is-active" data-sim="allow">Allowed text</button>
-                <button type="button" class="sim-tab" data-sim="block">Blocked text</button>
-                <button type="button" class="sim-tab" data-sim="img_safe">Safe image</button>
-                <button type="button" class="sim-tab" data-sim="img_block">Blocked image</button>
-                <button type="button" class="sim-tab" data-sim="tamper">Patch attempt</button>
-              </div>
-              <button type="button" class="copy-pill" id="copy-sim-btn" data-copy-target="sim-out">Copy</button>
-            </div>
-          </div>
-          <pre class="sim-out" id="sim-out"></pre>
-          <div class="sim-visual" id="sim-visual"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section border-top" id="faq" aria-labelledby="faq-title">
-    <div class="wrap">
-      <p class="eyebrow"><span></span> Deploying Seal</p>
-      <h2 id="faq-title">Frequently asked questions</h2>
-      <div class="faq-list">
-        <details id="obfuscation" open>
-          <summary>Is Seal just obfuscation or DRM?</summary>
-          <p>Obfuscation makes software harder to understand. DRM controls who can use it. Once someone is allowed to run the model, how hard is it to recover its weights or change a safety check? That’s the question Seal addresses. Seal encrypts the packaged weights and integrates selected checks into inference. Resistance has to be tested on the build you ship.</p>
-        </details>
-        <details id="ownership">
-          <summary>Do I retain ownership and control of my original model?</summary>
-          <p>You keep the original checkpoint and decide how to train, update and distribute it. Compiling a release doesn’t transfer ownership to Tamper Proof AI. Any licence terms on a third-party model still apply.</p>
-        </details>
-        <details id="tooling">
-          <summary>Can I keep using PyTorch, ONNX and my existing tools?</summary>
-          <p>Yes. Train, fine-tune and debug the source model in your usual tools. We check the export, operators and target runtime before a pilot. The deployed package is for inference. To change the model, update the original and compile a new release.</p>
-        </details>
-        <details id="portability">
-          <summary>What happens if I stop using Seal?</summary>
-          <p>You can deploy your original model another way. Building new protected releases requires Seal, and existing packages need a compatible runtime. Before rollout, agree on licence expiry, offline operation, support and how you’ll replace installed packages.</p>
-        </details>
-        <details id="independent-review">
-          <summary>What has been independently verified?</summary>
-          <p>We have no independent security audit of Seal to publish. The <a class="sales-link" href="/security/#evidence">reported tests</a> are ours. You can run the sample yourself and arrange for an independent reviewer to assess the build you plan to deploy.</p>
-        </details>
-        <details id="security-by-obscurity">
-          <summary>Is this “security by obscurity”?</summary>
-          <p>No. We design Seal around Kerckhoffs’ principle. In our <a class="sales-link" href="/white-box-cryptography-for-ai/">white-box threat model</a>, attackers know how the protection works and can inspect and modify the running software. Knowing the design alone shouldn’t be enough to bypass it. That’s a design goal, and a specific build still needs testing.</p>
-        </details>
-        <details id="extraction">
-          <summary>Does Seal prevent model theft or distillation?</summary>
-          <p>Seal targets theft of the model weights. Someone who can collect predictions may still <a class="sales-link" href="https://www.usenix.org/conference/usenixsecurity16/technical-sessions/presentation/tramer">copy model behaviour through queries</a> or train a substitute through distillation. Review who can query the model, how often and what each response reveals. <a class="sales-link" href="#threat-coverage">See threat coverage</a>.</p>
-        </details>
-        <details id="hardware">
-          <summary>Do we need a trusted execution environment?</summary>
-          <p>Seal can run in software on supported hardware. If the requirement is hardware isolation from the host administrator, evaluate a trusted execution environment (TEE) and its attestation coverage separately. <a class="sales-link" href="/model-protection-comparison/">Compare the options</a>.</p>
-        </details>
-        <details id="performance">
-          <summary>How does Seal affect speed and memory use?</summary>
-          <p>It depends on your model and hardware. Compare startup time, throughput, peak memory and output quality against your existing runtime. Our <a class="sales-link" href="/security/#performance">internal measurements</a> give two examples.</p>
-        </details>
-        <details id="pilot">
-          <summary>How does a pilot work?</summary>
-          <p>We typically scope two to four weeks around one supported model and one deployment environment. Start with a non-sensitive example. Agree on the safety check, hardware, performance budget and what would count as a failure before testing.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- TALK TO SALES / CONTACT -->
-  <section class="bottom-cta grid-bg" id="contact" aria-labelledby="cta-title">
-    <div class="wrap contact-wrap">
-      <div class="contact-header">
-        <div class="cta-badge">
-          <img src="mark.svg?v=5" alt="" width="56" height="56">
-          <span class="meta-lime">Tamper Proof AI / Contact</span>
-        </div>
-        <h2 id="cta-title">What do you need to protect?</h2>
-        <p>Tell us which risk matters most, who can access the model and where it runs. We’ll scope an evaluation around that risk. Please leave out customer data, model files and credentials.</p>
-        <div class="actions"><a class="sales-link" href="mailto:sales@tamperproof.io">Email sales@tamperproof.io &nearr;</a></div>
-      </div>
-
-      <form class="sales-card" id="sales-form" action="https://api.web3forms.com/submit" method="post">
-        <input type="hidden" name="subject" value="Tamper Proof AI | Executive Pilot Inquiry">
-        <input type="hidden" name="access_key" value="3103429d-8f37-4423-8ee6-dd724acb59dd">
-        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden>
-        <div class="sales-grid">
-          <label class="sf-field"><span>Work email</span>
-            <input type="email" name="email" autocomplete="email" placeholder="you@company.com" maxlength="254" required>
-          </label>
-          <label class="sf-field"><span>Organization</span>
-            <input name="company" autocomplete="organization" maxlength="120" placeholder="Your organization" pattern=".*\S.*" required>
-          </label>
-          <label class="sf-field"><span>Inquiry type</span>
-            <select name="interest">
-              <option value="Executive Pilot">2–4 Week Executive Pilot</option>
-              <option value="CISO / Security Review">CISO / Security Review</option>
-              <option value="Enterprise licensing">Enterprise Licensing</option>
-              <option value="Investor Inquiry">Investor Inquiry</option>
-            </select>
-          </label>
-          <label class="sf-field"><span>Model format</span>
-            <select name="format" required>
-              <option value="" disabled selected>Choose a format</option>
-              <option>ONNX</option><option>PyTorch</option><option>Safetensors / Hugging Face</option><option>GGUF</option><option>Other or unsure</option>
-            </select>
-          </label>
-          <label class="sf-field sf-full"><span>Deployment and risks</span>
-            <textarea name="message" rows="3" maxlength="2000" placeholder="Where will it run? Which safeguards matter most?" required></textarea>
-          </label>
-        </div>
-        <div class="sales-foot">
-          <p class="sales-note"><a class="sales-link" href="/privacy/#contact-data">How we handle inquiries</a></p>
-          <div class="sales-actions">
-            <button type="submit" class="btn-primary btn-lg">Send inquiry &rarr;</button>
-            <button type="button" class="btn-outline" id="copy-inquiry-btn" hidden>Copy details</button>
-          </div>
-        </div>
-        <div class="sales-status" id="sales-status" role="status" aria-live="polite"></div>
-      </form>
+      <nav aria-label="Evaluate Seal">
+        <a href="/product/"><strong>Plan a deployment</strong><span>What you ship, what you keep and how a pilot works.</span></a>
+        <a href="/security/"><strong>Review the evidence</strong><span>Threats, limits and measured performance.</span></a>
+        <a href="/developers/"><strong>Run a sample model</strong><span>Local demo, command line and SDK.</span></a>
+        <a href="/research/"><strong>Read the research</strong><span>Can safeguards survive fine-tuning?</span></a>
+      </nav>
     </div>
   </section>
 </main>
 
 <footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div class="footer-brand">
-      <a class="brand" href="/#main">
-        <img src="/mark.svg?v=5" alt="" width="32" height="32">
-        Tamper Proof <span>AI</span>
-      </a>
+  <div class="wrap colophon">
+    <div>
+      <a class="brand" href="/"><img src="/mark.svg?v=5" alt="" width="38" height="38">Tamper Proof <span>AI</span></a>
       <p class="made-in">Made with Love in Canada <svg class="maple-leaf" viewBox="0 0 32 32" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M16 1l3 7 4-2-1.5 9 4.5-4 1.3 3 4.2-.7-1.8 5 1.8 1.6-8.5 6.5.9 2.6-6.9-1.2V32h-2v-4.2L8.1 29l.9-2.6-8.5-6.5 1.8-1.6-1.8-5 4.2.7 1.3-3 4.5 4L9 6l4 2z"/></svg></p>
     </div>
-    <div class="footer-col">
-      <h5>SOLUTIONS</h5>
-      <a href="/government/">Government &amp; Defense</a>
-      <a href="/healthcare/">Healthcare &amp; Biotech</a>
-      <a href="/fintech/">Financial Services</a>
-      <a href="/open-weight/">Open-Weight Labs</a>
-    </div>
-    <div class="footer-col">
-      <h5>TECHNICAL</h5>
-      <a href="/security/">Security model &amp; evidence</a>
-      <a href="/#threat-coverage">Threat coverage</a>
-      <a href="/#research">Research</a>
-      <a href="/field-notes/">Technical Field Notes</a>
-      <a href="/model-protection-comparison/">Protection Methods Compared</a>
-    </div>
-    <div class="footer-col">
-      <h5>COMPANY</h5>
-      <a href="/investors/">For Investors &amp; Mission</a>
-      <a href="/use-cases.html">All Use Cases</a>
-      <a href="/#redteam">Release testing</a>
-      <a href="/#demo">Local demo &amp; SDK</a>
-      <a href="/privacy/">Privacy &amp; analytics</a>
+    <nav aria-label="More about Seal">
+      <a href="/use-cases.html">Use cases</a>
+      <a href="/field-notes/">Field notes</a>
+      <a href="/product/#faq">FAQ</a>
+    </nav>
+    <nav aria-label="Company">
+      <a href="/investors/">Mission &amp; investors</a>
+      <a href="/privacy/">Privacy</a>
       <a href="mailto:sales@tamperproof.io">sales@tamperproof.io</a>
-    </div>
+    </nav>
   </div>
 </footer>
-
-<script src="/contact.js?v=field4"></script>
 <script src="/seal.js"></script>
-<script src="/seal-hero.js?v=mobile1"></script>
 </body>
 </html>

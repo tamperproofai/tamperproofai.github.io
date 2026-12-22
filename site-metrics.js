@@ -34,6 +34,10 @@
       !window.crypto?.randomUUID || !window.fetch) return;
   const paths = new Set([
     "/",
+    "/product/",
+    "/developers/",
+    "/research/",
+    "/contact/",
     "/ai-model-drm/",
     "/ai-model-ip-protection/",
     "/field-notes/",
@@ -172,7 +176,7 @@
     }
     if (downloads.has(url.pathname)) capture('sdk_download_click', { platform: downloads.get(url.pathname) });
     else if (reports.has(url.pathname)) capture('evidence_open', { document_kind: reports.get(url.pathname) });
-    else if (url.hash === '#contact') capture('contact_click', {
+    else if (url.pathname === '/contact/' || url.hash === '#contact') capture('contact_click', {
       intent: page === '/investors/' ? 'investor' : page === '/security/' ? 'security' :
         url.searchParams.get('interest') === 'licensing' ? 'licensing' : 'evaluation',
       topic: topic(url)

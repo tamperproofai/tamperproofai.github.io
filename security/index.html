@@ -18,12 +18,13 @@
 <meta property="og:image:alt" content="Tamper Proof AI">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://tamperproof.io/share.png?v=seal2">
-<meta name="theme-color" content="#09120e">
+<meta name="theme-color" content="#061e18">
 <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
 <link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/style.css?v=mobile1">
-<script defer src="/navigation.js?v=2"></script>
-<script defer src="/site-metrics.js?v=5"></script>
+<link rel="stylesheet" href="/style.css?v=edition1">
+<link rel="stylesheet" href="/edition.css">
+<script defer src="/navigation.js?v=3"></script>
+<script defer src="/site-metrics.js?v=6"></script>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -82,41 +83,29 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/"><svg aria-hidden="true" class="seal-art seal-nav-logo" width="42" height="42" viewBox="0 0 184.252 184.252">
-        <path fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke="#7ea977" d="M 0.000395677 83.62287 L 83.623661 -0.000395677 L 0.000395677 -83.623661 L -83.62287 -0.000395677 Z M 0.000395677 83.62287" transform="matrix(0.995957, 0, 0, -0.995957, 91.753512, 91.753512)"/>
-        <path class="seal-inner" pathLength="1" fill="none" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" stroke="#d8f5a6" d="M -69.448371 -0.000395677 L 69.449163 -0.000395677 M 0.000395677 69.448371 L 0.000395677 53.5756 M 0.000395677 53.5756 L 8.503526 45.07247 L 0.000395677 36.565418 L -8.502735 45.07247 Z M -3.968778 39.401102 L -15.307592 -48.191337 M 3.969569 39.401102 L 15.308383 -48.191337 M -29.48209 29.195777 L -29.48209 20.975038 L 29.47896 20.975038 L 29.47896 29.195777 Z M -41.66808 -10.205721 L -41.66808 -19.559948 L 41.668871 -19.559948 L 41.668871 -10.205721 Z M -24.66182 20.975038 C -15.589984 -3.118472 15.590775 -3.118472 24.662611 20.975038 M -27.779896 -53.576391 C -13.323005 -44.504556 13.323797 -44.504556 27.780687 -53.576391 M 0.000395677 -47.34024 L 0.000395677 -69.449163" transform="matrix(0.995957, 0, 0, -0.995957, 91.753512, 91.753512)"/>
-        <rect x="88" y="5" width="8" height="8" fill="#e2ffad"/>
-        <rect x="171" y="88" width="8" height="8" fill="#e2ffad"/>
-        <rect x="88" y="171" width="8" height="8" fill="#e2ffad"/>
-        <rect x="5" y="88" width="8" height="8" fill="#e2ffad"/>
-      </svg> Tamper Proof <span>AI</span></a>
+    <a class="brand" href="/"><img src="/mark.svg?v=5" alt="" width="38" height="38">Tamper Proof <span>AI</span></a>
     <button class="menu-toggle" type="button" aria-label="Navigation menu" aria-controls="main-nav" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
     <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-      <a href="/#how-it-works">How Seal works</a>
-      <a href="/#solutions">Use cases</a>
-      <a href="/security/">Security &amp; evidence</a>
-      <a href="/#demo">Try Seal</a>
-      <a href="/field-notes/">Field notes</a>
-      <a href="/#faq">FAQ</a>
+      <a href="/product/">Product</a>
+      <a aria-current="page" href="/security/">Security</a>
+      <a href="/developers/">Developers</a>
+      <a href="/research/">Research</a>
     </nav>
-    <div class="header-ctas">
-      <a class="btn-primary" href="/?interest=security#contact">Get in touch</a>
-    </div>
+    <div class="header-ctas"><a href="/contact/?interest=security">Contact us <span aria-hidden="true">↗</span></a></div>
   </div>
 </header>
 
 <main id="main">
   <header class="hero grid-bg security-hero">
     <div class="wrap">
-      <p class="eyebrow"><span></span> Seal / Cryptographic model protection</p>
-      <h1>Security model <em>and evidence</em></h1>
-      <p class="intro">A customer can be authorized to run a model without being authorized to take its weights or change its safeguards. Seal is designed for that gap.</p>
-      <div class="actions"><a class="btn-primary" href="#evidence">Review the evidence &darr;</a><a class="btn-outline" href="/#demo">Run the sample</a></div>
+      <p class="eyebrow"><span></span> Seal security</p>
+      <h1>Security and evidence</h1>
+      <p class="intro">Assume the person running your model controls the machine. Can they recover usable weights? Can they remove a safeguard and keep using the model?</p>
+      <div class="actions"><a class="btn-primary" href="#evidence">Review the evidence &darr;</a><a class="btn-outline" href="/developers/">Run the sample</a></div>
     </div>
   </header>
   <div class="wrap note-body">
@@ -142,6 +131,7 @@
         <dl class="scope-list">
           <dt>Weight recovery</dt><dd>Can the operator obtain a reusable model from the release? Copying the package is different from recovering editable weights. Seal cannot protect a checkpoint also distributed elsewhere.</dd>
           <dt>Safeguard removal</dt><dd>Can someone bypass a selected check while retaining useful predictions? Packaging the check with inference reduces dependence on the surrounding application. The operator may still ignore an output or substitute another model.</dd>
+          <dt>Fine-tuning</dt><dd>Someone with an editable checkpoint can retrain the model to change its behaviour. Seal targets access to the weights in the distributed package. Our <a href="/research/">research on harmful fine-tuning</a> looks at what happens when the weights are already available.</dd>
           <dt>Imitation and distillation</dt><dd>Someone who can collect model responses may be able to train a substitute. Review output detail, query access and monitoring separately.</dd>
           <dt>Signed receipts</dt><dd>A verifier can check a <a href="https://csrc.nist.gov/glossary/term/digital_signature">signature</a> on a recorded statement against a trusted key. That alone cannot establish that every run was logged, that the host was honest or that a prediction was safe.</dd>
           <dt>Offline operation</dt><dd>A disconnected device cannot immediately learn about a remote revocation. Define expiry, renewal and recovery before deployment.</dd>
@@ -152,9 +142,9 @@
         <p class="eyebrow">03 / Evidence status</p>
         <h2>What can you verify today?</h2>
         <dl class="scope-list">
-          <dt>Public demo · available</dt><dd>The <a href="/#demo">downloadable sample</a> runs a small compiled model. Use it to check integration and local inference. The website illustrates policy decisions. The demo runs on your own hardware.</dd>
+          <dt>Public demo · available</dt><dd>The <a href="/developers/">downloadable sample</a> runs a small compiled model. Use it to check integration and local inference.</dd>
           <dt>Internal evaluation · vendor reported</dt><dd>Our internal reviews examine weight recovery and changes to packaged checks. We use findings to improve subsequent releases and repeat relevant tests. A test that finds no failure only describes the conditions and budget of that test. Our numbers do not establish a general resistance time or a probability of compromise.</dd>
-          <dt>Independent evaluation · no public audit</dt><dd>We have no independent security assessment of Seal to publish. Our <a href="/#research">research papers</a> address different questions. Running the sample does not confer certification.</dd>
+          <dt>Independent evaluation · no public audit</dt><dd>We have no independent security assessment of Seal to publish. Our <a href="/research/">research papers</a> address different questions. Running the sample does not confer certification.</dd>
           <dt>Formal guarantees · research goal</dt><dd>We are studying what can be proven about safeguard durability. We make no claim that Seal is unbreakable or that a deployed model will always behave safely.</dd>
         </dl>
       </section>
@@ -180,46 +170,29 @@
         <p class="eyebrow">06 / Exit planning</p>
         <h2>What depends on Seal?</h2>
         <p>Keep your training code, original model and an independent export path. New protected builds require Seal. Existing packages depend on a compatible runtime and the terms of your licence. Document what happens to installed copies at expiry and test a replacement deployment before rollout.</p>
-        <div class="actions"><a class="btn-primary" href="/?interest=security#contact">Discuss a security review &rarr;</a></div>
+        <div class="actions"><a class="btn-primary" href="/contact/?interest=security">Discuss a security review &rarr;</a></div>
       </section>
     </div>
   </div>
 </main>
+
 <footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div class="footer-brand">
-      <a class="brand" href="/#main">
-        <img src="/mark.svg?v=5" alt="" width="32" height="32">
-        Tamper Proof <span>AI</span>
-      </a>
+  <div class="wrap colophon">
+    <div>
+      <a class="brand" href="/"><img src="/mark.svg?v=5" alt="" width="38" height="38">Tamper Proof <span>AI</span></a>
       <p class="made-in">Made with Love in Canada <svg class="maple-leaf" viewBox="0 0 32 32" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M16 1l3 7 4-2-1.5 9 4.5-4 1.3 3 4.2-.7-1.8 5 1.8 1.6-8.5 6.5.9 2.6-6.9-1.2V32h-2v-4.2L8.1 29l.9-2.6-8.5-6.5 1.8-1.6-1.8-5 4.2.7 1.3-3 4.5 4L9 6l4 2z"/></svg></p>
     </div>
-    <div class="footer-col">
-      <h5>SOLUTIONS</h5>
-      <a href="/government/">Government &amp; Defense</a>
-      <a href="/healthcare/">Healthcare &amp; Biotech</a>
-      <a href="/fintech/">Financial Services</a>
-      <a href="/open-weight/">Open-Weight Labs</a>
-    </div>
-    <div class="footer-col">
-      <h5>TECHNICAL</h5>
-      <a href="/security/">Security model &amp; evidence</a>
-      <a href="/#research">Research</a>
-      <a href="/field-notes/">Technical Field Notes</a>
-      <a href="/model-protection-comparison/">Protection Methods Compared</a>
-    </div>
-    <div class="footer-col">
-      <h5>COMPANY</h5>
-      <a href="/investors/">For Investors &amp; Mission</a>
-      <a href="/use-cases.html">All Use Cases</a>
-      <a href="/#redteam">Continuous Red-Teaming</a>
-      <a href="/#demo">Local demo &amp; SDK</a>
-      <a href="/privacy/">Privacy &amp; analytics</a>
+    <nav aria-label="More about Seal">
+      <a href="/use-cases.html">Use cases</a>
+      <a href="/field-notes/">Field notes</a>
+      <a href="/product/#faq">FAQ</a>
+    </nav>
+    <nav aria-label="Company">
+      <a href="/investors/">Mission &amp; investors</a>
+      <a href="/privacy/">Privacy</a>
       <a href="mailto:sales@tamperproof.io">sales@tamperproof.io</a>
-    </div>
+    </nav>
   </div>
 </footer>
-
-<script src="/seal.js"></script>
 </body>
 </html>

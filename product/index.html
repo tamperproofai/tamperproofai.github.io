@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="EopNiTYeSEthAglrtep2oUzad1oF-vI8aiQFEX6f7eI">
+<title>How Seal protects a deployed model | Tamper Proof AI</title>
+<meta name="description" content="See what you ship to a customer, when to consider a protected model instead of an API and how to evaluate Seal on your hardware.">
+<link rel="canonical" href="https://tamperproof.io/product/">
+<meta property="og:site_name" content="Tamper Proof AI">
+<meta property="og:title" content="How Seal protects a deployed model | Tamper Proof AI">
+<meta property="og:description" content="See what you ship to a customer, when to consider a protected model instead of an API and how to evaluate Seal on your hardware.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tamperproof.io/product/">
+<meta property="og:image" content="https://tamperproof.io/share.png?v=seal2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tamper Proof AI — Protect model weights and safeguards.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tamperproof.io/share.png?v=seal2">
+<meta name="theme-color" content="#061e18">
+<link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/style.css?v=edition1">
+<link rel="stylesheet" href="/edition.css">
+<script defer src="/navigation.js?v=3"></script>
+<script defer src="/site-metrics.js?v=6"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://tamperproof.io/product/#page",
+      "url": "https://tamperproof.io/product/",
+      "name": "How Seal protects a deployed model | Tamper Proof AI",
+      "description": "See what you ship to a customer, when to consider a protected model instead of an API and how to evaluate Seal on your hardware.",
+      "isPartOf": {
+        "@id": "https://tamperproof.io/#site"
+      },
+      "about": {
+        "@id": "https://tamperproof.io/#seal"
+      },
+      "publisher": {
+        "@id": "https://tamperproof.io/#organization"
+      }
+    }
+  ]
+}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><img src="/mark.svg?v=5" alt="" width="38" height="38">Tamper Proof <span>AI</span></a>
+    <button class="menu-toggle" type="button" aria-label="Navigation menu" aria-controls="main-nav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <a aria-current="page" href="/product/">Product</a>
+      <a href="/security/">Security</a>
+      <a href="/developers/">Developers</a>
+      <a href="/research/">Research</a>
+    </nav>
+    <div class="header-ctas"><a href="/contact/">Contact us <span aria-hidden="true">↗</span></a></div>
+  </div>
+</header>
+
+<main id="main">
+  <article class="wrap reading" id="how-it-works">
+    <p class="kicker">Seal</p>
+    <h1>What goes to your customer?</h1>
+    <p class="intro">Your customer gets a protected package that runs on their hardware. You keep the original model and train it with the tools you already use.</p>
+    <section>
+      <h2>How Seal works</h2>
+      <p>An inspection camera needs to flag defects even when the factory is offline. To do that, it needs a local copy of your model. If you send the weights directly, the buyer gets a copy they can retrain for other sites.</p>
+      <p>Seal compiles a supported model and selected safety checks into a <code>.seal</code> file. The file contains encrypted weights. The inspection software sends an image to a compatible runtime on the factory’s machine and gets a prediction back.</p>
+      <p>You can still train and debug in your usual tools. When you update the model or its safeguards, compile a new package and test it before release.</p>
+      <p>Our public demo runs on Linux x86-64 and Macs with Apple silicon. For your deployment, we check the model format, operations and target hardware before confirming support.</p>
+      <a class="sales-link" href="/developers/">Try the runtime with a sample model →</a>
+    </section>
+    <section>
+      <h2>When is Seal a fit?</h2>
+      <p>If customers can call an API you control, keeping the model on your servers may be simpler. Consider Seal when the model must leave your environment and you want to make extracting the weights or bypassing a built-in check harder.</p>
+      <p>Someone can still copy the package or learn from its outputs. If the business depends on charging per use, limiting installations or revoking access offline, plan those controls separately.</p>
+      <a class="sales-link" href="/security/">Review security and limits →</a>
+      <a class="sales-link" href="/model-protection-comparison/">Compare protection methods →</a>
+    </section>
+    <section>
+      <h2>What a pilot tests</h2>
+      <p>We agree on one model, one target machine and a specific risk before quoting a pilot. A typical evaluation takes two to four weeks.</p>
+      <p>Run the original and protected versions on the same inputs. Compare the answers, speed, memory use and safety checks against your requirements. Agree in advance on what would count as a failure and who will review the build.</p>
+      <div class="next"><a class="primary" href="/contact/">Discuss a deployment <span aria-hidden="true">↗</span></a><a class="under" href="/contact/?interest=licensing">Ask about licensing</a></div>
+    </section>
+    <section id="faq">
+      <h2>Frequently asked questions</h2>
+      <div class="faq-list">
+        <details id="obfuscation">
+          <summary>Is Seal just obfuscation or DRM?</summary>
+          <p>Obfuscation makes software harder to understand. DRM controls who can use it. Once someone is allowed to run the model, how hard is it to recover its weights or change a safety check? That’s the question Seal addresses. Seal encrypts the packaged weights and integrates selected checks into inference. Resistance has to be tested on the build you ship.</p>
+        </details>
+        <details id="ownership">
+          <summary>Do I retain ownership and control of my original model?</summary>
+          <p>You keep the original checkpoint and decide how to train, update and distribute it. Compiling a release doesn’t transfer ownership to Tamper Proof AI. Any licence terms on a third-party model still apply.</p>
+        </details>
+        <details id="tooling">
+          <summary>Can I keep using PyTorch, ONNX and my existing tools?</summary>
+          <p>Yes. Train, fine-tune and debug the source model in your usual tools. We check the export, operators and target runtime before a pilot. The deployed package is for inference. To change the model, update the original and compile a new release.</p>
+        </details>
+        <details id="portability">
+          <summary>What happens if I stop using Seal?</summary>
+          <p>You can deploy your original model another way. Building new protected releases requires Seal, and existing packages need a compatible runtime. Before rollout, agree on licence expiry, offline operation, support and how you’ll replace installed packages.</p>
+        </details>
+        <details id="independent-review">
+          <summary>What has been independently verified?</summary>
+          <p>We have no independent security audit of Seal to publish. The <a class="sales-link" href="/security/#evidence">reported tests</a> are ours. You can run the sample yourself and arrange for an independent reviewer to assess the build you plan to deploy.</p>
+        </details>
+        <details id="security-by-obscurity">
+          <summary>Is this “security by obscurity”?</summary>
+          <p>No. We design Seal around Kerckhoffs’ principle. In our <a class="sales-link" href="/white-box-cryptography-for-ai/">white-box threat model</a>, attackers know how the protection works and can inspect and modify the running software. Knowing the design alone shouldn’t be enough to bypass it. That’s a design goal, and a specific build still needs testing.</p>
+        </details>
+        <details id="extraction">
+          <summary>Does Seal prevent model theft or distillation?</summary>
+          <p>Seal targets theft of the model weights. Someone who can collect predictions may still <a class="sales-link" href="https://www.usenix.org/conference/usenixsecurity16/technical-sessions/presentation/tramer">copy model behaviour through queries</a> or train a substitute through distillation. Review who can query the model, how often and what each response reveals. <a class="sales-link" href="/security/#limits">See threat coverage</a>.</p>
+        </details>
+        <details id="hardware">
+          <summary>Do we need a trusted execution environment?</summary>
+          <p>Seal can run in software on supported hardware. If the requirement is hardware isolation from the host administrator, evaluate a trusted execution environment (TEE) and its attestation coverage separately. <a class="sales-link" href="/model-protection-comparison/">Compare the options</a>.</p>
+        </details>
+        <details id="performance">
+          <summary>How does Seal affect speed and memory use?</summary>
+          <p>It depends on your model and hardware. Compare startup time, throughput, peak memory and output quality against your existing runtime. Our <a class="sales-link" href="/security/#performance">internal measurements</a> give two examples.</p>
+        </details>
+        <details id="pilot">
+          <summary>How does a pilot work?</summary>
+          <p>We typically scope two to four weeks around one supported model and one deployment environment. Start with a non-sensitive example. Agree on the safety check, hardware, performance budget and what would count as a failure before testing.</p>
+        </details>
+      </div>
+    </section>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap colophon">
+    <div>
+      <a class="brand" href="/"><img src="/mark.svg?v=5" alt="" width="38" height="38">Tamper Proof <span>AI</span></a>
+      <p class="made-in">Made with Love in Canada <svg class="maple-leaf" viewBox="0 0 32 32" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M16 1l3 7 4-2-1.5 9 4.5-4 1.3 3 4.2-.7-1.8 5 1.8 1.6-8.5 6.5.9 2.6-6.9-1.2V32h-2v-4.2L8.1 29l.9-2.6-8.5-6.5 1.8-1.6-1.8-5 4.2.7 1.3-3 4.5 4L9 6l4 2z"/></svg></p>
+    </div>
+    <nav aria-label="More about Seal">
+      <a href="/use-cases.html">Use cases</a>
+      <a href="/field-notes/">Field notes</a>
+      <a href="/product/#faq">FAQ</a>
+    </nav>
+    <nav aria-label="Company">
+      <a href="/investors/">Mission &amp; investors</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="mailto:sales@tamperproof.io">sales@tamperproof.io</a>
+    </nav>
+  </div>
+</footer>
+<script>
+function openAnswer() {
+  const item = document.getElementById(location.hash.slice(1));
+  if (item?.matches('details')) item.open = true;
+}
+openAnswer();
+addEventListener('hashchange', openAnswer);
+</script>
+</body>
+</html>

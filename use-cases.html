@@ -54,51 +54,32 @@
     }
   ]
 }</script>
-<meta name="theme-color" content="#09120e">
+<meta name="theme-color" content="#061e18">
 <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
 <link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/style.css?v=mobile1">
-<script defer src="/navigation.js?v=2"></script>
-<script defer src="/site-metrics.js?v=5"></script>
+<link rel="stylesheet" href="/style.css?v=edition1">
+<link rel="stylesheet" href="/edition.css">
+<script defer src="/navigation.js?v=3"></script>
+<script defer src="/site-metrics.js?v=6"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-
-<div class="announce-bar">
-  <div class="wrap announce-inner">
-    <span class="pill-new">Seal v15</span>
-    <a href="/security/#review">Pilot evaluation</a>
-    <a href="/security/">Security model &amp; evidence</a>
-  </div>
-  <button type="button" class="announce-close" aria-label="Dismiss announcement">&times;</button>
-</div>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/"><svg aria-hidden="true" class="seal-art seal-nav-logo" width="44" height="44" viewBox="0 0 184.252 184.252">
-        <path fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke="#7ea977" d="M 0.000395677 83.62287 L 83.623661 -0.000395677 L 0.000395677 -83.623661 L -83.62287 -0.000395677 Z M 0.000395677 83.62287" transform="matrix(0.995957, 0, 0, -0.995957, 91.753512, 91.753512)"/>
-        <path class="seal-inner" pathLength="1" fill="none" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" stroke="#d8f5a6" d="M -69.448371 -0.000395677 L 69.449163 -0.000395677 M 0.000395677 69.448371 L 0.000395677 53.5756 M 0.000395677 53.5756 L 8.503526 45.07247 L 0.000395677 36.565418 L -8.502735 45.07247 Z M -3.968778 39.401102 L -15.307592 -48.191337 M 3.969569 39.401102 L 15.308383 -48.191337 M -29.48209 29.195777 L -29.48209 20.975038 L 29.47896 20.975038 L 29.47896 29.195777 Z M -41.66808 -10.205721 L -41.66808 -19.559948 L 41.668871 -19.559948 L 41.668871 -10.205721 Z M -24.66182 20.975038 C -15.589984 -3.118472 15.590775 -3.118472 24.662611 20.975038 M -27.779896 -53.576391 C -13.323005 -44.504556 13.323797 -44.504556 27.780687 -53.576391 M 0.000395677 -47.34024 L 0.000395677 -69.449163" transform="matrix(0.995957, 0, 0, -0.995957, 91.753512, 91.753512)"/>
-        <rect x="88" y="5" width="8" height="8" fill="#e2ffad"/>
-        <rect x="171" y="88" width="8" height="8" fill="#e2ffad"/>
-        <rect x="88" y="171" width="8" height="8" fill="#e2ffad"/>
-        <rect x="5" y="88" width="8" height="8" fill="#e2ffad"/>
-      </svg> Tamper Proof <span>AI</span></a>
+    <a class="brand" href="/"><img src="/mark.svg?v=5" alt="" width="38" height="38">Tamper Proof <span>AI</span></a>
     <button class="menu-toggle" type="button" aria-label="Navigation menu" aria-controls="main-nav" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
     <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-      <a href="/#how-it-works">How Seal works</a>
-      <a href="/use-cases.html">Use cases</a>
-      <a href="/field-notes/">Field notes</a>
-      <a href="/#research">Research</a>
-      <a href="/security/#evidence">Evidence</a>
-      <a href="/#faq">FAQ</a>
-      <a class="btn-outline" href="/#demo">Try the SDK</a>
+      <a href="/product/">Product</a>
+      <a href="/security/">Security</a>
+      <a href="/developers/">Developers</a>
+      <a href="/research/">Research</a>
     </nav>
-    <div class="header-ctas">
-      <a class="btn-primary" href="/#contact">Get in touch</a>
-    </div>
+    <div class="header-ctas"><a href="/contact/">Contact us <span aria-hidden="true">↗</span></a></div>
   </div>
 </header>
+
 <main id="main">
   <!-- HERO -->
   <section class="uc-hero grid-bg">
@@ -106,14 +87,13 @@
       <p class="eyebrow"><span></span> Seal / Deployment examples</p>
       <h1>Model protection <em>in practice</em></h1>
       <p class="intro">A safety team needs a check to survive an update. A plant operator needs the line to keep moving. These examples show what to measure before approving a release.</p>
-      <div class="uc-jump">
-        <a class="btn-outline" href="#government">01 / Government &amp; Intelligence</a>
-        <a class="btn-outline" href="#healthcare">02 / Hospitals &amp; Biotech</a>
-        <a class="btn-outline" href="#fintech">03 / Financial Services &amp; Fintech</a>
-        <a class="btn-outline" href="#open-weight">04 / AI safety</a>
-        <a class="btn-outline" href="#vision">05 / Industrial vision</a>
-        <a class="btn-primary" href="/security/#evidence">Security evidence &rarr;</a>
-      </div>
+      <nav class="uc-jump" aria-label="Use cases">
+        <a class="sales-link" href="#government">Government &amp; Intelligence</a>
+        <a class="sales-link" href="#healthcare">Hospitals &amp; Biotech</a>
+        <a class="sales-link" href="#fintech">Financial Services &amp; Fintech</a>
+        <a class="sales-link" href="#open-weight">AI safety</a>
+        <a class="sales-link" href="#vision">Industrial vision</a>
+      </nav>
     </div>
   </section>
   <!-- 01 GOVERNMENT & INTELLIGENCE -->
@@ -128,10 +108,11 @@
         <div>
           <div class="uc-panel">
             <h3>A restricted network</h3><p>A team wants local inference and a record of every approved release. The publisher wants to keep its checkpoint private. Both need a way to replace a release when a network connection isn’t available.</p>
+            <p class="uc-citations"><a class="sales-link" href="/government/">Deploy on a restricted network →</a></p>
             <p class="uc-citations"><a class="sales-link" href="/on-premise-model-protection/">How to deploy a model on a customer’s own hardware →</a></p></div></div><div class="uc-panel"><h3>Release checks</h3><ul><li>Agree on how the operator imports an approved release and checks its identity.</li><li>Test the offline window and document when a change of policy can take effect.</li><li>Rehearse recovery on a spare host using only the materials available on site.</li></ul>
           <div class="actions" style="margin-top: 18px;">
             <a class="btn-primary" href="reports/Seal_UseCase_Government_Intelligence.pdf" target="_blank" rel="noopener">Download Government Brief (PDF) &nearr;</a>
-            <a class="btn-outline" href="/#contact">Discuss offline deployment</a>
+            <a class="btn-outline" href="/contact/">Discuss offline deployment</a>
           </div>
         </div>
       </div>
@@ -149,10 +130,11 @@
         <div>
           <div class="uc-panel">
             <h3>A research workstation</h3><p>A research group needs to run a classifier on site. It wants evidence that changing the packaging leaves the decisions it relies on intact. The first evaluation can use a synthetic dataset.</p>
+            <p class="uc-citations"><a class="sales-link" href="/healthcare/">Evaluate a model in a hospital →</a></p>
             <p class="uc-citations"><a class="sales-link" href="/pytorch-model-protection/">What should you ship from a PyTorch project? →</a></p></div></div><div class="uc-panel"><h3>Release checks</h3><ul><li>Record the original preprocessing and output on agreed examples.</li><li>Compare the results, including examples near the decision boundary.</li><li>Document who can inspect the logs and what leaves the workstation. This comparison cannot establish clinical suitability.</li></ul>
           <div class="actions" style="margin-top: 18px;">
             <a class="btn-primary" href="reports/Seal_UseCase_Healthcare_Biotech.pdf" target="_blank" rel="noopener">Download Healthcare &amp; Biotech Brief (PDF) &nearr;</a>
-            <a class="btn-outline" href="/#contact">Discuss a local evaluation</a>
+            <a class="btn-outline" href="/contact/">Discuss a local evaluation</a>
           </div>
         </div>
       </div>
@@ -170,10 +152,11 @@
         <div>
           <div class="uc-panel">
             <h3>A scoring model at a partner institution</h3><p>A vendor needs to deliver a proprietary scoring model. The customer needs a record of which version ran and a way to reproduce a disputed result.</p>
+            <p class="uc-citations"><a class="sales-link" href="/fintech/">Review a financial scoring model →</a></p>
             <p class="uc-citations"><a class="sales-link" href="/ai-model-ip-protection/">Which part of your model is worth protecting? →</a></p></div></div><div class="uc-panel"><h3>Release checks</h3><ul><li>Agree on the release identifier, input schema and numerical tolerances.</li><li>Use a fixed set of synthetic cases to compare decisions on both sides of a threshold.</li><li>Repeat the exercise with an updated model. Check that the operator can identify which release produced each score.</li></ul>
           <div class="actions" style="margin-top: 18px;">
             <a class="btn-primary" href="reports/Seal_UseCase_Financial_Services.pdf" target="_blank" rel="noopener">Download Financial Services Brief (PDF) &nearr;</a>
-            <a class="btn-outline" href="/#contact">Discuss scoring models</a>
+            <a class="btn-outline" href="/contact/">Discuss scoring models</a>
           </div>
         </div>
       </div>
@@ -191,10 +174,11 @@
         <div>
           <div class="uc-panel">
             <h3>A voice model used by two apps</h3><p>A studio offers voice synthesis in desktop and mobile editors. If the safety check lives only in the desktop app, the mobile app can omit it. Both can use a package that runs the check with inference. Any separately distributed checkpoint remains outside that protection.</p>
+            <p class="uc-citations"><a class="sales-link" href="/open-weight/">Compare release options for AI labs →</a></p>
             <p class="uc-citations"><a class="sales-link" href="/field-notes/tamper-resistance/">What would a guarantee of tamper resistance actually say? →</a></p></div></div><div class="uc-panel"><h3>Release checks</h3><ul><li>Try the same approved and restricted voices in both editors. Record any disagreement with the studio’s policy.</li><li>Record which release each app used and how often it accepted a restricted request or refused an approved one.</li><li>Repeat after updating each app and the model. A consistent decision can still be wrong.</li></ul>
           <div class="actions" style="margin-top: 18px;">
             <a class="btn-primary" href="reports/Seal_UseCase_OpenWeight_Developers.pdf" target="_blank" rel="noopener">Download Open-Weight Developers Brief (PDF) &nearr;</a>
-            <a class="btn-outline" href="/#contact">Discuss safeguards</a>
+            <a class="btn-outline" href="/contact/">Discuss safeguards</a>
           </div>
         </div>
       </div>
@@ -221,7 +205,7 @@
             <li>Measure cold start, peak memory and time per frame with and without the runtime cache.</li>
             <li>Switch to the spare offline. Confirm which release ran before and after the switch.</li>
           </ul>
-          <div class="actions"><a class="btn-primary" href="/?topic=onnx-model-protection#contact">Discuss an inspection model</a></div>
+          <div class="actions"><a class="btn-primary" href="/contact/?topic=onnx-model-protection">Discuss an inspection model</a></div>
         </div>
       </div>
     </div>
@@ -236,48 +220,29 @@
       <div class="actions" style="margin-top: 0;">
         <a class="btn-primary btn-lg" href="/security/#review">Pilot checklist &rarr;</a>
         <a class="btn-outline btn-lg" href="/security/#evidence">Security evidence &rarr;</a>
-        <a class="btn-outline btn-lg" href="/#contact">Request a technical evaluation &rarr;</a>
+        <a class="btn-outline btn-lg" href="/contact/">Request a technical evaluation &rarr;</a>
       </div>
     </div>
   </section>
 </main>
+
 <footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div class="footer-brand">
-      <a class="brand" href="/#main">
-        <img src="/mark.svg?v=5" alt="" width="32" height="32">
-        Tamper Proof <span>AI</span>
-      </a>
+  <div class="wrap colophon">
+    <div>
+      <a class="brand" href="/"><img src="/mark.svg?v=5" alt="" width="38" height="38">Tamper Proof <span>AI</span></a>
       <p class="made-in">Made with Love in Canada <svg class="maple-leaf" viewBox="0 0 32 32" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M16 1l3 7 4-2-1.5 9 4.5-4 1.3 3 4.2-.7-1.8 5 1.8 1.6-8.5 6.5.9 2.6-6.9-1.2V32h-2v-4.2L8.1 29l.9-2.6-8.5-6.5 1.8-1.6-1.8-5 4.2.7 1.3-3 4.5 4L9 6l4 2z"/></svg></p>
     </div>
-    <div class="footer-col">
-      <h5>PRODUCT</h5>
-      <a href="/#how-it-works">How Seal works</a>
-      <a href="/use-cases.html">Enterprise Use Cases</a>
-      <a href="/security/">Security model &amp; evidence</a>
-      <a href="/security/#review">Pilot evaluation</a>
-    </div>
-    <div class="footer-col">
-      <h5>GUIDES</h5>
-      <a href="/onnx-model-protection/">ONNX model protection</a>
-      <a href="/model-encryption/">AI model encryption</a>
-      <a href="/ai-model-ip-protection/">AI model IP protection</a>
-      <a href="/on-premise-model-protection/">On-premises model protection</a>
-      <a href="/pytorch-model-protection/">PyTorch model protection</a>
-    </div>
-    <div class="footer-col">
-      <h5>LAB</h5>
+    <nav aria-label="More about Seal">
+      <a href="/use-cases.html">Use cases</a>
       <a href="/field-notes/">Field notes</a>
-      <a href="/#research">Publications</a>
-      <a href="/#faq">FAQ</a>
-      <a href="/#contact">Contact</a>
-      <a href="/privacy/">Privacy &amp; analytics</a>
+      <a href="/product/#faq">FAQ</a>
+    </nav>
+    <nav aria-label="Company">
+      <a href="/investors/">Mission &amp; investors</a>
+      <a href="/privacy/">Privacy</a>
       <a href="mailto:sales@tamperproof.io">sales@tamperproof.io</a>
-    </div>
+    </nav>
   </div>
 </footer>
-
-<script src="/seal.js"></script>
-
 </body>
 </html>

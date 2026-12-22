@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="EopNiTYeSEthAglrtep2oUzad1oF-vI8aiQFEX6f7eI">
+<title>Run Seal locally | Demo and SDK | Tamper Proof AI</title>
+<meta name="description" content="Run a sample .seal model on Linux or macOS. Download the runtime, try the command line or integrate with Docker and Rust.">
+<link rel="canonical" href="https://tamperproof.io/developers/">
+<meta property="og:site_name" content="Tamper Proof AI">
+<meta property="og:title" content="Run Seal locally | Demo and SDK | Tamper Proof AI">
+<meta property="og:description" content="Run a sample .seal model on Linux or macOS. Download the runtime, try the command line or integrate with Docker and Rust.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tamperproof.io/developers/">
+<meta property="og:image" content="https://tamperproof.io/share.png?v=seal2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tamper Proof AI — Protect model weights and safeguards.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tamperproof.io/share.png?v=seal2">
+<meta name="theme-color" content="#061e18">
+<link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/style.css?v=edition1">
+<link rel="stylesheet" href="/edition.css">
+<script defer src="/navigation.js?v=3"></script>
+<script defer src="/site-metrics.js?v=6"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://tamperproof.io/developers/#page",
+      "url": "https://tamperproof.io/developers/",
+      "name": "Run Seal locally | Demo and SDK | Tamper Proof AI",
+      "description": "Run a sample .seal model on Linux or macOS. Download the runtime, try the command line or integrate with Docker and Rust.",
+      "isPartOf": {
+        "@id": "https://tamperproof.io/#site"
+      },
+      "about": {
+        "@id": "https://tamperproof.io/#seal"
+      },
+      "publisher": {
+        "@id": "https://tamperproof.io/#organization"
+      }
+    }
+  ]
+}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><img src="/mark.svg?v=5" alt="" width="38" height="38">Tamper Proof <span>AI</span></a>
+    <button class="menu-toggle" type="button" aria-label="Navigation menu" aria-controls="main-nav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <a href="/product/">Product</a>
+      <a href="/security/">Security</a>
+      <a aria-current="page" href="/developers/">Developers</a>
+      <a href="/research/">Research</a>
+    </nav>
+    <div class="header-ctas"><a href="/contact/">Contact us <span aria-hidden="true">↗</span></a></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap reading">
+    <p class="kicker">Developers</p>
+    <h1>Run a sample model</h1>
+    <p class="intro">Run a small language model on a Linux x86-64 or Apple silicon CPU. The download includes the runtime and a compiled <code>.seal</code> file.</p>
+
+    <section id="demo" aria-labelledby="demo-title">
+      <h2 id="demo-title">Try the runtime</h2>
+      <p>Start in an empty directory. The Linux and macOS commands check the download and its contents before running inference.</p>
+      <div class="sdk-wrap">
+        <div class="sdk-head">
+          <div class="wl-tabs" role="group" aria-label="Demo commands">
+            <button type="button" class="wl-tab plat-tab is-active" data-plat="linux" aria-pressed="true" aria-controls="sdk-quickstart">Linux x86_64</button>
+            <button type="button" class="wl-tab plat-tab" data-plat="macos" aria-pressed="false" aria-controls="sdk-quickstart">macOS arm64</button>
+            <button type="button" class="wl-tab plat-tab" data-plat="docker" aria-pressed="false" aria-controls="sdk-quickstart">Docker</button>
+            <button type="button" class="wl-tab plat-tab" data-plat="rust" aria-pressed="false" aria-controls="sdk-quickstart">Rust SDK</button>
+          </div>
+          <button type="button" class="copy-pill" id="copy-sdk-top-btn" aria-live="polite">Copy commands</button>
+        </div>
+        <pre class="sdk-code" id="sdk-quickstart" tabindex="0" aria-label="Linux x86_64 commands">file=tamperproof-seal-demo-linux-x86_64.tar.gz
+sha=3e86f4abde99c0a48a4ec6c2b1f83d123c4b97d60360d8bb17f7ca65126b22f5
+curl -fsSL "https://tamperproof.io/downloads/$file?v=3e86f4abde" -o "$file" &amp;&amp;
+echo "$sha  $file" | sha256sum -c - &amp;&amp;
+tar -xzf "$file" &amp;&amp;
+cd seal_demo_linux_x86_64 &amp;&amp;
+sha256sum -c SHA256SUMS &amp;&amp;
+./seal_cli --seal-file ./tinyllm_demo.seal \
+  --prompt "The sky is blue" --steps 6 --accel cpu</pre>
+        <template data-platform="macos">file=tamperproof-seal-demo-macos-arm64.tar.gz
+sha=6e4f9f974f061811b353b6cb8a00c2867e95f6c3bdb3211b59b8e9e6ca9b5b22
+curl -fsSL "https://tamperproof.io/downloads/$file?v=6e4f9f974f" -o "$file" &amp;&amp;
+echo "$sha  $file" | shasum -a 256 -c - &amp;&amp;
+tar -xzf "$file" &amp;&amp;
+cd seal_demo_macos_arm64 &amp;&amp;
+shasum -a 256 -c SHA256SUMS &amp;&amp;
+./seal_cli --seal-file ./tinyllm_demo.seal \
+  --prompt "The sky is blue" --steps 6 --accel cpu</template>
+        <template data-platform="docker">docker build --platform linux/amd64 -t seal-demo \
+  https://github.com/tamperproofai/seal-docker.git &amp;&amp;
+docker run --rm --platform linux/amd64 seal-demo</template>
+        <template data-platform="rust"># Run inside the verified Linux or macOS demo directory.
+git clone https://github.com/tamperproofai/seal-rs.git &amp;&amp;
+cargo run --manifest-path seal-rs/Cargo.toml \
+  --example run_sealed_llm -- ./tinyllm_demo.seal "The sky is blue"</template>
+      </div>
+      <p class="sdk-links">
+        <a href="/downloads/tamperproof-seal-demo-linux-x86_64.tar.gz?v=3e86f4abde" download>Download for Linux</a>
+        <a href="/downloads/tamperproof-seal-demo-macos-arm64.tar.gz?v=6e4f9f974f" download>Download for Apple silicon</a>
+        <a href="https://github.com/tamperproofai/seal-docker">Docker on GitHub</a>
+        <a href="https://github.com/tamperproofai/seal-rs">Rust SDK on GitHub</a>
+      </p>
+      <p>To run the same prompt with Python, use the wrapper in the unpacked Linux or macOS directory.</p>
+      <pre class="sdk-code" tabindex="0" aria-label="Python example">python3 seal_runtime.py run ./tinyllm_demo.seal \
+  --prompt "The sky is blue" --steps 6 --accel cpu</pre>
+      <p>The command should print a short continuation of the prompt. It can’t tell you how well a production model resists tampering. <a href="/security/#performance">See performance measurements and limits</a>.</p>
+    </section>
+
+    <section id="compiler" aria-labelledby="compiler-title">
+      <h2 id="compiler-title">Compile a model with a safeguard</h2>
+      <p>This example pairs an ONNX model with a safeguard and produces one <code>.seal</code> file. It requires the Seal compiler, which is separate from the public demo.</p>
+      <pre class="sdk-code" tabindex="0" aria-label="Compiler example">seal compile ./model.onnx --guard ./safety.onnx --out model.seal</pre>
+      <p><a href="/contact/">Discuss an evaluation on your hardware</a></p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap colophon">
+    <div>
+      <a class="brand" href="/"><img src="/mark.svg?v=5" alt="" width="38" height="38">Tamper Proof <span>AI</span></a>
+      <p class="made-in">Made with Love in Canada <svg class="maple-leaf" viewBox="0 0 32 32" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M16 1l3 7 4-2-1.5 9 4.5-4 1.3 3 4.2-.7-1.8 5 1.8 1.6-8.5 6.5.9 2.6-6.9-1.2V32h-2v-4.2L8.1 29l.9-2.6-8.5-6.5 1.8-1.6-1.8-5 4.2.7 1.3-3 4.5 4L9 6l4 2z"/></svg></p>
+    </div>
+    <nav aria-label="More about Seal">
+      <a href="/use-cases.html">Use cases</a>
+      <a href="/field-notes/">Field notes</a>
+      <a href="/product/#faq">FAQ</a>
+    </nav>
+    <nav aria-label="Company">
+      <a href="/investors/">Mission &amp; investors</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="mailto:sales@tamperproof.io">sales@tamperproof.io</a>
+    </nav>
+  </div>
+</footer>
+<script src="/developers/demo.js"></script>
+</body>
+</html>

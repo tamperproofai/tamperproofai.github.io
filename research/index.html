@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="EopNiTYeSEthAglrtep2oUzad1oF-vI8aiQFEX6f7eI">
+<title>Research on open-weight AI safety | Tamper Proof AI</title>
+<meta name="description" content="Papers on model tampering, harmful fine-tuning and the durability of AI safeguards after release.">
+<link rel="canonical" href="https://tamperproof.io/research/">
+<meta property="og:site_name" content="Tamper Proof AI">
+<meta property="og:title" content="Research on open-weight AI safety | Tamper Proof AI">
+<meta property="og:description" content="Papers on model tampering, harmful fine-tuning and the durability of AI safeguards after release.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tamperproof.io/research/">
+<meta property="og:image" content="https://tamperproof.io/share.png?v=seal2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tamper Proof AI — Protect model weights and safeguards.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tamperproof.io/share.png?v=seal2">
+<meta name="theme-color" content="#061e18">
+<link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/style.css?v=edition1">
+<link rel="stylesheet" href="/edition.css">
+<script defer src="/navigation.js?v=3"></script>
+<script defer src="/site-metrics.js?v=6"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://tamperproof.io/research/#page",
+      "url": "https://tamperproof.io/research/",
+      "name": "Research on open-weight AI safety | Tamper Proof AI",
+      "description": "Papers on model tampering, harmful fine-tuning and the durability of AI safeguards after release.",
+      "isPartOf": {
+        "@id": "https://tamperproof.io/#site"
+      },
+      "about": {
+        "@id": "https://tamperproof.io/#seal"
+      },
+      "publisher": {
+        "@id": "https://tamperproof.io/#organization"
+      }
+    }
+  ]
+}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><img src="/mark.svg?v=5" alt="" width="38" height="38">Tamper Proof <span>AI</span></a>
+    <button class="menu-toggle" type="button" aria-label="Navigation menu" aria-controls="main-nav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <a href="/product/">Product</a>
+      <a href="/security/">Security</a>
+      <a href="/developers/">Developers</a>
+      <a aria-current="page" href="/research/">Research</a>
+    </nav>
+    <div class="header-ctas"><a href="/contact/">Contact us <span aria-hidden="true">↗</span></a></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap reading" id="research">
+    <p class="kicker">Research</p>
+    <h1>Can safeguards survive a model release?</h1>
+    <p class="intro">A model can refuse a harmful request today and answer it after a few training updates. We study how to make safeguards harder to remove and what we can prove about how long they hold.</p>
+    <div class="note-list paper-list">
+        <a href="https://arxiv.org/abs/2610.09004">
+          <strong><small class="meta-lime">2026 / arXiv</small>Removing Information Content Does Not Certify Tamper Resistance in Open-Weight Models</strong>
+          <span>How much a model remembers at release doesn’t tell us how quickly fine-tuning can bring a capability back.</span><span aria-hidden="true">↗</span>
+        </a>
+        <a href="https://arxiv.org/abs/2607.22929">
+          <strong><small class="meta-lime">2026 / arXiv</small>Distribution-Specific Curvature Control with Finite-Sample Guarantees for Open-Weight Safety</strong>
+          <span>Can we slow down harmful fine-tuning while keeping the model easy to adapt for useful tasks? We study what can be guaranteed for a specified training distribution.</span><span aria-hidden="true">↗</span>
+        </a>
+        <a href="https://arxiv.org/abs/2602.18868">
+          <strong><small class="meta-lime">2026 / arXiv</small>Limits of Convergence-Rate Control for Open-Weight Safety</strong>
+          <span>We examine how changes to model weights affect the speed of fine-tuning and where that approach runs into limits.</span><span aria-hidden="true">↗</span>
+        </a>
+        <a href="https://arxiv.org/abs/2502.05209">
+          <strong><small class="meta-lime">2025 / TMLR</small>Model Tampering Attacks Enable More Rigorous Evaluations of LLM Capabilities</strong>
+          <span>A model may refuse a request even when it can carry out the task. We test what capability evaluations miss when they rely on prompts alone.</span><span aria-hidden="true">↗</span>
+        </a>
+        <a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/172be8b0b88fc2b4aee74237d43f8c04-Abstract-Conference.html">
+          <strong><small class="meta-lime">2024 / NeurIPS</small>Representation Noising: A Defence Mechanism Against Harmful Finetuning</strong>
+          <span>We train models to make their internal representations of harmful examples less useful, then test how well that defence holds up to fine-tuning.</span><span aria-hidden="true">↗</span>
+        </a>
+        <a href="https://aclanthology.org/2024.findings-emnlp.301/">
+          <strong><small class="meta-lime">2024 / Findings of EMNLP</small>Immunization against harmful fine-tuning attacks</strong>
+          <span>We define what it means for a model to resist harmful fine-tuning and propose tests for measuring that resistance.</span><span aria-hidden="true">↗</span>
+        </a>
+        <a href="https://arxiv.org/abs/2409.12914">
+          <strong><small class="meta-lime">2024 / arXiv</small>Evaluating Defences against Unsafe Feedback in RLHF</strong>
+          <span>What happens when feedback rewards unsafe answers? We compare defences during reinforcement learning from human feedback.</span><span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <a class="sales-link" href="/open-weight-ai-safety/">Read the open-weight safety guide &rarr;</a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap colophon">
+    <div>
+      <a class="brand" href="/"><img src="/mark.svg?v=5" alt="" width="38" height="38">Tamper Proof <span>AI</span></a>
+      <p class="made-in">Made with Love in Canada <svg class="maple-leaf" viewBox="0 0 32 32" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M16 1l3 7 4-2-1.5 9 4.5-4 1.3 3 4.2-.7-1.8 5 1.8 1.6-8.5 6.5.9 2.6-6.9-1.2V32h-2v-4.2L8.1 29l.9-2.6-8.5-6.5 1.8-1.6-1.8-5 4.2.7 1.3-3 4.5 4L9 6l4 2z"/></svg></p>
+    </div>
+    <nav aria-label="More about Seal">
+      <a href="/use-cases.html">Use cases</a>
+      <a href="/field-notes/">Field notes</a>
+      <a href="/product/#faq">FAQ</a>
+    </nav>
+    <nav aria-label="Company">
+      <a href="/investors/">Mission &amp; investors</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="mailto:sales@tamperproof.io">sales@tamperproof.io</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

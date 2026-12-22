@@ -18,8 +18,4 @@
   });
   mobile.addEventListener('change', () => setOpen(false));
   header.classList.add('menu-ready');
-  document.querySelector('.announce-close')?.addEventListener('click', event => {
-    event.currentTarget.closest('.announce-bar').remove();
-    header.querySelector('.brand').focus({ preventScroll: true });
-  });
 })();

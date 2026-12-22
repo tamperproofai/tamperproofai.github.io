@@ -24,15 +24,35 @@
   const topic = Object.hasOwn(topics, params.get('topic')) ? topics[params.get('topic')] : '';
   const title = document.querySelector('#cta-title');
   const intro = document.querySelector('.contact-header p');
-  const evaluationTitle = title.textContent;
-  const evaluationIntro = intro.textContent;
+  const message = form.elements.message;
+  const messageLabel = message.closest('label').querySelector('span');
+  const format = form.elements.format;
+  const prompts = {
+    'Executive Pilot': [title.textContent, intro.textContent, messageLabel.textContent, message.placeholder],
+    'Enterprise licensing': [
+      'How will you distribute the model?',
+      'Tell us how many sites or devices need the model and how long they run offline. Leave out private files and customer data.',
+      'Deployment plans', 'Where will it run? How many installations do you expect?'
+    ],
+    'CISO / Security Review': [
+      'What do you need to verify?',
+      'Describe the access an operator has and the risk you want to assess. Please leave out customer data, model files and credentials.',
+      'Security question', 'Which safeguard or security requirement are you reviewing?'
+    ],
+    'Investor Inquiry': [
+      'Interested in the company?',
+      'Tell us about your investment focus and what you’d like to know about Tamper Proof AI.',
+      'Your question', 'What would you like to discuss?'
+    ]
+  };
   function syncInquiry() {
-    const wantsLicence = inquiry.value === 'Enterprise licensing';
-    form.elements.subject.value = 'Tamper Proof AI | ' + inquiry.value + (topic ? ' / ' + topic : '');
-    title.textContent = wantsLicence ? 'How will you distribute the model?' : evaluationTitle;
-    intro.textContent = wantsLicence
-      ? 'Tell us how many sites or devices need the model, how long they run offline and who approves updates. Leave out private files and customer data.'
-      : evaluationIntro;
+    const investor = inquiry.value === 'Investor Inquiry';
+    format.disabled = investor;
+    format.closest('label').hidden = investor;
+    inquiry.closest('label').classList.toggle('sf-full', investor);
+    const suffix = topic && !investor ? ' / ' + topic : '';
+    form.elements.subject.value = 'Tamper Proof AI | ' + inquiry.value + suffix;
+    [title.textContent, intro.textContent, messageLabel.textContent, message.placeholder] = prompts[inquiry.value];
   }
   function setDefaults() {
     if (['ONNX', 'PyTorch'].includes(topic)) form.elements.format.value = topic;
@@ -47,7 +67,6 @@
   const submit = form.querySelector('[type=submit]');
   const copy = document.querySelector('#copy-inquiry-btn');
   const status = document.querySelector('#sales-status');
-  const message = form.elements.message;
   message.addEventListener('input', () => message.setCustomValidity(''));
   if (navigator.clipboard?.writeText) {
     copy.hidden = false;
@@ -67,7 +86,7 @@
     event.preventDefault();
     if (submit.disabled || form.elements.botcheck.checked) return;
     if (!message.value.trim()) {
-      message.setCustomValidity('Please describe your deployment.');
+      message.setCustomValidity('Please include a message.');
       message.reportValidity();
       return;
     }
@@ -106,6 +125,7 @@
     } finally {
       clearTimeout(timer);
       fields.forEach(field => field.disabled = false);
+      syncInquiry();
       copy.disabled = false;
       submit.disabled = false;
     }
