@@ -50,3 +50,41 @@
   23%, 76% { opacity: 1; }
   100% { opacity: 0; stroke-dashoffset: -142; }
 }
+
+/* The home page compares just the two running models, in ink on paper. */
+.directory h2 { scroll-margin-top: 2.5rem; }
+.directory .model-states {
+  --accent: #166146;
+  --text: var(--bg);
+  --muted: #465f52;
+  margin: 1.5rem 0 0;
+}
+.in-memory {
+  --gutter: clamp(14px, 1.8vw, 28px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: calc(var(--gutter) * 2);
+  position: relative;
+}
+.in-memory::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 50%;
+  border-left: 1px solid #b6c1b6;
+}
+.in-memory svg { display: block; width: min(100%, 10rem); margin-bottom: .9rem; }
+.in-memory h3 { font: 550 1.12rem/1.3 "DM Sans", sans-serif; letter-spacing: -.02em; }
+.in-memory .sealed { color: var(--accent); }
+.in-memory p { margin: .4rem 0 0; font-size: 1rem; line-height: 1.48; text-wrap: pretty; }
+.directory .model-states figcaption { color: inherit; margin-top: 1rem; }
+.directory .replay:focus-visible { outline-color: var(--bg); }
+@media (max-width: 374px), (min-width: 801px) and (max-width: 980px) {
+  .directory h2 { font-size: clamp(2.25rem, 4.8vw, 2.9rem); }
+  .in-memory h3 { font-size: 1rem; }
+  .in-memory p { font-size: .93rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-playing .initial-lock { animation: seal-swap .34s .95s ease-in-out reverse both; }
+  .is-playing .runtime-mark { animation: seal-swap .34s .95s ease-in-out both; }
+}
+@keyframes seal-swap { from { opacity: 0; } to { opacity: 1; } }
