@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>On-Premises AI Deployment Use Cases | Tamper Proof AI</title>
-<meta name="description" content="Five examples of protecting model weights and testing safeguards on restricted networks, research workstations, partner systems and factory equipment.">
+<meta name="description" content="Six examples of protecting model weights and testing safeguards in healthcare, robotics, defence, financial services, industrial vision and open-weight deployments.">
 <link rel="canonical" href="https://tamperproof.io/use-cases.html">
 <meta property="og:site_name" content="Tamper Proof AI">
 <meta property="og:title" content="On-Premises AI Deployment Use Cases | Tamper Proof AI">
-<meta property="og:description" content="Five examples of protecting model weights and testing safeguards on restricted networks, research workstations, partner systems and factory equipment.">
+<meta property="og:description" content="Six examples of protecting model weights and testing safeguards in healthcare, robotics, defence, financial services, industrial vision and open-weight deployments.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tamperproof.io/use-cases.html">
 <meta property="og:image" content="https://tamperproof.io/share.png?v=seal2">
@@ -44,7 +44,7 @@
       "@type": "WebPage",
       "url": "https://tamperproof.io/use-cases.html",
       "name": "On-Premises AI Deployment Use Cases | Tamper Proof AI",
-      "description": "Five examples of protecting model weights and testing safeguards on restricted networks, research workstations, partner systems and factory equipment.",
+      "description": "Six examples of protecting model weights and testing safeguards in healthcare, robotics, defence, financial services, industrial vision and open-weight deployments.",
       "isPartOf": {
         "@id": "https://tamperproof.io/#site"
       },
@@ -58,7 +58,7 @@
 <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/style.css?v=edition1">
-<link rel="stylesheet" href="/edition.css">
+<link rel="stylesheet" href="/edition.css?v=4">
 <script defer src="/navigation.js?v=3"></script>
 <script defer src="/site-metrics.js?v=6"></script>
 </head>
@@ -89,10 +89,11 @@
       <p class="intro">A safety team needs a check to survive an update. A plant operator needs the line to keep moving. These examples show what to measure before approving a release.</p>
       <nav class="uc-jump" aria-label="Use cases">
         <a class="sales-link" href="#government">Government &amp; Intelligence</a>
-        <a class="sales-link" href="#healthcare">Hospitals &amp; Biotech</a>
-        <a class="sales-link" href="#fintech">Financial Services &amp; Fintech</a>
-        <a class="sales-link" href="#open-weight">AI safety</a>
+        <a class="sales-link" href="#healthcare">Biotech &amp; Health Care</a>
+        <a class="sales-link" href="#fintech">Fintech &amp; Banking</a>
+        <a class="sales-link" href="#open-weight">Open-weight deployment</a>
         <a class="sales-link" href="#vision">Industrial vision</a>
+        <a class="sales-link" href="#robotics">Embedded robotics &amp; defence</a>
       </nav>
     </div>
   </section>
@@ -123,13 +124,15 @@
     <div class="wrap">
       <p class="eyebrow">02 / Local inference</p>
       <div class="sec-head-split">
-        <h2 id="health-title">Hospitals, Healthcare &amp; Biotech</h2>
-        <p class="sec-lead">Can the team reproduce the same results on a local workstation?</p>
+        <h2 id="health-title">Biotech &amp; Health Care</h2>
+        <p class="sec-lead">How can labs run a foundation model locally while keeping its safety checks intact?</p>
       </div>
       <div class="uc-detail-grid">
         <div>
           <div class="uc-panel">
-            <h3>A research workstation</h3><p>A research group needs to run a classifier on site. It wants evidence that changing the packaging leaves the decisions it relies on intact. The first evaluation can use a synthetic dataset.</p>
+            <h3>A foundation model for partner labs</h3>
+            <p>A research group wants to share a virology or genomic foundation model with partner labs. The labs need to run it on site. The group wants the safety checks to stay in place.</p>
+            <p>Seal packages the model and its checks for inference without handing over an editable checkpoint. The team can evaluate resistance to modification on the release it plans to distribute.</p>
             <p class="uc-citations"><a class="sales-link" href="/healthcare/">Evaluate a model in a hospital →</a></p>
             <p class="uc-citations"><a class="sales-link" href="/pytorch-model-protection/">What should you ship from a PyTorch project? →</a></p></div></div><div class="uc-panel"><h3>Release checks</h3><ul><li>Record the original preprocessing and output on agreed examples.</li><li>Compare the results, including examples near the decision boundary.</li><li>Document who can inspect the logs and what leaves the workstation. This comparison cannot establish clinical suitability.</li></ul>
           <div class="actions" style="margin-top: 18px;">
@@ -145,13 +148,15 @@
     <div class="wrap">
       <p class="eyebrow">03 / Scoring and traceability</p>
       <div class="sec-head-split">
-        <h2 id="fin-title">Financial Services, Banking &amp; Fintech</h2>
-        <p class="sec-lead">How do you know which scoring model produced a decision?</p>
+        <h2 id="fin-title">Fintech &amp; Banking</h2>
+        <p class="sec-lead">How can a bank run a fraud model without giving others a way to copy it?</p>
       </div>
       <div class="uc-detail-grid">
         <div>
           <div class="uc-panel">
-            <h3>A scoring model at a partner institution</h3><p>A vendor needs to deliver a proprietary scoring model. The customer needs a record of which version ran and a way to reproduce a disputed result.</p>
+            <h3>A fraud model on a bank’s network</h3>
+            <p>A vendor wants to keep its model weights private when a bank runs the model locally. Seal lets the vendor deliver a protected package and keep the original checkpoint.</p>
+            <p>Someone with enough predictions may still train a substitute through <a class="sales-link" href="/product/#extraction">distillation</a>. The bank also needs to control who can query the model and how much detail each score reveals.</p>
             <p class="uc-citations"><a class="sales-link" href="/fintech/">Review a financial scoring model →</a></p>
             <p class="uc-citations"><a class="sales-link" href="/ai-model-ip-protection/">Which part of your model is worth protecting? →</a></p></div></div><div class="uc-panel"><h3>Release checks</h3><ul><li>Agree on the release identifier, input schema and numerical tolerances.</li><li>Use a fixed set of synthetic cases to compare decisions on both sides of a threshold.</li><li>Repeat the exercise with an updated model. Check that the operator can identify which release produced each score.</li></ul>
           <div class="actions" style="margin-top: 18px;">
@@ -206,6 +211,32 @@
             <li>Switch to the spare offline. Confirm which release ran before and after the switch.</li>
           </ul>
           <div class="actions"><a class="btn-primary" href="/contact/?topic=onnx-model-protection">Discuss an inspection model</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="uc-section" id="robotics" aria-labelledby="robotics-title">
+    <div class="wrap">
+      <p class="eyebrow">06 / Embedded systems</p>
+      <div class="sec-head-split">
+        <h2 id="robotics-title">Embedded robotics &amp; defence</h2>
+        <p class="sec-lead">How do you protect a model on a robot whose onboard computer has no trusted execution environment (TEE)?</p>
+      </div>
+      <div class="uc-detail-grid">
+        <div class="uc-panel">
+          <h3>Equipment inspection at a defence depot</h3>
+          <p>An offline robot checks equipment for damage. When the model is uncertain, it flags the image for human review. The team wants to make that check harder to disable, even for someone with access to the robot’s computer.</p>
+          <p>On supported hardware, Seal can package the check with the model. The team still needs a separate way to verify that the robot runs the approved application.</p>
+          <p class="uc-citations"><a class="sales-link" href="/security/#limits">What Seal can protect &rarr;</a></p>
+        </div>
+        <div class="uc-panel">
+          <h3>Release checks</h3>
+          <ul>
+            <li>Compare which images the original and protected models flag for review.</li>
+            <li>Measure response time and memory use on the onboard computer while it is offline.</li>
+            <li>Ask an independent reviewer to test whether someone with a technician’s access can alter the model or disable the check.</li>
+          </ul>
+          <div class="actions"><a class="btn-primary" href="/contact/">Discuss an embedded deployment</a></div>
         </div>
       </div>
     </div>
