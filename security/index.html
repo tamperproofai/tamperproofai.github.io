@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="EopNiTYeSEthAglrtep2oUzad1oF-vI8aiQFEX6f7eI">
 <title>Seal Security Model and Evidence | Tamper Proof AI</title>
-<meta name="description" content="What Seal protects, which assumptions matter and what our internal measurements establish for a model deployed on customer hardware.">
+<meta name="description" content="Review how Seal addresses weight recovery and safeguard removal during inference, what our internal tests measured and where the limits are.">
 <link rel="canonical" href="https://tamperproof.io/security/">
 <meta property="og:site_name" content="Tamper Proof AI">
 <meta property="og:title" content="Seal Security Model and Evidence | Tamper Proof AI">
-<meta property="og:description" content="What Seal protects, which assumptions matter and what our internal measurements establish for a model deployed on customer hardware.">
+<meta property="og:description" content="Review how Seal addresses weight recovery and safeguard removal during inference, what our internal tests measured and where the limits are.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tamperproof.io/security/">
 <meta property="og:image" content="https://tamperproof.io/share.png?v=seal2">
@@ -53,7 +53,7 @@
       "@id": "https://tamperproof.io/#seal",
       "name": "Seal",
       "applicationCategory": "SecurityApplication",
-      "description": "Cryptographic model protection for local inference. Seal compiles supported models and safety checks into a protected release.",
+      "description": "Seal uses white-box cryptography to help protect AI models against weight extraction, tampering and safeguard removal while they run.",
       "url": "https://tamperproof.io/",
       "publisher": {
         "@id": "https://tamperproof.io/#organization"
@@ -67,7 +67,7 @@
       "@id": "https://tamperproof.io/security/#page",
       "url": "https://tamperproof.io/security/",
       "name": "Seal Security Model and Evidence | Tamper Proof AI",
-      "description": "What Seal protects, which assumptions matter and what our internal measurements establish for a model deployed on customer hardware.",
+      "description": "Review how Seal addresses weight recovery and safeguard removal during inference, what our internal tests measured and where the limits are.",
       "isPartOf": {
         "@id": "https://tamperproof.io/#site"
       },
@@ -122,8 +122,8 @@
         <p class="eyebrow">01 / Threat model</p>
         <h2>Who controls the machine?</h2>
         <p>Assume the operator has the distributed package, controls the application, knows the design and can inspect or change the software. We call this a <a href="/white-box-cryptography-for-ai/">white-box setting</a>. The developer keeps the training checkpoint in a separate environment.</p>
-        <p>Seal encrypts model parameters in the distributed package and combines inference with selected safety checks. A signed receipt lets a reviewer check the origin and integrity of a record. These mechanisms serve different purposes.</p>
-        <p>Encryption of a file alone says little about what an operator can learn while the model runs. Our goal is to make weight recovery and safeguard removal difficult during use. We have no mathematical lower bound on the work required.</p>
+        <p><a href="/model-encryption/">Encryption at rest</a> protects the stored file. Seal also changes how inference runs. Its runtime is designed to avoid assembling the complete original weights in plaintext in memory. The compiled model performs selected safety checks as part of inference.</p>
+        <p>Limiting what is readable at any one time doesn’t rule out recovery across many runs. We evaluate weight recovery and safeguard removal separately. We have no mathematical lower bound on the effort either requires.</p>
       </section>
       <section id="limits">
         <p class="eyebrow">02 / Protection and limits</p>
