@@ -213,3 +213,82 @@
   .next a { font-size: .87rem; }
   .pitch p { font-size: 1rem; }
 }
+
+/* The diagram is a real table. The drawings repeat the text visually. */
+.model-states {
+  --drawing-width: min(22.5vw, 9.5rem);
+  /* Align the arrow to the centre of the 160 by 52 drawing. */
+  --arrow-y: calc(1.05rem + var(--drawing-width) * 26 / 160);
+  margin: 2.5rem 0 0;
+}
+.state-keys { position: absolute; }
+.model-states table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.model-states tr { border-bottom: 1px solid var(--line-bright); }
+.model-states th, .model-states td {
+  text-align: center;
+  padding: 1.05rem 0;
+  line-height: 1.3;
+  font-size: .98rem;
+  font-weight: 400;
+  text-wrap: balance;
+}
+.model-states th:first-child { width: 25%; text-align: left; }
+.model-states thead th { padding-block: .7rem; font-weight: 500; color: var(--muted); }
+.model-states tbody th { font: 400 1.6rem/1.12 var(--book); letter-spacing: -.023em; }
+.model-states td { color: #d1ded5; position: relative; }
+.model-states td svg { display: block; width: var(--drawing-width); margin: 0 auto .55rem; }
+.model-states .locked { color: #a9c7bc; }
+.model-states .sealed th, .model-states .sealed td:last-child { color: var(--accent); }
+.model-states td:last-child::before {
+  content: "";
+  position: absolute;
+  width: min(21%,4rem);
+  height: 1px;
+  left: 0;
+  top: var(--arrow-y);
+  transform: translateX(-50%);
+  background: #89a99c;
+}
+.model-states td:last-child::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  left: min(10.5%,2rem);
+  top: var(--arrow-y);
+  transform: translate(-100%,-50%) rotate(45deg);
+  border-top: 1px solid #89a99c;
+  border-right: 1px solid #89a99c;
+}
+.model-states figcaption { margin-top: 1.1rem; font-size: 1.05rem; line-height: 1.55; color: #cfdbd1; }
+@media (max-width:680px) {
+  .model-states { margin-top: 1.8rem; }
+  .model-states th:first-child { width: 29%; }
+  .model-states tbody th { font: 500 clamp(.8rem,3.6vw,1rem)/1.35 "DM Sans",sans-serif; letter-spacing: -.02em; }
+  .model-states td, .model-states thead th { font-size: clamp(.8rem,3.5vw,.96rem); }
+  .model-states td { vertical-align: top; padding-inline: 2.7vw; }
+  .model-states figcaption { font-size: 1rem; }
+}
+
+/* A short research note below the four routes on the home page. */
+.tee-note { background: var(--paper); color: var(--bg); }
+.tee-note .wrap {
+  display: grid;
+  width: var(--shell);
+  grid-template-columns: 42% 1fr;
+  gap: 6%;
+  border-top: 1px solid #9fada1;
+  padding-block: clamp(42px,4.5vw,72px) clamp(56px,6vw,88px);
+}
+.tee-note h2 { font: 400 clamp(2.3rem,3.45vw,3.25rem)/1.08 var(--book); letter-spacing: -.03em; text-wrap: balance; }
+.tee-note p { color: #344e43; font-size: 1.06rem; line-height: 1.6; }
+.tee-note h2 + p { max-width: 38ch; margin-top: 1rem; }
+.tee-note p + p { margin-top: .85rem; }
+.tee-note a { color: var(--bg); text-underline-offset: .19em; text-decoration-thickness: 1px; font-weight: 550; }
+.tee-note a:hover { text-decoration-thickness: 2px; }
+.tee-note a:focus-visible { outline-color: var(--bg); }
+@media (max-width:800px) {
+  .tee-note .wrap { max-width: 590px; display: block; }
+  .tee-note .wrap > div + div { margin-top: 1rem; }
+  .tee-note p { font-size: 1.04rem; }
+}

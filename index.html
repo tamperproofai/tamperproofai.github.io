@@ -22,7 +22,7 @@
 <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/style.css?v=edition1">
-<link rel="stylesheet" href="/edition.css">
+<link rel="stylesheet" href="/edition.css?v=2">
 <script>
 // Preserve old deep links in SDK documentation and shared evaluations.
 (() => {
@@ -177,6 +177,18 @@
         <a href="/developers/"><strong>Run a sample model</strong><span>Local demo, command line and SDK.</span></a>
         <a href="/research/"><strong>Read the research</strong><span>Can safeguards survive fine-tuning?</span></a>
       </nav>
+    </div>
+  </section>
+  <section class="tee-note" id="tee" aria-labelledby="tee-title">
+    <div class="wrap">
+      <div>
+        <h2 id="tee-title">Where TEEs fall short</h2>
+        <p>A trusted execution environment (TEE) can isolate a workload. But what protects the part of a model that runs on a GPU outside it?</p>
+      </div>
+      <div>
+        <p><a href="https://www.usenix.org/conference/usenixsecurity25/presentation/wang-pengli">ArrowMatch</a> recovered weights offloaded to an untrusted GPU. <a href="https://arxiv.org/abs/2310.07152">No Privacy Left Outside</a> found model theft risks in other split designs. Even inside Intel SGX, <a href="https://www.ndss-symposium.org/ndss-paper/dnn-latency-sequencing-extracting-dnn-architectures-from-intel-sgx-enclaves-with-single-stepping-attacks/">DNN Latency Sequencing</a> revealed the structure of the networks tested.</p>
+        <p>Seal works in software, with or without a TEE. <a href="/model-protection-comparison/">Compare approaches</a>.</p>
+      </div>
     </div>
   </section>
 </main>
