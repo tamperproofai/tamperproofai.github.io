@@ -81,7 +81,6 @@
 .in-memory h3 { font: 550 clamp(1.06rem,1.45vw,1.32rem)/1.3 "DM Sans", sans-serif; letter-spacing: -.02em; }
 .in-memory p { margin: .4rem 0 0; color: #cbdbd0; font-size: clamp(.96rem,1.17vw,1.08rem); line-height: 1.5; text-wrap: pretty; }
 .in-memory em { font: italic 1.09em/1 var(--book); color: #e1f1cb; }
-.in-memory abbr[title] { text-decoration: none; }
 
 @media (min-width:801px) and (max-width:1060px) {
   .mast figcaption h2 { font-size: 1.29rem; }
