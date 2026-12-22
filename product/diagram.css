@@ -1,0 +1,52 @@
+.model-states figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  column-gap: 1rem;
+  margin-top: .8rem;
+}
+#state-note { flex: 1 1 26rem; text-wrap: pretty; }
+.model-states .replay:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: .4rem;
+  padding: 0 .2rem;
+  color: var(--accent);
+  background: none;
+  border: 0;
+  font: 500 .92rem/1.3 "DM Sans", sans-serif;
+  cursor: pointer;
+}
+.model-states .replay:hover { color: var(--text); }
+.model-states .replay[aria-disabled] { cursor: default; color: var(--muted); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .model-states.is-playing tr:is(.file-encrypted, .sealed) td:last-child::before {
+    background: linear-gradient(90deg, #89a99c 32%, var(--text) 50%, #89a99c 68%) right / 300% 100%;
+    height: 2px;
+    animation: follow-arrow .68s .3s ease-in-out both;
+  }
+  .is-playing .opening-lock .shackle {
+    transform-origin: 86px 24px;
+    animation: unlock .44s .95s ease-in-out forwards;
+  }
+  .is-playing .opening-lock { animation: release-lock .38s 1.53s ease-in forwards; }
+  .is-playing .seal-trace {
+    stroke-dasharray: 28 114;
+    stroke-linecap: round;
+    animation: trace-boundary 1.8s .95s ease-in-out both;
+  }
+}
+@keyframes follow-arrow {
+  from { background-position: right; }
+  to { background-position: left; }
+}
+@keyframes unlock { to { transform: rotate(51deg); } }
+@keyframes release-lock { to { opacity: 0; } }
+@keyframes trace-boundary {
+  0% { opacity: 0; stroke-dashoffset: 28; }
+  23%, 76% { opacity: 1; }
+  100% { opacity: 0; stroke-dashoffset: -142; }
+}
