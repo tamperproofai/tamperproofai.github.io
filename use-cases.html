@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>On-Premises AI Deployment Use Cases | Tamper Proof AI</title>
-<meta name="description" content="Six examples of protecting model weights and testing safeguards in healthcare, robotics, defence, financial services, industrial vision and open-weight deployments.">
+<meta name="description" content="Seven examples of protecting model weights and testing safeguards in government, healthcare, robotics and edge computing, sovereign AI and defence, financial services, industrial vision and open-weight deployments.">
 <link rel="canonical" href="https://tamperproof.io/use-cases.html">
 <meta property="og:site_name" content="Tamper Proof AI">
 <meta property="og:title" content="On-Premises AI Deployment Use Cases | Tamper Proof AI">
-<meta property="og:description" content="Six examples of protecting model weights and testing safeguards in healthcare, robotics, defence, financial services, industrial vision and open-weight deployments.">
+<meta property="og:description" content="Seven examples of protecting model weights and testing safeguards in government, healthcare, robotics and edge computing, sovereign AI and defence, financial services, industrial vision and open-weight deployments.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tamperproof.io/use-cases.html">
 <meta property="og:image" content="https://tamperproof.io/share.png?v=seal2">
@@ -44,7 +44,7 @@
       "@type": "WebPage",
       "url": "https://tamperproof.io/use-cases.html",
       "name": "On-Premises AI Deployment Use Cases | Tamper Proof AI",
-      "description": "Six examples of protecting model weights and testing safeguards in healthcare, robotics, defence, financial services, industrial vision and open-weight deployments.",
+      "description": "Seven examples of protecting model weights and testing safeguards in government, healthcare, robotics and edge computing, sovereign AI and defence, financial services, industrial vision and open-weight deployments.",
       "isPartOf": {
         "@id": "https://tamperproof.io/#site"
       },
@@ -93,7 +93,8 @@
         <a class="sales-link" href="#fintech">Fintech &amp; Banking</a>
         <a class="sales-link" href="#open-weight">Open-weight deployment</a>
         <a class="sales-link" href="#vision">Industrial vision</a>
-        <a class="sales-link" href="#robotics">Embedded robotics &amp; defence</a>
+        <a class="sales-link" href="#robotics">Embedded robotics &amp; edge</a>
+        <a class="sales-link" href="#sovereign-defence">Sovereign AI &amp; Defence</a>
       </nav>
     </div>
   </section>
@@ -219,12 +220,12 @@
     <div class="wrap">
       <p class="eyebrow">06 / Embedded systems</p>
       <div class="sec-head-split">
-        <h2 id="robotics-title">Embedded robotics &amp; defence</h2>
-        <p class="sec-lead">How do you protect a model on a robot whose onboard computer has no trusted execution environment (TEE)?</p>
+        <h2 id="robotics-title">Embedded robotics &amp; edge</h2>
+        <p class="sec-lead">How do you protect a model on a robot or edge device whose onboard computer has no trusted execution environment (TEE)?</p>
       </div>
       <div class="uc-detail-grid">
         <div class="uc-panel">
-          <h3>Equipment inspection at a defence depot</h3>
+          <h3>Equipment inspection at a remote facility</h3>
           <p>An offline robot checks equipment for damage. When the model is uncertain, it flags the image for human review. The team wants to make that check harder to disable, even for someone with access to the robot’s computer.</p>
           <p>On supported hardware, Seal can package the check with the model. The team still needs a separate way to verify that the robot runs the approved application.</p>
           <p class="uc-citations"><a class="sales-link" href="/security/#limits">What Seal can protect &rarr;</a></p>
@@ -237,6 +238,31 @@
             <li>Ask an independent reviewer to test whether someone with a technician’s access can alter the model or disable the check.</li>
           </ul>
           <div class="actions"><a class="btn-primary" href="/contact/">Discuss an embedded deployment</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="uc-section" id="sovereign-defence" aria-labelledby="sovereign-defence-title">
+    <div class="wrap">
+      <p class="eyebrow">07 / Sovereign infrastructure</p>
+      <div class="sec-head-split">
+        <h2 id="sovereign-defence-title">Sovereign AI &amp; Defence</h2>
+        <p class="sec-lead">Secure and lock your AI deployments</p>
+      </div>
+      <div class="uc-detail-grid">
+        <div class="uc-panel">
+          <h3>Protected local inference</h3>
+          <p>Deploy AI on infrastructure under your own control, including restricted or disconnected networks, while seeking to protect model weights and safeguards from unauthorized extraction or modification.</p>
+          <p class="uc-citations"><a class="sales-link" href="/security/#limits">What Seal can protect &rarr;</a></p>
+        </div>
+        <div class="uc-panel">
+          <h3>Release checks</h3>
+          <ul>
+            <li>Define the approved model release and deployment boundary.</li>
+            <li>Measure model utility and runtime overhead separately.</li>
+            <li>Evaluate resistance to extraction and modification against an explicit threat model.</li>
+          </ul>
+          <div class="actions"><a class="btn-primary" href="/contact/">Discuss a sovereign AI deployment</a></div>
         </div>
       </div>
     </div>
