@@ -123,6 +123,25 @@
     }
   ]
 }</script>
+<style>
+  .tee-solutions .wrap { display: block; }
+  .tee-solutions .tee-heading { display: grid; grid-template-columns: 1.12fr 1fr; gap: clamp(1.25rem, 5vw, 4rem); align-items: end; margin-bottom: clamp(1.8rem, 4vw, 3.2rem); }
+  .tee-solutions .tee-heading h2 + p { max-width: 52ch; margin: 0; }
+  .tee-solutions .tee-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid #9fada1; }
+  .tee-solutions .tee-option { padding: clamp(1.15rem, 2.7vw, 2.25rem); display: flex; flex-direction: column; gap: .8rem; min-width: 0; }
+  .tee-solutions .tee-option + .tee-option { border-left: 1px solid #9fada1; }
+  .tee-solutions h3 { font: 400 clamp(1.55rem, 2.2vw, 2rem)/1.15 var(--book); letter-spacing: -.025em; color: var(--bg); }
+  .tee-solutions .tee-featured { background: #e2ebd8; box-shadow: inset 0 4px 0 #3b7659; }
+  .tee-solutions .tee-option p { margin: 0; }
+  .tee-solutions .tee-option .tee-scope { margin-top: auto; padding-top: .9rem; border-top: 1px solid #9fada1; font-size: .92rem; font-weight: 550; }
+  .tee-solutions .tee-research { margin-top: clamp(1.7rem, 4vw, 3rem); padding-top: clamp(1.3rem, 3vw, 2rem); border-top: 1px solid #9fada1; display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: clamp(1rem, 5vw, 4rem); }
+  .tee-solutions .tee-limit { font-size: .94rem; }
+  @media (max-width: 800px) {
+    .tee-solutions .tee-heading, .tee-solutions .tee-research, .tee-solutions .tee-options { display: block; }
+    .tee-solutions .tee-heading h2 + p, .tee-solutions .tee-research h3 + div { margin-top: 1rem; }
+    .tee-solutions .tee-option + .tee-option { border-left: 0; border-top: 1px solid #9fada1; }
+  }
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -370,15 +389,36 @@
       </nav>
     </div>
   </section>
-  <section class="tee-note" id="tee" aria-labelledby="tee-title">
+  <section class="tee-note tee-solutions" id="tee" aria-labelledby="tee-title">
     <div class="wrap">
-      <div>
-        <h2 id="tee-title">Where TEEs fall short</h2>
-        <p>A trusted execution environment (TEE) can isolate a workload. But what protects the part of a model that runs on a GPU outside it?</p>
+      <div class="tee-heading">
+        <h2 id="tee-title">Model protection, with or without trusted hardware.</h2>
+        <p>Seal complements trusted execution environments (TEEs) with model-specific protection. Choose the security architecture that fits your hardware.</p>
       </div>
-      <div>
-        <p><a href="https://www.usenix.org/conference/usenixsecurity25/presentation/wang-pengli">ArrowMatch</a> recovered weights offloaded to an untrusted GPU. <a href="https://arxiv.org/abs/2310.07152">No Privacy Left Outside</a> found model theft risks in other split designs. Even inside Intel SGX, <a href="https://www.ndss-symposium.org/ndss-paper/dnn-latency-sequencing-extracting-dnn-architectures-from-intel-sgx-enclaves-with-single-stepping-attacks/">DNN Latency Sequencing</a> revealed the structure of the networks tested.</p>
-        <p>Seal works in software, with or without a TEE. <a href="/model-protection-comparison/">Compare approaches</a>.</p>
+      <div class="tee-options">
+        <article class="tee-option">
+          <h3>Software alone</h3>
+          <p>Protect locally distributed models on ordinary CPUs and GPUs, without requiring a hardware enclave. Layered protections raise the cost of weight extraction and tampering.</p>
+          <p class="tee-scope">For commodity and embedded edge hardware.</p>
+        </article>
+        <article class="tee-option tee-featured">
+          <h3>CPU TEE + conventional GPU</h3>
+          <p>Our hardware-assisted architecture is designed to isolate sensitive cryptographic operations in a widely available CPU TEE while using ordinary GPUs for inference compute.</p>
+          <p class="tee-scope">A lower-cost hardware path with scoped cryptographic guarantees against defined passive GPU observations. No confidential GPU required for that goal.</p>
+        </article>
+        <article class="tee-option">
+          <h3>Confidential GPU</h3>
+          <p>Combine Seal with hardware-isolated GPU execution for deployments requiring stronger protection of accelerator memory and execution.</p>
+          <p class="tee-scope">For higher-assurance confidential computing architectures.</p>
+        </article>
+      </div>
+      <div class="tee-research">
+        <h3>Addressing known attacks on TEE-based inference.</h3>
+        <div>
+          <p>Research on <a href="https://www.usenix.org/conference/usenixsecurity25/presentation/wang-pengli">ArrowMatch</a> and <a href="https://arxiv.org/abs/2310.07152">No Privacy Left Outside</a> exposes weaknesses when model computation is offloaded to untrusted GPUs. <a href="https://www.ndss-symposium.org/ndss-paper/dnn-latency-sequencing-extracting-dnn-architectures-from-intel-sgx-enclaves-with-single-stepping-attacks/">DNN Latency Sequencing</a> demonstrates architectural timing leakage. Seal is designed to address these attack classes through model-specific protection and runtime hardening.</p>
+          <p class="tee-limit">Software-only protection is not a guarantee against a fully privileged host. CPU-TEE guarantees are conditional on the defined observation model; active GPU tampering is outside that scope, and end-to-end hardware validation is ongoing.</p>
+          <p><a href="/security/#limits">Review security boundaries</a> &nbsp;·&nbsp; <a href="/model-protection-comparison/">Compare approaches</a></p>
+        </div>
       </div>
     </div>
   </section>
