@@ -151,14 +151,14 @@
       <section id="performance">
         <p class="eyebrow">04 / Internal measurements</p>
         <h2>How much slower were the test runs?</h2>
-        <p>In our Seal v15 tests with SmolLM2-135M, we compared inference latency with native PyTorch on each device. A ratio of 2× means the protected run took twice as long.</p>
+        <p>In our Seal v24 tests across 12L transformers and SmolLM2-135M, we compared inference latency with native PyTorch on each device. A ratio of 1× means the protected run matched native speed.</p>
         <table class="bench">
-          <caption>SmolLM2-135M · Tamper Proof AI internal tests</caption>
+          <caption>Seal v24 (`q4p`) &amp; SmolLM2-135M · Tamper Proof AI internal tests</caption>
           <thead><tr><th scope="col">Device</th><th scope="col">Baseline</th><th scope="col">Latency</th></tr></thead>
-          <tbody><tr><th scope="row">Apple M4</th><td>PyTorch MPS</td><td>1.95×</td></tr><tr><th scope="row">NVIDIA A100</th><td>PyTorch CUDA</td><td>1.89×</td></tr></tbody>
+          <tbody><tr><th scope="row">Apple M4 (Metal, 12L-1024d q4p)</th><td>PyTorch FP32 MPS</td><td>0.81×</td></tr><tr><th scope="row">Apple M4 (Metal, 12L-2048d q4p)</th><td>PyTorch FP32 MPS</td><td>0.61×</td></tr><tr><th scope="row">Apple M4 (CPU NEON, 12L-2048d q4p)</th><td>PyTorch FP32 CPU</td><td>1.01×</td></tr><tr><th scope="row">NVIDIA A100 (SmolLM2-135M)</th><td>PyTorch CUDA</td><td>1.89×</td></tr></tbody>
         </table>
         <p>Greedy decoding produced matching tokens in the reported runs. These measurements concern speed and output agreement only. They do not predict performance on other workloads or establish resistance to tampering.</p>
-        <p>Figures from the hardware benchmarks in our <cite>Seal v15 technical white paper</cite> (2026), rounded to two decimal places.</p>
+        <p>Figures from our Seal v24 internal regression &amp; hardware benchmarks (2026), rounded to two decimal places.</p>
       </section>
       <section id="review">
         <p class="eyebrow">05 / Independent review</p>
