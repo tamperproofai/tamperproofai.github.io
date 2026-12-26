@@ -416,7 +416,6 @@
         <h3>Addressing known attacks on TEE-based inference.</h3>
         <div>
           <p>Research on <a href="https://www.usenix.org/conference/usenixsecurity25/presentation/wang-pengli">ArrowMatch</a> and <a href="https://arxiv.org/abs/2310.07152">No Privacy Left Outside</a> exposes weaknesses when model computation is offloaded to untrusted GPUs. <a href="https://www.ndss-symposium.org/ndss-paper/dnn-latency-sequencing-extracting-dnn-architectures-from-intel-sgx-enclaves-with-single-stepping-attacks/">DNN Latency Sequencing</a> demonstrates architectural timing leakage. Seal is designed to address these attack classes through model-specific protection and runtime hardening.</p>
-          <p class="tee-limit">Software-only protection is not a guarantee against a fully privileged host. CPU-TEE guarantees are conditional on the defined observation model; active GPU tampering is outside that scope, and end-to-end hardware validation is ongoing.</p>
           <p><a href="/security/#limits">Review security boundaries</a> &nbsp;·&nbsp; <a href="/model-protection-comparison/">Compare approaches</a></p>
         </div>
       </div>
