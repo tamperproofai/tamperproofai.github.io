@@ -123,9 +123,15 @@ cargo run --manifest-path seal-rs/Cargo.toml \
     </section>
 
     <section id="compiler" aria-labelledby="compiler-title">
-      <h2 id="compiler-title">Compile a model with a safeguard</h2>
-      <p>This example pairs an ONNX model with a safeguard and produces one <code>.seal</code> file. It requires the Seal compiler, which is separate from the public demo.</p>
-      <pre class="sdk-code" tabindex="0" aria-label="Compiler example">seal compile ./model.onnx --guard ./safety.onnx --out model.seal</pre>
+      <h2 id="compiler-title">Compile ONNX, Safetensors / HuggingFace, or GGUF</h2>
+      <p>The Seal compiler supports arbitrary <code>.onnx</code> graphs (via <code>com.seal</code> ONNX Runtime custom ops), local or <code>hf://</code> <code>.safetensors</code> checkpoints, and <code>.gguf</code> models, producing one self-contained <code>.seal</code> file that <code>seal run</code> executes automatically.</p>
+      <pre class="sdk-code" tabindex="0" aria-label="Compiler example"># Compile any ONNX, HuggingFace/Safetensors, or GGUF model
+seal compile ./model.onnx -o ./model.seal --quant q8
+seal compile ./hf_model_dir -o ./hf.seal --backend auto
+seal compile ./model.gguf -o ./llm.seal --backend ggml
+
+# Run any compiled .seal artifact (auto-detects container format)
+seal run --seal-file ./model.seal --input-npy ./in.npy --output-npy ./out.npy</pre>
       <p><a href="/contact/">Discuss an evaluation on your hardware</a></p>
     </section>
   </div>
