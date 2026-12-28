@@ -60,6 +60,7 @@
       <a href="/security/">Security</a>
       <a aria-current="page" href="/developers/">Developers</a>
       <a href="/research/">Research</a>
+      <a href="/docs/">Docs</a>
     </nav>
     <div class="header-ctas"><a href="/contact/">Contact us <span aria-hidden="true">↗</span></a></div>
   </div>
@@ -124,13 +125,13 @@ cargo run --manifest-path seal-rs/Cargo.toml \
 
     <section id="compiler" aria-labelledby="compiler-title">
       <h2 id="compiler-title">Compile ONNX, Safetensors / HuggingFace, or GGUF</h2>
-      <p>The Seal compiler supports arbitrary <code>.onnx</code> graphs (via <code>com.seal</code> ONNX Runtime custom ops), local or <code>hf://</code> <code>.safetensors</code> checkpoints, and <code>.gguf</code> models, producing one self-contained <code>.seal</code> file that <code>seal run</code> executes automatically.</p>
+      <p>The Seal compiler supports <code>.onnx</code> graphs, local or <code>hf://</code> <code>.safetensors</code> checkpoints, and <code>.gguf</code> models, producing one self-contained <code>.seal</code> file that <code>seal run</code> executes automatically.</p>
       <pre class="sdk-code" tabindex="0" aria-label="Compiler example"># Compile any ONNX, HuggingFace/Safetensors, or GGUF model
-seal compile ./model.onnx -o ./model.seal --quant q8
-seal compile ./hf_model_dir -o ./hf.seal --backend auto
-seal compile ./model.gguf -o ./llm.seal --backend ggml
+seal compile ./model.onnx -o ./model.seal
+seal compile ./hf_model_dir -o ./hf.seal
+seal compile ./model.gguf -o ./llm.seal
 
-# Run any compiled .seal artifact (auto-detects container format)
+# Run any compiled .seal artifact
 seal run --seal-file ./model.seal --input-npy ./in.npy --output-npy ./out.npy</pre>
       <p><a href="/contact/">Discuss an evaluation on your hardware</a></p>
     </section>

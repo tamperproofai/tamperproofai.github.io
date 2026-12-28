@@ -62,6 +62,7 @@
       <a href="/security/">Security</a>
       <a href="/developers/">Developers</a>
       <a href="/research/">Research</a>
+      <a href="/docs/">Docs</a>
     </nav>
     <div class="header-ctas"><a href="/contact/">Contact us <span aria-hidden="true">↗</span></a></div>
   </div>
@@ -206,7 +207,7 @@
         </details>
         <details id="tooling">
           <summary>Can I keep using PyTorch, ONNX, Safetensors, GGUF and my existing tools?</summary>
-          <p>Yes. Train, fine-tune and debug the source model in your usual tools. Seal compiles arbitrary <code>.onnx</code> graphs (via <code>com.seal</code> ONNX Runtime custom ops), HuggingFace / <code>.safetensors</code> checkpoints, and <code>.gguf</code> models (via selectable native fused, ONNX custom-op, or GGML sealed backends) into a single <code>.seal</code> package for local inference. To change the model, update the original checkpoint and compile a new release.</p>
+          <p>Yes. Train, fine-tune and debug the source model in your usual tools. Seal compiles <code>.onnx</code> graphs, HuggingFace / <code>.safetensors</code> checkpoints, and <code>.gguf</code> models into a single <code>.seal</code> package for local inference. To change the model, update the original checkpoint and compile a new release.</p>
         </details>
         <details id="portability">
           <summary>What happens if I stop using Seal?</summary>
