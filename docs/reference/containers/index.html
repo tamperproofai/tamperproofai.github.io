@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Package Overview (.seal) | Seal Docs</title>
+  <meta name="description" content="High-level architecture of self-contained .seal packages: automatic backend dispatch, authenticated encryption at rest, in-memory execution, and hardware binding.">
+  <link rel="canonical" href="https://docs.tamperproof.io/reference/containers/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../../assets/docs.css">
+  <script>
+    (function(){
+      var t = localStorage.getItem('seal-docs-theme');
+      if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/docs.js"></script>
+</head>
+<body data-root="../../" data-page="containers" data-section="reference">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <div class="docs-header-left">
+        <button class="sidebar-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="docs-sidebar">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+        </button>
+        <a class="docs-brand" href="../../">
+          <img src="../../assets/mark.svg" alt="" width="24" height="24">
+          <span class="docs-brand-name">Seal</span>
+          <span class="docs-brand-badge">Docs</span>
+        </a>
+        <nav class="docs-top-nav" aria-label="Documentation sections">
+          <a href="../../" data-section-link="get-started">Get Started</a>
+          <a href="../../formats/" data-section-link="formats-guides">Formats &amp; Guides</a>
+          <a href="../../reference/cli/" class="is-active" data-section-link="reference">Reference</a>
+          <a href="../../security/threat-model/" data-section-link="security">Security</a>
+        </nav>
+      </div>
+      <div class="docs-header-right">
+        <button class="search-trigger" type="button" data-open-search aria-label="Search documentation">
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+          <span>Search docs...</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode">
+          <span class="icon-sun" aria-hidden="true">☀</span>
+          <span class="icon-moon" aria-hidden="true">☾</span>
+        </button>
+        <a class="header-ext-link" href="https://tamperproof.io/" rel="noopener">tamperproof.io</a>
+        <a class="header-ext-link" href="https://github.com/tamperproofai" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" data-close-sidebar hidden></div>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" id="docs-sidebar" aria-label="Documentation navigation">
+      <nav class="sidebar-nav">
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Get Started</div>
+          <ul>
+            <li><a href="../../" data-nav-page="overview">Overview</a></li>
+            <li><a href="../../quickstart/" data-nav-page="quickstart">Quickstart</a></li>
+            <li><a href="../../concepts/architecture/" data-nav-page="architecture">Architecture</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Model Formats &amp; Guides</div>
+          <ul>
+            <li><a href="../../formats/" data-nav-page="formats">Universal Formats</a></li>
+            <li><a href="../../guides/deployments/" data-nav-page="deployments">Deployment Tiers &amp; Hardware</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Reference</div>
+          <ul>
+            <li><a href="../../reference/cli/" data-nav-page="cli">CLI Reference</a></li>
+            <li><a href="../../reference/sdk/" data-nav-page="sdk">SDK &amp; Runtime Integrations</a></li>
+            <li><a href="../../reference/containers/" aria-current="page" data-nav-page="containers">Package Overview</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Security</div>
+          <ul>
+            <li><a href="../../security/threat-model/" data-nav-page="threat-model">Threat Model &amp; PQC</a></li>
+            <li><a href="../../security/verification/" data-nav-page="verification">Benchmarks &amp; Verification</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="docs-main" id="main-content">
+      <article class="doc-article">
+        <header class="doc-header">
+          <div class="page-eyebrow">Reference</div>
+          <h1><code>.seal</code> Package Overview</h1>
+          <p class="doc-lead">Every model compiled by Seal becomes a single, self-contained, authenticated <code>.seal</code> package that dispatches automatically to the right native backend at runtime.</p>
+        </header>
+
+        <h2 id="package-overview">One Artifact, Three Backends</h2>
+        <p>When you run <code>seal run model.seal</code>, the CLI reads the package header and routes execution automatically—no backend flags or format-specific glue code required:</p>
+
+        <div class="table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>Backend</th>
+                <th>Best For</th>
+                <th>Source Inputs</th>
+                <th>Execution Characteristics</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge badge--lime">Native Fused</span></td>
+                <td>High-assurance LLM deployments</td>
+                <td>Hugging Face decoder LLMs (Llama, Qwen, Mistral, Gemma, Phi)</td>
+                <td>Fused GPU/CPU execution on Metal, CUDA, Vulkan, and CPU; activation-domain protection, offline/online leases, hardware binding, and signed execution receipts.</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge--slate">Universal ONNX</span></td>
+                <td>Arbitrary neural architectures</td>
+                <td><code>.onnx</code>, <code>.safetensors</code>, Hugging Face local directories &amp; <code>hf://</code> URIs</td>
+                <td>Drop-in protection for CNNs, Vision Transformers, BERT, Whisper, Diffusion UNets, and custom graphs via ONNX Runtime <code>com.seal</code> custom ops.</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge--purple">Universal GGUF</span></td>
+                <td><code>llama.cpp</code> / GGUF ecosystems</td>
+                <td>GGUF v2 &amp; v3 files (<code>F32</code>, <code>F16</code>, <code>BF16</code>, <code>Q8_0</code>, <code>Q4_0</code>, <code>Q4_K</code>, <code>Q6_K</code>)</td>
+                <td>Zero-dependency native C++20 GGML engine supporting single-layer <code>mul_mat</code> and full decoder forward passes without ONNX conversion.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="core-properties">Core Cryptographic Properties</h2>
+        <ul>
+          <li><strong>Authenticated Encryption at Rest (AEAD):</strong> Every <code>.seal</code> package encrypts both the model metadata/graph skeleton and all weight payloads with per-build cryptographic keys and authenticated encryption. Ciphertext entropy matches uniform random data (&ge; <code>7.99 bits/byte</code>) with zero raw weight slabs.</li>
+          <li><strong>Fail-Closed Integrity:</strong> Any single-bit modification to the package header, encrypted graph skeleton, directory, or any tensor payload fails authentication immediately before inference executes.</li>
+          <li><strong>Zero Plaintext Disk Writes:</strong> Graph skeletons and protected weights are never written to disk in plaintext at runtime; temporary compilation exports are removed unconditionally.</li>
+          <li><strong>No Full-Weight Plaintext Materialization:</strong> Weights are split into cryptographic shares and reconstructed transiently in tiny working tiles during computation, then scrubbed immediately from memory.</li>
+        </ul>
+
+        <h2 id="quantization-footprint">Quantization &amp; Footprint</h2>
+        <div class="table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>Mode</th>
+                <th>Flag</th>
+                <th>Supported Backends</th>
+                <th>Profile</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>8-bit Quantized</strong></td>
+                <td><code>--quant q8</code></td>
+                <td>All backends</td>
+                <td>Default balanced mode; &ge; <code>0.999</code> cosine similarity against FP32 reference across vision, encoder, and LLM models.</td>
+              </tr>
+              <tr>
+                <td><strong>4-bit Quantized</strong></td>
+                <td><code>--quant q4</code></td>
+                <td>All backends</td>
+                <td>Reduced package size and memory bandwidth for edge and bandwidth-constrained deployments.</td>
+              </tr>
+              <tr>
+                <td><strong>Compact 4-bit Packed</strong></td>
+                <td><code>--quant q4p</code></td>
+                <td>Native Fused</td>
+                <td>Ultra-compact <code>0.625 B/param</code> footprint (~44% smaller <code>.seal</code> package) with sub-native FP32 GPU latency on Apple Silicon.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="hardware-binding">Hardware Anchoring &amp; Licensing</h2>
+        <p>For production distribution, <code>.seal</code> packages can be paired with:</p>
+        <ul>
+          <li><strong>Hardware Security Elements (HSEs):</strong> Anchor package execution to physical Apple Secure Enclave (SEP), TPM 2.0 / Pluton, Android StrongBox, or PKCS#11 HSMs to prevent cross-device cloning and disk/VM snapshot rollback.</li>
+          <li><strong>Air-Gapped &amp; Online Leases:</strong> Gate execution with hardware-bound offline <code>.seal-license</code> files (zero network calls) or short-lived online leases with monotonic revocation epochs.</li>
+        </ul>
+
+        <nav class="doc-pager" aria-label="Pagination">
+          <a class="pager-link pager-prev" href="../../reference/sdk/">
+            <span class="pager-dir">← Previous</span>
+            <span class="pager-title">SDK &amp; Runtime Integrations</span>
+          </a>
+          <a class="pager-link pager-next" href="../../security/threat-model/">
+            <span class="pager-dir">Next →</span>
+            <span class="pager-title">Threat Model &amp; PQC</span>
+          </a>
+        </nav>
+      </article>
+    </main>
+
+    <aside class="docs-toc" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <nav class="toc-nav" data-toc-list></nav>
+    </aside>
+  </div>
+
+  <div class="search-modal" id="docs-search-modal" role="dialog" aria-modal="true" aria-label="Search documentation" hidden>
+    <div class="search-modal-backdrop" data-close-search></div>
+    <div class="search-modal-panel">
+      <div class="search-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+        <input type="search" class="search-input" data-search-input placeholder="Search Seal docs..." autocomplete="off">
+        <kbd>ESC</kbd>
+      </div>
+      <div class="search-results" data-search-results role="listbox"></div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+        <span><kbd>↵</kbd> open</span>
+        <span><kbd>ESC</kbd> close</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

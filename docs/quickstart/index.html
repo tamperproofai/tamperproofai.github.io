@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quickstart | Seal Docs</title>
+  <meta name="description" content="Compile an ONNX, Safetensors/Hugging Face, or GGUF model into a .seal package and run protected local inference in 5 minutes.">
+  <link rel="canonical" href="https://docs.tamperproof.io/quickstart/">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <script>
+    (function(){
+      var t = localStorage.getItem('seal-docs-theme');
+      if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <script defer src="../assets/search-index.js"></script>
+  <script defer src="../assets/docs.js"></script>
+</head>
+<body data-root="../" data-page="quickstart" data-section="get-started">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <div class="docs-header-left">
+        <button class="sidebar-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="docs-sidebar">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+        </button>
+        <a class="docs-brand" href="../">
+          <img src="../assets/mark.svg" alt="" width="24" height="24">
+          <span class="docs-brand-name">Seal</span>
+          <span class="docs-brand-badge">Docs</span>
+        </a>
+        <nav class="docs-top-nav" aria-label="Documentation sections">
+          <a href="../" data-section-link="get-started" class="is-active">Get Started</a>
+          <a href="../formats/" data-section-link="formats-guides">Formats &amp; Guides</a>
+          <a href="../reference/cli/" data-section-link="reference">Reference</a>
+          <a href="../security/threat-model/" data-section-link="security">Security</a>
+        </nav>
+      </div>
+      <div class="docs-header-right">
+        <button class="search-trigger" type="button" data-open-search aria-label="Search documentation">
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+          <span>Search docs...</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode">
+          <span class="icon-sun" aria-hidden="true">☀</span>
+          <span class="icon-moon" aria-hidden="true">☾</span>
+        </button>
+        <a class="header-ext-link" href="https://tamperproof.io/" rel="noopener">tamperproof.io</a>
+        <a class="header-ext-link" href="https://github.com/tamperproofai" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" data-close-sidebar hidden></div>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" id="docs-sidebar" aria-label="Documentation navigation">
+      <nav class="sidebar-nav">
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Get Started</div>
+          <ul>
+            <li><a href="../" data-nav-page="overview">Overview</a></li>
+            <li><a href="../quickstart/" data-nav-page="quickstart" aria-current="page">Quickstart</a></li>
+            <li><a href="../concepts/architecture/" data-nav-page="architecture">Architecture</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Model Formats &amp; Guides</div>
+          <ul>
+            <li><a href="../formats/" data-nav-page="formats">Universal Formats</a></li>
+            <li><a href="../guides/deployments/" data-nav-page="deployments">Deployment Tiers &amp; Hardware</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Reference</div>
+          <ul>
+            <li><a href="../reference/cli/" data-nav-page="cli">CLI Reference</a></li>
+            <li><a href="../reference/sdk/" data-nav-page="sdk">SDK &amp; Runtime API</a></li>
+            <li><a href="../reference/containers/" data-nav-page="containers">Package Format</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Security</div>
+          <ul>
+            <li><a href="../security/threat-model/" data-nav-page="threat-model">Threat Model &amp; PQC</a></li>
+            <li><a href="../security/verification/" data-nav-page="verification">Verification &amp; Benchmarks</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="docs-main" id="main-content">
+      <article class="doc-article">
+        <header class="doc-header">
+          <div class="page-eyebrow">Get Started</div>
+          <h1>5-Minute Quickstart</h1>
+          <p class="doc-lead">Compile an ONNX, Safetensors/Hugging Face, or GGUF model into a self-contained <code>.seal</code> package and run verified local inference.</p>
+        </header>
+
+        <h2 id="prerequisites">Prerequisites</h2>
+        <ul>
+          <li><strong>Platform:</strong> macOS (Apple Silicon with Metal) or Linux <code>x86_64</code> / <code>arm64</code> (CPU or NVIDIA CUDA).</li>
+          <li><strong>Seal CLI &amp; Runtime:</strong> Installed via the Seal SDK package or built from your Seal distribution bundle.</li>
+          <li><strong>Model Weights:</strong> A safe weight format &mdash; <code>.onnx</code>, <code>.safetensors</code>, a local Hugging Face directory, an <code>hf://</code> URI, or a <code>.gguf</code> file.</li>
+        </ul>
+
+        <div class="callout warning">
+          <div class="callout-title">No Pickle Weight Files</div>
+          <p><code>seal compile</code> rejects pickle-based weight files (<code>.pt</code>, <code>.pth</code>, <code>.pkl</code>, <code>.pickle</code>, <code>.bin</code>) to prevent arbitrary code execution during compilation. Convert checkpoints to <code>.safetensors</code>, <code>.onnx</code>, or <code>.gguf</code> first.</p>
+        </div>
+
+        <h2 id="step-by-step">Compile &amp; Run</h2>
+
+        <ol class="doc-steps">
+          <li>
+            <h3 id="step-1-compile">Compile your model into a <code>.seal</code> package</h3>
+            <p><code>--backend auto</code> (default) selects the universal ONNX backend for <code>.onnx</code>/<code>.safetensors</code>/Hugging Face models and the universal GGUF backend for <code>.gguf</code> files.</p>
+            <div class="code-tabs" data-tab-group="format">
+              <div class="code-tabs-bar" role="tablist">
+                <button class="code-tab is-active" type="button" role="tab" aria-selected="true" data-tab="onnx">ONNX</button>
+                <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="safetensors">Safetensors / HF</button>
+                <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="gguf">GGUF</button>
+              </div>
+              <div class="code-tab-panel is-active" role="tabpanel" data-tab-panel="onnx">
+                <pre><code class="language-bash">seal compile resnet18.onnx -o resnet18.seal --quant q8 --group-size 32</code></pre>
+              </div>
+              <div class="code-tab-panel" role="tabpanel" data-tab-panel="safetensors" hidden>
+                <pre><code class="language-bash"># Local Hugging Face directory
+seal compile ./bert-base-local -o bert.seal --backend onnx --quant q8 --task feature-extraction --seq-len 16
+
+# Or directly from Hugging Face Hub
+seal compile hf://google/bert_uncased_L-2_H-128_A-2 -o bert_tiny.seal --backend onnx --quant q8</code></pre>
+              </div>
+              <div class="code-tab-panel" role="tabpanel" data-tab-panel="gguf" hidden>
+                <pre><code class="language-bash">seal compile model.gguf -o model.seal --backend ggml --quant q8 --group-size 32</code></pre>
+              </div>
+            </div>
+          </li>
+
+          <li>
+            <h3 id="step-2-run">Run protected local inference</h3>
+            <p><code>seal run</code> automatically detects the package type and executes directly in RAM without writing decrypted model files to disk.</p>
+            <div class="code-tabs" data-tab-group="format">
+              <div class="code-tabs-bar" role="tablist">
+                <button class="code-tab is-active" type="button" role="tab" aria-selected="true" data-tab="onnx">ONNX</button>
+                <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="safetensors">Safetensors / HF</button>
+                <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="gguf">GGUF</button>
+              </div>
+              <div class="code-tab-panel is-active" role="tabpanel" data-tab-panel="onnx">
+                <pre><code class="language-bash"># Run with a NumPy float32 input tensor
+seal run --seal-file resnet18.seal --input-npy input.npy --output-npy out.npy
+
+# Or benchmark 10 iterations with generated input
+seal run --seal-file resnet18.seal --random-input --benchmark 10</code></pre>
+              </div>
+              <div class="code-tab-panel" role="tabpanel" data-tab-panel="safetensors" hidden>
+                <pre><code class="language-bash"># Run sealed encoder inference
+seal run --seal-file bert.seal --input-npy input_ids_f32.npy --output-npy hidden_states.npy
+
+# Quick smoke benchmark
+seal run --seal-file bert.seal --random-input --benchmark 5</code></pre>
+              </div>
+              <div class="code-tab-panel" role="tabpanel" data-tab-panel="gguf" hidden>
+                <pre><code class="language-bash"># Inspect package metadata and tensor inventory
+seal run --seal-file model.seal --info
+
+# Run a sealed decoder forward pass
+seal run --seal-file model.seal --forward-llm --input-npy token_ids.npy --output-npy logits.npy --benchmark 5</code></pre>
+              </div>
+            </div>
+          </li>
+
+          <li>
+            <h3 id="step-3-verify">Verify integrity &amp; parity</h3>
+            <p>Every <code>.seal</code> package is authenticated end-to-end: flipping any single bit in the file causes <code>seal run</code> to fail closed immediately with a non-zero exit code. Under default <code>--quant q8</code>, output cosine similarity against unsealed FP32 references is <code>&ge; 0.999</code>.</p>
+          </li>
+        </ol>
+
+        <h2 id="native-fused-llm">Native Fused LLM Path</h2>
+        <p>For supported decoder LLMs where you want fused layer protection, hardware-bound offline licenses, and signed execution receipts, select <code>--backend native</code>:</p>
+        <pre><code class="language-bash">seal compile ./llama-local-dir -o llama_native.seal --backend native --quant q8
+
+seal run --seal-file llama_native.seal \
+  --prompt "Explain zero-trust inference" \
+  --steps 32 \
+  --accel auto \
+  --license ~/.seal/licenses/model.seal-license</code></pre>
+
+        <div class="callout tip">
+          <div class="callout-title">Compact 4-Bit Mode (<code>--quant q4p</code>)</div>
+          <p>On the native fused backend, <code>--quant q4p</code> reduces package size by ~44% and runs faster than native FP32 on Apple Silicon Metal. On universal backends, <code>q4p</code> maps automatically to 4-bit quantization (<code>q4</code>).</p>
+        </div>
+
+        <nav class="doc-pager" aria-label="Pagination">
+          <a class="pager-link pager-prev" href="../">
+            <span class="pager-dir">&larr; Previous</span>
+            <span class="pager-title">Overview</span>
+          </a>
+          <a class="pager-link pager-next" href="../concepts/architecture/">
+            <span class="pager-dir">Next &rarr;</span>
+            <span class="pager-title">Architecture</span>
+          </a>
+        </nav>
+      </article>
+    </main>
+
+    <aside class="docs-toc" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <nav class="toc-nav" data-toc-list></nav>
+    </aside>
+  </div>
+
+  <div class="search-modal" id="docs-search-modal" role="dialog" aria-modal="true" aria-label="Search documentation" hidden>
+    <div class="search-modal-backdrop" data-close-search></div>
+    <div class="search-modal-panel">
+      <div class="search-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+        <input type="search" class="search-input" data-search-input placeholder="Search Seal docs (CLI flags, formats, SDK, security)..." autocomplete="off">
+        <kbd>ESC</kbd>
+      </div>
+      <div class="search-results" data-search-results role="listbox"></div>
+      <div class="search-footer">
+        <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span>
+        <span><kbd>&crarr;</kbd> open</span>
+        <span><kbd>ESC</kbd> close</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deployment Tiers &amp; Hardware | Seal Docs</title>
+  <meta name="description" content="Deploy Seal with Hardware Security Elements (Apple SEP, TPM 2.0, Android StrongBox), permanent air-gap Mode A/B/C, confidential GPU TEEs, and safe A/B runtime updates.">
+  <link rel="canonical" href="https://docs.tamperproof.io/guides/deployments/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../../assets/docs.css">
+  <script>
+    (function(){
+      var t = localStorage.getItem('seal-docs-theme');
+      if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/docs.js"></script>
+</head>
+<body data-root="../../" data-page="deployments" data-section="formats-guides">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <div class="docs-header-left">
+        <button class="sidebar-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="docs-sidebar">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+        </button>
+        <a class="docs-brand" href="../../">
+          <img src="../../assets/mark.svg" alt="" width="24" height="24">
+          <span class="docs-brand-name">Seal</span>
+          <span class="docs-brand-badge">Docs</span>
+        </a>
+        <nav class="docs-top-nav" aria-label="Documentation sections">
+          <a href="../../" data-section-link="get-started">Get Started</a>
+          <a href="../../formats/" data-section-link="formats-guides" class="is-active">Formats &amp; Guides</a>
+          <a href="../../reference/cli/" data-section-link="reference">Reference</a>
+          <a href="../../security/threat-model/" data-section-link="security">Security</a>
+        </nav>
+      </div>
+      <div class="docs-header-right">
+        <button class="search-trigger" type="button" data-open-search aria-label="Search documentation">
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+          <span>Search docs...</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode">
+          <span class="icon-sun" aria-hidden="true">☀</span>
+          <span class="icon-moon" aria-hidden="true">☾</span>
+        </button>
+        <a class="header-ext-link" href="https://tamperproof.io/" rel="noopener">tamperproof.io</a>
+        <a class="header-ext-link" href="https://github.com/tamperproofai" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" data-close-sidebar hidden></div>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" id="docs-sidebar" aria-label="Documentation navigation">
+      <nav class="sidebar-nav">
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Get Started</div>
+          <ul>
+            <li><a href="../../" data-nav-page="overview">Overview</a></li>
+            <li><a href="../../quickstart/" data-nav-page="quickstart">Quickstart</a></li>
+            <li><a href="../../concepts/architecture/" data-nav-page="architecture">Architecture</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Model Formats &amp; Guides</div>
+          <ul>
+            <li><a href="../../formats/" data-nav-page="formats">Universal Formats</a></li>
+            <li><a href="../../guides/deployments/" data-nav-page="deployments" aria-current="page">Deployment Tiers &amp; Hardware</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Reference</div>
+          <ul>
+            <li><a href="../../reference/cli/" data-nav-page="cli">CLI Reference</a></li>
+            <li><a href="../../reference/sdk/" data-nav-page="sdk">SDK &amp; Runtime API</a></li>
+            <li><a href="../../reference/containers/" data-nav-page="containers">Package Format</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Security</div>
+          <ul>
+            <li><a href="../../security/threat-model/" data-nav-page="threat-model">Threat Model &amp; PQC</a></li>
+            <li><a href="../../security/verification/" data-nav-page="verification">Verification &amp; Benchmarks</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="docs-main" id="main-content">
+      <article class="doc-article">
+        <header class="doc-header">
+          <div class="page-eyebrow">Model Formats &amp; Guides</div>
+          <h1>Deployment Tiers, Hardware Security &amp; Air-Gap</h1>
+          <p class="doc-lead">Distribute encrypted <code>.seal</code> packages over any CDN or offline media while anchoring key release to leases, Hardware Security Elements, air-gapped relays, or Confidential Compute TEEs.</p>
+        </header>
+
+        <h2 id="deployment-tiers">Deployment Tiers</h2>
+        <p>Seal decouples weight delivery from authorization. Multi-gigabyte <code>.seal</code> packages ship via S3, R2, Hugging Face, or offline media, while authorization exchanges only <code>~1 KB</code> signed leases &mdash; or operates completely offline.</p>
+
+        <div class="table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>Tier</th>
+                <th>Environment</th>
+                <th>Key &amp; Policy Root</th>
+                <th>Network</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Connected + Offline Grace</strong></td>
+                <td>Workstations, edge GPUs, desktop apps</td>
+                <td>Short-lived Ed25519 lease (24h&ndash;30d offline grace)</td>
+                <td>Periodic (~1 KB HTTPS)</td>
+              </tr>
+              <tr>
+                <td><strong>Hardware Security Element</strong></td>
+                <td>Managed Macs, servers, Android devices</td>
+                <td>Apple SEP, TPM 2.0 / Pluton, Android StrongBox, or PKCS#11 HSM + post-quantum hybrid binding</td>
+                <td>Optional (online or offline)</td>
+              </tr>
+              <tr>
+                <td><strong>Permanent Air-Gap</strong></td>
+                <td>Defense, SCIFs, regulated enterprises</td>
+                <td>Offline signed <code>.seal-license</code> (Mode A) or on-prem LAN relay (Mode B)</td>
+                <td><strong>Zero external internet</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Confidential Compute</strong></td>
+                <td>Frontier or classified models on untrusted hosts</td>
+                <td>Attested AMD SEV-SNP / Intel TDX + NVIDIA Confidential GPU enclaves (Mode C)</td>
+                <td>On-prem KMS or attested lease</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="hardware-security-elements">Hardware Security Elements</h2>
+        <p>Anchor Seal packages to physical, non-exportable hardware keys across <strong>Apple Secure Enclave (SEP)</strong>, <strong>TPM 2.0 / Pluton</strong>, <strong>Android StrongBox</strong>, and <strong>PKCS#11 HSMs</strong>:</p>
+        <ul>
+          <li><strong>Anti-Cloning (Hybrid Post-Quantum):</strong> Combines chip-bound elliptic-curve key agreement with <code>ML-KEM-768</code> so copying a <code>.seal</code> package to another machine fails cryptographically.</li>
+          <li><strong>Hardware Monotonic Anti-Rollback:</strong> Binds runtime policy and lease state to hardware monotonic counters so restoring a disk or VM snapshot is detected and blocked.</li>
+          <li><strong>Boot-Policy Verification:</strong> Gates key release on TPM PCR measurements, Android Verified Boot, or macOS SIP/AMFI posture.</li>
+          <li><strong>Hardware-Rooted Receipts:</strong> Signs execution attestations with a chained hardware key and post-quantum <code>ML-DSA-65</code> signature.</li>
+        </ul>
+
+        <h2 id="air-gap-modes">Permanent Air-Gap Modes</h2>
+
+        <h3 id="mode-a">Mode A: Signed Offline License (<code>.seal-license</code>)</h3>
+        <p>For standalone air-gapped workstations with zero network connectivity:</p>
+        <ol class="doc-steps">
+          <li>
+            <h3 id="airgap-step-1">Export the hardware identity request</h3>
+            <pre><code class="language-bash">seal export-hwid-req --out hwid_req.json</code></pre>
+          </li>
+          <li>
+            <h3 id="airgap-step-2">Sign on your licensing authority</h3>
+            <p>Transfer <code>hwid_req.json</code> via approved media to issue a signed <code>model.seal-license</code> bound to that device and model build.</p>
+          </li>
+          <li>
+            <h3 id="airgap-step-3">Import &amp; run completely offline</h3>
+            <pre><code class="language-bash">seal import-license model.seal-license
+seal run --seal-file llama_native.seal \
+  --license ~/.seal/licenses/model.seal-license \
+  --prompt "Summarize security posture" --steps 32</code></pre>
+          </li>
+        </ol>
+
+        <h3 id="mode-b">Mode B: On-Prem Air-Gapped Lease Relay</h3>
+        <p>For internal fleets of 10&ndash;1,000 GPUs without internet access, deploy <code>seal-lease-onprem</code> backed by a local HSM/KMS inside your LAN. Nodes retain short-lived revocation and anti-rollback while runtime updates and revocation lists are imported via signed offline bundles.</p>
+
+        <h3 id="mode-c">Mode C: Air-Gapped Confidential Compute</h3>
+        <p>Combines Mode A or Mode B with on-prem AMD SEV-SNP / Intel TDX and NVIDIA Confidential GPU enclaves so decryption keys release only to verified enclave measurements.</p>
+
+        <h2 id="safe-ab-updates">Safe A/B Runtime Updates</h2>
+        <p>Because <code>.seal</code> packages and the compact <code>libseal</code> runtime are versioned independently, security updates ship without re-downloading multi-gigabyte models:</p>
+        <ul>
+          <li><strong>Staged Canary Rollouts:</strong> Releases promote progressively across 5 rings (internal &rarr; 1% &rarr; 10% &rarr; 50% &rarr; 100%) with automatic halt on crash or latency spikes.</li>
+          <li><strong>Selectable Channels:</strong> Choose <code>canary</code>, <code>stable</code> (default), <code>lts</code>, or <code>pinned</code> (exact SHA-256 pinning with auto-update disabled).</li>
+          <li><strong>Atomic Local Rollback:</strong> <code>seal ab-update</code> verifies signed updates in a staging slot, runs an isolated self-test before activating, and automatically rolls back to the previous known-good runtime if startup fails.</li>
+        </ul>
+        <pre><code class="language-bash">seal ab-update status
+seal ab-update stage /path/to/libseal.dylib --sha256 &lt;expected_hex&gt;</code></pre>
+
+        <div class="callout boundary">
+          <div class="callout-title">Security Boundary &mdash; Hardware Security Elements vs. TEEs</div>
+          <p>A Hardware Security Element (Apple SEP, TPM 2.0, StrongBox) protects non-exportable keys, boot policies, and monotonic counters &mdash; it is not a confidential CPU or GPU enclave. Once keys are unwrapped, host DRAM and GPU VRAM operate outside the HSE. For full post-unseal memory confidentiality against a malicious Ring-0 host owner, deploy Mode C (SEV-SNP / TDX + NVIDIA Confidential Compute).</p>
+        </div>
+
+        <nav class="doc-pager" aria-label="Pagination">
+          <a class="pager-link pager-prev" href="../../formats/">
+            <span class="pager-dir">&larr; Previous</span>
+            <span class="pager-title">Universal Formats</span>
+          </a>
+          <a class="pager-link pager-next" href="../../reference/cli/">
+            <span class="pager-dir">Next &rarr;</span>
+            <span class="pager-title">CLI Reference</span>
+          </a>
+        </nav>
+      </article>
+    </main>
+
+    <aside class="docs-toc" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <nav class="toc-nav" data-toc-list></nav>
+    </aside>
+  </div>
+
+  <div class="search-modal" id="docs-search-modal" role="dialog" aria-modal="true" aria-label="Search documentation" hidden>
+    <div class="search-modal-backdrop" data-close-search></div>
+    <div class="search-modal-panel">
+      <div class="search-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+        <input type="search" class="search-input" data-search-input placeholder="Search Seal docs (CLI flags, formats, SDK, security)..." autocomplete="off">
+        <kbd>ESC</kbd>
+      </div>
+      <div class="search-results" data-search-results role="listbox"></div>
+      <div class="search-footer">
+        <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span>
+        <span><kbd>&crarr;</kbd> open</span>
+        <span><kbd>ESC</kbd> close</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

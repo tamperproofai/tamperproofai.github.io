@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Benchmarks &amp; Verification | Seal Docs</title>
+  <meta name="description" content="Measured GPU/CPU latency benchmarks, 5/5 multi-format universal parity verification, automated security audit coverage, and reproducibility commands.">
+  <link rel="canonical" href="https://docs.tamperproof.io/security/verification/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../../assets/docs.css">
+  <script>
+    (function(){
+      var t = localStorage.getItem('seal-docs-theme');
+      if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/docs.js"></script>
+</head>
+<body data-root="../../" data-page="verification" data-section="security">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <div class="docs-header-left">
+        <button class="sidebar-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="docs-sidebar">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+        </button>
+        <a class="docs-brand" href="../../">
+          <img src="../../assets/mark.svg" alt="" width="24" height="24">
+          <span class="docs-brand-name">Seal</span>
+          <span class="docs-brand-badge">Docs</span>
+        </a>
+        <nav class="docs-top-nav" aria-label="Documentation sections">
+          <a href="../../" data-section-link="get-started">Get Started</a>
+          <a href="../../formats/" data-section-link="formats-guides">Formats &amp; Guides</a>
+          <a href="../../reference/cli/" data-section-link="reference">Reference</a>
+          <a href="../../security/threat-model/" class="is-active" data-section-link="security">Security</a>
+        </nav>
+      </div>
+      <div class="docs-header-right">
+        <button class="search-trigger" type="button" data-open-search aria-label="Search documentation">
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+          <span>Search docs...</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode">
+          <span class="icon-sun" aria-hidden="true">☀</span>
+          <span class="icon-moon" aria-hidden="true">☾</span>
+        </button>
+        <a class="header-ext-link" href="https://tamperproof.io/" rel="noopener">tamperproof.io</a>
+        <a class="header-ext-link" href="https://github.com/tamperproofai" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" data-close-sidebar hidden></div>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" id="docs-sidebar" aria-label="Documentation navigation">
+      <nav class="sidebar-nav">
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Get Started</div>
+          <ul>
+            <li><a href="../../" data-nav-page="overview">Overview</a></li>
+            <li><a href="../../quickstart/" data-nav-page="quickstart">Quickstart</a></li>
+            <li><a href="../../concepts/architecture/" data-nav-page="architecture">Architecture</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Model Formats &amp; Guides</div>
+          <ul>
+            <li><a href="../../formats/" data-nav-page="formats">Universal Formats</a></li>
+            <li><a href="../../guides/deployments/" data-nav-page="deployments">Deployment Tiers &amp; Hardware</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Reference</div>
+          <ul>
+            <li><a href="../../reference/cli/" data-nav-page="cli">CLI Reference</a></li>
+            <li><a href="../../reference/sdk/" data-nav-page="sdk">SDK &amp; Runtime Integrations</a></li>
+            <li><a href="../../reference/containers/" data-nav-page="containers">Package Overview</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Security</div>
+          <ul>
+            <li><a href="../../security/threat-model/" data-nav-page="threat-model">Threat Model &amp; PQC</a></li>
+            <li><a href="../../security/verification/" aria-current="page" data-nav-page="verification">Benchmarks &amp; Verification</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="docs-main" id="main-content">
+      <article class="doc-article">
+        <header class="doc-header">
+          <div class="page-eyebrow">Security</div>
+          <h1>Benchmarks &amp; Verification</h1>
+          <p class="doc-lead">Measured GPU/CPU latency, multi-format 5/5 parity results, and automated security verification coverage across Seal's supported backends.</p>
+        </header>
+
+        <h2 id="benchmarks">Performance &amp; Fidelity Benchmarks</h2>
+        <div class="table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>Benchmark</th>
+                <th>Measured Result</th>
+                <th>Fidelity / Security Gate</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Apple M4 Metal</strong> (<code>SmolLM2-135M</code>, <code>q8</code>)</td>
+                <td><strong><code>1.95&times;</code></strong> vs. PyTorch MPS (<code>1.46 s</code> vs. <code>0.75 s</code>)</td>
+                <td><code>6/6</code> next-token match; indistinguishable decoy timing</td>
+              </tr>
+              <tr>
+                <td><strong>NVIDIA A100 CUDA</strong> (<code>SmolLM2-135M</code>, <code>q8</code>)</td>
+                <td><strong><code>1.89&times;</code></strong> vs. PyTorch CUDA (<code>26.5&times;</code> faster than CPU)</td>
+                <td><code>5/6</code> next-token match; indistinguishable decoy timing</td>
+              </tr>
+              <tr>
+                <td><strong>Compact <code>q4p</code> on Apple M4</strong></td>
+                <td><strong><code>0.61&times; – 0.81&times;</code></strong> native FP32 MPS; <code>1.01&times;</code> CPU</td>
+                <td><code>0.625 B/param</code> (~44% smaller <code>.seal</code> package)</td>
+              </tr>
+              <tr>
+                <td><strong>Hardware Security Element + Hybrid PQC</strong></td>
+                <td><strong><code>+3.48%</code></strong> p50 latency overhead (within <code>5%</code> budget)</td>
+                <td><code>8/8</code> token parity; logit cosine <code>0.9999</code></td>
+              </tr>
+              <tr>
+                <td><strong>Fast Native Compilation</strong> (<code>1.07B</code> model)</td>
+                <td><strong><code>8.78 s</code></strong> total compile time (<code>1.3 GB</code> package)</td>
+                <td>~<code>41&times;</code> faster than pure Python packaging</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="multi-format-parity">Multi-Format 5/5 Parity Matrix</h2>
+        <p>Every universal pipeline is verified end-to-end through <code>seal compile</code> and <code>seal run</code> for numerical accuracy, ciphertext entropy (&ge; <code>7.99 b/B</code>), zero raw weight slabs, fail-closed 1-bit tamper rejection, and zero plaintext disk writes:</p>
+
+        <div class="table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Pipeline</th>
+                <th>Backend</th>
+                <th>Numerical Parity</th>
+                <th>Raw Slabs</th>
+                <th>1-Bit Tamper</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td><strong>Hugging Face <code>BertModel</code></strong> (<code>safetensors</code> + <code>config.json</code>)</td>
+                <td><span class="badge badge--slate">Universal ONNX</span></td>
+                <td><code>cos &ge; 0.999</code> vs. PyTorch FP32</td>
+                <td><code>0</code></td>
+                <td>Fail-closed</td>
+                <td><span class="badge badge--lime">PASS</span></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><strong>Standalone <code>.safetensors</code></strong> (3-layer MLP)</td>
+                <td><span class="badge badge--slate">Universal ONNX</span></td>
+                <td><code>cos &ge; 0.999</code> vs. PyTorch FP32</td>
+                <td><code>0</code></td>
+                <td>Fail-closed</td>
+                <td><span class="badge badge--lime">PASS</span></td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td><strong>Generic GGUF v3</strong> (mixed <code>F32</code>/<code>F16</code>/<code>Q8_0</code>/<code>Q4_0</code> + decoder)</td>
+                <td><span class="badge badge--purple">Universal GGUF</span></td>
+                <td><code>cos &ge; 0.999</code> (layer + full forward)</td>
+                <td><code>0</code></td>
+                <td>Fail-closed</td>
+                <td><span class="badge badge--lime">PASS</span></td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td><strong>Universal ONNX Regression</strong> (ResNet CNN, Transformer MHA, Deep MLP)</td>
+                <td><span class="badge badge--slate">Universal ONNX</span></td>
+                <td>3/3 PASS (<code>cos &ge; 0.999</code>)</td>
+                <td><code>0</code></td>
+                <td>Fail-closed</td>
+                <td><span class="badge badge--lime">PASS</span></td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td><strong>CLI &amp; Documentation Parity</strong></td>
+                <td>Unified CLI</td>
+                <td>31/31 compile + run flags matched</td>
+                <td>n/a</td>
+                <td>Verified</td>
+                <td><span class="badge badge--lime">PASS</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="security-audits">Automated Security Audit Coverage</h2>
+        <p>Every Seal release passes automated red-team verification across six adversarial categories, each validated against an unprotected positive control:</p>
+        <ul>
+          <li><strong>Cryptographic Known Answer Tests:</strong> Standard RFC/NIST KATs for hashing, MACs, authenticated encryption, digital signatures, and hybrid post-quantum primitives.</li>
+          <li><strong>Side-Channel &amp; Fault Injection:</strong> First- and second-order trace correlation tests verify leakage stays at the statistical noise floor; transient and persistent 1-bit faults are caught deterministically.</li>
+          <li><strong>Driver &amp; Extraction Resistance:</strong> Large-scale GPU driver capture regression and chosen-input probing collapse weight recovery to noise while triggering active anti-distillation protection with zero false positives on natural inputs.</li>
+          <li><strong>Hardware Binding &amp; Anti-Rollback:</strong> Cross-device cloning, VM/disk snapshot restoration, tampered boot policies (PCR flips / unlocked bootloaders), and forged receipts are rejected cleanly.</li>
+          <li><strong>Binary &amp; Decompiler Hygiene:</strong> Automated headless decompiler audits verify zero leaked cryptographic constants, internal strings, or debug symbols in shipped binaries.</li>
+          <li><strong>Memory Safety Fuzzing:</strong> Over <code>150,000</code> sanitizer-instrumented (ASan/UBSan + libFuzzer) parser and runtime executions with <code>0</code> crashes and <code>0</code> undefined behavior.</li>
+        </ul>
+
+        <h2 id="reproducibility">Quick Local Verification</h2>
+        <p>You can verify fidelity, tamper rejection, and latency on your own model directly with the CLI:</p>
+
+        <pre><code class="language-bash"># 1. Compile your model into a .seal package
+seal compile model.onnx -o model.seal --quant q8
+
+# 2. Run protected inference and save output tensor for cosine comparison
+seal run --seal-file model.seal --input-npy input.npy --output-npy sealed_out.npy --benchmark 10
+
+# 3. Verify fail-closed integrity (any 1-bit flip fails authentication immediately)
+python3 -c '
+data = bytearray(open("model.seal", "rb").read())
+data[-1] ^= 0x01
+open("tampered.seal", "wb").write(data)
+'
+seal run --seal-file tampered.seal --random-input   # exits non-zero</code></pre>
+
+        <nav class="doc-pager" aria-label="Pagination">
+          <a class="pager-link pager-prev" href="../../security/threat-model/">
+            <span class="pager-dir">← Previous</span>
+            <span class="pager-title">Threat Model &amp; PQC</span>
+          </a>
+        </nav>
+      </article>
+    </main>
+
+    <aside class="docs-toc" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <nav class="toc-nav" data-toc-list></nav>
+    </aside>
+  </div>
+
+  <div class="search-modal" id="docs-search-modal" role="dialog" aria-modal="true" aria-label="Search documentation" hidden>
+    <div class="search-modal-backdrop" data-close-search></div>
+    <div class="search-modal-panel">
+      <div class="search-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+        <input type="search" class="search-input" data-search-input placeholder="Search Seal docs..." autocomplete="off">
+        <kbd>ESC</kbd>
+      </div>
+      <div class="search-results" data-search-results role="listbox"></div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+        <span><kbd>↵</kbd> open</span>
+        <span><kbd>ESC</kbd> close</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

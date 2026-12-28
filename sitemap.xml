@@ -28,4 +28,14 @@
   <url><loc>https://tamperproof.io/developers/</loc></url>
   <url><loc>https://tamperproof.io/product/</loc></url>
   <url><loc>https://tamperproof.io/research/</loc></url>
+  <url><loc>https://tamperproof.io/docs/</loc></url>
+  <url><loc>https://tamperproof.io/docs/quickstart/</loc></url>
+  <url><loc>https://tamperproof.io/docs/concepts/architecture/</loc></url>
+  <url><loc>https://tamperproof.io/docs/formats/</loc></url>
+  <url><loc>https://tamperproof.io/docs/guides/deployments/</loc></url>
+  <url><loc>https://tamperproof.io/docs/reference/cli/</loc></url>
+  <url><loc>https://tamperproof.io/docs/reference/sdk/</loc></url>
+  <url><loc>https://tamperproof.io/docs/reference/containers/</loc></url>
+  <url><loc>https://tamperproof.io/docs/security/threat-model/</loc></url>
+  <url><loc>https://tamperproof.io/docs/security/verification/</loc></url>
 </urlset>

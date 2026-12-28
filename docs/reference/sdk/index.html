@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SDK &amp; Runtime Integrations | Seal Docs</title>
+  <meta name="description" content="Embed Seal protected inference in Python, Rust, and C applications, or integrate directly with ONNX Runtime (com.seal) and GGML.">
+  <link rel="canonical" href="https://docs.tamperproof.io/reference/sdk/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../../assets/docs.css">
+  <script>
+    (function(){
+      var t = localStorage.getItem('seal-docs-theme');
+      if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/docs.js"></script>
+</head>
+<body data-root="../../" data-page="sdk" data-section="reference">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <div class="docs-header-left">
+        <button class="sidebar-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="docs-sidebar">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+        </button>
+        <a class="docs-brand" href="../../">
+          <img src="../../assets/mark.svg" alt="" width="24" height="24">
+          <span class="docs-brand-name">Seal</span>
+          <span class="docs-brand-badge">Docs</span>
+        </a>
+        <nav class="docs-top-nav" aria-label="Documentation sections">
+          <a href="../../" data-section-link="get-started">Get Started</a>
+          <a href="../../formats/" data-section-link="formats-guides">Formats &amp; Guides</a>
+          <a href="../../reference/cli/" class="is-active" data-section-link="reference">Reference</a>
+          <a href="../../security/threat-model/" data-section-link="security">Security</a>
+        </nav>
+      </div>
+      <div class="docs-header-right">
+        <button class="search-trigger" type="button" data-open-search aria-label="Search documentation">
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+          <span>Search docs...</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode">
+          <span class="icon-sun" aria-hidden="true">☀</span>
+          <span class="icon-moon" aria-hidden="true">☾</span>
+        </button>
+        <a class="header-ext-link" href="https://tamperproof.io/" rel="noopener">tamperproof.io</a>
+        <a class="header-ext-link" href="https://github.com/tamperproofai" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" data-close-sidebar hidden></div>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" id="docs-sidebar" aria-label="Documentation navigation">
+      <nav class="sidebar-nav">
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Get Started</div>
+          <ul>
+            <li><a href="../../" data-nav-page="overview">Overview</a></li>
+            <li><a href="../../quickstart/" data-nav-page="quickstart">Quickstart</a></li>
+            <li><a href="../../concepts/architecture/" data-nav-page="architecture">Architecture</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Model Formats &amp; Guides</div>
+          <ul>
+            <li><a href="../../formats/" data-nav-page="formats">Universal Formats</a></li>
+            <li><a href="../../guides/deployments/" data-nav-page="deployments">Deployment Tiers &amp; Hardware</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Reference</div>
+          <ul>
+            <li><a href="../../reference/cli/" data-nav-page="cli">CLI Reference</a></li>
+            <li><a href="../../reference/sdk/" aria-current="page" data-nav-page="sdk">SDK &amp; Runtime Integrations</a></li>
+            <li><a href="../../reference/containers/" data-nav-page="containers">Package Overview</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Security</div>
+          <ul>
+            <li><a href="../../security/threat-model/" data-nav-page="threat-model">Threat Model &amp; PQC</a></li>
+            <li><a href="../../security/verification/" data-nav-page="verification">Benchmarks &amp; Verification</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="docs-main" id="main-content">
+      <article class="doc-article">
+        <header class="doc-header">
+          <div class="page-eyebrow">Reference</div>
+          <h1>SDK &amp; Runtime Integrations</h1>
+          <p class="doc-lead">Embed Seal protected inference directly into Python, Rust, and C/C++ services, or plug into existing ONNX Runtime and GGML pipelines.</p>
+        </header>
+
+        <h2 id="sdk-lifecycle">High-Level SDK Lifecycle</h2>
+        <p>Every Seal SDK follows the same four-step lifecycle: <strong>open</strong> a <code>.seal</code> package with an accelerator preference and optional license/lease, <strong>run</strong> end-to-end inference, <strong>inspect</strong> telemetry or signed execution receipts, and <strong>close</strong> to scrub live session state from memory.</p>
+
+        <div class="code-tabs" data-tab-group="sdk-lang">
+          <div class="code-tabs-bar" role="tablist">
+            <button class="code-tab is-active" type="button" role="tab" aria-selected="true" data-tab="python">Python (<code>seal</code>)</button>
+            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="rust">Rust (<code>seal-rs</code>)</button>
+            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="c">C (<code>seal.h</code>)</button>
+          </div>
+          <div class="code-tab-panel is-active" role="tabpanel" data-tab-panel="python">
+            <pre><code class="language-python">import seal
+
+with seal.open("model.seal", accel="auto", license_path="~/.seal/licenses/model.seal-license") as model:
+    # Autoregressive generation (LLMs)
+    result = model.generate(prompt_ids=[1, 42, 128], steps=16, top_k=5)
+
+    # Verify cryptographic execution receipt
+    receipt = model.receipt()
+    assert seal.verify_receipt(receipt, pubkey_hex=EXPECTED_PUBKEY)</code></pre>
+          </div>
+          <div class="code-tab-panel" role="tabpanel" data-tab-panel="rust" hidden>
+            <pre><code class="language-rust">use seal_rs::{Accel, OpenOptions, SealSession};
+
+let mut session = SealSession::open(
+    "model.seal",
+    OpenOptions::default().accel(Accel::Auto),
+)?;
+
+let tokens = session.generate(&amp;[1, 42, 128], 16)?;
+let receipt = session.receipt()?;
+session.close();</code></pre>
+          </div>
+          <div class="code-tab-panel" role="tabpanel" data-tab-panel="c" hidden>
+            <pre><code class="language-c">#include &lt;seal/seal.h&gt;
+
+seal_ctx_t *ctx = NULL;
+seal_open("model.seal", /*ticket=*/NULL, SEAL_ACCEL_AUTO, &amp;ctx);
+
+int32_t prompt[] = {1, 42, 128};
+int32_t out_ids[16];
+seal_generate(ctx, prompt, 3, 16, out_ids);
+
+seal_close(ctx); // scrubs live session state</code></pre>
+          </div>
+        </div>
+
+        <div class="callout note">
+          <div class="callout-title">End-to-End Execution Boundary</div>
+          <p>The native fused SDK intentionally exposes only end-to-end model operations (generation, encoding, tensor forward pass, and RL reward scoring). Individual layer weight reads and single-layer matrix-vector probes are not exposed through the public API.</p>
+        </div>
+
+        <h2 id="inference-modes">Supported Inference Operations</h2>
+        <div class="table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>Operation</th>
+                <th>Target Architectures</th>
+                <th>Outputs</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Generate</strong></td>
+                <td>Autoregressive decoder LLMs (Llama, Qwen, Mistral, Gemma, Phi)</td>
+                <td>Generated token IDs and optional top-k logits</td>
+              </tr>
+              <tr>
+                <td><strong>Encode</strong></td>
+                <td>Bidirectional encoders (BERT, BGE, ViT)</td>
+                <td>Pooled (CLS / mean) and optionally L2-normalized embeddings</td>
+              </tr>
+              <tr>
+                <td><strong>Forward Tensor</strong></td>
+                <td>CNNs, MLPs, multimodal and arbitrary ONNX graphs</td>
+                <td>Continuous output tensors (<code>float32</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Score RL</strong></td>
+                <td>Sealed reward models and policy graders</td>
+                <td>Scalar reward paired with an input-bound signed receipt</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="policy-and-telemetry">Licensing, Receipts &amp; Policy Controls</h2>
+        <ul>
+          <li><strong>Offline &amp; Online Leases:</strong> Apply signed, time-bounded, epoch-monotonic leases or pin an independent authority public key. Revoked or expired leases immediately invalidate session secrets.</li>
+          <li><strong>Signed Execution Receipts:</strong> Every session can emit cryptographically signed receipts attesting to query counts, integrity status, and optional RL input bindings for downstream audit pipelines.</li>
+          <li><strong>Tamper &amp; Anti-Distillation Policies:</strong> Configure either fail-closed error returns or silent decoy mode, apply cumulative query budgets, and select domain-calibrated anti-distillation profiles (LLM, tabular, or RL grader).</li>
+          <li><strong>Hardware Accelerators:</strong> Select <code>auto</code>, <code>cpu</code>, <code>metal</code> (Apple Silicon), or <code>cuda</code> (NVIDIA GPUs) at session open time.</li>
+        </ul>
+
+        <h2 id="runtime-integrations">ONNX Runtime &amp; GGML Integrations</h2>
+        <p>For teams with existing inference infrastructure, Seal ships native integrations for both ONNX Runtime and GGML-based runtimes:</p>
+
+        <h3 id="ort-integration">ONNX Runtime Custom Operators (<code>com.seal</code>)</h3>
+        <p>The universal ONNX backend registers a custom operator domain (<code>com.seal</code>) with ONNX Runtime, replacing weight-bearing linear and 2D convolution layers with protected operators (<code>com.seal::SealedLinear</code> and <code>com.seal::SealedConv2d</code>). The encrypted graph skeleton is decrypted strictly in memory to initialize the ORT session and immediately zeroized, while weights remain encrypted and are evaluated on-the-fly without materializing full weight matrices in RAM.</p>
+
+        <h3 id="ggml-integration">GGML Protected Matrix Multiplication</h3>
+        <p>The universal GGUF backend provides a zero-dependency C++20 engine that intercepts matrix multiplication (<code>seal_ggml_mul_mat</code>) and embedding lookups directly on encrypted GGUF tensors, supporting both single-layer execution and full decoder forward passes (RMSNorm, GQA/MHA, RoPE, SwiGLU) with zero plaintext <code>.gguf</code> files written to disk.</p>
+
+        <nav class="doc-pager" aria-label="Pagination">
+          <a class="pager-link pager-prev" href="../../reference/cli/">
+            <span class="pager-dir">← Previous</span>
+            <span class="pager-title">CLI Reference</span>
+          </a>
+          <a class="pager-link pager-next" href="../../reference/containers/">
+            <span class="pager-dir">Next →</span>
+            <span class="pager-title">Package Overview</span>
+          </a>
+        </nav>
+      </article>
+    </main>
+
+    <aside class="docs-toc" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <nav class="toc-nav" data-toc-list></nav>
+    </aside>
+  </div>
+
+  <div class="search-modal" id="docs-search-modal" role="dialog" aria-modal="true" aria-label="Search documentation" hidden>
+    <div class="search-modal-backdrop" data-close-search></div>
+    <div class="search-modal-panel">
+      <div class="search-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+        <input type="search" class="search-input" data-search-input placeholder="Search Seal docs..." autocomplete="off">
+        <kbd>ESC</kbd>
+      </div>
+      <div class="search-results" data-search-results role="listbox"></div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+        <span><kbd>↵</kbd> open</span>
+        <span><kbd>ESC</kbd> close</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

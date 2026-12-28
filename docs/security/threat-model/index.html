@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Threat Model &amp; Post-Quantum Security | Seal Docs</title>
+  <meta name="description" content="Seal's honest threat model: cryptographic guarantees vs. economic friction, Ring-0 boundaries, Hardware Security Elements, and ML-KEM-768 / ML-DSA-65 hybrid post-quantum security.">
+  <link rel="canonical" href="https://docs.tamperproof.io/security/threat-model/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../../assets/docs.css">
+  <script>
+    (function(){
+      var t = localStorage.getItem('seal-docs-theme');
+      if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/docs.js"></script>
+</head>
+<body data-root="../../" data-page="threat-model" data-section="security">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <div class="docs-header-left">
+        <button class="sidebar-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="docs-sidebar">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+        </button>
+        <a class="docs-brand" href="../../">
+          <img src="../../assets/mark.svg" alt="" width="24" height="24">
+          <span class="docs-brand-name">Seal</span>
+          <span class="docs-brand-badge">Docs</span>
+        </a>
+        <nav class="docs-top-nav" aria-label="Documentation sections">
+          <a href="../../" data-section-link="get-started">Get Started</a>
+          <a href="../../formats/" data-section-link="formats-guides">Formats &amp; Guides</a>
+          <a href="../../reference/cli/" data-section-link="reference">Reference</a>
+          <a href="../../security/threat-model/" class="is-active" data-section-link="security">Security</a>
+        </nav>
+      </div>
+      <div class="docs-header-right">
+        <button class="search-trigger" type="button" data-open-search aria-label="Search documentation">
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+          <span>Search docs...</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode">
+          <span class="icon-sun" aria-hidden="true">☀</span>
+          <span class="icon-moon" aria-hidden="true">☾</span>
+        </button>
+        <a class="header-ext-link" href="https://tamperproof.io/" rel="noopener">tamperproof.io</a>
+        <a class="header-ext-link" href="https://github.com/tamperproofai" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" data-close-sidebar hidden></div>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" id="docs-sidebar" aria-label="Documentation navigation">
+      <nav class="sidebar-nav">
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Get Started</div>
+          <ul>
+            <li><a href="../../" data-nav-page="overview">Overview</a></li>
+            <li><a href="../../quickstart/" data-nav-page="quickstart">Quickstart</a></li>
+            <li><a href="../../concepts/architecture/" data-nav-page="architecture">Architecture</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Model Formats &amp; Guides</div>
+          <ul>
+            <li><a href="../../formats/" data-nav-page="formats">Universal Formats</a></li>
+            <li><a href="../../guides/deployments/" data-nav-page="deployments">Deployment Tiers &amp; Hardware</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Reference</div>
+          <ul>
+            <li><a href="../../reference/cli/" data-nav-page="cli">CLI Reference</a></li>
+            <li><a href="../../reference/sdk/" data-nav-page="sdk">SDK &amp; Runtime Integrations</a></li>
+            <li><a href="../../reference/containers/" data-nav-page="containers">Package Overview</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Security</div>
+          <ul>
+            <li><a href="../../security/threat-model/" aria-current="page" data-nav-page="threat-model">Threat Model &amp; PQC</a></li>
+            <li><a href="../../security/verification/" data-nav-page="verification">Benchmarks &amp; Verification</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="docs-main" id="main-content">
+      <article class="doc-article">
+        <header class="doc-header">
+          <div class="page-eyebrow">Security</div>
+          <h1>Threat Model &amp; Post-Quantum Security</h1>
+          <p class="doc-lead">Seal explicitly distinguishes provable cryptographic guarantees from bounded economic friction—and documents exact boundaries across software-only, hardware-anchored, and Confidential Computing deployments.</p>
+        </header>
+
+        <div class="callout boundary">
+          <div class="callout-title">Security Honesty Principle</div>
+          <p>Seal follows <strong>Kerckhoffs' Principle</strong>: security never relies on keeping the runtime architecture secret. Under a privileged Ring-0 adversary with full OS, driver, and debugger control and no hardware root of trust, virtual black-box obfuscation is impossible in pure software—an attacker can lift the entire protected artifact to run as a bulky local oracle. Preventing cross-device cloning and snapshot rollback requires hardware anchoring (HSEs), and full post-unseal memory confidentiality against malicious hosts requires a Confidential Computing TEE.</p>
+        </div>
+
+        <h2 id="execution-tiers">Native Fused vs. Universal Backends</h2>
+        <p>Choose the execution backend that matches your threat model and model architecture:</p>
+
+        <div class="table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>Native Fused Backend</th>
+                <th>Universal ONNX / GGUF Backends</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Weights &amp; Graph at Rest</strong></td>
+                <td>Authenticated encryption (AEAD) with per-build keys; zero plaintext weight slabs.</td>
+                <td>Authenticated encryption (AEAD) of weightless graph skeleton + per-layer split-share payloads; zero plaintext weight slabs.</td>
+              </tr>
+              <tr>
+                <td><strong>Plaintext Disk Leakage</strong></td>
+                <td>Never written to disk.</td>
+                <td>Never written to disk; skeletons are decrypted strictly in RAM and immediately scrubbed.</td>
+              </tr>
+              <tr>
+                <td><strong>Activation Boundary</strong></td>
+                <td><strong>Protected (Fused):</strong> Intermediate activations remain protected across fused layers inside the runtime.</td>
+                <td><strong>Canonical at Op Boundary:</strong> Standard <code>float32</code> activations cross between protected linear/conv ops and host framework non-linear ops.</td>
+              </tr>
+              <tr>
+                <td><strong>Best Fit</strong></td>
+                <td>High-assurance LLM deployments requiring activation protection, hardware-bound licensing, and anti-distillation telemetry.</td>
+                <td>Drop-in weight IP protection for arbitrary ONNX, SafeTensors/HF, and GGUF architectures.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout boundary">
+          <div class="callout-title">Universal Backend Activation Boundary</div>
+          <p>Because canonical activations enter and exit protected operators in the universal ONNX and GGUF backends, a local attacker with a live debugger attached to the host process can probe individual linear layers with chosen inputs. Deployments requiring resistance against chosen-input layer-by-layer oracle extraction should use the <strong>Native Fused backend</strong> and/or hardware TEE isolation.</p>
+        </div>
+
+        <h2 id="ring0-boundaries">Defense Layers &amp; Ring-0 Boundaries</h2>
+        <div class="table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>Threat Vector</th>
+                <th>Pure Software Protection</th>
+                <th>With Hardware Security Element (HSE)</th>
+                <th>With Confidential GPU TEE</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Static Weight Extraction</strong></td>
+                <td><span class="badge badge--lime">Blocked</span> (AEAD + split shares)</td>
+                <td><span class="badge badge--lime">Blocked</span></td>
+                <td><span class="badge badge--lime">Blocked</span></td>
+              </tr>
+              <tr>
+                <td><strong>Tampering &amp; Patching</strong></td>
+                <td><span class="badge badge--lime">Detected</span> (fail-closed AEAD + integrity binding)</td>
+                <td><span class="badge badge--lime">Blocked</span> (HW boot-policy gates)</td>
+                <td><span class="badge badge--lime">Blocked</span> (attested measurement)</td>
+              </tr>
+              <tr>
+                <td><strong>Cross-Device Cloning</strong></td>
+                <td>High economic friction (space-hard key binding)</td>
+                <td><span class="badge badge--lime">Cryptographically Blocked</span> (non-exportable chip key)</td>
+                <td><span class="badge badge--lime">Cryptographically Blocked</span></td>
+              </tr>
+              <tr>
+                <td><strong>VM / Disk Snapshot Rollback</strong></td>
+                <td>Detected with online lease witness</td>
+                <td><span class="badge badge--lime">Cryptographically Blocked</span> (HW monotonic counter)</td>
+                <td><span class="badge badge--lime">Cryptographically Blocked</span></td>
+              </tr>
+              <tr>
+                <td><strong>Live Ring-0 DRAM / VRAM Inspection</strong></td>
+                <td>High friction (masked execution &amp; probe detection)</td>
+                <td>High friction (keys scrubbed pre-inference)</td>
+                <td><span class="badge badge--lime">Hardware Encrypted</span> (SEV-SNP / TDX + H100 CC)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="post-quantum">Hardware Security Elements &amp; Post-Quantum Hybrid (<code>ML-KEM-768</code> / <code>ML-DSA-65</code>)</h2>
+        <p>Seal supports anchoring protected execution to physical Hardware Security Elements—<strong>Apple Secure Enclave (SEP)</strong>, <strong>TPM 2.0 / Pluton</strong>, <strong>Android StrongBox</strong>, and <strong>PKCS#11 HSMs</strong>—combined with NIST-standardized post-quantum cryptography to defend against Harvest-Now-Decrypt-Later (HNDL) threats:</p>
+        <ul>
+          <li><strong>Hybrid Key Wrapping (<code>ECDH + ML-KEM-768</code>):</strong> Device-bound key release combines a non-exportable hardware P-256 secret with a post-quantum <code>ML-KEM-768</code> shared secret. Losing either component invalidates key derivation completely.</li>
+          <li><strong>Hardware Boot Posture &amp; Anti-Rollback:</strong> TPM 2.0 PCR policy gates, encrypted TPM bus sessions, Android Verified Boot / StrongBox checks, and macOS SIP/AMFI posture verification block unsigned kernel drivers and tampered environments; hardware monotonic counters reject VM and disk snapshot rollbacks.</li>
+          <li><strong>Hybrid Post-Quantum Receipts (<code>P-256 + ML-DSA-65</code>):</strong> Execution receipts can be dual-signed with a hardware-rooted identity key and <code>ML-DSA-65</code> for long-term non-repudiation.</li>
+        </ul>
+
+        <h2 id="anti-distillation">Anti-Distillation, Watermarking &amp; Continuous Red-Teaming</h2>
+        <ul>
+          <li><strong>Active Extraction Detection:</strong> Seal monitors query patterns for automated boundary probing, finite-difference/SPSA sweeps, and bulk scraping without penalizing normal traffic, transitioning suspicious sessions into degraded decoy responses and emitting signed breach telemetry.</li>
+          <li><strong>Calibrated Canary Watermarking:</strong> Optional per-build watermarks enable statistical provenance verification even if a model is distilled through black-box API queries.</li>
+          <li><strong>Automated Red-Team Regression Gates:</strong> Every release is tested against automated side-channel, fault-injection, binary-patching, decompiler-hygiene, rollback, and fuzzing suites—each paired with an unprotected positive control to confirm the attack works before verifying that Seal stops it.</li>
+        </ul>
+
+        <nav class="doc-pager" aria-label="Pagination">
+          <a class="pager-link pager-prev" href="../../reference/containers/">
+            <span class="pager-dir">← Previous</span>
+            <span class="pager-title">Package Overview</span>
+          </a>
+          <a class="pager-link pager-next" href="../../security/verification/">
+            <span class="pager-dir">Next →</span>
+            <span class="pager-title">Benchmarks &amp; Verification</span>
+          </a>
+        </nav>
+      </article>
+    </main>
+
+    <aside class="docs-toc" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <nav class="toc-nav" data-toc-list></nav>
+    </aside>
+  </div>
+
+  <div class="search-modal" id="docs-search-modal" role="dialog" aria-modal="true" aria-label="Search documentation" hidden>
+    <div class="search-modal-backdrop" data-close-search></div>
+    <div class="search-modal-panel">
+      <div class="search-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+        <input type="search" class="search-input" data-search-input placeholder="Search Seal docs..." autocomplete="off">
+        <kbd>ESC</kbd>
+      </div>
+      <div class="search-results" data-search-results role="listbox"></div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+        <span><kbd>↵</kbd> open</span>
+        <span><kbd>ESC</kbd> close</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

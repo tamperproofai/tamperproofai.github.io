@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Architecture | Seal Docs</title>
+  <meta name="description" content="How Seal protects model weights at rest and during execution using authenticated .seal packages, transient tile evaluation, and native fused execution.">
+  <link rel="canonical" href="https://docs.tamperproof.io/concepts/architecture/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../../assets/docs.css">
+  <script>
+    (function(){
+      var t = localStorage.getItem('seal-docs-theme');
+      if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/docs.js"></script>
+</head>
+<body data-root="../../" data-page="architecture" data-section="get-started">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <div class="docs-header-left">
+        <button class="sidebar-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="docs-sidebar">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+        </button>
+        <a class="docs-brand" href="../../">
+          <img src="../../assets/mark.svg" alt="" width="24" height="24">
+          <span class="docs-brand-name">Seal</span>
+          <span class="docs-brand-badge">Docs</span>
+        </a>
+        <nav class="docs-top-nav" aria-label="Documentation sections">
+          <a href="../../" data-section-link="get-started" class="is-active">Get Started</a>
+          <a href="../../formats/" data-section-link="formats-guides">Formats &amp; Guides</a>
+          <a href="../../reference/cli/" data-section-link="reference">Reference</a>
+          <a href="../../security/threat-model/" data-section-link="security">Security</a>
+        </nav>
+      </div>
+      <div class="docs-header-right">
+        <button class="search-trigger" type="button" data-open-search aria-label="Search documentation">
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+          <span>Search docs...</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode">
+          <span class="icon-sun" aria-hidden="true">☀</span>
+          <span class="icon-moon" aria-hidden="true">☾</span>
+        </button>
+        <a class="header-ext-link" href="https://tamperproof.io/" rel="noopener">tamperproof.io</a>
+        <a class="header-ext-link" href="https://github.com/tamperproofai" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" data-close-sidebar hidden></div>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" id="docs-sidebar" aria-label="Documentation navigation">
+      <nav class="sidebar-nav">
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Get Started</div>
+          <ul>
+            <li><a href="../../" data-nav-page="overview">Overview</a></li>
+            <li><a href="../../quickstart/" data-nav-page="quickstart">Quickstart</a></li>
+            <li><a href="../../concepts/architecture/" data-nav-page="architecture" aria-current="page">Architecture</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Model Formats &amp; Guides</div>
+          <ul>
+            <li><a href="../../formats/" data-nav-page="formats">Universal Formats</a></li>
+            <li><a href="../../guides/deployments/" data-nav-page="deployments">Deployment Tiers &amp; Hardware</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Reference</div>
+          <ul>
+            <li><a href="../../reference/cli/" data-nav-page="cli">CLI Reference</a></li>
+            <li><a href="../../reference/sdk/" data-nav-page="sdk">SDK &amp; Runtime API</a></li>
+            <li><a href="../../reference/containers/" data-nav-page="containers">Package Format</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Security</div>
+          <ul>
+            <li><a href="../../security/threat-model/" data-nav-page="threat-model">Threat Model &amp; PQC</a></li>
+            <li><a href="../../security/verification/" data-nav-page="verification">Verification &amp; Benchmarks</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="docs-main" id="main-content">
+      <article class="doc-article">
+        <header class="doc-header">
+          <div class="page-eyebrow">Get Started</div>
+          <h1>How Seal Works</h1>
+          <p class="doc-lead">Seal replaces raw model checkpoints with authenticated <code>.seal</code> packages that evaluate weights in small, transient memory tiles rather than bulk-decrypting them into host RAM.</p>
+        </header>
+
+        <h2 id="pipeline">Compile-to-Execute Pipeline</h2>
+        <p>Standard inference engines load an entire weight file directly into contiguous RAM or VRAM. Seal separates compilation from execution so complete plaintext parameter matrices never sit on disk or in a heap buffer.</p>
+
+        <figure class="doc-diagram">
+          <svg viewBox="0 0 740 185" width="100%" role="img" aria-label="Seal compile and execution pipeline">
+            <defs>
+              <marker id="arrow-arch" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/>
+              </marker>
+            </defs>
+            <g fill="none" stroke="currentColor" stroke-width="1.3">
+              <rect x="12" y="28" width="144" height="118" rx="8" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
+              <text x="84" y="56" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="600" stroke="none">Model Checkpoint</text>
+              <text x="84" y="80" text-anchor="middle" fill="var(--text-muted)" font-size="11" stroke="none">.onnx / .safetensors</text>
+              <text x="84" y="98" text-anchor="middle" fill="var(--text-muted)" font-size="11" stroke="none">Hugging Face dir / URI</text>
+              <text x="84" y="116" text-anchor="middle" fill="var(--text-muted)" font-size="11" stroke="none">.gguf (v2 / v3)</text>
+
+              <line x1="156" y1="87" x2="192" y2="87" stroke="var(--accent)" marker-end="url(#arrow-arch)"/>
+
+              <rect x="196" y="20" width="160" height="134" rx="8" fill="var(--bg-subtle)" stroke="var(--accent-border)"/>
+              <text x="276" y="48" text-anchor="middle" fill="var(--accent)" font-size="12.5" font-weight="600" stroke="none">seal compile</text>
+              <text x="276" y="72" text-anchor="middle" fill="var(--text-muted)" font-size="11" stroke="none">Separate graph &amp; weights</text>
+              <text x="276" y="91" text-anchor="middle" fill="var(--text-muted)" font-size="11" stroke="none">Quantize &amp; protect tensors</text>
+              <text x="276" y="110" text-anchor="middle" fill="var(--text-muted)" font-size="11" stroke="none">Authenticate with AEAD</text>
+              <text x="276" y="132" text-anchor="middle" fill="var(--text-subtle)" font-size="10" stroke="none">Per-build unique keys</text>
+
+              <line x1="356" y1="87" x2="392" y2="87" stroke="var(--accent)" marker-end="url(#arrow-arch)"/>
+
+              <rect x="396" y="28" width="144" height="118" rx="8" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
+              <text x="468" y="56" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="600" stroke="none">.seal Package</text>
+              <text x="468" y="80" text-anchor="middle" fill="var(--text-muted)" font-size="11" stroke="none">Encrypted graph skeleton</text>
+              <text x="468" y="98" text-anchor="middle" fill="var(--text-muted)" font-size="11" stroke="none">Encrypted weight payloads</text>
+              <text x="468" y="118" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="600" stroke="none">Fail-closed integrity</text>
+
+              <line x1="540" y1="87" x2="576" y2="87" stroke="var(--accent)" marker-end="url(#arrow-arch)"/>
+
+              <rect x="580" y="20" width="148" height="134" rx="8" fill="var(--bg-subtle)" stroke="var(--accent-border)"/>
+              <text x="654" y="48" text-anchor="middle" fill="var(--accent)" font-size="12.5" font-weight="600" stroke="none">seal run</text>
+              <text x="654" y="72" text-anchor="middle" fill="var(--text-muted)" font-size="11" stroke="none">Verify package in RAM</text>
+              <text x="654" y="91" text-anchor="middle" fill="var(--text-muted)" font-size="11" stroke="none">Transient micro-tile MAC</text>
+              <text x="654" y="110" text-anchor="middle" fill="var(--text-muted)" font-size="11" stroke="none">Zeroize scratch buffers</text>
+              <text x="654" y="132" text-anchor="middle" fill="var(--text-subtle)" font-size="10" stroke="none">0 plaintext disk files</text>
+            </g>
+          </svg>
+          <figcaption>Weights are separated from the model graph, authenticated at compile time, and evaluated in transient micro-tiles at runtime with zero plaintext files written to disk.</figcaption>
+        </figure>
+
+        <h2 id="core-guarantees">Core Protection Mechanisms</h2>
+        <ul>
+          <li><strong>Authenticated Encryption at Rest:</strong> Every <code>.seal</code> package protects both the graph metadata and weight payloads using ChaCha20-Poly1305 AEAD. Any 1-bit modification to the header, directory, or tensor data fails closed before inference executes.</li>
+          <li><strong>Zero Plaintext Disk Leakage:</strong> Decrypted graph structures live strictly in memory. Temporary export artifacts created during compilation are deleted unconditionally.</li>
+          <li><strong>Transient Micro-Tile Execution:</strong> Rather than decrypting an entire layer into RAM before calling BLAS, Seal evaluates weights in small transient tiles inside registers and stack scratch buffers, wiping each tile immediately after accumulation.</li>
+          <li><strong>Per-Build Isolation:</strong> Each compilation derives fresh cryptographic keys, so compromising one build or deployment does not transfer to another.</li>
+        </ul>
+
+        <h2 id="universal-vs-native">Universal vs. Native Fused Execution</h2>
+        <p>Seal provides two execution tiers depending on whether you need broad framework compatibility or deeper runtime hardening:</p>
+
+        <div class="table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>Universal Backends (ONNX / GGUF)</th>
+                <th>Native Fused Backend</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Architecture Coverage</strong></td>
+                <td>Any ONNX graph, Hugging Face model, standalone Safetensors, or GGUF v2/v3 model</td>
+                <td>Supported decoder LLMs (Llama, Qwen, Mistral, Gemma) &amp; fused MLPs</td>
+              </tr>
+              <tr>
+                <td><strong>Weights at Rest &amp; in RAM</strong></td>
+                <td>AEAD-encrypted; transient micro-tile evaluation with immediate scrubbing</td>
+                <td>AEAD-encrypted; fused protected kernels on CPU, Metal, CUDA, and Vulkan</td>
+              </tr>
+              <tr>
+                <td><strong>Intermediate Activations</strong></td>
+                <td>Standard <code>float32</code> tensors cross into host non-linear ops</td>
+                <td>Protected in a transformed representation across fused layers</td>
+              </tr>
+              <tr>
+                <td><strong>Runtime Defenses</strong></td>
+                <td>Fail-closed integrity; optional license &amp; hardware key wrapping</td>
+                <td>Runtime integrity probes, equal-cost decoy fallback, anti-distillation monitoring, signed execution receipts</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout boundary">
+          <div class="callout-title">Security Boundary &mdash; Activation Interfaces</div>
+          <p>In Universal ONNX and Universal GGUF mode, standard <code>float32</code> activations enter and leave protected linear and convolution operators so any third-party graph can run unmodified. If your threat model includes a local attacker attaching a debugger to probe individual layers with chosen inputs, use the <strong>Native Fused</strong> backend and/or hardware Confidential Compute isolation.</p>
+        </div>
+
+        <nav class="doc-pager" aria-label="Pagination">
+          <a class="pager-link pager-prev" href="../../quickstart/">
+            <span class="pager-dir">&larr; Previous</span>
+            <span class="pager-title">Quickstart</span>
+          </a>
+          <a class="pager-link pager-next" href="../../formats/">
+            <span class="pager-dir">Next &rarr;</span>
+            <span class="pager-title">Universal Formats</span>
+          </a>
+        </nav>
+      </article>
+    </main>
+
+    <aside class="docs-toc" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <nav class="toc-nav" data-toc-list></nav>
+    </aside>
+  </div>
+
+  <div class="search-modal" id="docs-search-modal" role="dialog" aria-modal="true" aria-label="Search documentation" hidden>
+    <div class="search-modal-backdrop" data-close-search></div>
+    <div class="search-modal-panel">
+      <div class="search-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+        <input type="search" class="search-input" data-search-input placeholder="Search Seal docs (CLI flags, formats, SDK, security)..." autocomplete="off">
+        <kbd>ESC</kbd>
+      </div>
+      <div class="search-results" data-search-results role="listbox"></div>
+      <div class="search-footer">
+        <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span>
+        <span><kbd>&crarr;</kbd> open</span>
+        <span><kbd>ESC</kbd> close</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
