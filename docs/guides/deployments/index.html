@@ -163,11 +163,10 @@
             <h3 id="lease-step-1">1. Start the Lease Server (Model Vendor)</h3>
             <p>Run the Seal lease service with your signing key and per-customer entitlement policy (expiry window, offline grace period, and revocation list):</p>
             <pre><code class="language-bash"># Vendor-hosted lease server (HTTPS behind your API gateway)
-seal-lease-server \
-  --signing-key ./private_keys/lease_ed25519.key \
-  --policy ./entitlements.json \
-  --grace-hours 72 \
-  --listen 0.0.0.0:8787</code></pre>
+seal lease-server \
+  --seed-hex &lt;64-hex-authority-seed&gt; \
+  --admin-token &lt;admin-bearer-token&gt; \
+  --host 0.0.0.0 --port 8470</code></pre>
           </li>
           <li>
             <h3 id="lease-step-2">2. Run with <code>--lease-url</code> (Customer)</h3>
@@ -196,7 +195,7 @@ seal-lease-server \
             <h3 id="airgap-step-2">2. Model vendor issues a signed per-user <code>.seal-license</code></h3>
             <p>Using the private key kept in your build/licensing environment (never shipped with the <code>.seal</code> file), you sign a license bound to Alice's hardware ID, the exact model build, and an expiration date (e.g., 90 days):</p>
             <pre><code class="language-bash"># Run on your offline licensing authority
-seal-license-issuer \
+seal issue-license \
   --keys ./private_keys/prod-llm-v2_keys.json \
   --host-req alice_host_req.json \
   --customer "alice@acme.com" \
