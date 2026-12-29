@@ -184,6 +184,112 @@ seal run --seal-file model.seal --forward-llm --input-npy token_ids.npy --output
           </li>
         </ol>
 
+        <h2 id="try-huggingface-models">Try Live Sealed Models from Hugging Face</h2>
+        <p>Don't want to compile a model first? Pull any of our <strong>12 pre-sealed <code>.seal</code> models</strong> directly from <a href="https://huggingface.co/tamperproofai" target="_blank" rel="noopener">huggingface.co/tamperproofai</a>. <code>seal serve</code> automatically downloads the encrypted package, verifies its SHA-256 against <code>seal-manifest.json</code> (fail-closed), loads the tokenizer, and serves it locally for <strong>Ollama</strong>, <strong>MLX LM</strong>, <strong>LM Studio</strong>, <strong>llama.cpp</strong>, <strong>vLLM / SGLang</strong>, <strong>Open WebUI</strong>, <strong>Jan</strong>, and <strong>Msty</strong>:</p>
+
+        <div class="table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>Hugging Face Repo</th>
+                <th>Modality</th>
+                <th>Size</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="https://huggingface.co/tamperproofai/Marlin-4B-Q4_K_M-seal" target="_blank" rel="noopener"><code>tamperproofai/Marlin-4B-Q4_K_M-seal</code></a></td>
+                <td>Silent-Reasoning 4B LLM (<code>SimeronAI/Marlin-4B</code>)</td>
+                <td>2.47 GiB</td>
+              </tr>
+              <tr>
+                <td><a href="https://huggingface.co/tamperproofai/Qwen3.5-4B-Q4_0-seal" target="_blank" rel="noopener"><code>tamperproofai/Qwen3.5-4B-Q4_0-seal</code></a></td>
+                <td>4B LLM (<code>Qwen/Qwen3.5-4B</code>)</td>
+                <td>2.47 GiB</td>
+              </tr>
+              <tr>
+                <td><a href="https://huggingface.co/tamperproofai/Qwen-Image-2.1-Turbo-Q4_0-seal" target="_blank" rel="noopener"><code>tamperproofai/Qwen-Image-2.1-Turbo-Q4_0-seal</code></a></td>
+                <td>Image Diffusion (<code>Qwen-Image-2.1-Turbo</code>)</td>
+                <td>4.14 GiB</td>
+              </tr>
+              <tr>
+                <td><a href="https://huggingface.co/tamperproofai/Voxtral-Mini-3B-Q4_K_M-seal" target="_blank" rel="noopener"><code>tamperproofai/Voxtral-Mini-3B-Q4_K_M-seal</code></a></td>
+                <td>Audio / Speech LLM (<code>Voxtral-Mini-3B</code>)</td>
+                <td>2.35 GiB</td>
+              </tr>
+              <tr>
+                <td><a href="https://huggingface.co/tamperproofai/cohere-transcribe-2.0-nano-seal" target="_blank" rel="noopener"><code>tamperproofai/cohere-transcribe-2.0-nano-seal</code></a></td>
+                <td>450M Conformer Speech ASR</td>
+                <td>503 MiB</td>
+              </tr>
+              <tr>
+                <td><a href="https://huggingface.co/tamperproofai/kitten-tts-2-mini-seal" target="_blank" rel="noopener"><code>tamperproofai/kitten-tts-2-mini-seal</code></a></td>
+                <td>Fast Local Text-to-Speech (ONNX)</td>
+                <td>79 MiB</td>
+              </tr>
+              <tr>
+                <td><a href="https://huggingface.co/tamperproofai/vit-base-patch16-224-safeguarded-seal" target="_blank" rel="noopener"><code>tamperproofai/vit-base-patch16-224-safeguarded-seal</code></a></td>
+                <td>ViT-Base with compiled-in unremovable NSFW/violence safeguard</td>
+                <td>94 MiB</td>
+              </tr>
+              <tr>
+                <td><a href="https://huggingface.co/tamperproofai/gpt2-seal" target="_blank" rel="noopener"><code>tamperproofai/gpt2-seal</code></a> &amp; <a href="https://huggingface.co/tamperproofai/SmolLM2-135M-seal" target="_blank" rel="noopener"><code>SmolLM2-135M-seal</code></a></td>
+                <td>Lightweight Causal LMs (124M / 135M)</td>
+                <td>256–284 MiB</td>
+              </tr>
+              <tr>
+                <td><a href="https://huggingface.co/tamperproofai/bge-small-en-v1.5-seal" target="_blank" rel="noopener"><code>bge-small-en-v1.5-seal</code></a>, <a href="https://huggingface.co/tamperproofai/all-MiniLM-L6-v2-seal" target="_blank" rel="noopener"><code>all-MiniLM-L6-v2-seal</code></a>, <a href="https://huggingface.co/tamperproofai/ms-marco-MiniLM-L6-v2-seal" target="_blank" rel="noopener"><code>ms-marco-MiniLM-L6-v2-seal</code></a></td>
+                <td>RAG Embeddings &amp; Reranker</td>
+                <td>57–69 MiB</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="local-server-instructions">Run with Ollama, MLX LM, LM Studio, llama.cpp, vLLM &amp; Open WebUI</h3>
+        <div class="code-tabs" data-tab-group="local-servers-qs">
+          <div class="code-tabs-bar" role="tablist">
+            <button class="code-tab is-active" type="button" role="tab" aria-selected="true" data-tab="qs-ollama">Ollama / Open WebUI</button>
+            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="qs-mlx">MLX LM</button>
+            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="qs-lmstudio">LM Studio / Jan / Msty</button>
+            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="qs-llamacpp">llama.cpp / vLLM</button>
+          </div>
+          <div class="code-tab-panel is-active" role="tabpanel" data-tab-panel="qs-ollama">
+            <pre><code class="language-bash"># 1. Pull, verify SHA-256, and serve on Ollama's default port (11434):
+seal serve --seal-file hf://tamperproofai/Marlin-4B-Q4_K_M-seal --port 11434
+
+# 2. Point Ollama clients, Open WebUI (OLLAMA_BASE_URL), or AnythingLLM at it:
+export OLLAMA_HOST=http://127.0.0.1:11434
+curl -s http://127.0.0.1:11434/api/generate \
+  -d '{"model":"Marlin-4B-Q4_K_M-seal","prompt":"Explain zero-trust AI","stream":false}'</code></pre>
+          </div>
+          <div class="code-tab-panel" role="tabpanel" data-tab-panel="qs-mlx" hidden>
+            <pre><code class="language-bash"># Drop-in replacement for mlx_lm.server on Apple Silicon (port 8080, Metal):
+# Serves /v1/chat/completions, /v1/completions (SSE), and /v1/models + X-Seal-Receipt
+seal serve --seal-file hf://tamperproofai/gpt2-seal --port 8080
+
+curl -s http://127.0.0.1:8080/v1/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model":"gpt2-seal","prompt":"The future of AI security is","max_tokens":32,"stream":true}'</code></pre>
+          </div>
+          <div class="code-tab-panel" role="tabpanel" data-tab-panel="qs-lmstudio" hidden>
+            <pre><code class="language-bash"># Start on LM Studio's standard port (1234):
+seal serve --seal-file hf://tamperproofai/Qwen3.5-4B-Q4_0-seal --port 1234
+
+# In LM Studio, Jan, Msty, or AnythingLLM:
+#   Provider: Custom OpenAI-Compatible
+#   Base URL: http://127.0.0.1:1234/v1
+#   API Key:  local</code></pre>
+          </div>
+          <div class="code-tab-panel" role="tabpanel" data-tab-panel="qs-llamacpp" hidden>
+            <pre><code class="language-bash"># Drop-in replacement for llama-server, vLLM, SGLang, LocalAI, and KoboldCpp:
+seal serve --seal-file hf://tamperproofai/Marlin-4B-Q4_K_M-seal --port 8000
+
+# Any OpenAI SDK / vLLM / llama-server client swaps by changing base_url:
+#   base_url="http://127.0.0.1:8000/v1" (every response includes X-Seal-Receipt)</code></pre>
+          </div>
+        </div>
+
         <h2 id="openai-proxy">Drop-In OpenAI-Compatible Serving (<code>seal serve</code>)</h2>
         <p>Serve any <code>.seal</code> package behind a local OpenAI-compatible HTTP proxy so existing OpenAI SDKs work with zero application-code changes. Every inference response carries a signed <code>X-Seal-Receipt</code> header bound to the artifact SHA-256 and response digest:</p>
         <pre><code class="language-bash">seal serve --seal-file bert.seal --host 127.0.0.1 --port 8080</code></pre>

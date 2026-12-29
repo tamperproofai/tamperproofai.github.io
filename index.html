@@ -390,6 +390,38 @@
       </nav>
     </div>
   </section>
+  <section class="tee-note" id="try-locally" aria-labelledby="try-locally-title">
+    <div class="wrap">
+      <div class="tee-heading">
+        <h2 id="try-locally-title">Try a sealed model locally now.</h2>
+        <p>Pull any of our 12 pre-sealed models from <a href="https://huggingface.co/tamperproofai" target="_blank" rel="noopener">Hugging Face</a> and run protected local inference with zero plaintext weights on disk &mdash; drop-in compatible with <strong>Ollama</strong>, <strong>MLX LM</strong>, <strong>LM Studio</strong>, <strong>llama.cpp</strong>, <strong>vLLM</strong>, <strong>Open WebUI</strong>, <strong>Jan</strong>, and <strong>Msty</strong>.</p>
+      </div>
+      <div class="tee-options">
+        <article class="tee-option tee-featured">
+          <h3>Ollama &amp; Open WebUI</h3>
+          <pre style="margin:.75rem 0;padding:.85rem 1rem;border-radius:6px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12);overflow-x:auto;font-size:.82rem;line-height:1.5;"><code>seal serve --seal-file hf://tamperproofai/Marlin-4B-Q4_K_M-seal --port 11434</code></pre>
+          <p class="tee-scope">Auto-downloads, verifies SHA-256 fail-closed, and serves Ollama <code>/api/*</code> + OpenAI <code>/v1/*</code>.</p>
+        </article>
+        <article class="tee-option">
+          <h3>MLX LM &amp; Apple Silicon</h3>
+          <pre style="margin:.75rem 0;padding:.85rem 1rem;border-radius:6px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12);overflow-x:auto;font-size:.82rem;line-height:1.5;"><code>seal serve --seal-file hf://tamperproofai/Qwen3.5-4B-Q4_0-seal --port 8080</code></pre>
+          <p class="tee-scope">Drop-in for <code>mlx_lm.server</code> with SSE streaming and signed <code>X-Seal-Receipt</code> headers.</p>
+        </article>
+        <article class="tee-option">
+          <h3>LM Studio, llama.cpp &amp; vLLM</h3>
+          <pre style="margin:.75rem 0;padding:.85rem 1rem;border-radius:6px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12);overflow-x:auto;font-size:.82rem;line-height:1.5;"><code>seal serve --seal-file hf://tamperproofai/gpt2-seal --port 1234</code></pre>
+          <p class="tee-scope">Point any OpenAI-compatible client (LM Studio, Jan, Msty, <code>llama-server</code>, vLLM) to <code>/v1</code>.</p>
+        </article>
+      </div>
+      <div class="tee-research" style="margin-top:1.5rem;">
+        <h3>12 live models across LLMs, Diffusion, Speech ASR, TTS &amp; Safeguarded ViT.</h3>
+        <div>
+          <p>Includes <code>Marlin-4B</code>, <code>Qwen3.5-4B</code>, <code>Qwen-Image-2.1-Turbo</code>, <code>Voxtral-Mini-3B</code>, <code>Cohere Transcribe 2.0 Nano</code>, <code>Kitten TTS</code>, and a <code>ViT-Base</code> with compiled-in unremovable safeguards.</p>
+          <p><a href="https://huggingface.co/tamperproofai" target="_blank" rel="noopener">Browse models on Hugging Face ↗</a> &nbsp;·&nbsp; <a href="/docs/quickstart/#try-huggingface-models">Local server setup guides →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
   <section class="tee-note tee-solutions" id="tee" aria-labelledby="tee-title">
     <div class="wrap">
       <div class="tee-heading">
