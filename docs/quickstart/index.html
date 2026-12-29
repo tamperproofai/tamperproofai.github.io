@@ -110,17 +110,12 @@
           <p>To compile your own models and ship production <code>.seal</code> packages, you will need a commercial license or a paid evaluation trial. <a href="https://tamperproof.io/contact/">Contact us &rarr;</a> to request access.</p>
         </div>
 
-        <h2 id="prerequisites">Prerequisites</h2>
+        <h2 id="prerequisites">Prerequisites &amp; Accelerator Support</h2>
         <ul>
-          <li><strong>Platform:</strong> macOS (Apple Silicon with Metal) or Linux <code>x86_64</code> / <code>arm64</code> (CPU or NVIDIA CUDA).</li>
-          <li><strong>Seal CLI &amp; Runtime:</strong> Installed via the Seal SDK package or built from your Seal distribution bundle.</li>
-          <li><strong>Model Weights:</strong> A safe weight format &mdash; <code>.onnx</code>, <code>.safetensors</code>, a local Hugging Face directory, an <code>hf://</code> URI, or a <code>.gguf</code> file.</li>
+          <li><strong>Platforms:</strong> macOS (Apple Silicon) and Linux (<code>x86_64</code> / <code>arm64</code>).</li>
+          <li><strong>Accelerators:</strong> Automatic dispatch (<code>--accel auto</code>) across <strong>Apple Silicon Metal</strong>, <strong>NVIDIA CUDA</strong>, <strong>Vulkan</strong>, and multi-threaded <strong>CPU</strong> (NEON / AVX2 / AVX-512). Override explicitly with <code>--accel metal</code>, <code>--accel cuda</code>, or <code>--accel cpu</code>.</li>
+          <li><strong>Model Weights:</strong> An <code>.onnx</code> graph, <code>.safetensors</code> file, local Hugging Face directory, <code>hf://</code> URI, or <code>.gguf</code> checkpoint.</li>
         </ul>
-
-        <div class="callout warning">
-          <div class="callout-title">No Pickle Weight Files</div>
-          <p><code>seal compile</code> rejects pickle-based weight files (<code>.pt</code>, <code>.pth</code>, <code>.pkl</code>, <code>.pickle</code>, <code>.bin</code>) to prevent arbitrary code execution during compilation. Convert checkpoints to <code>.safetensors</code>, <code>.onnx</code>, or <code>.gguf</code> first.</p>
-        </div>
 
         <h2 id="step-by-step">Compile &amp; Run</h2>
 

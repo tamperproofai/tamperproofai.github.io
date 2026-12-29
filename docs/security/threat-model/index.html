@@ -106,8 +106,8 @@
         </header>
 
         <div class="callout boundary">
-          <div class="callout-title">Kerckhoffs' Principle &amp; Trust Boundaries</div>
-          <p>Seal follows <strong>Kerckhoffs' Principle</strong>: security never relies on keeping the runtime architecture secret. Under a privileged Ring-0 adversary with full OS, driver, and debugger control and no hardware root of trust, virtual black-box obfuscation is impossible in pure software—an attacker can lift the entire protected artifact to run as a bulky local oracle. Preventing cross-device cloning and snapshot rollback requires hardware anchoring (HSEs), and full post-unseal memory confidentiality against malicious hosts requires a Confidential Computing TEE.</p>
+          <div class="callout-title">Kerckhoffs' Principle &amp; Choosing the Right Protection Layer</div>
+          <p>Seal follows <strong>Kerckhoffs' Principle</strong>: security relies on per-build cryptographic keys, hardware bindings, and runtime integrity—never on hiding how the runtime works. Even in <strong>software-only mode (no TEE required)</strong>, Seal cryptographically protects weights on disk and in bulk RAM while imposing sustained reverse-engineering friction against extraction and tampering. When your threat model also requires blocking machine-to-machine copying or VM snapshot rollbacks, add a <strong>Hardware Security Element (HSE)</strong>; when running on a fully untrusted host where an adversary controls the kernel or hypervisor, pair Seal with <strong>Confidential Computing (CPU + GPU TEE)</strong>.</p>
         </div>
 
         <h2 id="execution-tiers">Unified Protection Across Backends</h2>
@@ -215,10 +215,10 @@
             <tbody>
               <tr>
                 <td><strong>Model Owner / Build Pipeline:</strong> The offline compiler that seals weights and signs policies/leases.</td>
-                <td><strong>Host OS, Hypervisor &amp; Orchestrator:</strong> Kubernetes control planes, worker nodes, cloud operators, and host admins (under Mode C TEE).</td>
+                <td><strong>Host OS, Hypervisor &amp; Orchestrator:</strong> Kubernetes control planes, worker nodes, cloud operators, and host admins (when paired with Confidential Computing).</td>
               </tr>
               <tr>
-                <td><strong>Hardware Roots of Trust:</strong> Apple SEP / TPM 2.0 / StrongBox (HSE tiers) or AMD SEV-SNP / Intel TDX + NVIDIA Confidential GPU firmware (Mode C).</td>
+                <td><strong>Hardware Roots of Trust:</strong> Apple SEP / TPM 2.0 / StrongBox (HSE tiers) or AMD SEV-SNP / Intel TDX + NVIDIA Confidential GPU firmware (Confidential Computing).</td>
                 <td><strong>Network, Load Balancers &amp; Storage:</strong> Disks, object stores, CDNs, and reverse proxies only ever see authenticated ciphertext.</td>
               </tr>
               <tr>
@@ -229,8 +229,8 @@
           </table>
         </div>
 
-        <h2 id="mode-c-attestation">Mode C Remote Attestation &amp; Residual Risks</h2>
-        <p>In Confidential Computing deployments (AMD SEV-SNP + NVIDIA NRAS via the IETF RATS <em>background-check</em> model, or Intel TDX + Intel Trust Authority via the <em>passport</em> model), Seal verifies hardware attestation before releasing a KEK or lease:</p>
+        <h2 id="confidential-compute-attestation">Confidential Computing Remote Attestation &amp; Residual Risks</h2>
+        <p>When you pair Seal with Confidential Computing (AMD SEV-SNP + NVIDIA NRAS via the IETF RATS <em>background-check</em> model, or Intel TDX + Intel Trust Authority via the <em>passport</em> model), Seal verifies hardware attestation before releasing a KEK or lease:</p>
         <ul>
           <li><strong>Key-to-TEE Binding:</strong> An ephemeral session public key generated inside the TEE is hashed with a fresh nonce into the hardware quote's <code>report_data</code> field, preventing host or load-balancer interception.</li>
           <li><strong>Hardening Policy Gates:</strong> <code>seal attest-verify</code> fails closed unless CPU/GPU debug modes are disabled, live-migration agents are disallowed, platform SMT is disabled, GPU secure boot and firmware measurements succeed, and measured boot PCRs/RTMRs match the pinned policy.</li>

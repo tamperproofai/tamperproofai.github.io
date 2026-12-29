@@ -134,13 +134,13 @@
               <tr>
                 <td><strong>Permanent Air-Gap</strong></td>
                 <td>Defense, SCIFs, regulated enterprises</td>
-                <td>Offline signed <code>.seal-license</code> (Mode A) or on-prem LAN relay (Mode B)</td>
+                <td>Offline signed <code>.seal-license</code> or on-prem LAN lease relay</td>
                 <td><strong>Zero external internet</strong></td>
               </tr>
               <tr>
                 <td><strong>Confidential Compute</strong></td>
                 <td>Frontier or classified models on untrusted hosts</td>
-                <td>Attested AMD SEV-SNP / Intel TDX + NVIDIA Confidential GPU enclaves (Mode C)</td>
+                <td>Attested AMD SEV-SNP / Intel TDX + NVIDIA Confidential GPU enclaves</td>
                 <td>On-prem KMS or attested lease</td>
               </tr>
             </tbody>
@@ -156,33 +156,68 @@
           <li><strong>Hardware-Rooted Receipts:</strong> Signs execution attestations with a chained hardware key and post-quantum <code>ML-DSA-65</code> signature.</li>
         </ul>
 
-        <h2 id="air-gap-modes">Permanent Air-Gap Modes</h2>
-
-        <h3 id="mode-a">Mode A: Signed Offline License (<code>.seal-license</code>)</h3>
-        <p>For standalone air-gapped workstations with zero network connectivity:</p>
+        <h2 id="online-leasing">Online Leasing (Phone-Home) Setup</h2>
+        <p>In connected deployments, the multi-gigabyte <code>.seal</code> file is distributed once over any CDN or Hugging Face Hub, while authorization happens over a lightweight <code>~1 KB</code> HTTPS lease check. The runtime never sends prompts or outputs to the lease server—only the model ID, host fingerprint, and current lease epoch.</p>
         <ol class="doc-steps">
           <li>
-            <h3 id="airgap-step-1">Export the hardware identity request</h3>
-            <pre><code class="language-bash">seal export-hwid-req --out hwid_req.json</code></pre>
+            <h3 id="lease-step-1">1. Start the Lease Server (Model Vendor)</h3>
+            <p>Run the Seal lease service with your signing key and per-customer entitlement policy (expiry window, offline grace period, and revocation list):</p>
+            <pre><code class="language-bash"># Vendor-hosted lease server (HTTPS behind your API gateway)
+seal-lease-server \
+  --signing-key ./private_keys/lease_ed25519.key \
+  --policy ./entitlements.json \
+  --grace-hours 72 \
+  --listen 0.0.0.0:8787</code></pre>
           </li>
           <li>
-            <h3 id="airgap-step-2">Sign on your licensing authority</h3>
-            <p>Transfer <code>hwid_req.json</code> via approved media to issue a signed <code>model.seal-license</code> bound to that device and model build.</p>
+            <h3 id="lease-step-2">2. Run with <code>--lease-url</code> (Customer)</h3>
+            <p>Point <code>seal run</code> at your lease endpoint. On startup, Seal fetches a signed short-lived lease (~1 KB), caches it locally for the configured offline grace window (e.g., 24h&ndash;30d), and refreshes automatically in the background:</p>
+            <pre><code class="language-bash">seal run --seal-file model.seal \
+  --lease-url https://leases.yourcompany.com \
+  --prompt "Summarize quarterly report" --steps 64</code></pre>
           </li>
           <li>
-            <h3 id="airgap-step-3">Import &amp; run completely offline</h3>
-            <pre><code class="language-bash">seal import-license model.seal-license
-seal run --seal-file llama_native.seal \
-  --license ~/.seal/licenses/model.seal-license \
+            <h3 id="lease-step-3">3. Revoke Anytime</h3>
+            <p>Marking a customer's host or seat as revoked in your lease server immediately blocks renewal at the next check-in (or instantly for online-strict policies) without touching or re-uploading the <code>.seal</code> artifact.</p>
+          </li>
+        </ol>
+
+        <h2 id="air-gap-modes">Per-User Offline Licensing &amp; Air-Gap Modes</h2>
+
+        <h3 id="offline-license">Per-User Offline License (<code>.seal-license</code>)</h3>
+        <p>You can issue a unique, non-transferable license for <strong>each customer machine and each model build</strong> with zero network connectivity:</p>
+        <ol class="doc-steps">
+          <li>
+            <h3 id="airgap-step-1">1. Customer exports their machine's hardware request</h3>
+            <p>Each user runs this once on their target machine and sends you the small <code>host_req.json</code> file:</p>
+            <pre><code class="language-bash">seal export-hwid-req --out alice_host_req.json --model-id prod-llm-v2</code></pre>
+          </li>
+          <li>
+            <h3 id="airgap-step-2">2. Model vendor issues a signed per-user <code>.seal-license</code></h3>
+            <p>Using the private key kept in your build/licensing environment (never shipped with the <code>.seal</code> file), you sign a license bound to Alice's hardware ID, the exact model build, and an expiration date (e.g., 90 days):</p>
+            <pre><code class="language-bash"># Run on your offline licensing authority
+seal-license-issuer \
+  --keys ./private_keys/prod-llm-v2_keys.json \
+  --host-req alice_host_req.json \
+  --customer "alice@acme.com" \
+  --expires-days 90 \
+  --out alice_prod-llm-v2.seal-license</code></pre>
+            <p>If Alice copies that license to Bob's machine—or tries to reuse it for a different model—verification fails cryptographically.</p>
+          </li>
+          <li>
+            <h3 id="airgap-step-3">3. Customer installs &amp; runs completely offline</h3>
+            <pre><code class="language-bash">seal import-license alice_prod-llm-v2.seal-license
+seal run --seal-file prod-llm-v2.seal \
+  --license ~/.seal/licenses/alice_prod-llm-v2.seal-license \
   --prompt "Summarize security posture" --steps 32</code></pre>
           </li>
         </ol>
 
-        <h3 id="mode-b">Mode B: On-Prem Air-Gapped Lease Relay</h3>
+        <h3 id="lan-relay">On-Prem LAN Lease Relay</h3>
         <p>For internal fleets of 10&ndash;1,000 GPUs without internet access, deploy <code>seal-lease-onprem</code> backed by a local HSM/KMS inside your LAN. Nodes retain short-lived revocation and anti-rollback while runtime updates and revocation lists are imported via signed offline bundles.</p>
 
-        <h3 id="mode-c">Mode C: Air-Gapped Confidential Compute</h3>
-        <p>Combines Mode A or Mode B with on-prem AMD SEV-SNP / Intel TDX and NVIDIA Confidential GPU enclaves so decryption keys release only to verified enclave measurements.</p>
+        <h3 id="confidential-compute">Confidential Computing (CPU + GPU TEE)</h3>
+        <p>Combines offline licensing or an on-prem lease relay with AMD SEV-SNP / Intel TDX and NVIDIA Confidential GPU enclaves so decryption keys release only after hardware attestation verifies the exact VM and GPU stack.</p>
 
         <h2 id="safe-ab-updates">Safe A/B Runtime Updates</h2>
         <p>Because <code>.seal</code> packages and the compact <code>libseal</code> runtime are versioned independently, security updates ship without re-downloading multi-gigabyte models:</p>
@@ -196,7 +231,7 @@ seal ab-update stage /path/to/libseal.dylib --sha256 &lt;expected_hex&gt;</code>
 
         <div class="callout boundary">
           <div class="callout-title">Security Boundary &mdash; Hardware Security Elements vs. TEEs</div>
-          <p>A Hardware Security Element (Apple SEP, TPM 2.0, StrongBox) protects non-exportable keys, boot policies, and monotonic counters &mdash; it is not a confidential CPU or GPU enclave. Once keys are unwrapped, host DRAM and GPU VRAM operate outside the HSE. For full post-unseal memory confidentiality against a malicious Ring-0 host owner, deploy Mode C (SEV-SNP / TDX + NVIDIA Confidential Compute).</p>
+          <p>A Hardware Security Element (Apple SEP, TPM 2.0, StrongBox) protects non-exportable keys, boot policies, and monotonic counters &mdash; it is not a confidential CPU or GPU enclave. Once keys are unwrapped, host DRAM and GPU VRAM operate outside the HSE. For full post-unseal memory confidentiality against a malicious host owner with kernel access, pair Seal with Confidential Computing (AMD SEV-SNP / Intel TDX + NVIDIA Confidential GPU).</p>
         </div>
 
         <nav class="doc-pager" aria-label="Pagination">

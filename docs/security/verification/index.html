@@ -102,7 +102,7 @@
         <header class="doc-header">
           <div class="page-eyebrow">Security</div>
           <h1>Benchmarks &amp; Verification</h1>
-          <p class="doc-lead">Measured GPU/CPU latency, multi-format 5/5 parity results, and automated security verification coverage across Seal's supported backends.</p>
+          <p class="doc-lead">Measured GPU/CPU latency, real-world Hugging Face equivalence across 17 models, white-box &amp; black-box cryptanalysis results, and continuous autonomous AI red-teaming.</p>
         </header>
 
         <h2 id="benchmarks">Performance &amp; Fidelity Benchmarks</h2>
@@ -145,81 +145,173 @@
           </table>
         </div>
 
-        <h2 id="multi-format-parity">Multi-Format 5/5 Parity Matrix</h2>
-        <p>Every universal pipeline is verified end-to-end through <code>seal compile</code> and <code>seal run</code> for numerical accuracy, ciphertext entropy (&ge; <code>7.99 b/B</code>), zero raw weight slabs, fail-closed 1-bit tamper rejection, and zero plaintext disk writes:</p>
+        <h2 id="hf-equivalence">Real-World Hugging Face Equivalence (17/17 Verified)</h2>
+        <p>Every model below was compiled end-to-end with <code>seal compile</code> (<code>--quant q8</code>) and verified against unsealed FP32/FP64 references for forward-pass cosine similarity, ciphertext entropy (<code>7.98&ndash;8.00 b/B</code>), and 1-bit tamper fail-closed rejection:</p>
 
         <div class="table-wrap">
           <table class="doc-table">
             <thead>
               <tr>
-                <th>#</th>
-                <th>Pipeline</th>
-                <th>Backend</th>
-                <th>Numerical Parity</th>
-                <th>Raw Slabs</th>
+                <th>Model (Hugging Face)</th>
+                <th>Format</th>
+                <th>Cosine Sim</th>
+                <th>Entropy (b/B)</th>
                 <th>1-Bit Tamper</th>
                 <th>Status</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>1</td>
-                <td><strong>Hugging Face <code>BertModel</code></strong> (<code>safetensors</code> + <code>config.json</code>)</td>
-                <td><span class="badge badge--slate">Universal ONNX</span></td>
-                <td><code>cos &ge; 0.999</code> vs. PyTorch FP32</td>
-                <td><code>0</code></td>
+                <td><code>sentence-transformers/all-MiniLM-L6-v2</code></td>
+                <td>HF Safetensors &amp; Official ONNX</td>
+                <td><code>0.999834</code></td>
+                <td><code>7.9998</code></td>
                 <td>Fail-closed</td>
                 <td><span class="badge badge--lime">PASS</span></td>
               </tr>
               <tr>
-                <td>2</td>
-                <td><strong>Standalone <code>.safetensors</code></strong> (3-layer MLP)</td>
-                <td><span class="badge badge--slate">Universal ONNX</span></td>
-                <td><code>cos &ge; 0.999</code> vs. PyTorch FP32</td>
-                <td><code>0</code></td>
+                <td><code>cross-encoder/ms-marco-MiniLM-L6-v2</code></td>
+                <td>HF Safetensors &amp; Official ONNX</td>
+                <td><code>1.000000</code></td>
+                <td><code>7.9998</code></td>
                 <td>Fail-closed</td>
                 <td><span class="badge badge--lime">PASS</span></td>
               </tr>
               <tr>
-                <td>3</td>
-                <td><strong>Generic GGUF v3</strong> (mixed <code>F32</code>/<code>F16</code>/<code>Q8_0</code>/<code>Q4_0</code> + decoder)</td>
-                <td><span class="badge badge--purple">Universal GGUF</span></td>
-                <td><code>cos &ge; 0.999</code> (layer + full forward)</td>
-                <td><code>0</code></td>
+                <td><code>BAAI/bge-small-en-v1.5</code></td>
+                <td>HF Safetensors &amp; Official ONNX</td>
+                <td><code>0.999826</code></td>
+                <td><code>7.9998</code></td>
                 <td>Fail-closed</td>
                 <td><span class="badge badge--lime">PASS</span></td>
               </tr>
               <tr>
-                <td>4</td>
-                <td><strong>Universal ONNX Regression</strong> (ResNet CNN, Transformer MHA, Deep MLP)</td>
-                <td><span class="badge badge--slate">Universal ONNX</span></td>
-                <td>3/3 PASS (<code>cos &ge; 0.999</code>)</td>
-                <td><code>0</code></td>
+                <td><code>FacebookAI/roberta-base</code></td>
+                <td>HF Safetensors</td>
+                <td><code>0.999769</code></td>
+                <td><code>7.9998</code></td>
                 <td>Fail-closed</td>
                 <td><span class="badge badge--lime">PASS</span></td>
               </tr>
               <tr>
-                <td>5</td>
-                <td><strong>CLI &amp; Documentation Parity</strong></td>
-                <td>Unified CLI</td>
-                <td>31/31 compile + run flags matched</td>
-                <td>n/a</td>
-                <td>Verified</td>
+                <td><code>ibm-granite/granite-embedding-small-english-r2</code></td>
+                <td>HF Safetensors</td>
+                <td><code>0.998751</code></td>
+                <td><code>7.9998</code></td>
+                <td>Fail-closed</td>
+                <td><span class="badge badge--lime">PASS</span></td>
+              </tr>
+              <tr>
+                <td><code>openai-community/gpt2</code> &amp; <code>google-t5/t5-small</code></td>
+                <td>Official <code>onnx/decoder_model.onnx</code></td>
+                <td>Compile + Seal + Tamper</td>
+                <td><code>7.9998</code></td>
+                <td>Fail-closed</td>
+                <td><span class="badge badge--lime">PASS</span></td>
+              </tr>
+              <tr>
+                <td><code>CohereLabs/cohere-transcribe-2.0-nano</code></td>
+                <td>Safetensors (ASR)</td>
+                <td><code>0.999888</code></td>
+                <td><code>7.9998</code></td>
+                <td>Fail-closed</td>
+                <td><span class="badge badge--lime">PASS</span></td>
+              </tr>
+              <tr>
+                <td><code>inclusionAI/Uni-Merge-Qwen3.5-0.8B</code></td>
+                <td>GGUF (<code>F16</code> &amp; <code>Q4_K_M</code>)</td>
+                <td><code>0.999964</code></td>
+                <td><code>7.9995</code></td>
+                <td>Fail-closed</td>
+                <td><span class="badge badge--lime">PASS</span></td>
+              </tr>
+              <tr>
+                <td><code>ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF</code></td>
+                <td>GGUF (<code>Q8_0</code>)</td>
+                <td><code>1.000000</code></td>
+                <td><code>7.9997</code></td>
+                <td>Fail-closed</td>
+                <td><span class="badge badge--lime">PASS</span></td>
+              </tr>
+              <tr>
+                <td><code>audio-cpp/audio.cpp-gguf</code> (Apollo &amp; AST-AudioSet)</td>
+                <td>GGUF (Audio)</td>
+                <td><code>0.999984</code></td>
+                <td><code>7.9964</code></td>
+                <td>Fail-closed</td>
                 <td><span class="badge badge--lime">PASS</span></td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h2 id="security-audits">Automated Security Audit Coverage</h2>
-        <p>Every Seal release passes automated red-team verification across six adversarial categories, each validated against an unprotected positive control:</p>
+        <h2 id="cryptanalysis">Cryptanalysis &amp; Automated Red-Teaming Results</h2>
+        <p>Every Seal release is evaluated against both deterministic cryptanalysis suites and continuous autonomous AI reverse-engineering agents—each paired with an unprotected positive control to prove the attack succeeds before verifying that Seal stops it:</p>
+
+        <div class="table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>Attack Family</th>
+                <th>Tools &amp; Methodology</th>
+                <th>Unprotected Control</th>
+                <th>Hardened Seal Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Static &amp; Decompiler Analysis</strong></td>
+                <td>Ghidra headless, <code>angr</code>, GAMBA/Z3 MBA simplifier, Syntia, Collberg complexity audit</td>
+                <td>Plaintext weights &amp; constants recovered directly</td>
+                <td><span class="badge badge--lime">0 Leaks</span> (<code>7.99+ b/B</code> entropy, <code>0</code> raw slabs)</td>
+              </tr>
+              <tr>
+                <td><strong>White-Box Side-Channel (DCA / HO-DCA)</strong></td>
+                <td>First- &amp; second-order Differential Computation Analysis + template traces across executions</td>
+                <td>Key/weight correlation spike (<code>|r| &gt; 0.85</code>)</td>
+                <td><span class="badge badge--lime">Noise Floor</span> (no statistically significant correlation)</td>
+              </tr>
+              <tr>
+                <td><strong>Fault Injection (DFA / Tamper)</strong></td>
+                <td>Transient &amp; persistent 1-bit ciphertext, header, and intermediate-state bit-flips</td>
+                <td>Silent corruption or key recovery</td>
+                <td><span class="badge badge--lime">100% Fail-Closed</span> (authenticated rejection)</td>
+              </tr>
+              <tr>
+                <td><strong>Black-Box Extraction &amp; Distillation</strong></td>
+                <td>Adaptive SPSA, finite-difference Jacobians, and boundary-probe sweeps</td>
+                <td>High-fidelity surrogate recovered (<code>cos &gt; 0.90</code>)</td>
+                <td><span class="badge badge--lime">Detected &amp; Drifted</span> (0% false positives on normal traffic)</td>
+              </tr>
+              <tr>
+                <td><strong>Continuous Autonomous AI Red-Teaming</strong></td>
+                <td>Multi-model agentic tree search (Ghidra, Frida, Unicorn, Z3, <code>angr</code>) running continuously on GCP</td>
+                <td>Control weights extracted autonomously</td>
+                <td><span class="badge badge--lime">0 True Breaks</span> (<code>max |cos(W)| = 0.0000</code>, <code>surrogate cos = 0.0000</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Hardware &amp; Attestation Gates</strong></td>
+                <td>Cross-device cloning, VM snapshot rollback, PCR flips, <code>seal attest-verify</code> (9 negative attacks), <code>X-Seal-Receipt</code> tamper</td>
+                <td>Cloned / replayed / unattested execution succeeds</td>
+                <td><span class="badge badge--lime">100% Blocked</span> (9/9 attestation attacks &amp; receipt tampers rejected)</td>
+              </tr>
+              <tr>
+                <td><strong>Memory Safety Fuzzing</strong></td>
+                <td><code>150,000+</code> ASan/UBSan + libFuzzer parser &amp; runtime executions</td>
+                <td>n/a</td>
+                <td><span class="badge badge--lime">0 Crashes</span> / <code>0</code> undefined behavior</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="jil-assessment">ISO/IEC 18045 (Common Criteria JIL Annex B) Self-Assessment</h2>
+        <p>Using the standard Common Criteria JIL Annex B attack-potential scoring methodology (where <code>&ge; 25 pts</code> corresponds to <strong>High / AVA_VAN.5</strong> resistance), Seal's current self-assessment scores:</p>
         <ul>
-          <li><strong>Cryptographic Known Answer Tests:</strong> Standard RFC/NIST KATs for hashing, MACs, authenticated encryption, digital signatures, and hybrid post-quantum primitives.</li>
-          <li><strong>Side-Channel &amp; Fault Injection:</strong> First- and second-order trace correlation tests verify leakage stays at the statistical noise floor; transient and persistent 1-bit faults are caught deterministically.</li>
-          <li><strong>Driver &amp; Extraction Resistance:</strong> Large-scale GPU driver capture regression and chosen-input probing collapse weight recovery to noise while triggering active anti-distillation protection with zero false positives on natural inputs.</li>
-          <li><strong>Hardware Binding &amp; Anti-Rollback:</strong> Cross-device cloning, VM/disk snapshot restoration, tampered boot policies (PCR flips / unlocked bootloaders), and forged receipts are rejected cleanly.</li>
-          <li><strong>Binary &amp; Decompiler Hygiene:</strong> Automated headless decompiler audits verify zero leaked cryptographic constants, internal strings, or debug symbols in shipped binaries.</li>
-          <li><strong>Memory Safety Fuzzing:</strong> Over <code>150,000</code> sanitizer-instrumented (ASan/UBSan + libFuzzer) parser and runtime executions with <code>0</code> crashes and <code>0</code> undefined behavior.</li>
+          <li><strong>Static Key / Constant Extraction (Ghidra + GAMBA + angr):</strong> <code>38 pts</code> &rarr; <strong>High (AVA_VAN.5)</strong></li>
+          <li><strong>White-Box Trace &amp; Fault Analysis (DCA, HO-DCA, Template, DFA):</strong> <code>54 pts</code> &rarr; <strong>High (AVA_VAN.5)</strong></li>
+          <li><strong>Cross-Device Cloning (with Hardware Security Element):</strong> <code>93 pts</code> &rarr; <strong>High (AVA_VAN.5)</strong></li>
+          <li><strong>VM / Disk Snapshot Rollback (with Hardware Monotonic Counter):</strong> <code>87 pts</code> &rarr; <strong>High (AVA_VAN.5)</strong></li>
         </ul>
 
         <h2 id="reproducibility">Quick Local Verification</h2>

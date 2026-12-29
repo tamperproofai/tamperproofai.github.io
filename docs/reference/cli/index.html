@@ -129,7 +129,7 @@
               </tr>
               <tr>
                 <td><code>seal attest-verify</code></td>
-                <td>Verify a Mode C-Lite / Mode C-Full remote attestation bundle (SEV-SNP/NRAS or TDX/ITA) against a pinned policy.</td>
+                <td>Verify a Confidential Computing (AMD SEV-SNP + NVIDIA NRAS or Intel TDX + ITA) attestation bundle against a pinned policy.</td>
               </tr>
               <tr>
                 <td><code>seal publish</code></td>
@@ -137,7 +137,7 @@
               </tr>
               <tr>
                 <td><code>seal push</code></td>
-                <td>Audit and upload a published bundle to Hugging Face Hub while blocking private keys, native binaries, and pickle files.</td>
+                <td>Audit and upload a published bundle to Hugging Face Hub while automatically blocking private keys and native binaries.</td>
               </tr>
               <tr>
                 <td><code>seal export-hwid-req</code></td>
@@ -153,11 +153,6 @@
               </tr>
             </tbody>
           </table>
-        </div>
-
-        <div class="callout warning">
-          <div class="callout-title">Safe Weight Policy</div>
-          <p>Unsafe pickle-based weight files (<code>.pt</code>, <code>.pth</code>, <code>.pkl</code>, <code>.pickle</code>, <code>.bin</code>) are rejected by the CLI. Export models to <code>.safetensors</code>, <code>.onnx</code>, or <code>.gguf</code> before compiling.</p>
         </div>
 
         <h2 id="seal-compile"><code>seal compile</code></h2>
@@ -351,7 +346,7 @@ seal run &lt;model.seal | hf://org/repo/model.seal&gt; [options]</code></pre>
         <pre><code class="language-bash">seal serve --seal-file model.seal --host 127.0.0.1 --port 8080 --receipt-key-hex &lt;64-hex&gt;</code></pre>
 
         <h2 id="seal-attest-verify"><code>seal attest-verify</code></h2>
-        <p>Appraises a Mode C-Lite or Mode C-Full attestation bundle (AMD SEV-SNP + NVIDIA NRAS background-check, or Intel TDX + Intel Trust Authority passport) against a pinned policy before releasing a KEK or lease. Fails closed on debug mode, migration agent, SMT, stale nonce, expired token, or unbound session key.</p>
+        <p>Appraises a Confidential Computing attestation bundle (AMD SEV-SNP + NVIDIA NRAS background-check, or Intel TDX + Intel Trust Authority passport) against a pinned policy before releasing a KEK or lease. Fails closed on debug mode, migration agent, SMT, stale nonce, expired token, or unbound session key.</p>
         <pre><code class="language-bash">seal attest-verify \
   --evidence ./tee_evidence.json \
   --policy ./policy/seal_mode_c_policy.json \
@@ -359,16 +354,42 @@ seal run &lt;model.seal | hf://org/repo/model.seal&gt; [options]</code></pre>
   --expected-pubkey-hex &lt;ephemeral_pubkey&gt; \
   --expected-policy-digest sha256:&lt;digest&gt;</code></pre>
 
-        <h2 id="operations">Publishing, Air-Gap Licensing &amp; Updates</h2>
-        <pre><code class="language-bash"># Publish a distribution bundle (keys are kept outside --out-dir)
-seal publish ./llama-local --out-dir ./dist/llama-pub --tier tier1_consumer --quant q8
+        <h2 id="operations">Publishing to Hugging Face, Per-User Licensing &amp; Updates</h2>
+
+        <h3 id="publish-push-example">Publishing &amp; Pushing a Sealed Model to Hugging Face Hub</h3>
+        <p><code>seal publish</code> writes only the safe distributable files (<code>model.seal</code>, <code>seal-manifest.json</code>, and <code>README.md</code>) into <code>--out-dir</code>, while keeping your private signing/decryption keys in a separate <code>private_keys/</code> directory. <code>seal push</code> audits the directory before upload and refuses to push if any private key or native binary is present:</p>
+        <pre><code class="language-bash"># 1. Compile and package into a clean distributable directory
+seal publish ./llama-local --out-dir ./dist/llama-pub --keys-dir ./private_keys --quant q8
+
+# 2. Preview exact files to upload (dry-run audit)
 seal push ./dist/llama-pub --hf-repo my-org/llama-sealed --dry-run
+# Output:
+#   ALLOW  model.seal            (142.4 MB, SEALPKG1 verified)
+#   ALLOW  seal-manifest.json    (1.2 KB)
+#   ALLOW  README.md             (2.1 KB)
+#   BLOCK  0 forbidden files detected
 
-# Offline air-gap provisioning
-seal export-hwid-req --out ./host_req.json --model-id prod-llm-01
-seal import-license ./prod-llm-01.seal-license --dest ~/.seal/licenses/
+# 3. Upload to Hugging Face Hub (requires HF_TOKEN)
+seal push ./dist/llama-pub --hf-repo my-org/llama-sealed</code></pre>
 
-# Safe A/B runtime updates with automatic rollback after 2 startup failures
+        <h3 id="per-user-licensing-example">Issuing &amp; Installing Per-User Offline Licenses</h3>
+        <p>To license a single <code>.seal</code> file separately for each customer machine:</p>
+        <pre><code class="language-bash"># Step 1 (Customer machine): export hardware identity request
+seal export-hwid-req --out customer_a_req.json --model-id prod-llm-01
+
+# Step 2 (Vendor licensing server): issue a signed license for that user + model
+seal-license-issuer \
+  --keys ./private_keys/prod-llm-01_keys.json \
+  --host-req customer_a_req.json \
+  --expires-days 90 \
+  --out customer_a_prod-llm-01.seal-license
+
+# Step 3 (Customer machine): install with owner-only permissions (0600) &amp; run offline
+seal import-license ./customer_a_prod-llm-01.seal-license --dest ~/.seal/licenses/
+seal run --seal-file prod-llm-01.seal --license ~/.seal/licenses/customer_a_prod-llm-01.seal-license --prompt "Hello"</code></pre>
+
+        <h3 id="ab-update-example">Safe A/B Runtime Updates</h3>
+        <pre><code class="language-bash"># Stage, verify SHA-256, self-test, and activate (auto-rollbacks after 2 startup failures)
 seal ab-update stage --lib ./libseal_new.dylib --sha256 &lt;digest&gt;
 seal ab-update status</code></pre>
 

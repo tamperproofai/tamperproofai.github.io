@@ -105,6 +105,60 @@
           <p class="doc-lead">Embed Seal protected inference directly into Python, Rust, and C/C++ services, or plug into existing ONNX Runtime and GGML pipelines.</p>
         </header>
 
+        <h2 id="drop-in-pytorch-hf">Drop-In for PyTorch, Hugging Face &amp; OpenAI SDKs</h2>
+        <p>You do not need to rewrite your model architecture or application code to use Seal. Compile any existing PyTorch or Hugging Face checkpoint once into a <code>.seal</code> package, then swap your inference call:</p>
+
+        <div class="code-tabs" data-tab-group="dropin">
+          <div class="code-tabs-bar" role="tablist">
+            <button class="code-tab is-active" type="button" role="tab" aria-selected="true" data-tab="hf">Hugging Face Drop-In</button>
+            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="pytorch">PyTorch Drop-In</button>
+            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="openai">OpenAI SDK Drop-In</button>
+          </div>
+          <div class="code-tab-panel is-active" role="tabpanel" data-tab-panel="hf">
+            <pre><code class="language-python"># Before (plaintext Hugging Face weights on disk &amp; in RAM):
+# model = AutoModel.from_pretrained("BAAI/bge-small-en-v1.5")
+# out = model(input_ids=tokens).last_hidden_state
+
+# After (encrypted .seal package, same tokenizer &amp; outputs):
+import seal
+from transformers import AutoTokenizer
+
+tok = AutoTokenizer.from_pretrained("BAAI/bge-small-en-v1.5")
+inputs = tok("Zero-trust embeddings", return_tensors="np")["input_ids"].astype("float32")
+with seal.open("bge-small-en-v1.5.seal", accel="auto") as model:
+    hidden_states = model.forward(inputs)   # cos &ge; 0.9998 vs. PyTorch FP32</code></pre>
+          </div>
+          <div class="code-tab-panel" role="tabpanel" data-tab-panel="pytorch" hidden>
+            <pre><code class="language-python"># Export any torch.nn.Module once:
+# torch.onnx.export(my_module, dummy_x, "my_model.onnx", opset_version=14)
+# $ seal compile my_model.onnx -o my_model.seal --quant q8
+
+import torch, seal
+
+with seal.open("my_model.seal", accel="auto") as model:
+    x = torch.randn(4, 3, 224, 224)
+    y = torch.from_numpy(model.forward(x.numpy()))</code></pre>
+          </div>
+          <div class="code-tab-panel" role="tabpanel" data-tab-panel="openai" hidden>
+            <pre><code class="language-python"># Start local proxy: $ seal serve --seal-file bge.seal --port 8080
+import httpx
+from openai import OpenAI
+from seal_client import SealVerifiedTransport
+
+client = OpenAI(
+    api_key="local",
+    base_url="http://127.0.0.1:8080/v1",
+    http_client=httpx.Client(transport=SealVerifiedTransport(receipt_key=RECEIPT_KEY)),
+)
+resp = client.embeddings.create(model="bge", input="Zero-trust model serving")</code></pre>
+          </div>
+        </div>
+
+        <div class="callout tip">
+          <div class="callout-title">Packaging Roadmap</div>
+          <p>Today, Seal is distributed as a licensed SDK bundle containing the native library, CLI, and Python/Rust/C bindings. Standalone installable packages for Python (<code>pip install seal-ai</code>) and Rust (<code>cargo add seal-runtime</code>) with prebuilt wheels and crates are on the near-term roadmap.</p>
+        </div>
+
         <h2 id="sdk-lifecycle">High-Level SDK Lifecycle</h2>
         <p>Every Seal SDK follows the same four-step lifecycle: <strong>open</strong> a <code>.seal</code> package with an accelerator preference and optional license/lease, <strong>run</strong> end-to-end inference, <strong>inspect</strong> telemetry or signed execution receipts, and <strong>close</strong> to scrub live session state from memory.</p>
 

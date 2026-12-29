@@ -153,12 +153,6 @@
           </table>
         </div>
 
-        <h2 id="pickle-policy">Safe-Format Policy (No Pickle)</h2>
-        <div class="callout warning">
-          <div class="callout-title">Unsafe Pickle Formats Are Rejected</div>
-          <p><code>seal compile</code> rejects <code>.pt</code>, <code>.pth</code>, <code>.pkl</code>, <code>.pickle</code>, and legacy PyTorch <code>.bin</code> files because Python pickle deserialization can execute arbitrary code on the build host. Convert checkpoints to <code>.safetensors</code>, <code>.onnx</code>, or <code>.gguf</code> before sealing.</p>
-        </div>
-
         <h2 id="format-workflows">Format Examples</h2>
         <div class="code-tabs" data-tab-group="format">
           <div class="code-tabs-bar" role="tablist">
