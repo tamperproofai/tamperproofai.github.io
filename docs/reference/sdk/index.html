@@ -159,6 +159,74 @@ resp = client.embeddings.create(model="bge", input="Zero-trust model serving")</
           <p>Seal ships as a self-contained platform Python wheel (<code>pip install seal_ai-0.1.0-*.whl</code>, bundling the <code>seal</code> CLI and prebuilt native runtimes) and a zero-dependency Rust crate (<code>seal-runtime</code> v0.1.0). <a href="https://tamperproof.io/contact/">Contact us</a> for trial wheel and crate access.</p>
         </div>
 
+        <h2 id="local-servers-and-guis">Drop-In Compatibility: Ollama, MLX, Open WebUI, LM Studio, Jan, Msty &amp; Local Servers</h2>
+        <p><code>seal serve</code> speaks <strong>both</strong> the <strong>OpenAI API</strong> (<code>/v1/chat/completions</code>, <code>/v1/completions</code>, <code>/v1/embeddings</code>, <code>/v1/models</code> with SSE streaming) and the <strong>Ollama API</strong> (<code>/api/tags</code>, <code>/api/chat</code>, <code>/api/generate</code>, <code>/api/embed</code> with NDJSON streaming &amp; CORS), so existing desktop GUIs, Apple Silicon MLX workflows, agent frameworks, and inference routers work with encrypted <code>.seal</code> models out of the box:</p>
+
+        <div class="code-tabs" data-tab-group="local-servers">
+          <div class="code-tabs-bar" role="tablist">
+            <button class="code-tab is-active" type="button" role="tab" aria-selected="true" data-tab="ollama-dropin">Ollama / Open WebUI</button>
+            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="mlx-dropin">MLX (<code>mlx_lm.server</code>)</button>
+            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="llamacpp-dropin">llama-server / LM Studio</button>
+          </div>
+          <div class="code-tab-panel is-active" role="tabpanel" data-tab-panel="ollama-dropin">
+            <pre><code class="language-bash"># Run on Ollama's default port (11434) so Ollama clients, Open WebUI, and AnythingLLM auto-discover it:
+seal serve --seal-file gpt2.seal --port 11434 --hf-tokenizer openai-community/gpt2</code></pre>
+          </div>
+          <div class="code-tab-panel" role="tabpanel" data-tab-panel="mlx-dropin" hidden>
+            <pre><code class="language-bash"># Drop-in replacement for mlx_lm.server on Apple Silicon (port 8080, Metal acceleration):
+# Exposes /v1/chat/completions, /v1/completions (SSE), and /v1/models with X-Seal-Receipt
+seal serve --seal-file gpt2.seal --port 8080 --hf-tokenizer openai-community/gpt2</code></pre>
+          </div>
+          <div class="code-tab-panel" role="tabpanel" data-tab-panel="llamacpp-dropin" hidden>
+            <pre><code class="language-bash"># Drop-in replacement for llama-server / LM Studio (port 1234) / LocalAI / KoboldCpp:
+seal serve --seal-file model.seal --port 1234 --hf-tokenizer openai-community/gpt2</code></pre>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>App / Ecosystem</th>
+                <th>Protocol</th>
+                <th>Drop-In Configuration</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Ollama Clients &amp; SDKs</strong></td>
+                <td>Ollama (<code>/api/*</code>)</td>
+                <td>Set <code>OLLAMA_HOST=http://127.0.0.1:11434</code> (or point any Ollama client at <code>seal serve</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>MLX (<code>mlx_lm.server</code>)</strong></td>
+                <td>OpenAI (<code>/v1/chat/completions</code>, <code>/v1/completions</code>)</td>
+                <td>Run <code>seal serve --port 8080</code> on Apple Silicon; any client targeting <code>mlx_lm.server</code> works unchanged with SSE streaming and <code>X-Seal-Receipt</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Open WebUI</strong></td>
+                <td>Ollama or OpenAI</td>
+                <td>Set <code>OLLAMA_BASE_URL=http://host.docker.internal:11434</code> or add OpenAI connection <code>http://127.0.0.1:11434/v1</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>AnythingLLM / Jan / Msty</strong></td>
+                <td>OpenAI / Ollama</td>
+                <td>Choose <em>Custom OpenAI</em> or <em>Ollama</em> provider → base URL <code>http://127.0.0.1:11434/v1</code> (API key: <code>local</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>LM Studio / llama.cpp / LocalAI / KoboldCpp</strong></td>
+                <td>OpenAI (<code>/v1/*</code>)</td>
+                <td>Any app wired to <code>llama-server</code>, LM Studio, LocalAI, or KoboldCpp swaps seamlessly by pointing <code>base_url</code> at <code>seal serve</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Docker Model Runner / vLLM / SGLang</strong></td>
+                <td>OpenAI (<code>/v1/*</code>)</td>
+                <td>Point your OpenAI-compatible base URL (or container sidecar) at <code>http://127.0.0.1:8080/v1</code>; every response includes <code>X-Seal-Receipt</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <h2 id="sdk-lifecycle">High-Level SDK Lifecycle</h2>
         <p>Every Seal SDK follows the same four-step lifecycle: <strong>open</strong> a <code>.seal</code> package with an accelerator preference and optional license/lease, <strong>run</strong> end-to-end inference, <strong>inspect</strong> telemetry or signed execution receipts, and <strong>close</strong> to scrub live session state from memory.</p>
 
