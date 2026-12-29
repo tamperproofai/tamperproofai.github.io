@@ -215,8 +215,87 @@ seal run --seal-file prod-llm-v2.seal \
         <h3 id="lan-relay">On-Prem LAN Lease Relay</h3>
         <p>For internal fleets of 10&ndash;1,000 GPUs without internet access, deploy <code>seal-lease-onprem</code> backed by a local HSM/KMS inside your LAN. Nodes retain short-lived revocation and anti-rollback while runtime updates and revocation lists are imported via signed offline bundles.</p>
 
-        <h3 id="confidential-compute">Confidential Computing (CPU + GPU TEE)</h3>
-        <p>Combines offline licensing or an on-prem lease relay with AMD SEV-SNP / Intel TDX and NVIDIA Confidential GPU enclaves so decryption keys release only after hardware attestation verifies the exact VM and GPU stack.</p>
+        <h3 id="confidential-compute">Confidential Computing Tiers: Mode C-Lite vs. Mode C-Full</h3>
+        <p>Seal supports two hardware-attested Confidential Computing architectures so enterprises can choose the exact cost-vs-isolation point they need without requiring custom kernel drivers:</p>
+        <ul>
+          <li><strong>Mode C-Lite (Commodity CPU-TEE + Ordinary Non-CC GPU):</strong> Runs Seal's tiny <code>O(d log d)</code> cryptographic coordinator (per-pass dynamic geometry, split-share generation, guardrail syndrome check, and hardware-attested receipt signing) inside a standard <strong>Intel TDX</strong> or <strong>AMD SEV-SNP</strong> Confidential VM while offloading bulk matrix math to an ordinary consumer or datacenter GPU (NVIDIA L4, L40S, A100, RTX 4090/5090). This provides a provable cryptographic barrier against a malicious GPU driver without paying for Confidential GPUs.</li>
+          <li><strong>Mode C-Full (CPU-TEE + Confidential GPU):</strong> Combines AMD SEV-SNP / Intel TDX with <strong>NVIDIA H100 / B200 Confidential Computing</strong> GPUs so CPU RAM, GPU HBM3 VRAM, and PCIe links are encrypted end-to-end in silicon.</li>
+        </ul>
+
+        <h2 id="mode-c-lite-refarch">Push-Button Mode C-Lite Reference Architecture &amp; CISO Economics</h2>
+        <p>Deploy a production Mode C-Lite cluster on GCP, AWS, or on-prem using our standalone public reference architecture (zero secrets, zero kernel drivers, read-only hardened containers, and automated CISO hardware attestation + continuous red-team scorecards):</p>
+        <div class="table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>Deployment Architecture</th>
+                <th>CPU-TEE Node</th>
+                <th>GPU Accelerator</th>
+                <th>Est. Hourly</th>
+                <th>Est. Annual / Node</th>
+                <th>Savings vs. H100 CC</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Mode C-Lite (GCP TDX + L4)</strong></td>
+                <td><code>c3-standard-4</code> (Intel TDX)</td>
+                <td><code>g2-standard-4</code> (1&times; L4 24GB)</td>
+                <td><strong>$1.06/hr</strong></td>
+                <td><strong>$9,286</strong></td>
+                <td><strong>7.7&times; cheaper (87%)</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Mode C-Lite (AWS SEV-SNP + L4)</strong></td>
+                <td><code>c6a.xlarge</code> (AMD SEV-SNP)</td>
+                <td><code>g6.xlarge</code> (1&times; L4 24GB)</td>
+                <td><strong>$0.98/hr</strong></td>
+                <td><strong>$8,585</strong></td>
+                <td><strong>8.3&times; cheaper (88%)</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Mode C-Lite (GCP SEV-SNP + L40S)</strong></td>
+                <td><code>n2d-standard-4</code> (AMD SEV-SNP)</td>
+                <td>1&times; NVIDIA L40S 48GB</td>
+                <td><strong>$2.15/hr</strong></td>
+                <td><strong>$18,834</strong></td>
+                <td><strong>3.8&times; cheaper (74%)</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Mode C-Lite (On-Prem + RTX 4090)</strong></td>
+                <td>Commodity TDX/SEV-SNP Host</td>
+                <td>1&times; RTX 4090 24GB (3yr amort.)</td>
+                <td><strong>$0.38/hr</strong></td>
+                <td><strong>$3,329</strong></td>
+                <td><strong>21.4&times; cheaper (95%)</strong></td>
+              </tr>
+              <tr>
+                <td>Mode C-Full (H100 CC Baseline)</td>
+                <td>Confidential VM Host</td>
+                <td>1&times; NVIDIA H100 80GB CC</td>
+                <td>$8.15/hr</td>
+                <td>$71,394</td>
+                <td>Baseline (1.0&times;)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <pre><code class="language-bash"># GCP Intel TDX / AMD SEV-SNP + L4 GPU (Terraform)
+cd terraform/gcp &amp;&amp; terraform init &amp;&amp; terraform apply -var="project_id=YOUR_PROJECT" -var="tee_type=TDX"
+
+# AWS AMD SEV-SNP + L4 GPU (CloudFormation)
+aws cloudformation deploy --template-file cloudformation/aws-mode-c-lite.yaml \
+  --stack-name seal-mode-c-lite --capabilities CAPABILITY_NAMED_IAM --parameter-overrides KeyName=YOUR_KEY
+
+# Generate signed CISO Attestation &amp; Hardware Economics Scorecard
+python3 scripts/cost_comparison_and_ciso_report.py --format markdown --ciso-report ciso_scorecard.json</code></pre>
+
+        <h2 id="offline-lora-safeguards">Zero-Phone-Home Offline Mode, Safe LoRA &amp; 0 B Safeguard Updates</h2>
+        <ul>
+          <li><strong>Zero-Phone-Home Air-Gapped Open Weights:</strong> Free and research <code>.seal</code> distributions run 100% offline on ordinary GPUs with zero telemetry and zero per-inference authorization servers while preserving fused safety guardrails.</li>
+          <li><strong>Safe Sealed-Base LoRA Fine-Tuning:</strong> Enterprises can train and attach domain LoRA adapters on top of a frozen <code>.seal</code> base without exposing base weights or allowing adapter fine-tuning to bypass the fused safeguard epilogue.</li>
+          <li><strong>Zero-Weight-Redownload Safeguard Updates:</strong> Publishers can rotate updated safety classifiers (including external classifiers from safety vendors) and compact runtimes without re-downloading multi-gigabyte <code>.seal</code> weight files.</li>
+        </ul>
 
         <h2 id="safe-ab-updates">Safe A/B Runtime Updates</h2>
         <p>Because <code>.seal</code> packages and the compact <code>libseal</code> runtime are versioned independently, security updates ship without re-downloading multi-gigabyte models:</p>
