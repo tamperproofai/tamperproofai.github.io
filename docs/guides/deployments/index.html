@@ -290,12 +290,21 @@ aws cloudformation deploy --template-file cloudformation/aws-mode-c-lite.yaml \
 # Generate signed CISO Attestation &amp; Hardware Economics Scorecard
 python3 scripts/cost_comparison_and_ciso_report.py --format markdown --ciso-report ciso_scorecard.json</code></pre>
 
-        <h2 id="offline-lora-safeguards">Zero-Phone-Home Offline Mode, Safe LoRA &amp; 0 B Safeguard Updates</h2>
+        <h2 id="offline-safeguards">Zero-Phone-Home Offline Mode, Native Drop-In SDK &amp; 0 B Safeguard Updates</h2>
         <ul>
           <li><strong>Zero-Phone-Home Air-Gapped Open Weights:</strong> Free and research <code>.seal</code> distributions run 100% offline on ordinary GPUs with zero telemetry and zero per-inference authorization servers while preserving fused safety guardrails.</li>
-          <li><strong>Safe Sealed-Base LoRA Fine-Tuning:</strong> Enterprises can train and attach domain LoRA adapters on top of a frozen <code>.seal</code> base without exposing base weights or allowing adapter fine-tuning to bypass the fused safeguard epilogue.</li>
+          <li><strong>Native 3-Line PyTorch &amp; ONNX Runtime Drop-In:</strong> Protect any live <code>torch.nn.Module</code> or ONNX graph with <code>SealProtector</code> and run directly through Seal's native C++20 runtime via <code>SealTorchModule</code> (a real <code>nn.Module</code>) or <code>SealInferenceSession</code> (an ONNX Runtime drop-in).</li>
           <li><strong>Zero-Weight-Redownload Safeguard Updates:</strong> Publishers can rotate updated safety classifiers (including external classifiers from safety vendors) and compact runtimes without re-downloading multi-gigabyte <code>.seal</code> weight files.</li>
         </ul>
+        <pre><code class="language-python">from seal_native_sdk import SealProtector, SealInferenceSession
+
+protector = SealProtector(deployment="PYTORCH")  # or "ONNX"
+sealed_mod = protector.protect(my_torch_model, example_input=x_tensor)
+protector.save("protected_model.seal")
+
+y = sealed_mod(x_tensor)                         # Native torch.nn.Module
+sess = SealInferenceSession("protected_model.seal")
+outs = sess.run(None, {"input": x_np})           # Native ONNX Runtime drop-in</code></pre>
 
         <h2 id="safe-ab-updates">Safe A/B Runtime Updates</h2>
         <p>Because <code>.seal</code> packages and the compact <code>libseal</code> runtime are versioned independently, security updates ship without re-downloading multi-gigabyte models:</p>
