@@ -106,12 +106,12 @@
         </header>
 
         <div class="callout boundary">
-          <div class="callout-title">Security Honesty Principle</div>
+          <div class="callout-title">Kerckhoffs' Principle &amp; Trust Boundaries</div>
           <p>Seal follows <strong>Kerckhoffs' Principle</strong>: security never relies on keeping the runtime architecture secret. Under a privileged Ring-0 adversary with full OS, driver, and debugger control and no hardware root of trust, virtual black-box obfuscation is impossible in pure software—an attacker can lift the entire protected artifact to run as a bulky local oracle. Preventing cross-device cloning and snapshot rollback requires hardware anchoring (HSEs), and full post-unseal memory confidentiality against malicious hosts requires a Confidential Computing TEE.</p>
         </div>
 
-        <h2 id="execution-tiers">Native Fused vs. Universal Backends</h2>
-        <p>Choose the execution backend that matches your threat model and model architecture:</p>
+        <h2 id="execution-tiers">Unified Protection Across Backends</h2>
+        <p>All three Seal backends share the same core cryptographic container, runtime guards, and key-wrapping architecture, differing only in target framework and GPU kernel fusion:</p>
 
         <div class="table-wrap">
           <table class="doc-table">
@@ -126,7 +126,7 @@
               <tr>
                 <td><strong>Weights &amp; Graph at Rest</strong></td>
                 <td>Authenticated encryption (AEAD) with per-build keys; zero plaintext weight slabs.</td>
-                <td>Authenticated encryption (AEAD) of weightless graph skeleton + per-layer split-share payloads; zero plaintext weight slabs.</td>
+                <td>Authenticated encryption (AEAD) of weightless graph/metadata skeleton + per-layer split-share payloads; zero plaintext weight slabs.</td>
               </tr>
               <tr>
                 <td><strong>Plaintext Disk Leakage</strong></td>
@@ -134,22 +134,17 @@
                 <td>Never written to disk; skeletons are decrypted strictly in RAM and immediately scrubbed.</td>
               </tr>
               <tr>
-                <td><strong>Activation Boundary</strong></td>
-                <td><strong>Protected (Fused):</strong> Intermediate activations remain protected across fused layers inside the runtime.</td>
-                <td><strong>Canonical at Op Boundary:</strong> Standard <code>float32</code> activations cross between protected linear/conv ops and host framework non-linear ops.</td>
+                <td><strong>Intermediate Activations</strong></td>
+                <td>Protected in a rotated residual representation across fused layers.</td>
+                <td>Scrambled across adjacent sealed layers (folded norms &amp; per-build basis transforms in ONNX; end-to-end rotated residual streams in GGUF).</td>
               </tr>
               <tr>
-                <td><strong>Best Fit</strong></td>
-                <td>High-assurance LLM deployments requiring activation protection, hardware-bound licensing, and anti-distillation telemetry.</td>
-                <td>Drop-in weight IP protection for arbitrary ONNX, SafeTensors/HF, and GGUF architectures.</td>
+                <td><strong>Runtime Guards &amp; Key Binding</strong></td>
+                <td>Per-pass dynamic geometry, anti-probe/distillation guards, hardware/lease key wrapping, and signed receipts.</td>
+                <td>Per-pass dynamic micro-tile shuffling, fused anti-probe guards with silent drift, and hardware/lease key wrapping.</td>
               </tr>
             </tbody>
           </table>
-        </div>
-
-        <div class="callout boundary">
-          <div class="callout-title">Universal Backend Activation Boundary</div>
-          <p>Because canonical activations enter and exit protected operators in the universal ONNX and GGUF backends, a local attacker with a live debugger attached to the host process can probe individual linear layers with chosen inputs. Deployments requiring resistance against chosen-input layer-by-layer oracle extraction should use the <strong>Native Fused backend</strong> and/or hardware TEE isolation.</p>
         </div>
 
         <h2 id="ring0-boundaries">Defense Layers &amp; Ring-0 Boundaries</h2>

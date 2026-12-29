@@ -185,21 +185,16 @@
               </tr>
               <tr>
                 <td><strong>Intermediate Activations</strong></td>
-                <td>Standard <code>float32</code> tensors cross into host non-linear ops</td>
-                <td>Protected in a transformed representation across fused layers</td>
+                <td>Scrambled across adjacent layers (folded batch norms &amp; per-build basis transforms in ONNX; end-to-end rotated residual streams in GGUF)</td>
+                <td>Protected in a rotated residual representation across fused layers</td>
               </tr>
               <tr>
                 <td><strong>Runtime Defenses</strong></td>
-                <td>Fail-closed integrity; optional license &amp; hardware key wrapping</td>
-                <td>Runtime integrity probes, equal-cost decoy fallback, anti-distillation monitoring, signed execution receipts</td>
+                <td>Fail-closed integrity, per-pass tile shuffling, fused anti-probe guards, and optional hardware or lease key wrapping</td>
+                <td>Full native GPU fusion (Metal, CUDA, Vulkan), runtime integrity probes, equal-cost decoys, anti-distillation monitoring, and signed execution receipts</td>
               </tr>
             </tbody>
           </table>
-        </div>
-
-        <div class="callout boundary">
-          <div class="callout-title">Security Boundary &mdash; Activation Interfaces</div>
-          <p>In Universal ONNX and Universal GGUF mode, standard <code>float32</code> activations enter and leave protected linear and convolution operators so any third-party graph can run unmodified. If your threat model includes a local attacker attaching a debugger to probe individual layers with chosen inputs, use the <strong>Native Fused</strong> backend and/or hardware Confidential Compute isolation.</p>
         </div>
 
         <nav class="doc-pager" aria-label="Pagination">

@@ -66,7 +66,7 @@ window.SEAL_DOCS_INDEX = [
     title: "Threat Model, Ring-0 & PQC",
     section: "Security",
     path: "security/threat-model/",
-    description: "Honest threat model, execution tiers, Ring-0 kernel boundaries, and ML-KEM-768 / ML-DSA-65 hybrid post-quantum cryptography.",
+    description: "Threat model, unified backend protection, Ring-0 kernel boundaries, and ML-KEM-768 / ML-DSA-65 hybrid post-quantum cryptography.",
     keywords: ["threat model", "security", "ring-0", "pqc", "post-quantum", "ml-kem-768", "ml-dsa-65", "anti-distillation", "tee"]
   },
   {
@@ -145,7 +145,7 @@ window.SEAL_DOCS_INDEX = [
     title: "Ring-0 Boundaries",
     section: "Threat Model",
     path: "security/threat-model/#ring0-boundaries",
-    description: "Honest security boundaries under Ring-0 kernel compromise and how HSEs and TEEs complement Seal.",
+    description: "Security boundaries under Ring-0 kernel compromise and how HSEs and TEEs complement Seal.",
     keywords: ["ring-0", "kernel", "tee", "hse", "threat model", "boundaries"]
   },
   {

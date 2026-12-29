@@ -984,6 +984,7 @@ input {
 
 /* Badges */
 .badge {
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   padding: 2px 8px;

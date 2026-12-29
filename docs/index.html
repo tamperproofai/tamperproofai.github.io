@@ -164,30 +164,30 @@ seal run --seal-file model.seal --forward-llm --random-input</code></pre>
             <tbody>
               <tr>
                 <td><span class="badge badge--lime">Native Fused</span></td>
-                <td>Supported decoder LLMs (Llama, Qwen, Mistral, Gemma) &amp; MLPs</td>
-                <td>Maximum protection: keeps intermediate states protected across layers, with GPU acceleration, hardware-bound licenses, anti-distillation guards, and signed receipts.</td>
+                <td>Decoder LLMs (Llama, Qwen, Mistral, Gemma) &amp; MLPs</td>
+                <td>End-to-end fused GPU execution (Metal, CUDA, Vulkan) with hardware-bound licenses, anti-probe guards, and signed receipts.</td>
               </tr>
               <tr>
                 <td><span class="badge badge--slate">Universal ONNX</span></td>
                 <td>Any ONNX graph, Hugging Face model, or standalone <code>.safetensors</code></td>
-                <td>Drop-in weight protection across CNNs, vision transformers, speech models, diffusion UNets, and custom architectures.</td>
+                <td>Drop-in protection across CNNs, vision transformers, speech models, diffusion UNets, and custom architectures with scrambled intermediate activations and anti-probe guards.</td>
               </tr>
               <tr>
                 <td><span class="badge badge--purple">Universal GGUF</span></td>
                 <td>Any GGUF v2/v3 model (mixed FP32/FP16/BF16/Q8/Q4/K-quants)</td>
-                <td>Drop-in weight protection for the GGUF / llama.cpp ecosystem without requiring ONNX export.</td>
+                <td>Drop-in protection for the GGUF / llama.cpp ecosystem with end-to-end rotated residual streams and anti-probe guards, without requiring ONNX export.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h2 id="security-boundary">Honest Security Boundaries</h2>
+        <h2 id="security-boundary">Security Boundaries</h2>
         <div class="callout boundary">
-          <div class="callout-title">Choose the Right Tier for Your Threat Model</div>
-          <p>Seal is built around Kerckhoffs' Principle: security relies on cryptographic keys, hardware bindings, and runtime integrity &mdash; not secrecy of the tooling.</p>
+          <div class="callout-title">Choosing Your Deployment Tier</div>
+          <p>Seal follows Kerckhoffs' Principle: security relies on per-build cryptographic keys, hardware bindings, and runtime integrity rather than secrecy of the tooling.</p>
           <ul>
-            <li><strong>Universal backends (ONNX &amp; GGUF):</strong> Protect weights and graph metadata at rest with authenticated encryption, fail closed on tampering, and avoid bulk plaintext weight buffers in RAM. Standard activations still cross the boundary into host non-linear ops.</li>
-            <li><strong>Native Fused backend:</strong> Extends protection across fused layers and adds hardware-rooted licensing, anti-distillation detection, and signed execution receipts.</li>
+            <li><strong>Unified protection across all backends:</strong> Every <code>.seal</code> package—whether compiled from ONNX, Safetensors/Hugging Face, or GGUF—encrypts weights and graph metadata with authenticated encryption, scrambles intermediate activations, shuffles micro-tiles per pass, enforces fused anti-probe guards, and supports hardware- or lease-bound key wrapping.</li>
+            <li><strong>Hardware anchoring (HSE):</strong> Binding key release to Apple Secure Enclave, TPM 2.0, or Android StrongBox prevents cross-device cloning and snapshot rollback.</li>
             <li><strong>Malicious host / Ring-0 adversaries:</strong> Software-only execution on an untrusted host cannot guarantee unconditional secrecy against a physical machine owner with unrestricted kernel or DMA access. For untrusted-host confidentiality, pair Seal with Confidential Compute (AMD SEV-SNP / Intel TDX + NVIDIA Confidential GPU).</li>
           </ul>
         </div>
