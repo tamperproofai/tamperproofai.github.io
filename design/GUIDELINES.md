@@ -17,6 +17,12 @@ Goetic magic goes cyber. The Secret Seal of Solomon, adapted from figure 78 of t
 - Draw the seal symmetrically around its vertical axis. Keep the geometric frame angular and leave the historical outer circles and inscriptions out of the mark.
 - Maintain the source in [seal.tex](seal.tex). Compile with `pdflatex seal.tex`, then export with `pdftocairo -svg seal.pdf mark.svg`. Update the inline hero SVG with the same paths, preserving its animation attributes.
 
+## Small marks
+
+- For browser tabs and the compact docs badge, use [favicon.svg](../favicon.svg). Keep the dark tile, open diamond and heavier strokes legible at 16 pixels.
+- Use [mark-small.svg](../mark-small.svg) beside the wordmark on dark backgrounds. Its transparent canvas and lighter strokes suit the header and footer.
+- Reserve the full framed [seal](../mark.svg) for large placements. Keep the diamond eye, curved arms, crossbar and arched foot common to all sizes.
+
 ## Motion
 
 Let the circuit traces draw in once. Bright sparks trace the separate inner strokes, leaving the finished lines behind them. Respect reduced-motion settings and ensure the static seal reads clearly. Keep the background quiet and the text readable throughout.

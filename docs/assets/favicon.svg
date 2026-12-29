@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 184.252 184.252">
-<rect width="184.252" height="184.252" rx="34" fill="#07110c"/>
-<rect x="4" y="4" width="176.252" height="176.252" rx="30" fill="none" stroke="#2c4a38" stroke-width="4"/>
-<path fill="none" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" stroke="#8ec27e" d="M 0 80 L 80 0 L 0 -80 L -80 0 Z" transform="matrix(1, 0, 0, -1, 92.126, 92.126)"/>
-<path fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke="#e2ffad" d="M -69.448 0 L 69.449 0 M 0 69.448 L 0 53.576 M 0 53.576 L 8.504 45.072 L 0 36.565 L -8.503 45.072 Z M -3.969 39.401 L -15.308 -48.191 M 3.970 39.401 L 15.308 -48.191 M -29.482 29.196 L -29.482 20.975 L 29.479 20.975 L 29.479 29.196 Z M -41.668 -10.206 L -41.668 -19.560 L 41.669 -19.560 L 41.669 -10.206 Z M -24.662 20.975 C -15.590 -3.118 15.591 -3.118 24.663 20.975 M -27.780 -53.576 C -13.323 -44.505 13.324 -44.505 27.781 -53.576 M 0 -47.340 L 0 -69.449" transform="matrix(1, 0, 0, -1, 92.126, 92.126)"/>
-<rect x="86" y="6" width="12" height="12" fill="#e2ffad"/>
-<rect x="166" y="86" width="12" height="12" fill="#e2ffad"/>
-<rect x="86" y="166" width="12" height="12" fill="#e2ffad"/>
-<rect x="6" y="86" width="12" height="12" fill="#e2ffad"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 32 32">
+  <title>Tamper Proof AI</title>
+  <rect width="32" height="32" rx="6" fill="#07110c"/>
+  <g fill="none" stroke="#e2ffad" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 2 20 6 16 10 12 6Z"/>
+    <path d="M14.5 8.5 11 25.5M17.5 8.5 21 25.5"/>
+    <path d="M8 9c1 7 15 7 16 0" stroke-linecap="butt"/>
+    <path d="M4 19h24M9 27q7-4 14 0m-6-2V30"/>
+  </g>
 </svg>

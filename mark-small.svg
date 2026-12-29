@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 32 32">
+  <title>Tamper Proof AI</title>
+  <g fill="none" stroke="#d8f5a6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 1.5V4M16 4 19 7 16 10 13 7Z"/>
+    <path d="M14.8 9 12 25.4M17.2 9 20 25.4"/>
+    <path d="M9 10c1 6.3 13 6.3 14 0" stroke-linecap="butt"/>
+    <path d="M4 18h24M10 26.5q6-3.5 12 0M16 24.75V30.5"/>
+  </g>
+</svg>
