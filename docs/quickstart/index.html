@@ -189,6 +189,14 @@ seal run --seal-file model.seal --forward-llm --input-npy token_ids.npy --output
           </li>
         </ol>
 
+        <h2 id="openai-proxy">Drop-In OpenAI-Compatible Serving (<code>seal serve</code>)</h2>
+        <p>Serve any <code>.seal</code> package behind a local OpenAI-compatible HTTP proxy so existing OpenAI SDKs work with zero application-code changes. Every inference response carries a signed <code>X-Seal-Receipt</code> header bound to the artifact SHA-256 and response digest:</p>
+        <pre><code class="language-bash">seal serve --seal-file bert.seal --host 127.0.0.1 --port 8080</code></pre>
+        <pre><code class="language-python">from openai import OpenAI
+
+client = OpenAI(api_key="local", base_url="http://127.0.0.1:8080/v1")
+emb = client.embeddings.create(model="bert", input="Zero-trust model serving")</code></pre>
+
         <h2 id="native-fused-llm">Native Fused LLM Path</h2>
         <p>For supported decoder LLMs where you want fused layer protection, hardware-bound offline licenses, and signed execution receipts, select <code>--backend native</code>:</p>
         <pre><code class="language-bash">seal compile ./llama-local-dir -o llama_native.seal --backend native --quant q8

@@ -201,6 +201,42 @@
           <li><strong>Hybrid Post-Quantum Receipts (<code>P-256 + ML-DSA-65</code>):</strong> Execution receipts can be dual-signed with a hardware-rooted identity key and <code>ML-DSA-65</code> for long-term non-repudiation.</li>
         </ul>
 
+        <h2 id="tcb">Trusted Computing Base (TCB) &amp; Mutual Confidentiality</h2>
+        <p>Seal is designed to keep the Trusted Computing Base minimal and auditable—and to pair cleanly with cloud Confidential Computing when you need <strong>mutual confidentiality</strong> (protecting model weights from the host <em>and</em> customer prompts from the operator):</p>
+
+        <div class="table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>What Is Trusted</th>
+                <th>What Is NOT Trusted</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Model Owner / Build Pipeline:</strong> The offline compiler that seals weights and signs policies/leases.</td>
+                <td><strong>Host OS, Hypervisor &amp; Orchestrator:</strong> Kubernetes control planes, worker nodes, cloud operators, and host admins (under Mode C TEE).</td>
+              </tr>
+              <tr>
+                <td><strong>Hardware Roots of Trust:</strong> Apple SEP / TPM 2.0 / StrongBox (HSE tiers) or AMD SEV-SNP / Intel TDX + NVIDIA Confidential GPU firmware (Mode C).</td>
+                <td><strong>Network, Load Balancers &amp; Storage:</strong> Disks, object stores, CDNs, and reverse proxies only ever see authenticated ciphertext.</td>
+              </tr>
+              <tr>
+                <td><strong>Signed Verification Policies:</strong> Pinned SHA-256 / Sigstore-logged attestation policies and your client-side receipt verifier.</td>
+                <td><strong>Informational Dashboards:</strong> UI status badges are informational only; enforcement always happens cryptographically before key release or response acceptance.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="mode-c-attestation">Mode C Remote Attestation &amp; Residual Risks</h2>
+        <p>In Confidential Computing deployments (AMD SEV-SNP + NVIDIA NRAS via the IETF RATS <em>background-check</em> model, or Intel TDX + Intel Trust Authority via the <em>passport</em> model), Seal verifies hardware attestation before releasing a KEK or lease:</p>
+        <ul>
+          <li><strong>Key-to-TEE Binding:</strong> An ephemeral session public key generated inside the TEE is hashed with a fresh nonce into the hardware quote's <code>report_data</code> field, preventing host or load-balancer interception.</li>
+          <li><strong>Hardening Policy Gates:</strong> <code>seal attest-verify</code> fails closed unless CPU/GPU debug modes are disabled, live-migration agents are disallowed, platform SMT is disabled, GPU secure boot and firmware measurements succeed, and measured boot PCRs/RTMRs match the pinned policy.</li>
+          <li><strong>Residual Risks (Not Fully Eliminated):</strong> Physical microarchitectural/power side-channel attacks against TEE silicon, closed-source silicon vendor firmware (verified as genuine/versioned via attestation, though not open-source auditable), traffic-size/timing metadata, and host availability (an operator can still terminate the VM).</li>
+        </ul>
+
         <h2 id="anti-distillation">Anti-Distillation, Watermarking &amp; Continuous Red-Teaming</h2>
         <ul>
           <li><strong>Active Extraction Detection:</strong> Seal monitors query patterns for automated boundary probing, finite-difference/SPSA sweeps, and bulk scraping without penalizing normal traffic, transitioning suspicious sessions into degraded decoy responses and emitting signed breach telemetry.</li>

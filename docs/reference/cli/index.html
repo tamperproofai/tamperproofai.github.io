@@ -124,6 +124,14 @@
                 <td>Execute a local or <code>hf://</code> <code>.seal</code> package with automatic backend selection.</td>
               </tr>
               <tr>
+                <td><code>seal serve</code></td>
+                <td>Serve any <code>.seal</code> package behind a local OpenAI-compatible HTTP proxy with signed <code>X-Seal-Receipt</code> headers.</td>
+              </tr>
+              <tr>
+                <td><code>seal attest-verify</code></td>
+                <td>Verify a Mode C-Lite / Mode C-Full remote attestation bundle (SEV-SNP/NRAS or TDX/ITA) against a pinned policy.</td>
+              </tr>
+              <tr>
                 <td><code>seal publish</code></td>
                 <td>Create a distribution bundle (<code>model.seal</code>, manifest, model card) with private keys isolated outside the output folder.</td>
               </tr>
@@ -337,6 +345,19 @@ seal run &lt;model.seal | hf://org/repo/model.seal&gt; [options]</code></pre>
             </tbody>
           </table>
         </div>
+
+        <h2 id="seal-serve"><code>seal serve</code></h2>
+        <p>Starts a local OpenAI-compatible HTTP server (<code>/v1/models</code>, <code>/v1/embeddings</code>, <code>/v1/chat/completions</code>, <code>/v1/infer</code>, and <code>/health</code>) backed by any <code>.seal</code> package. Every inference response carries a signed <code>X-Seal-Receipt</code> header bound to the artifact SHA-256 and exact response body digest.</p>
+        <pre><code class="language-bash">seal serve --seal-file model.seal --host 127.0.0.1 --port 8080 --receipt-key-hex &lt;64-hex&gt;</code></pre>
+
+        <h2 id="seal-attest-verify"><code>seal attest-verify</code></h2>
+        <p>Appraises a Mode C-Lite or Mode C-Full attestation bundle (AMD SEV-SNP + NVIDIA NRAS background-check, or Intel TDX + Intel Trust Authority passport) against a pinned policy before releasing a KEK or lease. Fails closed on debug mode, migration agent, SMT, stale nonce, expired token, or unbound session key.</p>
+        <pre><code class="language-bash">seal attest-verify \
+  --evidence ./tee_evidence.json \
+  --policy ./policy/seal_mode_c_policy.json \
+  --expected-nonce-hex &lt;nonce&gt; \
+  --expected-pubkey-hex &lt;ephemeral_pubkey&gt; \
+  --expected-policy-digest sha256:&lt;digest&gt;</code></pre>
 
         <h2 id="operations">Publishing, Air-Gap Licensing &amp; Updates</h2>
         <pre><code class="language-bash"># Publish a distribution bundle (keys are kept outside --out-dir)
