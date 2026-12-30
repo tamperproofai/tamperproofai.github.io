@@ -185,7 +185,9 @@ seal run --seal-file model.seal --forward-llm --input-npy token_ids.npy --output
         </ol>
 
         <h2 id="try-huggingface-models">Try Live Sealed Models from Hugging Face</h2>
-        <p>Don't want to compile a model first? Pull any of our <strong>12 pre-sealed <code>.seal</code> models</strong> directly from <a href="https://huggingface.co/tamperproofai" target="_blank" rel="noopener">huggingface.co/tamperproofai</a>. <code>seal serve</code> automatically downloads the encrypted package, verifies its SHA-256 against <code>seal-manifest.json</code> (fail-closed), loads the tokenizer, and serves it locally for <strong>Ollama</strong>, <strong>MLX LM</strong>, <strong>LM Studio</strong>, <strong>llama.cpp</strong>, <strong>vLLM / SGLang</strong>, <strong>Open WebUI</strong>, <strong>Jan</strong>, and <strong>Msty</strong>:</p>
+        <p>Install the public runtime-only CLI (Apple Silicon wheel; <code>seal compile</code> requires a <a href="https://tamperproof.io/contact/">paid license</a>), then pull any of our <strong>12 pre-sealed <code>.seal</code> models</strong> directly from <a href="https://huggingface.co/tamperproofai" target="_blank" rel="noopener">huggingface.co/tamperproofai</a>. <code>seal serve</code> automatically downloads the encrypted package, verifies its SHA-256 against <code>seal-manifest.json</code> (fail-closed), loads the tokenizer, and serves it locally for <strong>Ollama</strong>, <strong>MLX LM</strong>, <strong>LM Studio</strong>, <strong>llama.cpp</strong>, <strong>vLLM / SGLang</strong>, <strong>Open WebUI</strong>, <strong>Jan</strong>, and <strong>Msty</strong>:</p>
+        <pre><code class="language-bash"># Install public seal-runtime CLI (macOS Apple Silicon):
+pip install https://github.com/tamperproofai/seal-runtime/releases/download/v0.1.0/seal_runtime-0.1.0-py3-none-macosx_13_0_arm64.whl</code></pre>
 
         <div class="table-wrap">
           <table class="doc-table">

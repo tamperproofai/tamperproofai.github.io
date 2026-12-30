@@ -398,8 +398,9 @@
     <div class="wrap">
       <div class="tee-heading">
         <h2 id="try-locally-title">Try a sealed model locally now.</h2>
-        <p>Pull any of our 12 pre-sealed models from <a href="https://huggingface.co/tamperproofai" target="_blank" rel="noopener">Hugging Face</a> and run protected local inference with zero plaintext weights on disk &mdash; drop-in compatible with <strong>Ollama</strong>, <strong>MLX LM</strong>, <strong>LM Studio</strong>, <strong>llama.cpp</strong>, <strong>vLLM</strong>, <strong>Open WebUI</strong>, <strong>Jan</strong>, and <strong>Msty</strong>.</p>
+        <p>Install the public <code>seal-runtime</code> CLI (Apple Silicon wheel; compiling new <code>.seal</code> models requires a <a href="/contact/">paid license</a>) and serve any of our 12 pre-sealed models from <a href="https://huggingface.co/tamperproofai" target="_blank" rel="noopener">Hugging Face</a> locally with <strong>Ollama</strong>, <strong>MLX LM</strong>, <strong>LM Studio</strong>, <strong>llama.cpp</strong>, <strong>vLLM</strong>, <strong>Open WebUI</strong>, <strong>Jan</strong>, and <strong>Msty</strong>.</p>
       </div>
+      <pre class="try-cmd" style="margin:0 0 1.4rem;"><code>pip install https://github.com/tamperproofai/seal-runtime/releases/download/v0.1.0/seal_runtime-0.1.0-py3-none-macosx_13_0_arm64.whl</code></pre>
       <div class="tee-options">
         <article class="tee-option tee-featured">
           <h3>Ollama &amp; Open WebUI</h3>
