@@ -136,6 +136,10 @@
   .tee-solutions .tee-option .tee-scope { margin-top: auto; padding-top: .9rem; border-top: 1px solid #9fada1; font-size: .92rem; font-weight: 550; }
   .tee-solutions .tee-research { margin-top: clamp(1.7rem, 4vw, 3rem); padding-top: clamp(1.3rem, 3vw, 2rem); border-top: 1px solid #9fada1; display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: clamp(1rem, 5vw, 4rem); }
   .tee-solutions .tee-limit { font-size: .94rem; }
+  .tee-note code { color: var(--bg); background: rgba(6, 30, 24, .08); padding: .12em .34em; border-radius: 3px; font-size: .88em; }
+  .tee-note .try-cmd { margin: .35rem 0; padding: .9rem 1rem; background: #041611; color: #e8f1eb; border-radius: 4px; font-size: .82rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .tee-note .try-cmd code { color: #e8f1eb; background: none; padding: 0; font-size: inherit; }
+  #tee { border-top: 1px solid #c9d2c7; }
   @media (max-width: 800px) {
     .tee-solutions .tee-heading, .tee-solutions .tee-research, .tee-solutions .tee-options { display: block; }
     .tee-solutions .tee-heading h2 + p, .tee-solutions .tee-research h3 + div { margin-top: 1rem; }
@@ -390,7 +394,7 @@
       </nav>
     </div>
   </section>
-  <section class="tee-note" id="try-locally" aria-labelledby="try-locally-title">
+  <section class="tee-note tee-solutions" id="try-locally" aria-labelledby="try-locally-title">
     <div class="wrap">
       <div class="tee-heading">
         <h2 id="try-locally-title">Try a sealed model locally now.</h2>
@@ -399,21 +403,21 @@
       <div class="tee-options">
         <article class="tee-option tee-featured">
           <h3>Ollama &amp; Open WebUI</h3>
-          <pre style="margin:.75rem 0;padding:.85rem 1rem;border-radius:6px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12);overflow-x:auto;font-size:.82rem;line-height:1.5;"><code>seal serve --seal-file hf://tamperproofai/Marlin-4B-Q4_K_M-seal --port 11434</code></pre>
+          <pre class="try-cmd"><code>seal serve --seal-file hf://tamperproofai/Marlin-4B-Q4_K_M-seal --port 11434</code></pre>
           <p class="tee-scope">Auto-downloads, verifies SHA-256 fail-closed, and serves Ollama <code>/api/*</code> + OpenAI <code>/v1/*</code>.</p>
         </article>
         <article class="tee-option">
           <h3>MLX LM &amp; Apple Silicon</h3>
-          <pre style="margin:.75rem 0;padding:.85rem 1rem;border-radius:6px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12);overflow-x:auto;font-size:.82rem;line-height:1.5;"><code>seal serve --seal-file hf://tamperproofai/Qwen3.5-4B-Q4_0-seal --port 8080</code></pre>
+          <pre class="try-cmd"><code>seal serve --seal-file hf://tamperproofai/Qwen3.5-4B-Q4_0-seal --port 8080</code></pre>
           <p class="tee-scope">Drop-in for <code>mlx_lm.server</code> with SSE streaming and signed <code>X-Seal-Receipt</code> headers.</p>
         </article>
         <article class="tee-option">
           <h3>LM Studio, llama.cpp &amp; vLLM</h3>
-          <pre style="margin:.75rem 0;padding:.85rem 1rem;border-radius:6px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12);overflow-x:auto;font-size:.82rem;line-height:1.5;"><code>seal serve --seal-file hf://tamperproofai/gpt2-seal --port 1234</code></pre>
+          <pre class="try-cmd"><code>seal serve --seal-file hf://tamperproofai/gpt2-seal --port 1234</code></pre>
           <p class="tee-scope">Point any OpenAI-compatible client (LM Studio, Jan, Msty, <code>llama-server</code>, vLLM) to <code>/v1</code>.</p>
         </article>
       </div>
-      <div class="tee-research" style="margin-top:1.5rem;">
+      <div class="tee-research">
         <h3>12 live models across LLMs, Diffusion, Speech ASR, TTS &amp; Safeguarded ViT.</h3>
         <div>
           <p>Includes <code>Marlin-4B</code>, <code>Qwen3.5-4B</code>, <code>Qwen-Image-2.1-Turbo</code>, <code>Voxtral-Mini-3B</code>, <code>Cohere Transcribe 2.0 Nano</code>, <code>Kitten TTS</code>, and a <code>ViT-Base</code> with compiled-in unremovable safeguards.</p>
