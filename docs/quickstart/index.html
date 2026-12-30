@@ -185,9 +185,19 @@ seal run --seal-file model.seal --forward-llm --input-npy token_ids.npy --output
         </ol>
 
         <h2 id="try-huggingface-models">Try Live Sealed Models from Hugging Face</h2>
-        <p>Install the public runtime-only CLI (Apple Silicon wheel; <code>seal compile</code> requires a <a href="https://tamperproof.io/contact/">paid license</a>), then pull any of our <strong>12 pre-sealed <code>.seal</code> models</strong> directly from <a href="https://huggingface.co/tamperproofai" target="_blank" rel="noopener">huggingface.co/tamperproofai</a>. <code>seal serve</code> automatically downloads the encrypted package, verifies its SHA-256 against <code>seal-manifest.json</code> (fail-closed), loads the tokenizer, and serves it locally for <strong>Ollama</strong>, <strong>MLX LM</strong>, <strong>LM Studio</strong>, <strong>llama.cpp</strong>, <strong>vLLM / SGLang</strong>, <strong>Open WebUI</strong>, <strong>Jan</strong>, and <strong>Msty</strong>:</p>
-        <pre><code class="language-bash"># Install public seal-runtime CLI (macOS Apple Silicon):
-pip install https://github.com/tamperproofai/seal-runtime/releases/download/v0.1.0/seal_runtime-0.1.0-py3-none-macosx_13_0_arm64.whl</code></pre>
+        <p>Install the public runtime-only CLI for <strong>macOS (Apple Silicon)</strong> or <strong>Linux (<code>x86_64</code>)</strong> (<code>seal compile</code> requires a <a href="https://tamperproof.io/contact/">paid license</a>), then pull any of our <strong>12 pre-sealed <code>.seal</code> models</strong> directly from <a href="https://huggingface.co/tamperproofai" target="_blank" rel="noopener">huggingface.co/tamperproofai</a>. <code>seal serve</code> automatically downloads the encrypted package, verifies its SHA-256 against <code>seal-manifest.json</code> (fail-closed), loads the tokenizer, and serves it locally for <strong>Ollama</strong>, <strong>MLX LM</strong>, <strong>LM Studio</strong>, <strong>llama.cpp</strong>, <strong>vLLM / SGLang</strong>, <strong>Open WebUI</strong>, <strong>Jan</strong>, and <strong>Msty</strong>:</p>
+        <div class="code-tabs" data-tab-group="install-runtime">
+          <div class="code-tabs-bar" role="tablist">
+            <button class="code-tab is-active" type="button" role="tab" aria-selected="true" data-tab="inst-macos">macOS (Apple Silicon)</button>
+            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="inst-linux">Linux (<code>x86_64</code>)</button>
+          </div>
+          <div class="code-tab-panel is-active" role="tabpanel" data-tab-panel="inst-macos">
+            <pre><code class="language-bash">pip install https://github.com/tamperproofai/seal-runtime/releases/download/v0.1.0/seal_runtime-0.1.0-py3-none-macosx_13_0_arm64.whl</code></pre>
+          </div>
+          <div class="code-tab-panel" role="tabpanel" data-tab-panel="inst-linux" hidden>
+            <pre><code class="language-bash">pip install https://github.com/tamperproofai/seal-runtime/releases/download/v0.1.0/seal_runtime-0.1.0-py3-none-manylinux_2_28_x86_64.whl</code></pre>
+          </div>
+        </div>
 
         <div class="table-wrap">
           <table class="doc-table">
