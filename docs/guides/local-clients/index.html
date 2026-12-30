@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Clients &amp; OpenCode | Seal Docs</title>
+  <meta name="description" content="Connect encrypted .seal models to OpenCode, Ollama, Open WebUI, MLX LM, LM Studio, Jan, Msty, AnythingLLM, llama.cpp, and vLLM.">
+  <link rel="canonical" href="https://tamperproof.io/docs/guides/local-clients/">
+  <link rel="icon" href="../../assets/favicon.svg?v=6" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../../assets/docs.css">
+  <script>
+    (function(){
+      var t = localStorage.getItem('seal-docs-theme');
+      if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/docs.js"></script>
+</head>
+<body data-root="../../" data-page="local-clients" data-section="formats-guides">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <div class="docs-header-left">
+        <button class="sidebar-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="docs-sidebar">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+        </button>
+        <a class="docs-brand" href="../../">
+          <img src="../../assets/favicon.svg?v=6" alt="" width="24" height="24">
+          <span class="docs-brand-name">Seal</span>
+          <span class="docs-brand-badge">Docs</span>
+        </a>
+        <nav class="docs-top-nav" aria-label="Documentation sections">
+          <a href="../../" data-section-link="get-started">Get Started</a>
+          <a href="../../formats/" data-section-link="formats-guides" class="is-active">Formats &amp; Guides</a>
+          <a href="../../reference/cli/" data-section-link="reference">Reference</a>
+          <a href="../../security/threat-model/" data-section-link="security">Security</a>
+        </nav>
+      </div>
+      <div class="docs-header-right">
+        <button class="search-trigger" type="button" data-open-search aria-label="Search documentation">
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+          <span>Search docs...</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode">
+          <span class="icon-sun" aria-hidden="true">☀</span>
+          <span class="icon-moon" aria-hidden="true">☾</span>
+        </button>
+        <a class="header-ext-link" href="https://tamperproof.io/" rel="noopener">tamperproof.io</a>
+        <a class="header-ext-link" href="https://github.com/tamperproofai" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" data-close-sidebar hidden></div>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" id="docs-sidebar" aria-label="Documentation navigation">
+      <nav class="sidebar-nav">
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Get Started</div>
+          <ul>
+            <li><a href="../../" data-nav-page="overview">Overview</a></li>
+            <li><a href="../../quickstart/" data-nav-page="quickstart">Quickstart</a></li>
+            <li><a href="../../concepts/architecture/" data-nav-page="architecture">Architecture</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Model Formats &amp; Guides</div>
+          <ul>
+            <li><a href="../../formats/" data-nav-page="formats">Universal Formats</a></li>
+            <li><a href="../../guides/local-clients/" data-nav-page="local-clients" aria-current="page">Local Clients &amp; OpenCode</a></li>
+            <li><a href="../../guides/deployments/" data-nav-page="deployments">Deployment Tiers &amp; Hardware</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Reference</div>
+          <ul>
+            <li><a href="../../reference/cli/" data-nav-page="cli">CLI Reference</a></li>
+            <li><a href="../../reference/sdk/" data-nav-page="sdk">SDK &amp; Runtime API</a></li>
+            <li><a href="../../reference/containers/" data-nav-page="containers">Package Format</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Security</div>
+          <ul>
+            <li><a href="../../security/threat-model/" data-nav-page="threat-model">Threat Model &amp; PQC</a></li>
+            <li><a href="../../security/verification/" data-nav-page="verification">Verification &amp; Benchmarks</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="docs-main" id="main-content">
+      <article class="doc-article">
+        <header class="doc-header">
+          <div class="page-eyebrow">Model Formats &amp; Guides</div>
+          <h1>Local Clients &amp; Coding Agents</h1>
+          <p class="doc-lead">Connect encrypted <code>.seal</code> models from <a href="https://huggingface.co/tamperproofai" target="_blank" rel="noopener">Hugging Face</a> directly to <strong>OpenCode</strong>, <strong>Ollama</strong>, <strong>Open WebUI</strong>, <strong>MLX LM</strong>, <strong>LM Studio</strong>, <strong>Jan</strong>, <strong>Msty</strong>, <strong>AnythingLLM</strong>, <strong>llama.cpp</strong>, and <strong>vLLM</strong>.</p>
+        </header>
+
+        <h2 id="install-and-start">1. Install &amp; Start <code>seal serve</code></h2>
+        <p>Install the public <code>seal-runtime</code> wheel (compiling new <code>.seal</code> packages requires a <a href="https://tamperproof.io/contact/">paid license</a>), then start the local server on port <code>8080</code> (or <code>11434</code> for Ollama auto-discovery):</p>
+
+        <div class="code-tabs" data-tab-group="install-cli">
+          <div class="code-tabs-bar" role="tablist">
+            <button class="code-tab is-active" type="button" role="tab" aria-selected="true" data-tab="cli-macos">macOS (Apple Silicon)</button>
+            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="cli-linux">Linux (<code>x86_64</code>)</button>
+          </div>
+          <div class="code-tab-panel is-active" role="tabpanel" data-tab-panel="cli-macos">
+            <pre><code class="language-bash">pip install https://github.com/tamperproofai/seal-runtime/releases/download/v0.1.0/seal_runtime-0.1.0-py3-none-macosx_13_0_arm64.whl</code></pre>
+          </div>
+          <div class="code-tab-panel" role="tabpanel" data-tab-panel="cli-linux" hidden>
+            <pre><code class="language-bash">pip install https://github.com/tamperproofai/seal-runtime/releases/download/v0.1.0/seal_runtime-0.1.0-py3-none-manylinux_2_28_x86_64.whl</code></pre>
+          </div>
+        </div>
+
+        <pre><code class="language-bash"># Pull, verify SHA-256 fail-closed, and serve locally (leave this terminal open):
+seal serve --seal-file hf://tamperproofai/Qwen3.5-4B-Q4_0-seal --port 8080
+
+# Verify it is listening on your machine:
+curl -s http://127.0.0.1:8080/v1/models</code></pre>
+
+        <h2 id="opencode">2. Set Up in OpenCode</h2>
+        <p>Add a <code>seal-local</code> OpenAI-compatible provider to <code>~/.config/opencode/opencode.json</code> (global) or <code>./opencode.json</code> (per-project):</p>
+
+        <pre><code class="language-json">{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "seal-local": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Seal Local",
+      "options": {
+        "baseURL": "http://127.0.0.1:8080/v1",
+        "apiKey": "local"
+      },
+      "models": {
+        "Qwen3.5-4B-Q4_0-seal": {
+          "name": "Qwen3.5 4B (Seal Protected)"
+        },
+        "Marlin-4B-Q4_K_M-seal": {
+          "name": "Marlin 4B Silent-Reasoning (Seal Protected)"
+        },
+        "gpt2-seal": {
+          "name": "GPT-2 (Seal Protected)"
+        }
+      }
+    }
+  }
+}</code></pre>
+
+        <ol class="doc-steps">
+          <li>Save the file and restart OpenCode.</li>
+          <li>Run <code>/models</code> (or open the model picker) and select <strong>Seal Local &rarr; Qwen3.5 4B (Seal Protected)</strong>.</li>
+          <li>Make sure the model ID matches the model currently served by <code>seal serve</code> and that <code>baseURL</code> matches your <code>--port</code>.</li>
+        </ol>
+
+        <h2 id="ollama-openwebui">3. Ollama &amp; Open WebUI</h2>
+        <p><code>seal serve</code> speaks the native Ollama API (<code>/api/tags</code>, <code>/api/chat</code>, <code>/api/generate</code>, <code>/api/embed</code> with NDJSON streaming &amp; CORS):</p>
+        <pre><code class="language-bash"># Run on Ollama's default port (11434):
+seal serve --seal-file hf://tamperproofai/Marlin-4B-Q4_K_M-seal --port 11434
+
+# Point Ollama CLI / SDKs at Seal:
+export OLLAMA_HOST=http://127.0.0.1:11434
+
+# Or in Open WebUI:
+#   OLLAMA_BASE_URL=http://host.docker.internal:11434
+#   (or add an OpenAI connection to http://127.0.0.1:11434/v1 with key "local")</code></pre>
+
+        <h2 id="mlx">4. MLX LM (<code>mlx_lm.server</code>) on Apple Silicon</h2>
+        <p><code>seal serve</code> implements <code>/v1/chat/completions</code>, <code>/v1/completions</code> (SSE <code>stream: true</code>), and <code>/v1/models</code> on Apple Silicon Metal with signed <code>X-Seal-Receipt</code> headers:</p>
+        <pre><code class="language-bash">seal serve --seal-file hf://tamperproofai/Qwen3.5-4B-Q4_0-seal --port 8080
+
+curl -s http://127.0.0.1:8080/v1/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model":"Qwen3.5-4B-Q4_0-seal","prompt":"Encrypted weights protect","max_tokens":32,"stream":true}'</code></pre>
+
+        <h2 id="desktop-apps">5. LM Studio, Jan, Msty &amp; AnythingLLM</h2>
+        <p>Any desktop chat or RAG workspace with a <strong>Custom OpenAI-Compatible</strong> provider works out of the box:</p>
+        <ul>
+          <li><strong>Provider Type:</strong> Custom OpenAI-Compatible (or Ollama if serving on port <code>11434</code>)</li>
+          <li><strong>Base URL:</strong> <code>http://127.0.0.1:8080/v1</code> (or <code>http://127.0.0.1:1234/v1</code> if using <code>--port 1234</code>)</li>
+          <li><strong>API Key:</strong> <code>local</code></li>
+          <li><strong>Model ID:</strong> Exact repo slug (e.g. <code>Qwen3.5-4B-Q4_0-seal</code>, <code>Marlin-4B-Q4_K_M-seal</code>, <code>gpt2-seal</code>)</li>
+        </ul>
+
+        <h2 id="servers-and-ides">6. llama.cpp (<code>llama-server</code>), vLLM, SGLang, Cursor &amp; Continue</h2>
+        <p>Any agent framework, IDE plugin, or inference router wired to <code>llama-server</code>, LocalAI, KoboldCpp, vLLM, or SGLang swaps cleanly by pointing <code>base_url</code> at <code>http://127.0.0.1:8080/v1</code>. Every response attaches an HMAC-signed <code>X-Seal-Receipt</code> header bound to the artifact SHA-256 and response body digest.</p>
+
+        <nav class="doc-pager" aria-label="Pagination">
+          <a class="pager-link pager-prev" href="../../formats/">
+            <span class="pager-dir">&larr; Previous</span>
+            <span class="pager-title">Universal Formats</span>
+          </a>
+          <a class="pager-link pager-next" href="../../guides/deployments/">
+            <span class="pager-dir">Next &rarr;</span>
+            <span class="pager-title">Deployment Tiers &amp; Hardware</span>
+          </a>
+        </nav>
+      </article>
+    </main>
+
+    <aside class="docs-toc" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <nav class="toc-nav" data-toc-list></nav>
+    </aside>
+  </div>
+
+  <div class="search-modal" id="docs-search-modal" role="dialog" aria-modal="true" aria-label="Search documentation" hidden>
+    <div class="search-modal-backdrop" data-close-search></div>
+    <div class="search-modal-panel">
+      <div class="search-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+        <input type="search" class="search-input" data-search-input placeholder="Search Seal docs..." autocomplete="off">
+        <kbd>ESC</kbd>
+      </div>
+      <div class="search-results" data-search-results role="listbox"></div>
+      <div class="search-footer">
+        <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span>
+        <span><kbd>&crarr;</kbd> open</span>
+        <span><kbd>ESC</kbd> close</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
