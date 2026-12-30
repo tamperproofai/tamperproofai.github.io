@@ -186,7 +186,7 @@ seal run --seal-file model.seal --forward-llm --input-npy token_ids.npy --output
         </ol>
 
         <h2 id="try-huggingface-models">Try Live Sealed Models from Hugging Face</h2>
-        <p>Install the public runtime-only CLI for <strong>macOS (Apple Silicon)</strong> or <strong>Linux (<code>x86_64</code>)</strong> (<code>seal compile</code> requires a <a href="https://tamperproof.io/contact/">paid license</a>), then pull any of our <strong>12 pre-sealed <code>.seal</code> models</strong> directly from <a href="https://huggingface.co/tamperproofai" target="_blank" rel="noopener">huggingface.co/tamperproofai</a>. <code>seal serve</code> automatically downloads the encrypted package, verifies its SHA-256 against <code>seal-manifest.json</code> (fail-closed), loads the tokenizer, and serves it locally for <strong>Ollama</strong>, <strong>MLX LM</strong>, <strong>LM Studio</strong>, <strong>llama.cpp</strong>, <strong>vLLM / SGLang</strong>, <strong>Open WebUI</strong>, <strong>Jan</strong>, and <strong>Msty</strong>:</p>
+        <p>Install the public runtime-only CLI for <strong>macOS (Apple Silicon)</strong> or <strong>Linux (<code>x86_64</code>)</strong> (<code>seal compile</code> requires a <a href="https://tamperproof.io/contact/">paid license</a>), then pull any of our <strong>14 pre-sealed <code>.seal</code> models</strong> directly from <a href="https://huggingface.co/tamperproofai" target="_blank" rel="noopener">huggingface.co/tamperproofai</a>. <code>seal serve</code> automatically downloads the encrypted package, verifies its SHA-256 against <code>seal-manifest.json</code> (fail-closed), loads the tokenizer, and serves it locally for <strong>Ollama</strong>, <strong>MLX LM</strong>, <strong>LM Studio</strong>, <strong>llama.cpp</strong>, <strong>vLLM / SGLang</strong>, <strong>Open WebUI</strong>, <strong>Jan</strong>, and <strong>Msty</strong>:</p>
         <div class="code-tabs" data-tab-group="install-runtime">
           <div class="code-tabs-bar" role="tablist">
             <button class="code-tab is-active" type="button" role="tab" aria-selected="true" data-tab="inst-macos">macOS (Apple Silicon)</button>
@@ -210,6 +210,16 @@ seal run --seal-file model.seal --forward-llm --input-npy token_ids.npy --output
               </tr>
             </thead>
             <tbody>
+              <tr>
+                <td><a href="https://huggingface.co/tamperproofai/gemma-4-12B-it-qat-q4_0-seal" target="_blank" rel="noopener"><code>tamperproofai/gemma-4-12B-it-qat-q4_0-seal</code></a></td>
+                <td>12B Frontier LLM (<code>google/gemma-4-12B-it</code> QAT Q4_0)</td>
+                <td>6.95 GiB</td>
+              </tr>
+              <tr>
+                <td><a href="https://huggingface.co/tamperproofai/Mellum2.1-12B-A2.5B-Instruct-seal" target="_blank" rel="noopener"><code>tamperproofai/Mellum2.1-12B-A2.5B-Instruct-seal</code></a></td>
+                <td>12B MoE Coding LLM (<code>JetBrains/Mellum2.1-12B-A2.5B</code> MXFP4)</td>
+                <td>7.08 GiB</td>
+              </tr>
               <tr>
                 <td><a href="https://huggingface.co/tamperproofai/Marlin-4B-Q4_K_M-seal" target="_blank" rel="noopener"><code>tamperproofai/Marlin-4B-Q4_K_M-seal</code></a></td>
                 <td>Silent-Reasoning 4B LLM (<code>SimeronAI/Marlin-4B</code>)</td>
