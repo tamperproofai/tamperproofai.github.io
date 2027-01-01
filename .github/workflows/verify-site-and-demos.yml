@@ -1,0 +1,77 @@
+name: Verify Website, Docs, Downloads & Public HF Demos
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # Daily health check of tamperproof.io links, downloads, and live Hugging Face demo repos
+    - cron: "17 8 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-site-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static-and-live-hf:
+    name: Static Links, Anchors, Code Snippets, Download SHAs & Live 7-Repo HF Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify all HTML pages, anchors, code snippets, SHA-256s & live Hugging Face SEALPKG1 repos
+        run: python3 .github/scripts/verify_site.py --live-hf
+
+  macos-arm64-public-quickstart-e2e:
+    name: Clean-Room macOS Apple Silicon Public CLI Tarball, Wheel & Live Demo Verification
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Unpack & execute downloads/seal-0.4.0-*.tar.gz and tamperproof-0.4.0-*.whl in clean-room
+        run: python3 .github/scripts/verify_site.py --verify-downloads --live-hf
+
+      - name: Execute exact documented 60-second quickstart live against Hugging Face (`smollm2` & `minilm-l6`)
+        run: |
+          TMP_WORK="$(mktemp -d)"
+          tar -xzf downloads/seal-0.4.0-aarch64-apple-darwin.tar.gz -C "$TMP_WORK"
+          "$TMP_WORK/bin/seal" doctor --json
+          "$TMP_WORK/bin/seal" models
+          "$TMP_WORK/bin/seal" verify smollm2 --json
+
+          python3 -m venv "$TMP_WORK/venv"
+          "$TMP_WORK/venv/bin/pip" install --quiet downloads/tamperproof-0.4.0-cp310-abi3-macosx_15_0_arm64.whl huggingface_hub
+          "$TMP_WORK/venv/bin/python" -c '
+          import pathlib, tempfile, seal
+          from seal.errors import SealIntegrityError
+
+          art = seal.verify("minilm-l6")
+          model = seal.load(art)
+          assert art.tensor_count > 0
+
+          # Documented 1-bit tamper check -> must raise SEAL-E203
+          raw = bytearray(art.pkg_path.read_bytes())
+          raw[-1] ^= 0x01
+          bad = pathlib.Path(tempfile.gettempdir()) / "ci_tampered.sealpkg"
+          bad.write_bytes(raw)
+          try:
+              seal.verify(bad)
+              raise AssertionError("Tampered SEALPKG1 unexpectedly verified!")
+          except SealIntegrityError as exc:
+              assert exc.code == "SEAL-E203", exc
+          print("Live clean-room quickstart + 1-bit tamper SEAL-E203 verified.")
+          '
+          rm -rf "$TMP_WORK"

@@ -146,9 +146,10 @@ client = seal.Client(
     "http://127.0.0.1:8080/v1",
     receipt_key=os.environ["RECEIPT_KEY"],
 )
-reply = client.chat("Write a thread-safe token bucket in Python.")
+reply = client.generate("Write a thread-safe token bucket in Python.")
+assert reply.receipt is not None
 print(reply.text)
-print("Verified model SHA-256:", reply.receipt["seal_sha256"])</code></pre>
+print("Verified model SHA-256:", reply.receipt.seal_sha256)</code></pre>
           </div>
           <div class="code-tab-panel" role="tabpanel" data-tab-panel="httpx" hidden>
             <pre><code class="language-python">import os, httpx
@@ -223,13 +224,13 @@ artifact = seal.verify("smollm2")
 assert artifact.format == "seal-gguf"
 
 # Verify a standalone X-Seal-Receipt header + response body offline:
-claims = seal.verify_receipt(
-    receipt_header,
-    request_body=raw_req_bytes,
-    response_body=raw_resp_bytes,
+receipt = seal.verify_receipt(
+    headers={"x-seal-receipt": receipt_header},
+    body_bytes=raw_resp_bytes,
     receipt_key=RECEIPT_KEY_HEX,
     expected_seal_sha256=artifact.sha256,
-)</code></pre>
+)
+print("Verified kid:", receipt.key_id)</code></pre>
           </div>
           <div class="code-tab-panel" role="tabpanel" data-tab-panel="rust" hidden>
             <pre><code class="language-rust">use std::path::Path;

@@ -127,9 +127,9 @@ export PATH="$PWD/bin:$PATH"</code></pre>
 seal models
 
 # Verify SEALPKG1 AEAD fail-closed &amp; serve Cohere Tiny-Aya Global Q4_K_M (2.0 GB):
-# (Applies Apple Silicon defaults: --cache-reuse 256, Flash Attention, 8-bit KV, ngram spec)
+# (Uses Flash Attention, 8-bit KV cache, and --cache-reuse 256 for multi-turn agent TTFT)
 seal verify tiny-aya
-seal serve tiny-aya --port 8080 --hide-thinking
+seal serve tiny-aya --port 8080 --hide-thinking --cache-reuse 256
 
 # Or run the 105 MB SmolLM2-135M smoke model in 3 seconds:
 # seal serve smollm2 --port 8080
@@ -165,7 +165,7 @@ curl -s http://127.0.0.1:8080/v1/models</code></pre>
         <ol class="doc-steps">
           <li>Save the file and restart OpenCode.</li>
           <li>Run <code>/models</code> and select <strong>Seal Local &rarr; Cohere Tiny-Aya Global Q4_K_M (Seal Protected, Metal GPU)</strong>.</li>
-          <li>Ensure <code>seal serve tiny-aya --port 8080 --hide-thinking</code> is running in a background terminal.</li>
+          <li>Ensure <code>seal serve tiny-aya --port 8080 --hide-thinking --cache-reuse 256</code> is running in a background terminal.</li>
         </ol>
 
         <h2 id="ollama-openwebui">3. Built-In Web Chat UI &amp; Open WebUI</h2>

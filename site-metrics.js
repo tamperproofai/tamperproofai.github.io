@@ -153,9 +153,8 @@
     } catch { /* Analytics must never interfere with navigation or form delivery. */ }
   }
   const downloads = new Map([
-    ['/downloads/tamperproof-seal-demo-linux-x86_64.tar.gz','linux'],
-    ['/downloads/tamperproof-seal-demo-macos-arm64.tar.gz','macos'],
-    ['/downloads/seal_runtime.py','python']
+    ['/downloads/seal-0.4.0-aarch64-apple-darwin.tar.gz','macos_cli'],
+    ['/downloads/tamperproof-0.4.0-cp310-abi3-macosx_15_0_arm64.whl','macos_wheel']
   ]);
   const reports = new Map([
     ['/reports/Seal_Whitepaper_2026.pdf','whitepaper'],
