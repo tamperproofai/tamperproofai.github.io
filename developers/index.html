@@ -86,7 +86,7 @@
           <button type="button" class="copy-pill" id="copy-sdk-top-btn" aria-live="polite">Copy commands</button>
         </div>
         <pre class="sdk-code" id="sdk-quickstart" tabindex="0" aria-label="macOS Apple Silicon commands">file=seal-0.4.0-aarch64-apple-darwin.tar.gz
-sha=be6af64b273ef478ba080c2df3e1aea7b1b95ea26eb1a9ec610725f21fe17d5d
+sha=8bca92cd6ef56127f089e91c8a7f1a9c6ea53e34c6b4d2d05828680a302a85ee
 curl -fsSL "https://tamperproof.io/downloads/$file" -o "$file" &amp;&amp;
 echo "$sha  $file" | shasum -a 256 -c - &amp;&amp;
 tar -xzf "$file" &amp;&amp;
@@ -95,7 +95,7 @@ tar -xzf "$file" &amp;&amp;
 ./bin/seal verify smollm2 &amp;&amp;
 ./bin/seal serve tiny-aya --port 8080</pre>
         <template data-platform="macos">file=seal-0.4.0-aarch64-apple-darwin.tar.gz
-sha=be6af64b273ef478ba080c2df3e1aea7b1b95ea26eb1a9ec610725f21fe17d5d
+sha=8bca92cd6ef56127f089e91c8a7f1a9c6ea53e34c6b4d2d05828680a302a85ee
 curl -fsSL "https://tamperproof.io/downloads/$file" -o "$file" &amp;&amp;
 echo "$sha  $file" | shasum -a 256 -c - &amp;&amp;
 tar -xzf "$file" &amp;&amp;
