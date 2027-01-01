@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SEAL-E403 — Enterprise Lease Authority server requires enterprise deployment package | Seal Docs</title>
-  <meta name="description" content="Official Tamper Proof Seal diagnostic and exit-code reference for SEAL-E403 — Enterprise Lease Authority server requires enterprise deployment package.">
+  <title>SEAL-E403 — Commercial Publisher SDK or Enterprise Lease Authority package required | Seal Docs</title>
+  <meta name="description" content="Official Tamper Proof Seal diagnostic and exit-code reference for SEAL-E403 — Commercial Publisher SDK or Enterprise Lease Authority package required.">
   <link rel="canonical" href="https://tamperproof.io/docs/errors/SEAL-E403/">
   <link rel="icon" href="../../assets/favicon.svg?v=6" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -104,15 +104,15 @@
 
         <header class="doc-header">
           <div class="page-eyebrow"><a href="../">Error Catalog</a> / SEAL-E403</div>
-          <h1><code>SEAL-E403</code>: Enterprise Lease Authority server requires enterprise deployment package</h1>
-          <p class="doc-lead"><strong>Domain:</strong> Policy / Enterprise Packaging &middot; <strong>Deterministic Exit Code:</strong> <code>5</code></p>
+          <h1><code>SEAL-E403</code>: Commercial Publisher SDK or Enterprise Lease Authority package required</h1>
+          <p class="doc-lead"><strong>Domain:</strong> Policy / Commercial Packaging &middot; <strong>Deterministic Exit Code:</strong> <code>5</code></p>
         </header>
 
         <h2 id="why">Why This Happens</h2>
-        <p>`seal lease-server` was invoked from the client CLI without the enterprise Lease Authority service image.</p>
+        <p>A commercial model-packaging command or the Enterprise Lease Authority service was invoked on the Public Runtime edition of `seal`.</p>
 
         <h2 id="fix">How to Resolve</h2>
-        <p>Deploy the enterprise Lease Authority container (`deploy/Dockerfile.lease`) or contact `support@tamperproof.io`.</p>
+        <p>Use the Public Runtime (`seal models`, `seal verify`, `seal serve`) to run pre-sealed models, or request a commercial Publisher SDK / Enterprise Lease Authority license at <a href="https://tamperproof.io/contact/"><code>https://tamperproof.io/contact/</code></a>.</p>
 
         <h2 id="json">Structured JSON Envelope (<code>--json</code>)</h2>
         <p>When <code>--json</code> is passed, Seal emits a versioned <code>schema_version: "1"</code> diagnostic envelope on <code>stdout</code> (never leaking hex secrets, bearer tokens, or local user paths) and exits with code <code>5</code>:</p>

@@ -143,23 +143,31 @@
         <p class="eyebrow">03 / Evidence status</p>
         <h2>What can you verify today?</h2>
         <dl class="scope-list">
-          <dt>Public demo · available</dt><dd>The <a href="/developers/">downloadable sample</a> runs a small compiled model. Use it to check integration and local inference.</dd>
-          <dt>Internal evaluation · vendor reported</dt><dd>Our internal reviews examine weight recovery and changes to packaged checks. We use findings to improve subsequent releases and repeat relevant tests. A test that finds no failure only describes the conditions and budget of that test. Our numbers do not establish a general resistance time or a probability of compromise.</dd>
-          <dt>Independent evaluation · no public audit</dt><dd>We have no independent security assessment of Seal to publish. Our <a href="/research/">research papers</a> address different questions. Running the sample does not confer certification.</dd>
-          <dt>Formal guarantees · research goal</dt><dd>We are studying what can be proven about safeguard durability. We make no claim that Seal is unbreakable or that a deployed model will always behave safely.</dd>
+          <dt>Public demo models &middot; available</dt><dd>The <a href="/developers/">public 0.4.0 runtime and pre-sealed Hugging Face demos</a> let you test local verification, inference speed, signed <code>X-Seal-Receipt</code> headers, and 1-bit tamper rejection across LLM, Voice, Vision, and Embeddings.</dd>
+          <dt>Machine-checked proofs &middot; scoped invariants</dt><dd>Key cryptographic and parser invariants (21 Lean 4 modules, 424 theorems, zero <code>sorry</code>) check bounded container parsing, modular split-share reconstruction, orthogonal RMSNorm invariance, and non-isometric gauge properties. Formal proofs cover their stated mathematical models and do not rule out implementation or side-channel bugs.</dd>
+          <dt>Internal evaluation &middot; vendor reported</dt><dd>Our internal reviews run 46+ deterministic cryptanalysis, host-RAM scan, GPU-capture decoy, and safeguard-stripping checks alongside autonomous reverse-engineering tests. A test that finds no failure only describes the conditions and budget of that test. Our numbers do not establish a general resistance time or a probability of compromise.</dd>
+          <dt>Independent evaluation &middot; no public audit</dt><dd>We have no independent security assessment of Seal to publish. Our <a href="/research/">research papers</a> address different questions. Running the public demos does not confer certification.</dd>
         </dl>
       </section>
       <section id="performance">
         <p class="eyebrow">04 / Internal measurements</p>
-        <h2>How much slower were the test runs?</h2>
-        <p>In our Seal v24 tests across 12L transformers and SmolLM2-135M, we compared inference latency with native PyTorch on each device. A ratio of 1× means the protected run matched native speed.</p>
+        <h2>What did our 0.4.0 benchmarks measure?</h2>
+        <p>In our Seal <code>0.4.0</code> tests on Apple M4 (Metal GPU + native Rust control plane), we measured inference throughput, real-time factor (RTF), and output fidelity across our public <code>SEALPKG1</code> demo lineup:</p>
         <table class="bench">
-          <caption>Seal v24 (`q4p`) &amp; SmolLM2-135M · Tamper Proof AI internal tests</caption>
-          <thead><tr><th scope="col">Device</th><th scope="col">Baseline</th><th scope="col">Latency</th></tr></thead>
-          <tbody><tr><th scope="row">Apple M4 (Metal, 12L-1024d q4p)</th><td>PyTorch FP32 MPS</td><td>0.81×</td></tr><tr><th scope="row">Apple M4 (Metal, 12L-2048d q4p)</th><td>PyTorch FP32 MPS</td><td>0.61×</td></tr><tr><th scope="row">Apple M4 (CPU NEON, 12L-2048d q4p)</th><td>PyTorch FP32 CPU</td><td>1.01×</td></tr><tr><th scope="row">NVIDIA A100 (SmolLM2-135M)</th><td>PyTorch CUDA</td><td>1.89×</td></tr></tbody>
+          <caption>Seal 0.4.0 (<code>SEALPKG1</code> + <code>libseal_plugin</code>) &middot; Apple M4 internal measurements</caption>
+          <thead><tr><th scope="col">Workload</th><th scope="col">Baseline / Metric</th><th scope="col">Measured Sealed Result</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">LLM Decode (<code>SmolLM2-135M Q4_K_M</code>, Metal)</th><td>316.18 tok/s unencrypted <code>llama-server</code></td><td><strong>247.39 tok/s</strong> (78.2% retained &middot; 1.28&times; &middot; bit-exact)</td></tr>
+            <tr><th scope="row">LLM Serving (<code>Cohere Tiny-Aya Global Q4_K_M</code>, 2.0 GB)</th><td>End-to-end OpenAI SSE + <code>X-Seal-Receipt</code></td><td><strong>24.97 tok/s</strong> &middot; 124.3 ms TTFT</td></tr>
+            <tr><th scope="row">Voice Consent TTS (<code>Kitten TTS Mini</code>, 72 layers)</th><td>24 kHz speech Real-Time Factor (RTF)</td><td><strong>RTF 0.085</strong> (11.8&times; faster than real-time)</td></tr>
+            <tr><th scope="row">Speech ASR (<code>Cohere Transcribe 2.0 Nano</code>, 450M)</th><td>5.0 s audio clip Real-Time Factor (RTF)</td><td><strong>RTF 0.100</strong> (10.1&times; faster than real-time)</td></tr>
+            <tr><th scope="row">Image DiT Block (<code>Ideogram 4.6</code> architecture, Metal)</th><td>Output parity &amp; hidden-basis scrambling</td><td><strong>90.4 ms/step</strong> &middot; cos 0.9996 &middot; hidden |cos| 0.0012</td></tr>
+            <tr><th scope="row">Video 3D DiT (<code>FastMetal 1.3B</code>, 3-step DMD2)</th><td>Denoising latency &amp; safeguard-strip test</td><td><strong>38.9 ms</strong> (13.0 ms/step &middot; strip collapses cos &lt; 0.1)</td></tr>
+            <tr><th scope="row">RAG Embeddings (<code>all-MiniLM-L6-v2</code> ONNX <code>OrtCustomOp</code>)</th><td>FP32 ONNX Runtime cosine agreement</td><td><strong>8.74 ms</strong> &middot; cos 0.9997 vs FP32</td></tr>
+            <tr><th scope="row">Control Plane (<code>seal</code> CLI &amp; <code>-np 16</code> SSE Proxy)</th><td>Cold CLI spawn &amp; concurrent proxy TTFT</td><td><strong>4.71 ms</strong> CLI &middot; <strong>594 &micro;s</strong> SSE TTFT (~1 &micro;s receipt ovh)</td></tr>
+          </tbody>
         </table>
-        <p>Greedy decoding produced matching tokens in the reported runs. These measurements concern speed and output agreement only. They do not predict performance on other workloads or establish resistance to tampering.</p>
-        <p>Figures from our Seal v24 internal regression &amp; hardware benchmarks (2026), rounded to two decimal places.</p>
+        <p>Greedy LLM decoding produced bit-exact tokens at <code>temperature=0</code> in the reported GGUF runs, and flipping 1 bit in any <code>SEALPKG1</code> bundle failed closed before execution (<code>SEAL-E203</code>, exit code <code>3</code>). These measurements concern speed, output agreement, and specific regression checks on Apple M4 only; they do not predict performance on all workloads or establish general resistance to tampering.</p>
       </section>
       <section id="review">
         <p class="eyebrow">05 / Independent review</p>

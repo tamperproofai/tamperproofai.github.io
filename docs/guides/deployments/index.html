@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Deployment Tiers &amp; Hardware | Seal Docs</title>
-  <meta name="description" content="Deploy Seal with Hardware Security Elements (Apple SEP, TPM 2.0, Android StrongBox), permanent air-gap Mode A/B/C, confidential GPU TEEs, and safe A/B runtime updates.">
+  <meta name="description" content="Deploy Seal 0.4.0 with Hardware Security Elements (Apple SEP, TPM 2.0, StrongBox), permanent air-gap offline licenses, Mode C-Lite Confidential Compute TEEs, and safe A/B runtime updates.">
   <link rel="canonical" href="https://docs.tamperproof.io/guides/deployments/">
   <link rel="icon" href="../../assets/favicon.svg?v=6" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -84,15 +84,16 @@
           <div class="sidebar-group-title">Reference</div>
           <ul>
             <li><a href="../../reference/cli/" data-nav-page="cli">CLI Reference</a></li>
-            <li><a href="../../reference/sdk/" data-nav-page="sdk">SDK &amp; Runtime API</a></li>
-            <li><a href="../../reference/containers/" data-nav-page="containers">Package Format</a></li>
+            <li><a href="../../reference/sdk/" data-nav-page="sdk">SDK &amp; Runtime Integrations</a></li>
+            <li><a href="../../reference/containers/" data-nav-page="containers">Package Overview</a></li>
+            <li><a href="../../errors/" data-nav-page="errors">Error Codes (SEAL-E###)</a></li>
           </ul>
         </div>
         <div class="sidebar-group">
           <div class="sidebar-group-title">Security</div>
           <ul>
             <li><a href="../../security/threat-model/" data-nav-page="threat-model">Threat Model &amp; PQC</a></li>
-            <li><a href="../../security/verification/" data-nav-page="verification">Verification &amp; Benchmarks</a></li>
+            <li><a href="../../security/verification/" data-nav-page="verification">Benchmarks &amp; Verification</a></li>
           </ul>
         </div>
       </nav>
@@ -103,12 +104,10 @@
         <header class="doc-header">
           <div class="page-eyebrow">Model Formats &amp; Guides</div>
           <h1>Deployment Tiers, Hardware Security &amp; Air-Gap</h1>
-          <p class="doc-lead">Distribute encrypted <code>.seal</code> packages over any CDN or offline media while anchoring key release to leases, Hardware Security Elements, air-gapped relays, or Confidential Compute TEEs.</p>
+          <p class="doc-lead">Distribute encrypted <code>SEALPKG1</code> bundles over any CDN, Hugging Face Hub, or offline media while anchoring authorization to online leases, Hardware Security Elements, air-gapped <code>.seal-license</code> files, or Confidential Compute TEEs.</p>
         </header>
 
-        <h2 id="deployment-tiers">Deployment Tiers</h2>
-        <p>Seal decouples weight delivery from authorization. Multi-gigabyte <code>.seal</code> packages ship via S3, R2, Hugging Face, or offline media, while authorization exchanges only <code>~1 KB</code> signed leases &mdash; or operates completely offline.</p>
-
+        <h2 id="deployment-tiers">Four Deployment Tiers</h2>
         <div class="table-wrap">
           <table class="doc-table">
             <thead>
@@ -121,110 +120,71 @@
             </thead>
             <tbody>
               <tr>
+                <td><strong>Zero-Phone-Home Portable</strong></td>
+                <td>Public open-weight demos, local laptops, edge nodes</td>
+                <td>Self-contained `SEALPKG1` AEAD + compiled-in safeguards</td>
+                <td><strong>Zero telemetry</strong> (`--offline`)</td>
+              </tr>
+              <tr>
                 <td><strong>Connected + Offline Grace</strong></td>
-                <td>Workstations, edge GPUs, desktop apps</td>
-                <td>Short-lived Ed25519 lease (24h&ndash;30d offline grace)</td>
-                <td>Periodic (~1 KB HTTPS)</td>
+                <td>Commercial SaaS/desktop seats, managed GPU fleets</td>
+                <td>Short-lived Ed25519 lease (`24h&ndash;30d` offline grace)</td>
+                <td>Periodic (`~1 KB` HTTPS)</td>
               </tr>
               <tr>
-                <td><strong>Hardware Security Element</strong></td>
-                <td>Managed Macs, servers, Android devices</td>
-                <td>Apple SEP, TPM 2.0 / Pluton, Android StrongBox, or PKCS#11 HSM + post-quantum hybrid binding</td>
-                <td>Optional (online or offline)</td>
-              </tr>
-              <tr>
-                <td><strong>Permanent Air-Gap</strong></td>
-                <td>Defense, SCIFs, regulated enterprises</td>
-                <td>Offline signed <code>.seal-license</code> or on-prem LAN lease relay</td>
+                <td><strong>Hardware Security Element / Air-Gap</strong></td>
+                <td>Defense, SCIFs, regulated on-prem clusters</td>
+                <td>Apple SEP, TPM 2.0, or offline hardware-bound `.seal-license`</td>
                 <td><strong>Zero external internet</strong></td>
               </tr>
               <tr>
-                <td><strong>Confidential Compute</strong></td>
-                <td>Frontier or classified models on untrusted hosts</td>
-                <td>Attested AMD SEV-SNP / Intel TDX + NVIDIA Confidential GPU enclaves</td>
+                <td><strong>Confidential Compute (Mode C-Lite / C-Full)</strong></td>
+                <td>Frontier models on untrusted cloud hosts</td>
+                <td>Attested AMD SEV-SNP / Intel TDX (+ optional NVIDIA CC GPU)</td>
                 <td>On-prem KMS or attested lease</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h2 id="hardware-security-elements">Hardware Security Elements</h2>
-        <p>Anchor Seal packages to physical, non-exportable hardware keys across <strong>Apple Secure Enclave (SEP)</strong>, <strong>TPM 2.0 / Pluton</strong>, <strong>Android StrongBox</strong>, and <strong>PKCS#11 HSMs</strong>:</p>
-        <ul>
-          <li><strong>Anti-Cloning (Hybrid Post-Quantum):</strong> Combines chip-bound elliptic-curve key agreement with <code>ML-KEM-768</code> so copying a <code>.seal</code> package to another machine fails cryptographically.</li>
-          <li><strong>Hardware Monotonic Anti-Rollback:</strong> Binds runtime policy and lease state to hardware monotonic counters so restoring a disk or VM snapshot is detected and blocked.</li>
-          <li><strong>Boot-Policy Verification:</strong> Gates key release on TPM PCR measurements, Android Verified Boot, or macOS SIP/AMFI posture.</li>
-          <li><strong>Hardware-Rooted Receipts:</strong> Signs execution attestations with a chained hardware key and post-quantum <code>ML-DSA-65</code> signature.</li>
-        </ul>
-
-        <h2 id="online-leasing">Online Leasing (Phone-Home) Setup</h2>
-        <p>In connected deployments, the multi-gigabyte <code>.seal</code> file is distributed once over any CDN or Hugging Face Hub, while authorization happens over a lightweight <code>~1 KB</code> HTTPS lease check. The runtime never sends prompts or outputs to the lease server—only the model ID, host fingerprint, and current lease epoch.</p>
-        <ol class="doc-steps">
-          <li>
-            <h3 id="lease-step-1">1. Start the Lease Server (Model Vendor)</h3>
-            <p>Run the Seal lease service with your signing key and per-customer entitlement policy (expiry window, offline grace period, and revocation list):</p>
-            <pre><code class="language-bash"># Vendor-hosted lease server (HTTPS behind your API gateway)
-seal lease-server \
-  --seed-hex &lt;64-hex-authority-seed&gt; \
-  --admin-token &lt;admin-bearer-token&gt; \
-  --host 0.0.0.0 --port 8470</code></pre>
-          </li>
-          <li>
-            <h3 id="lease-step-2">2. Run with <code>--lease-url</code> (Customer)</h3>
-            <p>Point <code>seal run</code> at your lease endpoint. On startup, Seal fetches a signed short-lived lease (~1 KB), caches it locally for the configured offline grace window (e.g., 24h&ndash;30d), and refreshes automatically in the background:</p>
-            <pre><code class="language-bash">seal run --seal-file model.seal \
+        <h2 id="online-leasing">Connected Seat &amp; Fleet Leasing (<code>--lease-url</code>)</h2>
+        <p>In commercial deployments, multi-gigabyte <code>SEALPKG1</code> artifacts ship once via S3, R2, or Hugging Face, while seat authorization exchanges a lightweight <code>~1 KB</code> signed lease over HTTPS. Prompts and completions never leave the customer machine:</p>
+        <pre><code class="language-bash"># Customer workstation or container connects to publisher Lease Authority:
+seal serve ./prod-llm-v2.seal.gguf \
   --lease-url https://leases.yourcompany.com \
-  --prompt "Summarize quarterly report" --steps 64</code></pre>
-          </li>
-          <li>
-            <h3 id="lease-step-3">3. Revoke Anytime</h3>
-            <p>Marking a customer's host or seat as revoked in your lease server immediately blocks renewal at the next check-in (or instantly for online-strict policies) without touching or re-uploading the <code>.seal</code> artifact.</p>
-          </li>
-        </ol>
+  --port 8080</code></pre>
+        <p>Revoking a seat or expiring an entitlement on the Enterprise Lease Authority container (`deploy/Dockerfile.lease`) blocks renewal on the next check-in (`SEAL-E401`, exit code `5`) without re-uploading model weights.</p>
 
-        <h2 id="air-gap-modes">Per-User Offline Licensing &amp; Air-Gap Modes</h2>
-
-        <h3 id="offline-license">Per-User Offline License (<code>.seal-license</code>)</h3>
-        <p>You can issue a unique, non-transferable license for <strong>each customer machine and each model build</strong> with zero network connectivity:</p>
+        <h2 id="air-gap-modes">Permanent Air-Gap &amp; Per-Machine Offline Licensing (<code>seal license</code>)</h2>
+        <p>For disconnected environments (`--offline` / `SEAL_OFFLINE=1`), issue Ed25519-signed `.seal-license` files bound to each target machine's hardware UUID and model ID:</p>
         <ol class="doc-steps">
           <li>
-            <h3 id="airgap-step-1">1. Customer exports their machine's hardware request</h3>
-            <p>Each user runs this once on their target machine and sends you the small <code>host_req.json</code> file:</p>
-            <pre><code class="language-bash">seal export-hwid-req --out alice_host_req.json --model-id prod-llm-v2</code></pre>
+            <h3 id="airgap-step-1">1. Customer generates hardware/host attestation evidence</h3>
+            <pre><code class="language-bash">seal attest -o alice_host_quote.json --json</code></pre>
           </li>
           <li>
-            <h3 id="airgap-step-2">2. Model vendor issues a signed per-user <code>.seal-license</code></h3>
-            <p>Using the private key kept in your build/licensing environment (never shipped with the <code>.seal</code> file), you sign a license bound to Alice's hardware ID, the exact model build, and an expiration date (e.g., 90 days):</p>
-            <pre><code class="language-bash"># Run on your offline licensing authority
-seal issue-license \
-  --keys ./private_keys/prod-llm-v2_keys.json \
-  --host-req alice_host_req.json \
-  --customer "alice@acme.com" \
-  --expires-days 90 \
-  --out alice_prod-llm-v2.seal-license</code></pre>
-            <p>If Alice copies that license to Bob's machine—or tries to reuse it for a different model—verification fails cryptographically.</p>
+            <h3 id="airgap-step-2">2. Publisher issues a signed offline <code>.seal-license</code></h3>
+            <p>The model publisher binds Alice's host hardware fingerprint, build nonce, and expiration window into an Ed25519-signed `.seal-license` using their offline licensing authority.</p>
           </li>
           <li>
-            <h3 id="airgap-step-3">3. Customer installs &amp; runs completely offline</h3>
-            <pre><code class="language-bash">seal import-license alice_prod-llm-v2.seal-license
-seal run --seal-file prod-llm-v2.seal \
+            <h3 id="airgap-step-3">3. Customer installs the license &amp; serves with zero network egress</h3>
+            <pre><code class="language-bash"># Validate structure and install with atomic 0600 permissions
+seal license import alice_prod-llm-v2.seal-license --dest ~/.seal/licenses
+
+# Serve 100% air-gapped (any remote call is blocked fail-closed with SEAL-E105)
+seal serve ./prod-llm-v2.seal.gguf \
   --license ~/.seal/licenses/alice_prod-llm-v2.seal-license \
-  --prompt "Summarize security posture" --steps 32</code></pre>
+  --offline \
+  --port 8080</code></pre>
           </li>
         </ol>
 
-        <h3 id="lan-relay">On-Prem LAN Lease Relay</h3>
-        <p>For internal fleets of 10&ndash;1,000 GPUs without internet access, deploy <code>seal-lease-onprem</code> backed by a local HSM/KMS inside your LAN. Nodes retain short-lived revocation and anti-rollback while runtime updates and revocation lists are imported via signed offline bundles.</p>
-
-        <h3 id="confidential-compute">Confidential Computing Tiers: Mode C-Lite vs. Mode C-Full</h3>
-        <p>Seal supports two hardware-attested Confidential Computing architectures so enterprises can choose the exact cost-vs-isolation point they need without requiring custom kernel drivers:</p>
+        <h2 id="confidential-compute">Confidential Computing: Mode C-Lite vs. Mode C-Full (<code>seal attest</code>)</h2>
         <ul>
-          <li><strong>Mode C-Lite (Commodity CPU-TEE + Ordinary Non-CC GPU):</strong> Runs Seal's tiny <code>O(d log d)</code> cryptographic coordinator (per-pass dynamic geometry, split-share generation, guardrail syndrome check, and hardware-attested receipt signing) inside a standard <strong>Intel TDX</strong> or <strong>AMD SEV-SNP</strong> Confidential VM while offloading bulk matrix math to an ordinary consumer or datacenter GPU (NVIDIA L4, L40S, A100, RTX 4090/5090). This provides a provable cryptographic barrier against a malicious GPU driver without paying for Confidential GPUs.</li>
-          <li><strong>Mode C-Full (CPU-TEE + Confidential GPU):</strong> Combines AMD SEV-SNP / Intel TDX with <strong>NVIDIA H100 / B200 Confidential Computing</strong> GPUs so CPU RAM, GPU HBM3 VRAM, and PCIe links are encrypted end-to-end in silicon.</li>
+          <li><strong>Mode C-Lite (Commodity CPU-TEE + Standard Non-CC GPU):</strong> Runs Seal's cryptographic coordinator and receipt signer inside a standard <strong>Intel TDX</strong> or <strong>AMD SEV-SNP</strong> Confidential VM while offloading bulk matrix math to an ordinary GPU (NVIDIA L4, L40S, RTX 4090/5090), cutting annual node costs by <strong>74%&ndash;95%</strong> compared to H100 Confidential Compute.</li>
+          <li><strong>Mode C-Full (CPU-TEE + Confidential GPU):</strong> Combines AMD SEV-SNP / Intel TDX with <strong>NVIDIA H100 / B200 Confidential Computing</strong> so CPU DRAM, GPU HBM3 VRAM, and PCIe links are encrypted in silicon.</li>
         </ul>
 
-        <h2 id="mode-c-lite-refarch">Push-Button Mode C-Lite Reference Architecture &amp; CISO Economics</h2>
-        <p>Deploy a production Mode C-Lite cluster on GCP, AWS, or on-prem using our standalone public reference architecture (zero secrets, zero kernel drivers, read-only hardened containers, and automated CISO hardware attestation + continuous red-team scorecards):</p>
         <div class="table-wrap">
           <table class="doc-table">
             <thead>
@@ -233,7 +193,6 @@ seal run --seal-file prod-llm-v2.seal \
                 <th>CPU-TEE Node</th>
                 <th>GPU Accelerator</th>
                 <th>Est. Hourly</th>
-                <th>Est. Annual / Node</th>
                 <th>Savings vs. H100 CC</th>
               </tr>
             </thead>
@@ -243,7 +202,6 @@ seal run --seal-file prod-llm-v2.seal \
                 <td><code>c3-standard-4</code> (Intel TDX)</td>
                 <td><code>g2-standard-4</code> (1&times; L4 24GB)</td>
                 <td><strong>$1.06/hr</strong></td>
-                <td><strong>$9,286</strong></td>
                 <td><strong>7.7&times; cheaper (87%)</strong></td>
               </tr>
               <tr>
@@ -251,7 +209,6 @@ seal run --seal-file prod-llm-v2.seal \
                 <td><code>c6a.xlarge</code> (AMD SEV-SNP)</td>
                 <td><code>g6.xlarge</code> (1&times; L4 24GB)</td>
                 <td><strong>$0.98/hr</strong></td>
-                <td><strong>$8,585</strong></td>
                 <td><strong>8.3&times; cheaper (88%)</strong></td>
               </tr>
               <tr>
@@ -259,67 +216,32 @@ seal run --seal-file prod-llm-v2.seal \
                 <td><code>n2d-standard-4</code> (AMD SEV-SNP)</td>
                 <td>1&times; NVIDIA L40S 48GB</td>
                 <td><strong>$2.15/hr</strong></td>
-                <td><strong>$18,834</strong></td>
                 <td><strong>3.8&times; cheaper (74%)</strong></td>
-              </tr>
-              <tr>
-                <td><strong>Mode C-Lite (On-Prem + RTX 4090)</strong></td>
-                <td>Commodity TDX/SEV-SNP Host</td>
-                <td>1&times; RTX 4090 24GB (3yr amort.)</td>
-                <td><strong>$0.38/hr</strong></td>
-                <td><strong>$3,329</strong></td>
-                <td><strong>21.4&times; cheaper (95%)</strong></td>
               </tr>
               <tr>
                 <td>Mode C-Full (H100 CC Baseline)</td>
                 <td>Confidential VM Host</td>
                 <td>1&times; NVIDIA H100 80GB CC</td>
                 <td>$8.15/hr</td>
-                <td>$71,394</td>
                 <td>Baseline (1.0&times;)</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <pre><code class="language-bash"># GCP Intel TDX / AMD SEV-SNP + L4 GPU (Terraform)
-cd terraform/gcp &amp;&amp; terraform init &amp;&amp; terraform apply -var="project_id=YOUR_PROJECT" -var="tee_type=TDX"
 
-# AWS AMD SEV-SNP + L4 GPU (CloudFormation)
-aws cloudformation deploy --template-file cloudformation/aws-mode-c-lite.yaml \
-  --stack-name seal-mode-c-lite --capabilities CAPABILITY_NAMED_IAM --parameter-overrides KeyName=YOUR_KEY
+        <pre><code class="language-bash"># Generate and appraise a hardware/CPU-TEE attestation quote from the CLI:
+seal attest --nonce 00112233445566778899aabbccddeeff -o quote.json --json
+seal license verify-attestation --evidence quote.json --policy tee_policy.json --json</code></pre>
 
-# Generate signed CISO Attestation &amp; Hardware Economics Scorecard
-python3 scripts/cost_comparison_and_ciso_report.py --format markdown --ciso-report ciso_scorecard.json</code></pre>
-
-        <h2 id="offline-safeguards">Zero-Phone-Home Offline Mode, Native Drop-In SDK &amp; 0 B Safeguard Updates</h2>
-        <ul>
-          <li><strong>Zero-Phone-Home Air-Gapped Open Weights:</strong> Free and research <code>.seal</code> distributions run 100% offline on ordinary GPUs with zero telemetry and zero per-inference authorization servers while preserving fused safety guardrails.</li>
-          <li><strong>Native 3-Line PyTorch &amp; ONNX Runtime Drop-In:</strong> Protect any live <code>torch.nn.Module</code> or ONNX graph with <code>SealProtector</code> and run directly through Seal's native C++20 runtime via <code>SealTorchModule</code> (a real <code>nn.Module</code>) or <code>SealInferenceSession</code> (an ONNX Runtime drop-in).</li>
-          <li><strong>Zero-Weight-Redownload Safeguard Updates:</strong> Publishers can rotate updated safety classifiers (including external classifiers from safety vendors) and compact runtimes without re-downloading multi-gigabyte <code>.seal</code> weight files.</li>
-        </ul>
-        <pre><code class="language-python">from seal_native_sdk import SealProtector, SealInferenceSession
-
-protector = SealProtector(deployment="PYTORCH")  # or "ONNX"
-sealed_mod = protector.protect(my_torch_model, example_input=x_tensor)
-protector.save("protected_model.seal")
-
-y = sealed_mod(x_tensor)                         # Native torch.nn.Module
-sess = SealInferenceSession("protected_model.seal")
-outs = sess.run(None, {"input": x_np})           # Native ONNX Runtime drop-in</code></pre>
-
-        <h2 id="safe-ab-updates">Safe A/B Runtime Updates</h2>
-        <p>Because <code>.seal</code> packages and the compact <code>libseal</code> runtime are versioned independently, security updates ship without re-downloading multi-gigabyte models:</p>
-        <ul>
-          <li><strong>Staged Canary Rollouts:</strong> Releases promote progressively across 5 rings (internal &rarr; 1% &rarr; 10% &rarr; 50% &rarr; 100%) with automatic halt on crash or latency spikes.</li>
-          <li><strong>Selectable Channels:</strong> Choose <code>canary</code>, <code>stable</code> (default), <code>lts</code>, or <code>pinned</code> (exact SHA-256 pinning with auto-update disabled).</li>
-          <li><strong>Atomic Local Rollback:</strong> <code>seal ab-update</code> verifies signed updates in a staging slot, runs an isolated self-test before activating, and automatically rolls back to the previous known-good runtime if startup fails.</li>
-        </ul>
-        <pre><code class="language-bash">seal ab-update status
-seal ab-update stage /path/to/libseal.dylib --sha256 &lt;expected_hex&gt;</code></pre>
+        <h2 id="safe-ab-updates">Atomic A/B Runtime Updates (<code>seal ab-update</code>)</h2>
+        <p>Because `SEALPKG1` model bundles and `libseal_plugin` are versioned independently, runtime updates stage and roll back atomically with SHA-256 pinning (automatically reverting to the previous slot after 2 consecutive startup failures) and zero multi-gigabyte model re-downloads:</p>
+        <pre><code class="language-bash">seal ab-update status --json
+seal ab-update stage --lib /path/to/libseal_plugin.dylib --sha256 &lt;expected_64_hex&gt;
+seal ab-update record-success</code></pre>
 
         <div class="callout boundary">
           <div class="callout-title">Security Boundary &mdash; Hardware Security Elements vs. TEEs</div>
-          <p>A Hardware Security Element (Apple SEP, TPM 2.0, StrongBox) protects non-exportable keys, boot policies, and monotonic counters &mdash; it is not a confidential CPU or GPU enclave. Once keys are unwrapped, host DRAM and GPU VRAM operate outside the HSE. For full post-unseal memory confidentiality against a malicious host owner with kernel access, pair Seal with Confidential Computing (AMD SEV-SNP / Intel TDX + NVIDIA Confidential GPU).</p>
+          <p>A Hardware Security Element (Apple SEP, TPM 2.0, StrongBox) anchors non-exportable keys, boot policies, and monotonic counters—preventing cross-device cloning and snapshot rollback—while host DRAM and GPU VRAM remain outside the HSE. For hardware-encrypted DRAM/VRAM isolation against a malicious host admin or cloud hypervisor, pair Seal with Mode C-Lite or Mode C-Full Confidential Computing.</p>
         </div>
 
         <nav class="doc-pager" aria-label="Pagination">
@@ -346,7 +268,7 @@ seal ab-update stage /path/to/libseal.dylib --sha256 &lt;expected_hex&gt;</code>
     <div class="search-modal-panel">
       <div class="search-input-wrap">
         <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
-        <input type="search" class="search-input" data-search-input placeholder="Search Seal docs (CLI flags, formats, SDK, security)..." autocomplete="off">
+        <input type="search" class="search-input" data-search-input placeholder="Search Seal docs..." autocomplete="off">
         <kbd>ESC</kbd>
       </div>
       <div class="search-results" data-search-results role="listbox"></div>

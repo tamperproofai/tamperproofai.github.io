@@ -101,59 +101,70 @@
     <main class="docs-main" id="main-content">
       <article class="doc-article">
         <header class="doc-header">
-          <div class="page-eyebrow">Get Started</div>
+          <div class="page-eyebrow">Get Started &middot; Seal 0.4.0</div>
           <h1>Seal Documentation</h1>
-          <p class="doc-lead">Compile ONNX, Safetensors/Hugging Face, and GGUF models into encrypted <code>.seal</code> packages and run protected local inference without exposing plaintext weights on disk or in bulk RAM. No TEE required.</p>
+          <p class="doc-lead">Verify and run encrypted <code>SEALPKG1</code> models across LLM chat, Voice, Vision, and RAG Embeddings without exposing plaintext weights on disk or in bulk RAM—with or without a hardware TEE.</p>
         </header>
 
         <div class="card-grid card-grid--2">
           <a class="doc-card" href="./quickstart/">
-            <div class="doc-card-eyebrow">5-Minute Setup</div>
+            <div class="doc-card-eyebrow">60-Second Setup</div>
             <div class="doc-card-title">Quickstart &rarr;</div>
-            <p class="doc-card-desc">Compile your first model into a <code>.seal</code> package and run verified local inference.</p>
+            <p class="doc-card-desc">Install the public <code>seal</code> 0.4.0 runtime, browse demo aliases with <code>seal models</code>, and run verified local inference.</p>
           </a>
-          <a class="doc-card" href="./formats/">
-            <div class="doc-card-eyebrow">ONNX &middot; Safetensors &middot; GGUF</div>
-            <div class="doc-card-title">Universal Model Formats &rarr;</div>
-            <p class="doc-card-desc">Format support matrix, automatic backend dispatch, and quantization parity across ONNX, Safetensors, and GGUF.</p>
+          <a class="doc-card" href="./guides/local-clients/">
+            <div class="doc-card-eyebrow">OpenCode &middot; Open WebUI &middot; LM Studio</div>
+            <div class="doc-card-title">Local Clients &amp; Coding Agents &rarr;</div>
+            <p class="doc-card-desc">Connect <code>seal serve</code> to OpenCode, Open WebUI, LM Studio, Ollama, and verified Python clients.</p>
           </a>
           <a class="doc-card" href="./concepts/architecture/">
             <div class="doc-card-eyebrow">Core Concepts</div>
             <div class="doc-card-title">How Seal Works &rarr;</div>
-            <p class="doc-card-desc">Authenticated packaging, transient tile execution, and the difference between universal and native fused backends.</p>
+            <p class="doc-card-desc"><code>SEALPKG1</code> AEAD packaging, register-only GPU ChaCha8 shares, and orthogonal residual-stream scrambling.</p>
           </a>
           <a class="doc-card" href="./guides/deployments/">
             <div class="doc-card-eyebrow">Production &amp; Air-Gap</div>
             <div class="doc-card-title">Deployment Tiers &amp; Hardware &rarr;</div>
-            <p class="doc-card-desc">Hardware Security Elements (Apple SEP, TPM 2.0, StrongBox), permanent air-gap licensing, and safe A/B updates.</p>
+            <p class="doc-card-desc">Hardware Security Elements (Apple SEP, TPM 2.0), offline <code>.seal-license</code> seats, Mode C-Lite CPU-TEE, and safe A/B updates.</p>
           </a>
         </div>
 
         <div class="callout note">
-          <div class="callout-title">Wondering Where to Get the Seal Compiler &amp; Binaries?</div>
-          <p>The Seal compiler, CLI, and production runtime binaries require a commercial license or paid evaluation trial. <a href="https://tamperproof.io/contact/">Contact us &rarr;</a> to scope a trial or request access (or try the <a href="https://tamperproof.io/developers/">public sample demo</a>).</p>
+          <div class="callout-title">Public Runtime vs. Commercial Publisher SDK</div>
+          <p>The public <code>seal</code> <code>0.4.0</code> runtime lets anyone verify and run pre-sealed <code>SEALPKG1</code> models for free. Compiling your own proprietary models into protected <code>SEALPKG1</code> bundles requires a commercial Tamper Proof Publisher SDK license &mdash; <a href="https://tamperproof.io/contact/">contact us &rarr;</a> to scope a pilot.</p>
         </div>
 
-        <h2 id="one-cli">One CLI for Any Model</h2>
-        <p><code>seal compile</code> turns standard model checkpoints into a single encrypted, tamper-evident <code>.seal</code> package. <code>seal run</code> inspects the package header and automatically dispatches to the matching native runtime.</p>
+        <h2 id="one-cli">Run Any Pre-Sealed Demo Model in Seconds</h2>
+        <p>The <code>&lt;5 ms</code> native Rust <code>seal</code> CLI and 2-line Python <code>seal.load()</code> SDK verify <code>SEALPKG1</code> AEAD integrity fail-closed before executing weights inside <code>libseal_plugin</code>:</p>
 
         <div class="code-tabs" data-tab-group="format">
           <div class="code-tabs-bar" role="tablist">
-            <button class="code-tab is-active" type="button" role="tab" aria-selected="true" data-tab="onnx">ONNX</button>
-            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="safetensors">Safetensors / HF</button>
-            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="gguf">GGUF</button>
+            <button class="code-tab is-active" type="button" role="tab" aria-selected="true" data-tab="gguf">LLM Serving (CLI)</button>
+            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="safetensors">Python SDK (2 Lines)</button>
+            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="onnx">Verify Receipts</button>
           </div>
-          <div class="code-tab-panel is-active" role="tabpanel" data-tab-panel="onnx">
-            <pre><code class="language-bash">seal compile resnet18.onnx -o resnet18.seal --quant q8
-seal run --seal-file resnet18.seal --input-npy input.npy --output-npy out.npy</code></pre>
+          <div class="code-tab-panel is-active" role="tabpanel" data-tab-panel="gguf">
+            <pre><code class="language-bash"># List public pre-sealed demo models &amp; short aliases
+seal models
+
+# Verify &amp; serve Cohere Tiny-Aya Global Q4_K_M (2.0 GB, 25 tok/s Metal)
+seal verify tiny-aya
+seal serve tiny-aya --port 8080</code></pre>
           </div>
           <div class="code-tab-panel" role="tabpanel" data-tab-panel="safetensors" hidden>
-            <pre><code class="language-bash">seal compile ./bert-base-local -o bert.seal --backend onnx --quant q8
-seal run --seal-file bert.seal --input-npy input_ids_f32.npy --output-npy hidden_states.npy</code></pre>
+            <pre><code class="language-python">import seal
+
+# Verifies SEALPKG1 AEAD fail-closed &amp; loads Embeddings / Voice / Vision / ONNX
+artifact = seal.verify("minilm-l6")
+model = seal.load(artifact)</code></pre>
           </div>
-          <div class="code-tab-panel" role="tabpanel" data-tab-panel="gguf" hidden>
-            <pre><code class="language-bash">seal compile model.gguf -o model.seal --backend ggml --quant q8
-seal run --seal-file model.seal --forward-llm --random-input</code></pre>
+          <div class="code-tab-panel" role="tabpanel" data-tab-panel="onnx" hidden>
+            <pre><code class="language-python">import seal
+
+art = seal.verify("tiny-aya")
+with seal.Client("http://127.0.0.1:8080", receipt_key=KEY_HEX, expected_seal_sha256=art.sha256) as client:
+    reply = client.generate("Summarize three SSH auth anomalies.", max_tokens=128)
+    assert reply.verified</code></pre>
           </div>
         </div>
 
@@ -162,17 +173,17 @@ seal run --seal-file model.seal --forward-llm --random-input</code></pre>
           <a class="doc-card" href="./reference/cli/">
             <div class="doc-card-eyebrow">Reference</div>
             <div class="doc-card-title">CLI Reference &rarr;</div>
-            <p class="doc-card-desc">Flags and examples for <code>seal compile</code>, <code>seal run</code>, licensing, and updates.</p>
+            <p class="doc-card-desc">Flags, JSON envelopes, and exit codes for <code>seal serve</code>, <code>seal verify</code>, <code>seal models</code>, and <code>seal doctor</code>.</p>
           </a>
           <a class="doc-card" href="./reference/sdk/">
             <div class="doc-card-eyebrow">Reference</div>
             <div class="doc-card-title">SDK &amp; Runtime API &rarr;</div>
-            <p class="doc-card-desc">Embed Seal in Python, Rust, C, ONNX Runtime, and GGML applications.</p>
+            <p class="doc-card-desc">Embed Seal in Python (<code>seal.load</code>, <code>seal.Client</code>), PyTorch, Apple MLX, ONNX Runtime, and C/C++.</p>
           </a>
           <a class="doc-card" href="./security/verification/">
             <div class="doc-card-eyebrow">Security</div>
             <div class="doc-card-title">Verification &amp; Benchmarks &rarr;</div>
-            <p class="doc-card-desc">Measured Metal/CUDA overhead, numerical parity, and continuous red-teaming.</p>
+            <p class="doc-card-desc">Measured <code>0.4.0</code> Apple M4 Metal speed, 424 Lean 4 theorems, and 46+ cryptanalysis checks.</p>
           </a>
         </div>
 

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SEAL-E104 — Forbidden files detected in `seal push` directory | Seal Docs</title>
-  <meta name="description" content="Official Tamper Proof Seal diagnostic and exit-code reference for SEAL-E104 — Forbidden files detected in `seal push` directory.">
+  <title>SEAL-E104 — Forbidden plaintext or secret files detected in distribution bundle | Seal Docs</title>
+  <meta name="description" content="Official Tamper Proof Seal diagnostic and exit-code reference for SEAL-E104 — Forbidden plaintext or secret files detected in distribution bundle.">
   <link rel="canonical" href="https://tamperproof.io/docs/errors/SEAL-E104/">
   <link rel="icon" href="../../assets/favicon.svg?v=6" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -104,15 +104,15 @@
 
         <header class="doc-header">
           <div class="page-eyebrow"><a href="../">Error Catalog</a> / SEAL-E104</div>
-          <h1><code>SEAL-E104</code>: Forbidden files detected in `seal push` directory</h1>
+          <h1><code>SEAL-E104</code>: Forbidden plaintext or secret files detected in distribution bundle</h1>
           <p class="doc-lead"><strong>Domain:</strong> Usage / Bundle Hygiene &middot; <strong>Deterministic Exit Code:</strong> <code>2</code></p>
         </header>
 
         <h2 id="why">Why This Happens</h2>
-        <p>The target directory contains private key files (`*_keys.json`, `*.key`), plaintext weights (`.safetensors`, `.onnx`), pickle files, or native binaries.</p>
+        <p>The distribution directory contains private key files (`*_keys.json`, `*.key`), plaintext weights (`.safetensors`, `.onnx`), pickle files, or native binaries.</p>
 
         <h2 id="fix">How to Resolve</h2>
-        <p>Remove all plaintext weights, private keys, and binaries before pushing, and audit first with `seal push &lt;dir&gt; --hf-repo &lt;org/repo&gt; --dry-run`.</p>
+        <p>Ensure distribution directories contain only `.sealpkg` / `.seal.gguf` artifacts and public tokenizer or config JSON files.</p>
 
         <h2 id="json">Structured JSON Envelope (<code>--json</code>)</h2>
         <p>When <code>--json</code> is passed, Seal emits a versioned <code>schema_version: "1"</code> diagnostic envelope on <code>stdout</code> (never leaking hex secrets, bearer tokens, or local user paths) and exits with code <code>2</code>:</p>

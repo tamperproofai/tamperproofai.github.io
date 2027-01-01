@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Architecture | Seal Docs</title>
-  <meta name="description" content="How Seal protects model weights at rest and during execution using authenticated .seal packages, transient tile evaluation, and native fused execution.">
+  <meta name="description" content="How Seal 0.4.0 protects model weights at rest and in execution using SEALPKG1 split-share containers, SD-WHT orthogonal basis rotation, and C++17/GPU register-only kernels.">
   <link rel="canonical" href="https://docs.tamperproof.io/concepts/architecture/">
   <link rel="icon" href="../../assets/favicon.svg?v=6" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -84,15 +84,16 @@
           <div class="sidebar-group-title">Reference</div>
           <ul>
             <li><a href="../../reference/cli/" data-nav-page="cli">CLI Reference</a></li>
-            <li><a href="../../reference/sdk/" data-nav-page="sdk">SDK &amp; Runtime API</a></li>
-            <li><a href="../../reference/containers/" data-nav-page="containers">Package Format</a></li>
+            <li><a href="../../reference/sdk/" data-nav-page="sdk">SDK &amp; Runtime Integrations</a></li>
+            <li><a href="../../reference/containers/" data-nav-page="containers">Package Overview</a></li>
+            <li><a href="../../errors/" data-nav-page="errors">Error Codes (SEAL-E###)</a></li>
           </ul>
         </div>
         <div class="sidebar-group">
           <div class="sidebar-group-title">Security</div>
           <ul>
             <li><a href="../../security/threat-model/" data-nav-page="threat-model">Threat Model &amp; PQC</a></li>
-            <li><a href="../../security/verification/" data-nav-page="verification">Verification &amp; Benchmarks</a></li>
+            <li><a href="../../security/verification/" data-nav-page="verification">Benchmarks &amp; Verification</a></li>
           </ul>
         </div>
       </nav>
@@ -102,15 +103,15 @@
       <article class="doc-article">
         <header class="doc-header">
           <div class="page-eyebrow">Get Started</div>
-          <h1>How Seal Works</h1>
-          <p class="doc-lead">Seal replaces raw model checkpoints with authenticated <code>.seal</code> packages that evaluate weights in small, transient memory tiles rather than bulk-decrypting them into host RAM.</p>
+          <h1>How Seal Works (<code>0.4.0</code> Hybrid Architecture)</h1>
+          <p class="doc-lead">Seal combines a memory-safe Rust control plane (<code>#![forbid(unsafe_code)]</code> container verifier + <code>&lt;50 &micro;s</code> streaming receipt proxy) with a unified C++17 / Metal / CUDA / SIMD execution plugin (<code>libseal_plugin</code>) so plaintext weight checkpoints never materialize on disk, in host RAM, or in GPU VRAM.</p>
         </header>
 
-        <h2 id="pipeline">Compile-to-Execute Pipeline</h2>
-        <p>Standard inference engines load an entire weight file directly into contiguous RAM or VRAM. Seal separates compilation from execution so complete plaintext parameter matrices never sit on disk or in a heap buffer.</p>
+        <h2 id="pipeline">End-to-End Protected Pipeline</h2>
+        <p>Standard inference engines load raw `.gguf`, `.safetensors`, or `.onnx` files directly into contiguous DRAM and VRAM. Seal separates publisher packaging from client execution so weights remain <code>&ge; 7.99 b/B</code> split shares everywhere outside transient GPU/SIMD thread registers:</p>
 
         <figure class="doc-diagram">
-          <svg viewBox="0 0 740 185" width="100%" role="img" aria-label="Seal compile and execution pipeline">
+          <svg viewBox="0 0 740 185" width="100%" role="img" aria-label="Seal 0.4.0 verification and execution pipeline">
             <defs>
               <marker id="arrow-arch" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/>
@@ -118,81 +119,74 @@
             </defs>
             <g fill="none" stroke="currentColor" stroke-width="1.3">
               <rect x="12" y="28" width="144" height="118" rx="8" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
-              <text x="84" y="56" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="600" stroke="none">Model Checkpoint</text>
-              <text x="84" y="80" text-anchor="middle" fill="var(--text-muted)" font-size="11" stroke="none">.onnx / .safetensors</text>
-              <text x="84" y="98" text-anchor="middle" fill="var(--text-muted)" font-size="11" stroke="none">Hugging Face dir / URI</text>
-              <text x="84" y="116" text-anchor="middle" fill="var(--text-muted)" font-size="11" stroke="none">.gguf (v2 / v3)</text>
+              <text x="84" y="56" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="600" stroke="none">Publisher Build</text>
+              <text x="84" y="80" text-anchor="middle" fill="var(--text-muted)" font-size="11" stroke="none">SD-WHT basis rotation</text>
+              <text x="84" y="98" text-anchor="middle" fill="var(--text-muted)" font-size="11" stroke="none">ChaCha8 split shares</text>
+              <text x="84" y="116" text-anchor="middle" fill="var(--text-muted)" font-size="11" stroke="none">Poly1305 AEAD seal</text>
 
               <line x1="156" y1="87" x2="192" y2="87" stroke="var(--accent)" marker-end="url(#arrow-arch)"/>
 
-              <rect x="196" y="20" width="160" height="134" rx="8" fill="var(--bg-subtle)" stroke="var(--accent-border)"/>
-              <text x="276" y="48" text-anchor="middle" fill="var(--accent)" font-size="12.5" font-weight="600" stroke="none">seal compile</text>
-              <text x="276" y="72" text-anchor="middle" fill="var(--text-muted)" font-size="11" stroke="none">Separate graph &amp; weights</text>
-              <text x="276" y="91" text-anchor="middle" fill="var(--text-muted)" font-size="11" stroke="none">Quantize &amp; protect tensors</text>
-              <text x="276" y="110" text-anchor="middle" fill="var(--text-muted)" font-size="11" stroke="none">Authenticate with AEAD</text>
-              <text x="276" y="132" text-anchor="middle" fill="var(--text-subtle)" font-size="10" stroke="none">Per-build unique keys</text>
+              <rect x="196" y="28" width="152" height="118" rx="8" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
+              <text x="272" y="56" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="600" stroke="none">SEALPKG1 Bundle</text>
+              <text x="272" y="80" text-anchor="middle" fill="var(--text-muted)" font-size="11" stroke="none">.sealpkg / .seal.gguf</text>
+              <text x="272" y="98" text-anchor="middle" fill="var(--text-muted)" font-size="11" stroke="none">7.999+ b/B ciphertext</text>
+              <text x="272" y="118" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="600" stroke="none">Public CDN / HF / Air-Gap</text>
 
-              <line x1="356" y1="87" x2="392" y2="87" stroke="var(--accent)" marker-end="url(#arrow-arch)"/>
+              <line x1="348" y1="87" x2="384" y2="87" stroke="var(--accent)" marker-end="url(#arrow-arch)"/>
 
-              <rect x="396" y="28" width="144" height="118" rx="8" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
-              <text x="468" y="56" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="600" stroke="none">.seal Package</text>
-              <text x="468" y="80" text-anchor="middle" fill="var(--text-muted)" font-size="11" stroke="none">Encrypted graph skeleton</text>
-              <text x="468" y="98" text-anchor="middle" fill="var(--text-muted)" font-size="11" stroke="none">Encrypted weight payloads</text>
-              <text x="468" y="118" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="600" stroke="none">Fail-closed integrity</text>
+              <rect x="388" y="20" width="156" height="134" rx="8" fill="var(--bg-subtle)" stroke="var(--accent-border)"/>
+              <text x="466" y="48" text-anchor="middle" fill="var(--accent)" font-size="12.5" font-weight="600" stroke="none">seal verify (Rust)</text>
+              <text x="466" y="72" text-anchor="middle" fill="var(--text-muted)" font-size="11" stroke="none">#![forbid(unsafe_code)]</text>
+              <text x="466" y="91" text-anchor="middle" fill="var(--text-muted)" font-size="11" stroke="none">AEAD &amp; SHA-256 check</text>
+              <text x="466" y="110" text-anchor="middle" fill="var(--text-muted)" font-size="11" stroke="none">License / Lease / HSE</text>
+              <text x="466" y="132" text-anchor="middle" fill="var(--text-subtle)" font-size="10" stroke="none">Fail-closed SEAL-E203</text>
 
-              <line x1="540" y1="87" x2="576" y2="87" stroke="var(--accent)" marker-end="url(#arrow-arch)"/>
+              <line x1="544" y1="87" x2="578" y2="87" stroke="var(--accent)" marker-end="url(#arrow-arch)"/>
 
-              <rect x="580" y="20" width="148" height="134" rx="8" fill="var(--bg-subtle)" stroke="var(--accent-border)"/>
-              <text x="654" y="48" text-anchor="middle" fill="var(--accent)" font-size="12.5" font-weight="600" stroke="none">seal run</text>
-              <text x="654" y="72" text-anchor="middle" fill="var(--text-muted)" font-size="11" stroke="none">Verify package in RAM</text>
-              <text x="654" y="91" text-anchor="middle" fill="var(--text-muted)" font-size="11" stroke="none">Transient micro-tile MAC</text>
-              <text x="654" y="110" text-anchor="middle" fill="var(--text-muted)" font-size="11" stroke="none">Zeroize scratch buffers</text>
-              <text x="654" y="132" text-anchor="middle" fill="var(--text-subtle)" font-size="10" stroke="none">0 plaintext disk files</text>
+              <rect x="582" y="20" width="146" height="134" rx="8" fill="var(--bg-subtle)" stroke="var(--accent-border)"/>
+              <text x="655" y="48" text-anchor="middle" fill="var(--accent)" font-size="12.5" font-weight="600" stroke="none">seal serve / load</text>
+              <text x="655" y="72" text-anchor="middle" fill="var(--text-muted)" font-size="11" stroke="none">libseal_plugin (GPU)</text>
+              <text x="655" y="91" text-anchor="middle" fill="var(--text-muted)" font-size="11" stroke="none">Register-only matmul</text>
+              <text x="655" y="110" text-anchor="middle" fill="var(--text-muted)" font-size="11" stroke="none">X-Seal-Receipt SSE</text>
+              <text x="655" y="132" text-anchor="middle" fill="var(--text-subtle)" font-size="10" stroke="none">0 plaintext slabs</text>
             </g>
           </svg>
-          <figcaption>Weights are separated from the model graph, authenticated at compile time, and evaluated in transient micro-tiles at runtime with zero plaintext files written to disk.</figcaption>
+          <figcaption>Weights are basis-scrambled and split-share encrypted once by the publisher, verified fail-closed in safe Rust before loading, and reconstructed strictly inside GPU/SIMD registers during matrix multiplication.</figcaption>
         </figure>
 
-        <h2 id="core-guarantees">Core Protection Mechanisms</h2>
+        <h2 id="core-guarantees">Four Core Defense Layers</h2>
         <ul>
-          <li><strong>Authenticated Encryption at Rest:</strong> Every <code>.seal</code> package protects both the graph metadata and weight payloads using ChaCha20-Poly1305 AEAD. Any 1-bit modification to the header, directory, or tensor data fails closed before inference executes.</li>
-          <li><strong>Zero Plaintext Disk Leakage:</strong> Decrypted graph structures live strictly in memory. Temporary export artifacts created during compilation are deleted unconditionally.</li>
-          <li><strong>Transient Micro-Tile Execution:</strong> Rather than decrypting an entire layer into RAM before calling BLAS, Seal evaluates weights in small transient tiles inside registers and stack scratch buffers, wiping each tile immediately after accumulation.</li>
-          <li><strong>Per-Build Isolation:</strong> Each compilation derives fresh cryptographic keys, so compromising one build or deployment does not transfer to another.</li>
+          <li><strong>1. Register-Only 2-of-2 Split-Share Matmul:</strong> Stored weights (`s1`) remain uniform 8.00 b/B noise in disk, DRAM, and GPU VRAM. During each matrix-vector / matrix-matrix kernel (`libseal_plugin`), GPU threads synthesize `s0` in registers via white-box Feistel key derivation + ChaCha8, fuse reconstruction directly into the dot-product accumulator, and scrub registers before exit.</li>
+          <li><strong>2. Orthogonal Residual-Stream Scrambling (<code>SD-WHT</code>):</strong> Because `RMSNorm` commutes with orthogonal transformations ($Q$), Seal rotates model weights into a secret per-build signed Walsh-Hadamard basis ($W'_{\text{in}} = W_{\text{in}} Q^\top$, $W'_{\text{out}} = Q W_{\text{out}}$). Intermediate hidden states stay scrambled across every layer (`|cos| &approx; 0.001 &ndash; 0.038`) with zero custom patches to upstream attention or norm kernels.</li>
+          <li><strong>3. Memory-Safe Verified Boundary &amp; Streaming Receipts:</strong> Untrusted headers, HTTP streams, licenses, and TEE attestation quotes are parsed in `#![forbid(unsafe_code)]` Rust (`seal-verified` &amp; `seal-proxy`), backed by `21` Lean 4 proof modules (`424` theorems, `0 sorry`) and `<50 &micro;s` HMAC-SHA256 `X-Seal-Receipt` headers.</li>
+          <li><strong>4. Silent Anti-Capture Decoy &amp; Hardware Anchoring:</strong> Active debugger or GPU frame-capture probes (`METAL_CAPTURE_ENABLED`, `DYLD_INSERT_LIBRARIES`, `P_TRACED`) degrade derived keystreams into plausible decoy noise rather than exposing raw keys, while optional Apple SEP / TPM 2.0 / CPU-TEE anchors block cross-machine cloning.</li>
         </ul>
 
-        <h2 id="universal-vs-native">Universal vs. Native Fused Execution</h2>
-        <p>Seal provides two execution tiers depending on whether you need broad framework compatibility or deeper runtime hardening:</p>
-
+        <h2 id="hybrid-stack">Why a Plugin, Not a Custom Inference Engine</h2>
         <div class="table-wrap">
           <table class="doc-table">
             <thead>
               <tr>
-                <th>Capability</th>
-                <th>Universal Backends (ONNX / GGUF)</th>
-                <th>Native Fused Backend</th>
+                <th>Layer</th>
+                <th>Component</th>
+                <th>Role</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Architecture Coverage</strong></td>
-                <td>Any ONNX graph, Hugging Face model, standalone Safetensors, or GGUF v2/v3 model</td>
-                <td>Supported decoder LLMs (Llama, Qwen, Mistral, Gemma) &amp; fused MLPs</td>
+                <td><strong>Control Plane &amp; CLI</strong></td>
+                <td>Native Rust <code>seal</code> binary (<code>1.2 MB</code>, <code>&lt;5 ms</code> startup)</td>
+                <td>`SEALPKG1` verification, `hf://` cache resolution, streaming OpenAI/Web UI receipt supervisor (`594 &micro;s` concurrent SSE TTFT), offline licensing, and TEE attestation.</td>
               </tr>
               <tr>
-                <td><strong>Weights at Rest &amp; in RAM</strong></td>
-                <td>AEAD-encrypted; transient micro-tile evaluation with immediate scrubbing</td>
-                <td>AEAD-encrypted; fused protected kernels on CPU, Metal, CUDA, and Vulkan</td>
+                <td><strong>Cryptographic Data Plane</strong></td>
+                <td><code>libseal_plugin.{dylib,so}</code> (C++17 + Metal / CUDA / SIMD)</td>
+                <td>Cold-path VM key unwrapping, white-box Feistel schedule, anti-capture posture gates, and register-fused split-share kernels.</td>
               </tr>
               <tr>
-                <td><strong>Intermediate Activations</strong></td>
-                <td>Scrambled across adjacent layers (folded batch norms &amp; per-build basis transforms in ONNX; end-to-end rotated residual streams in GGUF)</td>
-                <td>Protected in a rotated residual representation across fused layers</td>
-              </tr>
-              <tr>
-                <td><strong>Runtime Defenses</strong></td>
-                <td>Fail-closed integrity, per-pass tile shuffling, fused anti-probe guards, and optional hardware or lease key wrapping</td>
-                <td>Full native GPU fusion (Metal, CUDA, Vulkan), runtime integrity probes, equal-cost decoys, anti-distillation monitoring, and signed execution receipts</td>
+                <td><strong>Framework Adapters</strong></td>
+                <td><code>llama.cpp</code>, Apple MLX, PyTorch, ONNX Runtime</td>
+                <td>Zero-copy custom ops (`3-line` GGML hook, `_seal_mlx_ext`, `torch.ops.seal`, `com.seal` ORT domain) inheriting upstream Flash Attention, KV quantization, and scheduling automatically.</td>
               </tr>
             </tbody>
           </table>
@@ -222,7 +216,7 @@
     <div class="search-modal-panel">
       <div class="search-input-wrap">
         <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
-        <input type="search" class="search-input" data-search-input placeholder="Search Seal docs (CLI flags, formats, SDK, security)..." autocomplete="off">
+        <input type="search" class="search-input" data-search-input placeholder="Search Seal docs..." autocomplete="off">
         <kbd>ESC</kbd>
       </div>
       <div class="search-results" data-search-results role="listbox"></div>

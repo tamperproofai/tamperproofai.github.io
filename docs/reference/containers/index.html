@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Package Overview (.seal) | Seal Docs</title>
-  <meta name="description" content="High-level architecture of self-contained .seal packages: automatic backend dispatch, authenticated encryption at rest, in-memory execution, and hardware binding.">
+  <title>Package Overview (SEALPKG1) | Seal Docs</title>
+  <meta name="description" content="Architecture of SEALPKG1 (.sealpkg and .seal.gguf) model containers: 64-byte header geometry, ChaCha20-Poly1305 AEAD directory, 8.00 b/B split shares, and fail-closed verification.">
   <link rel="canonical" href="https://docs.tamperproof.io/reference/containers/">
   <link rel="icon" href="../../assets/favicon.svg?v=6" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -86,6 +86,7 @@
             <li><a href="../../reference/cli/" data-nav-page="cli">CLI Reference</a></li>
             <li><a href="../../reference/sdk/" data-nav-page="sdk">SDK &amp; Runtime Integrations</a></li>
             <li><a href="../../reference/containers/" aria-current="page" data-nav-page="containers">Package Overview</a></li>
+            <li><a href="../../errors/" data-nav-page="errors">Error Codes (SEAL-E###)</a></li>
           </ul>
         </div>
         <div class="sidebar-group">
@@ -102,103 +103,76 @@
       <article class="doc-article">
         <header class="doc-header">
           <div class="page-eyebrow">Reference</div>
-          <h1><code>.seal</code> Package Overview</h1>
-          <p class="doc-lead">Every model compiled by Seal becomes a single, self-contained, authenticated <code>.seal</code> package that dispatches automatically to the right native backend at runtime.</p>
+          <h1><code>SEALPKG1</code> Package Overview</h1>
+          <p class="doc-lead">Every Seal <code>0.4.0</code> model bundle uses the unified <code>SEALPKG1</code> authenticated container format, parsed inside a <code>#![forbid(unsafe_code)]</code> Rust boundary before native GPU/CPU execution begins.</p>
         </header>
 
-        <h2 id="package-overview">One Artifact, Three Backends</h2>
-        <p>When you run <code>seal run model.seal</code>, the CLI reads the package header and routes execution automatically—no backend flags or format-specific glue code required:</p>
+        <h2 id="package-overview">One Container Standard Across All Modalities</h2>
+        <p>When you run <code>seal verify &lt;target&gt;</code>, <code>seal serve &lt;target&gt;</code>, or <code>seal.load(&lt;target&gt;)</code>, Seal validates the 64-byte <code>SEALPKG1</code> header and authenticated tensor directory automatically:</p>
 
         <div class="table-wrap">
           <table class="doc-table">
             <thead>
               <tr>
-                <th>Backend</th>
-                <th>Best For</th>
-                <th>Source Inputs</th>
-                <th>Execution Characteristics</th>
+                <th>Bundle Layout</th>
+                <th>Format Tag</th>
+                <th>Runtime Target</th>
+                <th>What Lives on Disk</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><span class="badge badge--lime">Native Fused</span></td>
-                <td>High-assurance LLM deployments</td>
-                <td>Hugging Face decoder LLMs (Llama, Qwen, Mistral, Gemma, Phi)</td>
-                <td>Fused GPU/CPU execution on Metal, CUDA, Vulkan, and CPU; activation-domain protection, offline/online leases, hardware binding, and signed execution receipts.</td>
+                <td><code>model.seal.gguf</code> + <code>model.sealpkg</code></td>
+                <td><span class="badge badge--purple">seal-gguf</span></td>
+                <td><code>llama-server</code> + <code>libseal_plugin</code></td>
+                <td>GGUF structure with split-share encrypted tensor blocks &amp; folded block scales, paired with `SEALPKG1` authenticated key/tensor directory.</td>
               </tr>
               <tr>
-                <td><span class="badge badge--slate">Universal ONNX</span></td>
-                <td>Arbitrary neural architectures</td>
-                <td><code>.onnx</code>, <code>.safetensors</code>, Hugging Face local directories &amp; <code>hf://</code> URIs</td>
-                <td>Drop-in protection for CNNs, Vision Transformers, BERT, Whisper, Diffusion UNets, and custom graphs via ONNX Runtime <code>com.seal</code> custom ops.</td>
+                <td><code>model.sealpkg</code> (+ config/tokenizer JSON)</td>
+                <td><span class="badge badge--lime">seal-safetensors</span></td>
+                <td>Apple MLX (`_seal_mlx_ext`) / PyTorch (`torch.ops.seal`)</td>
+                <td>Self-contained `SEALPKG1` archive holding authenticated tensor metadata and `8.00 b/B` split-share payloads.</td>
               </tr>
               <tr>
-                <td><span class="badge badge--purple">Universal GGUF</span></td>
-                <td><code>llama.cpp</code> / GGUF ecosystems</td>
-                <td>GGUF v2 &amp; v3 files (<code>F32</code>, <code>F16</code>, <code>BF16</code>, <code>Q8_0</code>, <code>Q4_0</code>, <code>Q4_K</code>, <code>Q6_K</code>)</td>
-                <td>Zero-dependency native C++20 GGML engine supporting single-layer <code>mul_mat</code> and full decoder forward passes without ONNX conversion.</td>
+                <td><code>model.seal.onnx</code> + <code>model.sealpkg</code></td>
+                <td><span class="badge badge--slate">seal-onnx</span></td>
+                <td>ONNX Runtime (`com.seal::SealedLinear`)</td>
+                <td>Weightless ONNX graph referencing `com.seal` custom ops + `SEALPKG1` encrypted share store.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h2 id="core-properties">Core Cryptographic Properties</h2>
+        <h2 id="core-properties">Cryptographic &amp; Structural Invariants</h2>
         <ul>
-          <li><strong>Authenticated Encryption at Rest (AEAD):</strong> Every <code>.seal</code> package encrypts both the model metadata/graph skeleton and all weight payloads with per-build cryptographic keys and authenticated encryption. Ciphertext entropy matches uniform random data (&ge; <code>7.99 bits/byte</code>) with zero raw weight slabs.</li>
-          <li><strong>Fail-Closed Integrity:</strong> Any single-bit modification to the package header, encrypted graph skeleton, directory, or any tensor payload fails authentication immediately before inference executes.</li>
-          <li><strong>Zero Plaintext Disk Writes:</strong> Graph skeletons and protected weights are never written to disk in plaintext at runtime; temporary compilation exports are removed unconditionally.</li>
-          <li><strong>No Full-Weight Plaintext Materialization:</strong> Weights are split into cryptographic shares and reconstructed transiently in tiny working tiles during computation, then scrubbed immediately from memory.</li>
+          <li><strong>Memory-Safe Header &amp; Bounds Validation:</strong> The 64-byte `SEALPKG1` header is validated in safe Rust (`crates/seal-verified`, `#![forbid(unsafe_code)]`) with Lean 4 proofs covering non-overlapping section slices and checked 64-bit offset arithmetic (`SEAL-E202` on malformed magic/bounds).</li>
+          <li><strong>Fail-Closed AEAD Authentication:</strong> Tensor directories, wrapped DEKs, and AAD metadata are authenticated with ChaCha20-Poly1305. Any single-bit flip in header, directory, or payload fails closed with <a href="../../errors/SEAL-E203/"><code>SEAL-E203</code></a> (`exit_code = 3`) before inference executes.</li>
+          <li><strong>Uniform Ciphertext Entropy (<code>&ge; 7.99 b/B</code>):</strong> Stored shares (`s1`) and encrypted quantization scales (`d`, `dmin`, `scales`) are indistinguishable from uniform random noise, leaking zero weight magnitudes or sparsity structure at rest.</li>
+          <li><strong>Pinned SHA-256 Digest Verification:</strong> Every verified bundle produces a deterministic SHA-256 digest (`seal verify &lt;model&gt; --expected-sha256 &lt;hex&gt;`, failing closed with <a href="../../errors/SEAL-E204/"><code>SEAL-E204</code></a> on mismatch) that is also bound into every `X-Seal-Receipt` HTTP response header.</li>
         </ul>
 
-        <h2 id="quantization-footprint">Quantization &amp; Footprint</h2>
-        <div class="table-wrap">
-          <table class="doc-table">
-            <thead>
-              <tr>
-                <th>Mode</th>
-                <th>Flag</th>
-                <th>Supported Backends</th>
-                <th>Profile</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>8-bit Quantized</strong></td>
-                <td><code>--quant q8</code></td>
-                <td>All backends</td>
-                <td>Default balanced mode; &ge; <code>0.999</code> cosine similarity against FP32 reference across vision, encoder, and LLM models.</td>
-              </tr>
-              <tr>
-                <td><strong>4-bit Quantized</strong></td>
-                <td><code>--quant q4</code></td>
-                <td>All backends</td>
-                <td>Reduced package size and memory bandwidth for edge and bandwidth-constrained deployments.</td>
-              </tr>
-              <tr>
-                <td><strong>Compact 4-bit Packed</strong></td>
-                <td><code>--quant q4p</code></td>
-                <td>Native Fused</td>
-                <td>Ultra-compact <code>0.625 B/param</code> footprint (~44% smaller <code>.seal</code> package) with sub-native FP32 GPU latency on Apple Silicon.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h2 id="hardware-binding">Hardware Anchoring &amp; Licensing</h2>
-        <p>For production distribution, <code>.seal</code> packages can be paired with:</p>
-        <ul>
-          <li><strong>Hardware Security Elements (HSEs):</strong> Anchor package execution to physical Apple Secure Enclave (SEP), TPM 2.0 / Pluton, Android StrongBox, or PKCS#11 HSMs to prevent cross-device cloning and disk/VM snapshot rollback.</li>
-          <li><strong>Air-Gapped &amp; Online Leases:</strong> Gate execution with hardware-bound offline <code>.seal-license</code> files (zero network calls) or short-lived online leases with monotonic revocation epochs.</li>
-        </ul>
+        <h2 id="inspect-cli">Inspecting a Bundle</h2>
+        <pre><code class="language-bash"># Inspect format, tensor count, hardware-binding mode, and SHA-256 in machine-readable JSON:
+seal verify tiny-aya --json</code></pre>
+        <pre><code class="language-json">{
+  "schema_version": "1",
+  "command": "verify",
+  "ok": true,
+  "exit_code": 0,
+  "format": "seal-gguf",
+  "tensor_count": 253,
+  "hardware_bound": false,
+  "sha256": "..."
+}</code></pre>
 
         <nav class="doc-pager" aria-label="Pagination">
           <a class="pager-link pager-prev" href="../../reference/sdk/">
             <span class="pager-dir">← Previous</span>
             <span class="pager-title">SDK &amp; Runtime Integrations</span>
           </a>
-          <a class="pager-link pager-next" href="../../security/threat-model/">
+          <a class="pager-link pager-next" href="../../errors/">
             <span class="pager-dir">Next →</span>
-            <span class="pager-title">Threat Model &amp; PQC</span>
+            <span class="pager-title">Error Codes (SEAL-E###)</span>
           </a>
         </nav>
       </article>

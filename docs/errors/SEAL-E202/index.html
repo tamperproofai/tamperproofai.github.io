@@ -112,7 +112,7 @@
         <p>The file header does not start with `SEALPKG1` v1 or has invalid header bounds.</p>
 
         <h2 id="fix">How to Resolve</h2>
-        <p>Re-protect the source model with `seal protect &lt;model&gt; -o &lt;output&gt;` using Seal `0.4.0+`.</p>
+        <p>Download an unmodified `0.4.0+` `SEALPKG1` bundle (`.sealpkg` or `.seal.gguf`) or obtain an updated `0.4.0+` package from the model publisher.</p>
 
         <h2 id="json">Structured JSON Envelope (<code>--json</code>)</h2>
         <p>When <code>--json</code> is passed, Seal emits a versioned <code>schema_version: "1"</code> diagnostic envelope on <code>stdout</code> (never leaking hex secrets, bearer tokens, or local user paths) and exits with code <code>3</code>:</p>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SDK &amp; Runtime Integrations | Seal Docs</title>
-  <meta name="description" content="Embed Seal protected inference in Python, Rust, and C applications, or integrate directly with ONNX Runtime (com.seal) and GGML.">
+  <meta name="description" content="Verify and load pre-sealed SEALPKG1 artifacts in Python, Rust, and C/C++, or integrate directly with llama.cpp, Apple MLX, PyTorch, and ONNX Runtime.">
   <link rel="canonical" href="https://docs.tamperproof.io/reference/sdk/">
   <link rel="icon" href="../../assets/favicon.svg?v=6" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -86,6 +86,7 @@
             <li><a href="../../reference/cli/" data-nav-page="cli">CLI Reference</a></li>
             <li><a href="../../reference/sdk/" aria-current="page" data-nav-page="sdk">SDK &amp; Runtime Integrations</a></li>
             <li><a href="../../reference/containers/" data-nav-page="containers">Package Overview</a></li>
+            <li><a href="../../errors/" data-nav-page="errors">Error Codes (SEAL-E###)</a></li>
           </ul>
         </div>
         <div class="sidebar-group">
@@ -102,234 +103,191 @@
       <article class="doc-article">
         <header class="doc-header">
           <div class="page-eyebrow">Reference</div>
-          <h1>SDK &amp; Runtime Integrations</h1>
-          <p class="doc-lead">Embed Seal protected inference directly into Python, Rust, and C/C++ services, or plug into existing ONNX Runtime and GGML pipelines.</p>
+          <h1>SDK &amp; Runtime Integrations (<code>0.4.0</code>)</h1>
+          <p class="doc-lead">Verify and run pre-sealed <code>SEALPKG1</code> artifacts in two lines of Python, enforce <code>X-Seal-Receipt</code> verification on OpenAI SDK calls, or plug <code>libseal_plugin</code> directly into <code>llama.cpp</code>, Apple MLX, PyTorch, and ONNX Runtime.</p>
         </header>
 
-        <h2 id="drop-in-pytorch-hf">Drop-In for PyTorch, Hugging Face &amp; OpenAI SDKs</h2>
-        <p>You do not need to rewrite your model architecture or application code to use Seal. Compile any existing PyTorch or Hugging Face checkpoint once into a <code>.seal</code> package, then swap your inference call:</p>
+        <h2 id="install">Install the Public Runtime Wheel or Standalone CLI</h2>
+        <pre><code class="language-bash"># Python 3.10+ wheel (includes native Rust `seal` CLI + `libseal_plugin` + `import seal`)
+pip install https://tamperproof.io/downloads/tamperproof-0.4.0-cp310-abi3-macosx_15_0_arm64.whl
+
+# Or standalone zero-Python native binary (macOS Apple Silicon, 1.2 MB):
+curl -fsSL https://tamperproof.io/downloads/seal-0.4.0-aarch64-apple-darwin.tar.gz | tar -xz</code></pre>
+
+        <h2 id="drop-in-pytorch-hf">Two-Line Python SDK &amp; Verified OpenAI Client</h2>
+        <p>Every loading path enforces a type-safe verification boundary: <code>seal.verify()</code> validates the <code>SEALPKG1</code> header, Poly1305 AEAD tag, and SHA-256 digest before returning a <code>VerifiedArtifact</code> accepted by <code>seal.load()</code>.</p>
 
         <div class="code-tabs" data-tab-group="dropin">
           <div class="code-tabs-bar" role="tablist">
-            <button class="code-tab is-active" type="button" role="tab" aria-selected="true" data-tab="hf">Hugging Face Drop-In</button>
-            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="pytorch">PyTorch Drop-In</button>
-            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="openai">OpenAI SDK Drop-In</button>
+            <button class="code-tab is-active" type="button" role="tab" aria-selected="true" data-tab="hf">2-Line Python (<code>seal.load</code>)</button>
+            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="openai">Verified HTTP (<code>seal.Client</code>)</button>
+            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="httpx">OpenAI SDK Transport</button>
           </div>
           <div class="code-tab-panel is-active" role="tabpanel" data-tab-panel="hf">
-            <pre><code class="language-python"># Before (plaintext Hugging Face weights on disk &amp; in RAM):
-# model = AutoModel.from_pretrained("BAAI/bge-small-en-v1.5")
-# out = model(input_ids=tokens).last_hidden_state
+            <pre><code class="language-python">import seal
 
-# After (encrypted .seal package, same tokenizer &amp; outputs):
-import seal
-from transformers import AutoTokenizer
+# List curated public demo models (aliases, modalities, sizes, quickstarts)
+for entry in seal.list_models():
+    print(entry["alias"], "-&gt;", entry["hf_uri"])
 
-tok = AutoTokenizer.from_pretrained("BAAI/bge-small-en-v1.5")
-inputs = tok("Zero-trust embeddings", return_tensors="np")["input_ids"].astype("float32")
-with seal.open("bge-small-en-v1.5.seal", accel="auto") as model:
-    hidden_states = model.forward(inputs)   # cos &ge; 0.9998 vs. PyTorch FP32</code></pre>
-          </div>
-          <div class="code-tab-panel" role="tabpanel" data-tab-panel="pytorch" hidden>
-            <pre><code class="language-python"># Export any torch.nn.Module once:
-# torch.onnx.export(my_module, dummy_x, "my_model.onnx", opset_version=14)
-# $ seal compile my_model.onnx -o my_model.seal --quant q8
-
-import torch, seal
-
-with seal.open("my_model.seal", accel="auto") as model:
-    x = torch.randn(4, 3, 224, 224)
-    y = torch.from_numpy(model.forward(x.numpy()))</code></pre>
+# Verify fail-closed (raises SealError SEAL-E203 on any 1-bit tamper) and load
+artifact = seal.verify("vit-safeguarded")   # or "minilm-l6", "kitten-tts", "cohere-transcribe-nano"
+model = seal.load(artifact)
+print(artifact.format, artifact.tensor_count, artifact.sha256)</code></pre>
           </div>
           <div class="code-tab-panel" role="tabpanel" data-tab-panel="openai" hidden>
-            <pre><code class="language-python"># Start local proxy: $ seal serve --seal-file bge.seal --port 8080
-import httpx
-from openai import OpenAI
-from seal_client import SealVerifiedTransport
+            <pre><code class="language-python"># Terminal 1:
+# $ export RECEIPT_KEY=$(openssl rand -hex 32)
+# $ seal serve tiny-aya --port 8080 --receipt-key-hex "$RECEIPT_KEY"
 
-client = OpenAI(
-    api_key="local",
-    base_url="http://127.0.0.1:8080/v1",
-    http_client=httpx.Client(transport=SealVerifiedTransport(receipt_key=RECEIPT_KEY)),
+import os, seal
+
+client = seal.Client(
+    "http://127.0.0.1:8080/v1",
+    receipt_key=os.environ["RECEIPT_KEY"],
 )
-resp = client.embeddings.create(model="bge", input="Zero-trust model serving")</code></pre>
+reply = client.chat("Write a thread-safe token bucket in Python.")
+print(reply.text)
+print("Verified model SHA-256:", reply.receipt["seal_sha256"])</code></pre>
+          </div>
+          <div class="code-tab-panel" role="tabpanel" data-tab-panel="httpx" hidden>
+            <pre><code class="language-python">import os, httpx
+from openai import OpenAI
+from seal import SealVerifiedTransport
+
+# Automatically verifies X-Seal-Receipt HMAC-SHA256 on every response (fails closed with SEAL-E205/E206)
+http_client = httpx.Client(
+    transport=SealVerifiedTransport(receipt_key=os.environ["RECEIPT_KEY"])
+)
+client = OpenAI(base_url="http://127.0.0.1:8080/v1", api_key="local", http_client=http_client)
+resp = client.chat.completions.create(
+    model="tiny-aya-global-seal",
+    messages=[{"role": "user", "content": "Explain SD-WHT basis rotation in two sentences."}],
+)
+print(resp.choices[0].message.content)</code></pre>
           </div>
         </div>
 
         <div class="callout tip">
-          <div class="callout-title">Installable Python Wheel &amp; Rust Crate</div>
-          <p>Seal ships as a self-contained platform Python wheel (<code>pip install seal_ai-0.1.0-*.whl</code>, bundling the <code>seal</code> CLI and prebuilt native runtimes) and a zero-dependency Rust crate (<code>seal-runtime</code> v0.1.0). <a href="https://tamperproof.io/contact/">Contact us</a> for trial wheel and crate access.</p>
+          <div class="callout-title">Public Runtime vs. Commercial Publisher SDK</div>
+          <p>The public <code>tamperproof</code> <code>0.4.0</code> distribution ships the full runner, verifier, streaming receipt proxy, and native framework bindings with zero model-compiler code. To compile proprietary checkpoints into <code>.sealpkg</code> / <code>.seal.gguf</code> artifacts, <a href="https://tamperproof.io/contact/">request a Tamper Proof Publisher SDK license</a>.</p>
         </div>
 
-        <h2 id="local-servers-and-guis">Drop-In Compatibility: Ollama, MLX, Open WebUI, LM Studio, Jan, Msty &amp; Local Servers</h2>
-        <p><code>seal serve</code> speaks <strong>both</strong> the <strong>OpenAI API</strong> (<code>/v1/chat/completions</code>, <code>/v1/completions</code>, <code>/v1/embeddings</code>, <code>/v1/models</code> with SSE streaming) and the <strong>Ollama API</strong> (<code>/api/tags</code>, <code>/api/chat</code>, <code>/api/generate</code>, <code>/api/embed</code> with NDJSON streaming &amp; CORS), so existing desktop GUIs, Apple Silicon MLX workflows, agent frameworks, and inference routers work with encrypted <code>.seal</code> models out of the box:</p>
+        <h2 id="local-servers-and-guis">Drop-In Compatibility: Built-In Web UI, OpenCode, Open WebUI, LM Studio &amp; Ollama Clients</h2>
+        <p><code>seal serve</code> runs a native Rust streaming supervisor (`&lt;50 &micro;s` proxy overhead, `594 &micro;s` concurrent SSE TTFT at `-np 16`) in front of `llama-server` + `libseal_plugin`, exposing an interactive Web Chat UI at `/`, the OpenAI API (`/v1/chat/completions`, `/v1/models`), and `X-Seal-Receipt` headers:</p>
 
         <div class="code-tabs" data-tab-group="local-servers">
           <div class="code-tabs-bar" role="tablist">
-            <button class="code-tab is-active" type="button" role="tab" aria-selected="true" data-tab="ollama-dropin">Ollama / Open WebUI</button>
-            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="mlx-dropin">MLX (<code>mlx_lm.server</code>)</button>
-            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="llamacpp-dropin">llama-server / LM Studio</button>
+            <button class="code-tab is-active" type="button" role="tab" aria-selected="true" data-tab="webui-dropin">Web UI &amp; Open WebUI</button>
+            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="opencode-dropin">OpenCode Agent</button>
+            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="marlin-dropin">Marlin-4B (&gt;100 tok/s)</button>
           </div>
-          <div class="code-tab-panel is-active" role="tabpanel" data-tab-panel="ollama-dropin">
-            <pre><code class="language-bash"># Run on Ollama's default port (11434) so Ollama clients, Open WebUI, and AnythingLLM auto-discover it:
-seal serve --seal-file gpt2.seal --port 11434 --hf-tokenizer openai-community/gpt2</code></pre>
+          <div class="code-tab-panel is-active" role="tabpanel" data-tab-panel="webui-dropin">
+            <pre><code class="language-bash"># Serve Cohere Tiny-Aya Global (2.0 GB) on http://127.0.0.1:8080
+seal serve tiny-aya --port 8080</code></pre>
           </div>
-          <div class="code-tab-panel" role="tabpanel" data-tab-panel="mlx-dropin" hidden>
-            <pre><code class="language-bash"># Drop-in replacement for mlx_lm.server on Apple Silicon (port 8080, Metal acceleration):
-# Exposes /v1/chat/completions, /v1/completions (SSE), and /v1/models with X-Seal-Receipt
-seal serve --seal-file gpt2.seal --port 8080 --hf-tokenizer openai-community/gpt2</code></pre>
+          <div class="code-tab-panel" role="tabpanel" data-tab-panel="opencode-dropin" hidden>
+            <pre><code class="language-json">{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "seal-local": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Seal Local (Metal GPU)",
+      "options": { "baseURL": "http://127.0.0.1:8080/v1", "apiKey": "local" },
+      "models": {
+        "tiny-aya-global-seal": { "name": "Tiny-Aya Global (Sealed)" }
+      }
+    }
+  }
+}</code></pre>
           </div>
-          <div class="code-tab-panel" role="tabpanel" data-tab-panel="llamacpp-dropin" hidden>
-            <pre><code class="language-bash"># Drop-in replacement for llama-server / LM Studio (port 1234) / LocalAI / KoboldCpp:
-seal serve --seal-file model.seal --port 1234 --hf-tokenizer openai-community/gpt2</code></pre>
+          <div class="code-tab-panel" role="tabpanel" data-tab-panel="marlin-dropin" hidden>
+            <pre><code class="language-bash"># Automatically applies Marlin-4B's B=512 bounded thinking budget; hide <think> blocks cleanly:
+seal serve marlin-4b --port 8080 --hide-thinking</code></pre>
           </div>
         </div>
 
-        <div class="table-wrap">
-          <table class="doc-table">
-            <thead>
-              <tr>
-                <th>App / Ecosystem</th>
-                <th>Protocol</th>
-                <th>Drop-In Configuration</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Ollama Clients &amp; SDKs</strong></td>
-                <td>Ollama (<code>/api/*</code>)</td>
-                <td>Set <code>OLLAMA_HOST=http://127.0.0.1:11434</code> (or point any Ollama client at <code>seal serve</code>).</td>
-              </tr>
-              <tr>
-                <td><strong>MLX (<code>mlx_lm.server</code>)</strong></td>
-                <td>OpenAI (<code>/v1/chat/completions</code>, <code>/v1/completions</code>)</td>
-                <td>Run <code>seal serve --port 8080</code> on Apple Silicon; any client targeting <code>mlx_lm.server</code> works unchanged with SSE streaming and <code>X-Seal-Receipt</code>.</td>
-              </tr>
-              <tr>
-                <td><strong>Open WebUI</strong></td>
-                <td>Ollama or OpenAI</td>
-                <td>Set <code>OLLAMA_BASE_URL=http://host.docker.internal:11434</code> or add OpenAI connection <code>http://127.0.0.1:11434/v1</code>.</td>
-              </tr>
-              <tr>
-                <td><strong>AnythingLLM / Jan / Msty</strong></td>
-                <td>OpenAI / Ollama</td>
-                <td>Choose <em>Custom OpenAI</em> or <em>Ollama</em> provider → base URL <code>http://127.0.0.1:11434/v1</code> (API key: <code>local</code>).</td>
-              </tr>
-              <tr>
-                <td><strong>LM Studio / llama.cpp / LocalAI / KoboldCpp</strong></td>
-                <td>OpenAI (<code>/v1/*</code>)</td>
-                <td>Any app wired to <code>llama-server</code>, LM Studio, LocalAI, or KoboldCpp swaps seamlessly by pointing <code>base_url</code> at <code>seal serve</code>.</td>
-              </tr>
-              <tr>
-                <td><strong>Docker Model Runner / vLLM / SGLang</strong></td>
-                <td>OpenAI (<code>/v1/*</code>)</td>
-                <td>Point your OpenAI-compatible base URL (or container sidecar) at <code>http://127.0.0.1:8080/v1</code>; every response includes <code>X-Seal-Receipt</code>.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h2 id="sdk-lifecycle">High-Level SDK Lifecycle</h2>
-        <p>Every Seal SDK follows the same four-step lifecycle: <strong>open</strong> a <code>.seal</code> package with an accelerator preference and optional license/lease, <strong>run</strong> end-to-end inference, <strong>inspect</strong> telemetry or signed execution receipts, and <strong>close</strong> to scrub live session state from memory.</p>
+        <h2 id="sdk-lifecycle">Cross-Language Verification &amp; Native C ABI</h2>
+        <p>Underneath Python and the CLI, Seal isolates container parsing inside a `#![forbid(unsafe_code)]` Rust crate (`seal-verified`) backed by Lean 4 proofs, crossing into `libseal_plugin` through a compact C ABI (`seal_plugin_abi.h`).</p>
 
         <div class="code-tabs" data-tab-group="sdk-lang">
           <div class="code-tabs-bar" role="tablist">
             <button class="code-tab is-active" type="button" role="tab" aria-selected="true" data-tab="python">Python (<code>seal</code>)</button>
-            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="rust">Rust (<code>seal-rs</code>)</button>
-            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="c">C (<code>seal.h</code>)</button>
+            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="rust">Rust (<code>seal-verified</code> / <code>seal-ffi</code>)</button>
+            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="c">C ABI (<code>seal_plugin_abi.h</code>)</button>
           </div>
           <div class="code-tab-panel is-active" role="tabpanel" data-tab-panel="python">
             <pre><code class="language-python">import seal
 
-with seal.open("model.seal", accel="auto", license_path="~/.seal/licenses/model.seal-license") as model:
-    # Autoregressive generation (LLMs)
-    result = model.generate(prompt_ids=[1, 42, 128], steps=16, top_k=5)
+artifact = seal.verify("smollm2")
+assert artifact.format == "seal-gguf"
 
-    # Verify cryptographic execution receipt
-    receipt = model.receipt()
-    assert seal.verify_receipt(receipt, pubkey_hex=EXPECTED_PUBKEY)</code></pre>
+# Verify a standalone X-Seal-Receipt header + response body offline:
+claims = seal.verify_receipt(
+    receipt_header,
+    request_body=raw_req_bytes,
+    response_body=raw_resp_bytes,
+    receipt_key=RECEIPT_KEY_HEX,
+    expected_seal_sha256=artifact.sha256,
+)</code></pre>
           </div>
           <div class="code-tab-panel" role="tabpanel" data-tab-panel="rust" hidden>
-            <pre><code class="language-rust">use seal_rs::{Accel, OpenOptions, SealSession};
+            <pre><code class="language-rust">use std::path::Path;
+use seal_ffi::verify_artifact;
 
-let mut session = SealSession::open(
-    "model.seal",
-    OpenOptions::default().accel(Accel::Auto),
-)?;
-
-let tokens = session.generate(&amp;[1, 42, 128], 16)?;
-let receipt = session.receipt()?;
-session.close();</code></pre>
+// Enforces SEALPKG1 header geometry (#![forbid(unsafe_code)]), Poly1305 AEAD, and SHA-256
+let verified = verify_artifact(Path::new("model.sealpkg"), None)?;
+println!("format={} tensors={} sha256={}", verified.format, verified.tensor_count, verified.sha256);</code></pre>
           </div>
           <div class="code-tab-panel" role="tabpanel" data-tab-panel="c" hidden>
-            <pre><code class="language-c">#include &lt;seal/seal.h&gt;
+            <pre><code class="language-c">#include "seal_plugin_abi.h"
 
-seal_ctx_t *ctx = NULL;
-seal_open("model.seal", /*ticket=*/NULL, SEAL_ACCEL_AUTO, &amp;ctx);
-
-int32_t prompt[] = {1, 42, 128};
-int32_t out_ids[16];
-seal_generate(ctx, prompt, 3, 16, out_ids);
-
-seal_close(ctx); // scrubs live session state</code></pre>
+seal_plugin_handle_t *ctx = seal_plugin_open("model.sealpkg", /*kek_override=*/NULL);
+if (!ctx) {
+    /* Fail-closed AEAD or hardware-binding rejection */
+    return 3;
+}
+/* Evaluate register-only split-share matmul without materializing plaintext weights */
+seal_plugin_close(ctx);</code></pre>
           </div>
         </div>
 
-        <div class="callout note">
-          <div class="callout-title">End-to-End Execution Boundary</div>
-          <p>The native fused SDK intentionally exposes only end-to-end model operations (generation, encoding, tensor forward pass, and RL reward scoring). Individual layer weight reads and single-layer matrix-vector probes are not exposed through the public API.</p>
-        </div>
+        <h2 id="runtime-integrations">Zero-Copy ML Framework Integrations</h2>
+        <p>Instead of building a monolithic inference engine, <code>libseal_plugin</code> drops straight into standard community runtimes via native C++ custom operators:</p>
 
-        <h2 id="inference-modes">Supported Inference Operations</h2>
         <div class="table-wrap">
           <table class="doc-table">
             <thead>
               <tr>
-                <th>Operation</th>
-                <th>Target Architectures</th>
-                <th>Outputs</th>
+                <th>Framework</th>
+                <th>Native Hook</th>
+                <th>Measured Apple M4 Profile</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Generate</strong></td>
-                <td>Autoregressive decoder LLMs (Llama, Qwen, Mistral, Gemma, Phi)</td>
-                <td>Generated token IDs and optional top-k logits</td>
+                <td><strong><code>llama.cpp</code> / <code>llama-server</code></strong></td>
+                <td>3-line GGML Metal / CUDA / CPU hook (`libseal_plugin`)</td>
+                <td><code>247.4 tok/s</code> (`SmolLM2-135M`, `78.2%` native speed, `100%` greedy token parity)</td>
               </tr>
               <tr>
-                <td><strong>Encode</strong></td>
-                <td>Bidirectional encoders (BERT, BGE, ViT)</td>
-                <td>Pooled (CLS / mean) and optionally L2-normalized embeddings</td>
+                <td><strong>Apple MLX</strong></td>
+                <td>Zero-copy `_seal_mlx_ext` C++ extension (Voice, ASR, DiT, Video)</td>
+                <td><code>11.8&times;</code> real-time TTS (`Kitten TTS`), <code>10.1&times;</code> real-time ASR (`Cohere Transcribe Nano`)</td>
               </tr>
               <tr>
-                <td><strong>Forward Tensor</strong></td>
-                <td>CNNs, MLPs, multimodal and arbitrary ONNX graphs</td>
-                <td>Continuous output tensors (<code>float32</code>)</td>
+                <td><strong>PyTorch &amp; vLLM</strong></td>
+                <td><code>TORCH_LIBRARY(seal, ...)</code> (`torch.ops.seal.q4_linear`)</td>
+                <td>Zero Python in forward loop; passes raw tensor `data_ptr()` directly to C++/GPU kernels</td>
               </tr>
               <tr>
-                <td><strong>Score RL</strong></td>
-                <td>Sealed reward models and policy graders</td>
-                <td>Scalar reward paired with an input-bound signed receipt</td>
+                <td><strong>ONNX Runtime</strong></td>
+                <td>Custom operator domain <code>com.seal</code> (`OrtCustomOp`)</td>
+                <td><code>8.74 ms</code> `all-MiniLM-L6-v2` forward pass (`cos = 0.9997` vs FP32)</td>
               </tr>
             </tbody>
           </table>
         </div>
-
-        <h2 id="policy-and-telemetry">Licensing, Receipts &amp; Policy Controls</h2>
-        <ul>
-          <li><strong>Offline &amp; Online Leases:</strong> Apply signed, time-bounded, epoch-monotonic leases or pin an independent authority public key. Revoked or expired leases immediately invalidate session secrets.</li>
-          <li><strong>Signed Execution Receipts:</strong> Every session can emit cryptographically signed receipts attesting to query counts, integrity status, and optional RL input bindings for downstream audit pipelines.</li>
-          <li><strong>Tamper &amp; Anti-Distillation Policies:</strong> Configure either fail-closed error returns or silent decoy mode, apply cumulative query budgets, and select domain-calibrated anti-distillation profiles (LLM, tabular, or RL grader).</li>
-          <li><strong>Hardware Accelerators:</strong> Select <code>auto</code>, <code>cpu</code>, <code>metal</code> (Apple Silicon), or <code>cuda</code> (NVIDIA GPUs) at session open time.</li>
-        </ul>
-
-        <h2 id="runtime-integrations">ONNX Runtime &amp; GGML Integrations</h2>
-        <p>For teams with existing inference infrastructure, Seal ships native integrations for both ONNX Runtime and GGML-based runtimes:</p>
-
-        <h3 id="ort-integration">ONNX Runtime Custom Operators (<code>com.seal</code>)</h3>
-        <p>The universal ONNX backend registers a custom operator domain (<code>com.seal</code>) with ONNX Runtime, replacing weight-bearing linear and 2D convolution layers with protected operators (<code>com.seal::SealedLinear</code> and <code>com.seal::SealedConv2d</code>). The encrypted graph skeleton is decrypted strictly in memory to initialize the ORT session and immediately zeroized, while weights remain encrypted and are evaluated on-the-fly without materializing full weight matrices in RAM.</p>
-
-        <h3 id="ggml-integration">GGML Protected Matrix Multiplication</h3>
-        <p>The universal GGUF backend provides a zero-dependency C++20 engine that intercepts matrix multiplication (<code>seal_ggml_mul_mat</code>) and embedding lookups directly on encrypted GGUF tensors, supporting both single-layer execution and full decoder forward passes (RMSNorm, GQA/MHA, RoPE, SwiGLU) with zero plaintext <code>.gguf</code> files written to disk.</p>
 
         <nav class="doc-pager" aria-label="Pagination">
           <a class="pager-link pager-prev" href="../../reference/cli/">

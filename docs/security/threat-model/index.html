@@ -86,6 +86,7 @@
             <li><a href="../../reference/cli/" data-nav-page="cli">CLI Reference</a></li>
             <li><a href="../../reference/sdk/" data-nav-page="sdk">SDK &amp; Runtime Integrations</a></li>
             <li><a href="../../reference/containers/" data-nav-page="containers">Package Overview</a></li>
+            <li><a href="../../errors/" data-nav-page="errors">Error Codes (SEAL-E###)</a></li>
           </ul>
         </div>
         <div class="sidebar-group">
@@ -234,7 +235,7 @@
         <p>When you pair Seal with Confidential Computing (AMD SEV-SNP + NVIDIA NRAS via the IETF RATS <em>background-check</em> model, or Intel TDX + Intel Trust Authority via the <em>passport</em> model), Seal verifies hardware attestation before releasing a KEK or lease:</p>
         <ul>
           <li><strong>Key-to-TEE Binding:</strong> An ephemeral session public key generated inside the TEE is hashed with a fresh nonce into the hardware quote's <code>report_data</code> field, preventing host or load-balancer interception.</li>
-          <li><strong>Hardening Policy Gates:</strong> <code>seal attest-verify</code> fails closed unless CPU/GPU debug modes are disabled, live-migration agents are disallowed, platform SMT is disabled, GPU secure boot and firmware measurements succeed, and measured boot PCRs/RTMRs match the pinned policy.</li>
+          <li><strong>Hardening Policy Gates:</strong> <code>seal license verify-attestation</code> fails closed unless CPU/GPU debug modes are disabled, live-migration agents are disallowed, platform SMT is disabled, GPU secure boot and firmware measurements succeed, and measured boot PCRs/RTMRs match the pinned policy.</li>
           <li><strong>Residual Risks (Not Fully Eliminated):</strong> Physical microarchitectural/power side-channel attacks against TEE silicon, closed-source silicon vendor firmware (verified as genuine/versioned via attestation, though not open-source auditable), traffic-size/timing metadata, and host availability (an operator can still terminate the VM).</li>
         </ul>
 

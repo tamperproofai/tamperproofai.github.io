@@ -397,36 +397,42 @@
   <section class="tee-note tee-solutions" id="try-locally" aria-labelledby="try-locally-title">
     <div class="wrap">
       <div class="tee-heading">
-        <h2 id="try-locally-title">Try a sealed model locally now.</h2>
-        <p>Install the public <code>seal-runtime</code> CLI for <strong>macOS (Apple Silicon)</strong> or <strong>Linux (<code>x86_64</code>)</strong> (compiling new <code>.seal</code> models requires a <a href="/contact/">paid license</a>) and serve any of our 14 pre-sealed models from <a href="https://huggingface.co/tamperproofai" target="_blank" rel="noopener">Hugging Face</a> locally with <strong>Ollama</strong>, <strong>MLX LM</strong>, <strong>LM Studio</strong>, <strong>llama.cpp</strong>, <strong>vLLM</strong>, <strong>Open WebUI</strong>, <strong>Jan</strong>, and <strong>Msty</strong>.</p>
+        <h2 id="try-locally-title">Try a sealed model locally in 60 seconds.</h2>
+        <p>Install the public <strong>Seal <code>0.4.0</code></strong> runtime (<code>&lt;5 ms</code> native Rust CLI + Metal/SIMD runtime; compiling proprietary models requires a <a href="/contact/">commercial Publisher SDK license</a>) and run our pre-sealed <code>SEALPKG1</code> demo models from <a href="https://huggingface.co/tamperproofai" target="_blank" rel="noopener">Hugging Face</a> with <strong>Open WebUI</strong>, <strong>OpenCode</strong>, <strong>LM Studio</strong>, <strong>llama.cpp</strong>, <strong>Python</strong>, and any OpenAI-compatible app.</p>
       </div>
-      <pre class="try-cmd" style="margin:0 0 1.4rem;"><code># macOS (Apple Silicon)
-pip install https://github.com/tamperproofai/seal-runtime/releases/download/v0.1.0/seal_runtime-0.1.0-py3-none-macosx_13_0_arm64.whl
+      <pre class="try-cmd" style="margin:0 0 1.4rem;"><code># 1. Install the public Seal 0.4.0 runtime (macOS Apple Silicon, Python 3.10+)
+pip install https://tamperproof.io/downloads/tamperproof-0.4.0-cp310-abi3-macosx_15_0_arm64.whl
 
-# Linux (x86_64)
-pip install https://github.com/tamperproofai/seal-runtime/releases/download/v0.1.0/seal_runtime-0.1.0-py3-none-manylinux_2_28_x86_64.whl</code></pre>
+# Or standalone zero-Python CLI (~1.2 MB, macOS arm64):
+curl -fsSL https://tamperproof.io/downloads/seal-0.4.0-aarch64-apple-darwin.tar.gz | tar -xz
+
+# 2. Browse ready-to-run pre-sealed demo models across LLM, Voice, Vision &amp; Embeddings
+seal models</code></pre>
       <div class="tee-options">
         <article class="tee-option tee-featured">
-          <h3>Ollama &amp; Open WebUI</h3>
-          <pre class="try-cmd"><code>seal serve --seal-file hf://tamperproofai/Marlin-4B-Q4_K_M-seal --port 11434</code></pre>
-          <p class="tee-scope">Auto-downloads, verifies SHA-256 fail-closed, and serves Ollama <code>/api/*</code> + OpenAI <code>/v1/*</code>.</p>
+          <h3>Chat UI, OpenCode &amp; Open WebUI</h3>
+          <pre class="try-cmd"><code>seal verify tiny-aya
+seal serve tiny-aya --port 8080</code></pre>
+          <p class="tee-scope">Serves Cohere Tiny-Aya Global <code>Q4_K_M</code> (<code>2.0 GB</code>, <code>25 tok/s</code> Metal, <code>124 ms</code> TTFT) with Web Chat UI at <code>:8080</code>, OpenAI <code>/v1/*</code>, and signed <code>X-Seal-Receipt</code> headers. Want a 105 MB 3-second test? Run <code>seal serve smollm2</code>.</p>
         </article>
         <article class="tee-option">
-          <h3>MLX LM &amp; Apple Silicon</h3>
-          <pre class="try-cmd"><code>seal serve --seal-file hf://tamperproofai/Qwen3.5-4B-Q4_0-seal --port 8080</code></pre>
-          <p class="tee-scope">Drop-in for <code>mlx_lm.server</code> with SSE streaming and signed <code>X-Seal-Receipt</code> headers.</p>
+          <h3>2-Line Python SDK (Embeddings, Voice &amp; Vision)</h3>
+          <pre class="try-cmd"><code>import seal
+model = seal.load("minilm-l6")</code></pre>
+          <p class="tee-scope">Verifies <code>SEALPKG1</code> AEAD fail-closed and runs Safetensors &amp; ONNX models (<code>minilm-l6</code>, <code>cohere-transcribe-nano</code>, <code>kitten-tts</code>, <code>vit-safeguarded</code>) via native C++17 / Metal kernels with zero plaintext checkpoints on disk.</p>
         </article>
         <article class="tee-option">
-          <h3>LM Studio, llama.cpp &amp; vLLM</h3>
-          <pre class="try-cmd"><code>seal serve --seal-file hf://tamperproofai/gpt2-seal --port 1234</code></pre>
-          <p class="tee-scope">Point any OpenAI-compatible client (LM Studio, Jan, Msty, <code>llama-server</code>, vLLM) to <code>/v1</code>.</p>
+          <h3>Test Fail-Closed Tamper Rejection</h3>
+          <pre class="try-cmd"><code>seal verify smollm2 --json
+# Any 1-bit flip exits 3 (SEAL-E203)</code></pre>
+          <p class="tee-scope">Every <code>SEALPKG1</code> bundle authenticates headers and weight shares before launch and refuses altered artifacts or unconsented deepfake requests fail-closed.</p>
         </article>
       </div>
       <div class="tee-research">
-        <h3>14 live models across 12B LLMs, Diffusion, Speech ASR, TTS &amp; Safeguarded ViT.</h3>
+        <h3>4-modality Apple Silicon Metal benchmarks &amp; live safeguard demos.</h3>
         <div>
-          <p>Includes <code>Gemma 4 12B</code>, <code>Mellum 2.1 12B MoE</code>, <code>Marlin-4B</code>, <code>Qwen3.5-4B</code>, <code>Qwen-Image-2.1-Turbo</code>, <code>Voxtral-Mini-3B</code>, <code>Cohere Transcribe 2.0 Nano</code>, <code>Kitten TTS</code>, and a <code>ViT-Base</code> with compiled-in unremovable safeguards.</p>
-          <p><a href="https://huggingface.co/tamperproofai" target="_blank" rel="noopener">Browse models on Hugging Face ↗</a> &nbsp;·&nbsp; <a href="/docs/guides/local-clients/#opencode">Set up in OpenCode &amp; local apps →</a> &nbsp;·&nbsp; <a href="/docs/quickstart/#try-huggingface-models">Quickstart →</a></p>
+          <p>Measured on Apple M4: <strong><code>247.4 tok/s</code></strong> on <code>SmolLM2-135M Q4_K_M</code> (<code>78.2%</code> of unencrypted <code>llama-server</code> speed, <code>100%</code> bit-exact), <strong><code>25.0 tok/s</code></strong> &amp; <strong><code>124 ms</code> TTFT</strong> on <code>Tiny-Aya Global</code>, <strong><code>11.8&times;</code> real-time</strong> Voice Consent TTS (<code>Kitten TTS</code>, <code>RTF 0.085</code>), <strong><code>10.1&times;</code> real-time</strong> Speech ASR (<code>Cohere Transcribe 2.0 Nano</code>), <strong><code>0.9996</code> cosine</strong> on <code>Ideogram 4.6</code> DiT &amp; <code>MiniLM-L6</code> ONNX, and <strong><code>13.0 ms/step</code></strong> on <code>FastMetal 1.3B</code> Video DiT.</p>
+          <p><a href="/developers/">Try all demo models &rarr;</a> &nbsp;&middot;&nbsp; <a href="/docs/quickstart/">60-Second Quickstart &rarr;</a> &nbsp;&middot;&nbsp; <a href="/docs/guides/local-clients/#opencode">Connect OpenCode &amp; Open WebUI &rarr;</a> &nbsp;&middot;&nbsp; <a href="https://huggingface.co/tamperproofai" target="_blank" rel="noopener">Hugging Face Hub &#8599;</a></p>
         </div>
       </div>
     </div>

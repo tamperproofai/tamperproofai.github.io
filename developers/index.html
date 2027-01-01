@@ -68,72 +68,133 @@
 
 <main id="main">
   <div class="wrap reading">
-    <p class="kicker">Developers</p>
-    <h1>Run a sample model</h1>
-    <p class="intro">Run a small language model on a Linux x86-64 or Apple silicon CPU. The download includes the runtime and a compiled <code>.seal</code> file.</p>
+    <p class="kicker">Developers &middot; Seal 0.4.0 Public Runtime</p>
+    <h1>Run pre-sealed models locally</h1>
+    <p class="intro">Verify and serve protected <code>SEALPKG1</code> models across LLM chat, Voice, Vision, and RAG Embeddings on Apple Silicon or Linux in under a minute—with zero plaintext weights on disk or in bulk RAM.</p>
 
     <section id="demo" aria-labelledby="demo-title">
-      <h2 id="demo-title">Try the runtime</h2>
-      <p>Start in an empty directory. The Linux and macOS commands check the download and its contents before running inference.</p>
+      <h2 id="demo-title">1. Install &amp; run in 60 seconds</h2>
+      <p>Choose the standalone zero-Python CLI archive, the Python <code>3.10+</code> wheel, or connect your favorite local UI (<strong>Open WebUI</strong>, <strong>OpenCode</strong>, <strong>LM Studio</strong>).</p>
       <div class="sdk-wrap">
         <div class="sdk-head">
           <div class="wl-tabs" role="group" aria-label="Demo commands">
-            <button type="button" class="wl-tab plat-tab is-active" data-plat="linux" aria-pressed="true" aria-controls="sdk-quickstart">Linux x86_64</button>
-            <button type="button" class="wl-tab plat-tab" data-plat="macos" aria-pressed="false" aria-controls="sdk-quickstart">macOS arm64</button>
-            <button type="button" class="wl-tab plat-tab" data-plat="docker" aria-pressed="false" aria-controls="sdk-quickstart">Docker</button>
-            <button type="button" class="wl-tab plat-tab" data-plat="rust" aria-pressed="false" aria-controls="sdk-quickstart">Rust SDK</button>
+            <button type="button" class="wl-tab plat-tab is-active" data-plat="macos" aria-pressed="true" aria-controls="sdk-quickstart">macOS Apple Silicon (CLI)</button>
+            <button type="button" class="wl-tab plat-tab" data-plat="linux" aria-pressed="false" aria-controls="sdk-quickstart">Python SDK (pip)</button>
+            <button type="button" class="wl-tab plat-tab" data-plat="docker" aria-pressed="false" aria-controls="sdk-quickstart">OpenCode &amp; Open WebUI</button>
+            <button type="button" class="wl-tab plat-tab" data-plat="rust" aria-pressed="false" aria-controls="sdk-quickstart">Verify Receipt &amp; Tamper</button>
           </div>
           <button type="button" class="copy-pill" id="copy-sdk-top-btn" aria-live="polite">Copy commands</button>
         </div>
-        <pre class="sdk-code" id="sdk-quickstart" tabindex="0" aria-label="Linux x86_64 commands">file=tamperproof-seal-demo-linux-x86_64.tar.gz
-sha=3e86f4abde99c0a48a4ec6c2b1f83d123c4b97d60360d8bb17f7ca65126b22f5
-curl -fsSL "https://tamperproof.io/downloads/$file?v=3e86f4abde" -o "$file" &amp;&amp;
-echo "$sha  $file" | sha256sum -c - &amp;&amp;
-tar -xzf "$file" &amp;&amp;
-cd seal_demo_linux_x86_64 &amp;&amp;
-sha256sum -c SHA256SUMS &amp;&amp;
-./seal_cli --seal-file ./tinyllm_demo.seal \
-  --prompt "The sky is blue" --steps 6 --accel cpu</pre>
-        <template data-platform="macos">file=tamperproof-seal-demo-macos-arm64.tar.gz
-sha=6e4f9f974f061811b353b6cb8a00c2867e95f6c3bdb3211b59b8e9e6ca9b5b22
-curl -fsSL "https://tamperproof.io/downloads/$file?v=6e4f9f974f" -o "$file" &amp;&amp;
+        <pre class="sdk-code" id="sdk-quickstart" tabindex="0" aria-label="macOS Apple Silicon commands">file=seal-0.4.0-aarch64-apple-darwin.tar.gz
+sha=b7880f57ed143ed6588d5e33a3040c4f9cdc98c6abc6c3e067f246cc7077dc95
+curl -fsSL "https://tamperproof.io/downloads/$file" -o "$file" &amp;&amp;
 echo "$sha  $file" | shasum -a 256 -c - &amp;&amp;
 tar -xzf "$file" &amp;&amp;
-cd seal_demo_macos_arm64 &amp;&amp;
-shasum -a 256 -c SHA256SUMS &amp;&amp;
-./seal_cli --seal-file ./tinyllm_demo.seal \
-  --prompt "The sky is blue" --steps 6 --accel cpu</template>
-        <template data-platform="docker">docker build --platform linux/amd64 -t seal-demo \
-  https://github.com/tamperproofai/seal-docker.git &amp;&amp;
-docker run --rm --platform linux/amd64 seal-demo</template>
-        <template data-platform="rust"># Run inside the verified Linux or macOS demo directory.
-git clone https://github.com/tamperproofai/seal-rs.git &amp;&amp;
-cargo run --manifest-path seal-rs/Cargo.toml \
-  --example run_sealed_llm -- ./tinyllm_demo.seal "The sky is blue"</template>
+./bin/seal doctor &amp;&amp;
+./bin/seal models &amp;&amp;
+./bin/seal verify smollm2 &amp;&amp;
+./bin/seal serve tiny-aya --port 8080</pre>
+        <template data-platform="macos">file=seal-0.4.0-aarch64-apple-darwin.tar.gz
+sha=b7880f57ed143ed6588d5e33a3040c4f9cdc98c6abc6c3e067f246cc7077dc95
+curl -fsSL "https://tamperproof.io/downloads/$file" -o "$file" &amp;&amp;
+echo "$sha  $file" | shasum -a 256 -c - &amp;&amp;
+tar -xzf "$file" &amp;&amp;
+./bin/seal doctor &amp;&amp;
+./bin/seal models &amp;&amp;
+./bin/seal verify smollm2 &amp;&amp;
+./bin/seal serve tiny-aya --port 8080</template>
+        <template data-platform="linux"># Install Seal 0.4.0 Python wheel (bundles native &lt;5 ms `seal` CLI + `libseal_plugin`)
+pip install "https://tamperproof.io/downloads/tamperproof-0.4.0-cp310-abi3-macosx_15_0_arm64.whl" huggingface_hub
+
+# Load any pre-sealed Safetensors / ONNX demo model in 2 lines of Python:
+python3 -c '
+import seal
+artifact = seal.verify("minilm-l6")
+model = seal.load(artifact)
+print("Loaded", artifact.tensor_count, "encrypted tensors | sha256:", artifact.sha256[:16])
+'</template>
+        <template data-platform="docker"># 1. Start the local verified OpenAI-compatible proxy + Web Chat UI:
+seal serve tiny-aya --port 8080 --hide-thinking
+
+# 2. Open http://127.0.0.1:8080 in your browser, OR connect:
+#    - Open WebUI / LM Studio / Jan / Msty: Base URL http://127.0.0.1:8080/v1 (API Key: local)
+#    - OpenCode (~/.config/opencode/opencode.json): @ai-sdk/openai-compatible -&gt; http://127.0.0.1:8080/v1</template>
+        <template data-platform="rust"># Verify HMAC-signed X-Seal-Receipt execution provenance in Python:
+import seal
+
+art = seal.verify("tiny-aya")
+with seal.Client("http://127.0.0.1:8080", receipt_key=KEY_HEX, expected_seal_sha256=art.sha256) as client:
+    reply = client.generate("Summarize three benefits of memory-safe parsers.", max_tokens=96)
+    assert reply.verified and reply.receipt is not None
+    print("Verified X-Seal-Receipt kid:", reply.receipt.key_id)</template>
       </div>
       <p class="sdk-links">
-        <a href="/downloads/tamperproof-seal-demo-linux-x86_64.tar.gz?v=3e86f4abde" download>Download for Linux</a>
-        <a href="/downloads/tamperproof-seal-demo-macos-arm64.tar.gz?v=6e4f9f974f" download>Download for Apple silicon</a>
-        <a href="https://github.com/tamperproofai/seal-docker">Docker on GitHub</a>
-        <a href="https://github.com/tamperproofai/seal-rs">Rust SDK on GitHub</a>
+        <a href="/downloads/seal-0.4.0-aarch64-apple-darwin.tar.gz" download>Download macOS CLI (1.2 MB)</a>
+        <a href="/downloads/tamperproof-0.4.0-cp310-abi3-macosx_15_0_arm64.whl" download>Download Python 3.10+ Wheel (1.9 MB)</a>
+        <a href="/downloads/tamperproof-seal-demo-linux-x86_64.tar.gz?v=3e86f4abde" download>Download Linux x86_64 Demo</a>
+        <a href="https://huggingface.co/tamperproofai" target="_blank" rel="noopener">Browse Pre-Sealed Models &#8599;</a>
       </p>
-      <p>To run the same prompt with Python, use the wrapper in the unpacked Linux or macOS directory.</p>
-      <pre class="sdk-code" tabindex="0" aria-label="Python example">python3 seal_runtime.py run ./tinyllm_demo.seal \
-  --prompt "The sky is blue" --steps 6 --accel cpu</pre>
-      <p>The command should print a short continuation of the prompt. It can’t tell you how well a production model resists tampering. <a href="/security/#performance">See performance measurements and limits</a>.</p>
     </section>
 
-    <section id="compiler" aria-labelledby="compiler-title">
-      <h2 id="compiler-title">Compile ONNX, Safetensors / HuggingFace, or GGUF</h2>
-      <p>The Seal compiler supports <code>.onnx</code> graphs, local or <code>hf://</code> <code>.safetensors</code> checkpoints, and <code>.gguf</code> models, producing one self-contained <code>.seal</code> file that <code>seal run</code> executes automatically.</p>
-      <pre class="sdk-code" tabindex="0" aria-label="Compiler example"># Compile any ONNX, HuggingFace/Safetensors, or GGUF model
-seal compile ./model.onnx -o ./model.seal
-seal compile ./hf_model_dir -o ./hf.seal
-seal compile ./model.gguf -o ./llm.seal
+    <section id="demo-models" aria-labelledby="demo-models-title">
+      <h2 id="demo-models-title">2. Public demo models &amp; measured Apple M4 speed</h2>
+      <p>Every public demo model is packaged in the unified <code>SEALPKG1</code> container (ChaCha8 register-only shares + <code>SD-WHT</code> orthogonal basis scrambling). Run <code>seal models</code> in your terminal to view all short aliases:</p>
+      <table class="bench">
+        <caption>Public <code>SEALPKG1</code> demo lineup &middot; Measured on Apple M4 (Seal 0.4.0)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Alias / Model</th>
+            <th scope="col">Modality &amp; Size</th>
+            <th scope="col">Measured Speed &amp; Fidelity</th>
+            <th scope="col">1-Line Command</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><code>tiny-aya</code><br><small>Cohere Tiny-Aya Global Q4_K_M</small></th>
+            <td>LLM Safeguards &amp; Chat (2.0 GB)</td>
+            <td><strong>25.0 tok/s</strong> &middot; 124 ms SSE TTFT &middot; Coding + Refusal verified</td>
+            <td><code>seal serve tiny-aya</code></td>
+          </tr>
+          <tr>
+            <th scope="row"><code>smollm2</code><br><small>SmolLM2-135M-Instruct Q4_K_M</small></th>
+            <td>Instant LLM Smoke (105 MB)</td>
+            <td><strong>247.4 tok/s</strong> (78.2% native speed) &middot; 100% bit-exact</td>
+            <td><code>seal serve smollm2</code></td>
+          </tr>
+          <tr>
+            <th scope="row"><code>kitten-tts</code><br><small>Kitten TTS Mini (72 layers)</small></th>
+            <td>Voice Consent TTS (292 MB)</td>
+            <td><strong>11.8&times; real-time</strong> (RTF 0.085) &middot; Ed25519 clone block</td>
+            <td><code>seal.load("kitten-tts")</code></td>
+          </tr>
+          <tr>
+            <th scope="row"><code>cohere-transcribe-nano</code><br><small>Cohere Transcribe 2.0 Nano</small></th>
+            <td>450M Speech ASR (503 MB)</td>
+            <td><strong>10.1&times; real-time</strong> (RTF 0.100) &middot; 8.00 b/B entropy</td>
+            <td><code>seal.load("cohere-transcribe-nano")</code></td>
+          </tr>
+          <tr>
+            <th scope="row"><code>minilm-l6</code><br><small>all-MiniLM-L6-v2</small></th>
+            <td>RAG Embeddings (90 MB)</td>
+            <td><strong>8.7 ms</strong> forward &middot; <code>0.9997</code> cosine vs FP32</td>
+            <td><code>seal.load("minilm-l6")</code></td>
+          </tr>
+          <tr>
+            <th scope="row"><code>vit-safeguarded</code><br><small>ViT-Base Patch16-224</small></th>
+            <td>Safeguarded Vision (346 MB)</td>
+            <td><strong>0.67 ms</strong> layer proj &middot; Compiled-in safeguard</td>
+            <td><code>seal.load("vit-safeguarded")</code></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>We also benchmark compiled-in deepfake prevention on <strong>Ideogram 4.6 DiT</strong> (<code>0.9996</code> output cosine, <code>0.0012</code> hidden-basis cosine) and <strong>FastMetal 1.3B Video DiT</strong> (<code>38.9 ms</code> 3-step DMD2 denoising, where stripping the safeguard gate collapses output reconstruction to uncorrelated noise). <a href="/security/#performance">Review security measurements and limits &rarr;</a></p>
+    </section>
 
-# Run any compiled .seal artifact
-seal run --seal-file ./model.seal --input-npy ./in.npy --output-npy ./out.npy</pre>
-      <p><a href="/contact/">Discuss an evaluation on your hardware</a></p>
+    <section id="publisher-sdk" aria-labelledby="publisher-title">
+      <h2 id="publisher-title">3. Protecting your own models</h2>
+      <p>The public <code>seal</code> runtime verifies and executes pre-sealed <code>SEALPKG1</code> artifacts (and omits the model compiler by design). To seal proprietary <code>.gguf</code>, <code>.safetensors</code>, PyTorch, MLX, or <code>.onnx</code> checkpoints—or bind execution to Apple SEP, Linux TPM 2.0, offline <code>.seal-license</code> seats, or CPU-TEE leases—request a commercial Tamper Proof Publisher SDK evaluation.</p>
+      <p><a href="/contact/">Request Publisher SDK access &amp; scope a 2-week pilot &rarr;</a></p>
     </section>
   </div>
 </main>

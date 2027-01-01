@@ -1,172 +1,144 @@
 /* ==========================================================================
-   Seal Docs — Static Search Index
+   Seal Docs — Static Search Index (0.4.0 Public Runtime)
    Paths are rootless relative to docs root; resolved via body[data-root]
    so links work identically on docs.tamperproof.io and tamperproof.io/docs/.
    ========================================================================== */
 
 window.SEAL_DOCS_INDEX = [
-  /* Top-level 10 pages */
+  /* Top-level pages */
   {
     title: "Overview",
     section: "Get Started",
     path: "",
-    description: "Cryptographic AI model protection for ONNX, Safetensors/HuggingFace, GGUF, and native fused LLMs.",
-    keywords: ["seal", "overview", "home", "white-box", "model protection", "drm", "onnx", "safetensors", "gguf"]
+    description: "Run and verify pre-sealed SEALPKG1 AI models across GGUF LLMs, Safetensors/MLX/PyTorch, and ONNX Runtime.",
+    keywords: ["seal", "overview", "home", "sealpkg1", "model protection", "onnx", "safetensors", "gguf", "mlx"]
   },
   {
-    title: "Quickstart",
+    title: "60-Second Quickstart",
     section: "Get Started",
     path: "quickstart/",
-    description: "Compile an ONNX, Safetensors, or GGUF model into a .seal package and run protected inference in minutes.",
-    keywords: ["quickstart", "install", "seal compile", "seal run", "onnx", "safetensors", "gguf"]
+    description: "Install the Seal 0.4.0 Public Runtime, browse seal models, verify integrity, and serve local LLMs in 60 seconds.",
+    keywords: ["quickstart", "install", "seal models", "seal verify", "seal serve", "tiny-aya", "marlin-4b", "smollm2"]
   },
   {
-    title: "Architecture",
+    title: "Architecture (0.4.0 Hybrid Stack)",
     section: "Get Started",
     path: "concepts/architecture/",
-    description: "How Seal protects model weights at rest and in memory across Native Fused and Universal execution backends.",
-    keywords: ["architecture", "how it works", "pipeline", "native fused", "universal", "aead", "in-memory protection"]
+    description: "Memory-safe Rust verifier & streaming proxy paired with C++17/Metal/CUDA register-only split-share kernels and SD-WHT basis rotation.",
+    keywords: ["architecture", "how it works", "libseal_plugin", "sd-wht", "split shares", "chacha8", "rust", "register-only"]
   },
   {
-    title: "Universal Formats (ONNX, Safetensors/HF, GGUF)",
+    title: "Universal Formats (SEALPKG1)",
     section: "Model Formats & Guides",
     path: "formats/",
-    description: "Format support matrix, automatic backend dispatch, pickle rejection policy, and quantization modes.",
-    keywords: ["formats", "onnx", "safetensors", "huggingface", "hf://", "gguf", "pickle", "q8", "q4", "f32"]
+    description: "Unified SEALPKG1 dispatch across GGUF LLMs, Safetensors (Voice, ASR, Vision, Diffusion), and ONNX Runtime, plus zero-pickle safety.",
+    keywords: ["formats", "sealpkg1", "onnx", "safetensors", "huggingface", "hf://", "gguf", "pickle", "SEAL-E102"]
+  },
+  {
+    title: "Local Clients & OpenCode",
+    section: "Model Formats & Guides",
+    path: "guides/local-clients/",
+    description: "Connect OpenCode, Open WebUI, LM Studio, Built-In Web Chat UI, and Python OpenAI clients to seal serve.",
+    keywords: ["opencode", "open webui", "lm studio", "chat ui", "openai", "x-seal-receipt", "--hide-thinking", "local clients"]
   },
   {
     title: "Deployment Tiers & Hardware",
     section: "Model Formats & Guides",
     path: "guides/deployments/",
-    description: "Cloud, on-premise, air-gapped, edge/Jetson, hardware security elements (Apple SEP, TPM 2.0, HSM), and A/B updates.",
-    keywords: ["deployments", "air-gap", "tpm", "hsm", "apple sep", "hwid", "jetson", "edge", "export-hwid-req", "import-license", "ab-update"]
+    description: "Zero-phone-home offline mode, online leasing, Apple SEP / TPM 2.0 HSEs, Mode C-Lite Confidential Compute TEEs, and A/B updates.",
+    keywords: ["deployments", "air-gap", "--offline", "tpm", "apple sep", "mode c-lite", "sev-snp", "tdx", "seal license", "seal attest", "ab-update"]
   },
   {
-    title: "CLI Reference",
+    title: "CLI Reference (0.4.0 Public Runtime)",
     section: "Reference",
     path: "reference/cli/",
-    description: "Complete reference for seal compile, seal run, publish, push, export-hwid-req, import-license, and ab-update.",
-    keywords: ["cli", "seal compile", "seal run", "flags", "--backend", "--quant", "--group-size", "--info", "--benchmark", "exit codes"]
+    description: "Complete reference for seal serve, seal verify, seal models, seal doctor, seal attest, seal license, and seal ab-update.",
+    keywords: ["cli", "seal serve", "seal verify", "seal models", "seal doctor", "--json", "--offline", "--hide-thinking", "exit codes"]
   },
   {
     title: "SDK & Runtime Integrations",
     section: "Reference",
     path: "reference/sdk/",
-    description: "Python (seal), Rust (seal-rs), and C (seal.h) SDKs, plus ONNX Runtime (com.seal) and GGML integrations.",
-    keywords: ["sdk", "python", "rust", "seal-rs", "c", "seal.h", "com.seal", "ort", "onnx runtime", "ggml"]
+    description: "Two-line Python seal.verify() & seal.load(), verified seal.Client, Rust seal-verified, C ABI, MLX, PyTorch, and ONNX Runtime.",
+    keywords: ["sdk", "python", "seal.load", "seal.verify", "seal.Client", "SealVerifiedTransport", "rust", "seal_plugin_abi.h", "com.seal", "mlx"]
   },
   {
-    title: ".seal Package Overview",
+    title: "SEALPKG1 Package Overview",
     section: "Reference",
     path: "reference/containers/",
-    description: "High-level overview of the .seal package format, automatic backend dispatch, quantization footprint, and hardware binding.",
-    keywords: ["package", "containers", ".seal", "native fused", "universal onnx", "universal gguf", "hardware binding"]
+    description: "64-byte SEALPKG1 container header, ChaCha20-Poly1305 AEAD tensor directory, 8.00 b/B split shares, and SHA-256 pinning.",
+    keywords: ["package", "containers", "sealpkg1", ".sealpkg", ".seal.gguf", "aead", "sha256", "entropy"]
+  },
+  {
+    title: "Error Codes (SEAL-E###)",
+    section: "Reference",
+    path: "errors/",
+    description: "Deterministic SEAL-E101 through SEAL-E501 error catalog, structured JSON schema v1 envelopes, and exit codes 0, 2, 3, 4, 5.",
+    keywords: ["errors", "SEAL-E101", "SEAL-E102", "SEAL-E202", "SEAL-E203", "SEAL-E205", "SEAL-E401", "SEAL-E403", "exit codes"]
   },
   {
     title: "Threat Model, Ring-0 & PQC",
     section: "Security",
     path: "security/threat-model/",
-    description: "Threat model, unified backend protection, Ring-0 kernel boundaries, and ML-KEM-768 / ML-DSA-65 hybrid post-quantum cryptography.",
-    keywords: ["threat model", "security", "ring-0", "pqc", "post-quantum", "ml-kem-768", "ml-dsa-65", "anti-distillation", "tee"]
+    description: "Kerckhoffs' Principle, Ring-0 boundaries, Hardware Security Elements, Mode C-Lite TEEs, and ML-KEM-768 / ML-DSA-65 hybrid PQC.",
+    keywords: ["threat model", "security", "ring-0", "pqc", "post-quantum", "ml-kem-768", "ml-dsa-65", "kerckhoffs", "tee"]
   },
   {
-    title: "Verification & Benchmarks",
+    title: "Benchmarks & Formal Verification",
     section: "Security",
     path: "security/verification/",
-    description: "Verified GPU/CPU benchmarks, 5/5 multi-format numerical parity results, automated security audits, and reproducibility.",
-    keywords: ["verification", "benchmarks", "parity", "audits", "reproducibility", "latency", "memory", "overhead"]
+    description: "Measured Apple M4 0.4.0 benchmarks (247 tok/s LLM, 11.8x RT Voice, 10.1x RT ASR, <5 ms CLI, 594 us SSE) and 424 Lean 4 theorems.",
+    keywords: ["verification", "benchmarks", "lean 4", "formal verification", "424 theorems", "tok/s", "apple m4", "cryptanalysis", "red-team"]
   },
 
   /* Key section entries */
   {
-    title: "seal compile",
+    title: "seal serve",
     section: "CLI Reference",
-    path: "reference/cli/#seal-compile",
-    description: "Compile ONNX, Safetensors/HF, or GGUF models into encrypted .seal packages.",
-    keywords: ["seal compile", "--backend", "--quant", "--group-size", "--task", "--sealed-hwid-bound"]
+    path: "reference/cli/#seal-serve",
+    description: "Verify a SEALPKG1 LLM and launch the streaming Rust OpenAI/Web UI receipt supervisor + llama-server.",
+    keywords: ["seal serve", "--port", "--max-context", "--reasoning-budget", "--hide-thinking", "--receipt-key-hex", "--lease-url", "--license"]
   },
   {
-    title: "seal run",
+    title: "seal verify",
     section: "CLI Reference",
-    path: "reference/cli/#seal-run",
-    description: "Automatically dispatch and run protected .seal packages across Native Fused, ONNX, and GGUF backends.",
-    keywords: ["seal run", "--input-npy", "--output-npy", "--forward-llm", "--benchmark", "--lease-url", "--license", "--accel"]
+    path: "reference/cli/#seal-verify",
+    description: "Cryptographically verify SEALPKG1 magic, bounds, Poly1305 AEAD tag, and SHA-256 digest fail-closed.",
+    keywords: ["seal verify", "--expected-sha256", "--json", "SEAL-E203", "SEAL-E204"]
   },
   {
-    title: "SDK Lifecycle (Python, Rust & C)",
-    section: "SDK & Integrations",
-    path: "reference/sdk/#sdk-lifecycle",
-    description: "Load, run, and close protected .seal packages using the Python, Rust, and C SDKs.",
-    keywords: ["sdk", "lifecycle", "python", "rust", "seal.h", "load", "generate", "infer"]
+    title: "seal models",
+    section: "CLI Reference",
+    path: "reference/cli/#seal-models",
+    description: "List curated public pre-sealed SEALPKG1 demo models on Hugging Face and their short aliases.",
+    keywords: ["seal models", "seal list", "tiny-aya", "marlin-4b", "smollm2", "kitten-tts", "cohere-transcribe-nano", "minilm-l6", "vit-safeguarded"]
   },
   {
-    title: "ONNX Runtime & GGML Integrations",
-    section: "SDK & Integrations",
-    path: "reference/sdk/#runtime-integrations",
-    description: "Drop-in ONNX Runtime custom operator domain (com.seal) and GGML protected backend integration.",
-    keywords: ["com.seal", "ort", "onnx runtime", "ggml", "custom op"]
+    title: "Lean 4 Formal Proofs (424 Theorems)",
+    section: "Verification",
+    path: "security/verification/#formal-verification",
+    description: "21 Lean 4 modules proving modular split-share uniformity, counter disjointness, SD-WHT RMSNorm commutation, and parser bounds.",
+    keywords: ["lean 4", "theorems", "formal verification", "0 sorry", "sd-wht", "rmsnorm"]
   },
   {
-    title: "Pickle Rejection Policy",
+    title: "Safe-Format Policy (Zero Pickle Execution)",
     section: "Universal Formats",
     path: "formats/#pickle-policy",
-    description: "Why unsafe pickle formats (.pt, .pth, .pkl, .pickle, legacy .bin) are rejected by the Seal compiler.",
-    keywords: ["pickle", ".pt", ".pth", ".pkl", ".bin", "arbitrary code execution", "safetensors"]
+    description: "Why unsafe pickle formats (.pt, .pth, .pkl) are rejected fail-closed with SEAL-E102.",
+    keywords: ["pickle", ".pt", ".pth", ".pkl", "SEAL-E102", "safetensors"]
   },
   {
-    title: "Native Fused vs. Universal Backends",
-    section: "Architecture",
-    path: "concepts/architecture/#universal-vs-native",
-    description: "Comparing Native Fused LLM protection with Universal ONNX and Universal GGUF execution boundaries.",
-    keywords: ["native fused", "universal", "onnx", "gguf", "activation boundary"]
-  },
-  {
-    title: "Hardware Security Elements",
+    title: "Mode C-Lite Confidential Compute",
     section: "Deployments",
-    path: "guides/deployments/#hardware-security-elements",
-    description: "Hardware-backed key binding with Apple SEP, TPM 2.0, Android StrongBox, and PKCS#11 HSMs.",
-    keywords: ["hse", "apple sep", "tpm 2.0", "strongbox", "hsm", "hardware"]
+    path: "guides/deployments/#confidential-compute",
+    description: "Pair commodity Intel TDX or AMD SEV-SNP CPU-TEEs with standard L4/L40S/RTX GPUs at 74%–88% lower cost than H100 CC.",
+    keywords: ["mode c-lite", "confidential compute", "tdx", "sev-snp", "l4", "seal attest"]
   },
   {
-    title: "Permanent Air-Gap Deployment (Modes A, B & C)",
-    section: "Deployments",
-    path: "guides/deployments/#air-gap-modes",
-    description: "Offline HWID binding via export-hwid-req, import-license, and zero-network deployment modes.",
-    keywords: ["air-gap", "offline", "mode a", "mode b", "mode c", "export-hwid-req", "import-license"]
-  },
-  {
-    title: "Safe A/B Runtime Updates",
+    title: "Atomic A/B Runtime Updates",
     section: "Deployments",
     path: "guides/deployments/#safe-ab-updates",
-    description: "Canary rollout and atomic rollback using seal ab-update.",
-    keywords: ["ab-update", "canary", "rollback", "ota", "runtime update"]
-  },
-  {
-    title: "Ring-0 Boundaries",
-    section: "Threat Model",
-    path: "security/threat-model/#ring0-boundaries",
-    description: "Security boundaries under Ring-0 kernel compromise and how HSEs and TEEs complement Seal.",
-    keywords: ["ring-0", "kernel", "tee", "hse", "threat model", "boundaries"]
-  },
-  {
-    title: "Post-Quantum Hybrid (ML-KEM-768 / ML-DSA-65)",
-    section: "Threat Model",
-    path: "security/threat-model/#post-quantum",
-    description: "Hybrid post-quantum key encapsulation (ML-KEM-768) and signatures (ML-DSA-65).",
-    keywords: ["pqc", "post-quantum", "ml-kem-768", "ml-dsa-65", "hybrid"]
-  },
-  {
-    title: "Verified Performance Benchmarks",
-    section: "Verification",
-    path: "security/verification/#benchmarks",
-    description: "Apple Silicon Metal, NVIDIA CUDA, and CPU latency and fidelity benchmarks.",
-    keywords: ["benchmarks", "metal", "cuda", "a100", "m4", "perplexity", "latency"]
-  },
-  {
-    title: "Multi-Format 5/5 Parity Matrix",
-    section: "Verification",
-    path: "security/verification/#multi-format-parity",
-    description: "5/5 numerical parity results across ONNX, Safetensors/HF, and GGUF architectures.",
-    keywords: ["parity", "5/5", "numerical", "onnx", "safetensors", "gguf"]
+    description: "Stage, SHA-256 verify, activate, and atomically roll back libseal_plugin updates using seal ab-update.",
+    keywords: ["ab-update", "rollback", "stage", "activate", "runtime update"]
   }
 ];

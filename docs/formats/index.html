@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Universal Formats | Seal Docs</title>
-  <meta name="description" content="Format support matrix, automatic backend dispatch, safe-format policy, and quantization parity for ONNX, Safetensors/Hugging Face, and GGUF.">
+  <meta name="description" content="SEALPKG1 universal format support across GGUF LLMs, Safetensors/Hugging Face checkpoints (Voice, ASR, Vision, Diffusion), and ONNX Runtime graphs.">
   <link rel="canonical" href="https://docs.tamperproof.io/formats/">
   <link rel="icon" href="../assets/favicon.svg?v=6" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -84,15 +84,16 @@
           <div class="sidebar-group-title">Reference</div>
           <ul>
             <li><a href="../reference/cli/" data-nav-page="cli">CLI Reference</a></li>
-            <li><a href="../reference/sdk/" data-nav-page="sdk">SDK &amp; Runtime API</a></li>
-            <li><a href="../reference/containers/" data-nav-page="containers">Package Format</a></li>
+            <li><a href="../reference/sdk/" data-nav-page="sdk">SDK &amp; Runtime Integrations</a></li>
+            <li><a href="../reference/containers/" data-nav-page="containers">Package Overview</a></li>
+            <li><a href="../errors/" data-nav-page="errors">Error Codes (SEAL-E###)</a></li>
           </ul>
         </div>
         <div class="sidebar-group">
           <div class="sidebar-group-title">Security</div>
           <ul>
             <li><a href="../security/threat-model/" data-nav-page="threat-model">Threat Model &amp; PQC</a></li>
-            <li><a href="../security/verification/" data-nav-page="verification">Verification &amp; Benchmarks</a></li>
+            <li><a href="../security/verification/" data-nav-page="verification">Benchmarks &amp; Verification</a></li>
           </ul>
         </div>
       </nav>
@@ -102,104 +103,95 @@
       <article class="doc-article">
         <header class="doc-header">
           <div class="page-eyebrow">Model Formats &amp; Guides</div>
-          <h1>Universal Model Formats</h1>
-          <p class="doc-lead">Compile ONNX graphs, Safetensors/Hugging Face checkpoints, and GGUF v2/v3 models into encrypted <code>.seal</code> packages with automatic runtime dispatch.</p>
+          <h1>Universal Model Formats (<code>SEALPKG1</code>)</h1>
+          <p class="doc-lead">Run protected GGUF LLMs, Safetensors/Hugging Face checkpoints (Voice, Speech ASR, Vision, Image &amp; Video Diffusion), and ONNX Runtime graphs through one unified <code>SEALPKG1</code> verification and execution runtime.</p>
         </header>
 
-        <h2 id="dispatch-matrix">Supported Input Formats</h2>
-        <p><code>seal compile</code> detects your model format automatically and routes to the matching backend:</p>
+        <h2 id="dispatch-matrix">Unified Format Dispatch Matrix</h2>
+        <p><code>seal verify</code>, <code>seal serve</code>, and <code>seal.load()</code> inspect the authenticated <code>SEALPKG1</code> container header and route automatically to the matching native execution backend:</p>
 
         <div class="table-wrap">
           <table class="doc-table">
             <thead>
               <tr>
-                <th>Input Format</th>
-                <th>Detection Rule</th>
-                <th>Default Backend</th>
-                <th>Supported <code>--backend</code></th>
+                <th>Container Variant</th>
+                <th>Artifact Files</th>
+                <th>Native Execution Path</th>
+                <th>Public Demo Aliases</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>ONNX</strong> (<code>.onnx</code>)</td>
-                <td><code>.onnx</code> suffix</td>
-                <td><span class="badge badge--slate">Universal ONNX</span></td>
-                <td><code>auto</code>, <code>onnx</code></td>
+                <td><strong>Sealed GGUF</strong> (<code>seal-gguf</code>)</td>
+                <td><code>model.seal.gguf</code> + <code>model.sealpkg</code></td>
+                <td><span class="badge badge--purple">llama-server + libseal_plugin</span> (Metal / CUDA / CPU)</td>
+                <td><code>tiny-aya</code>, <code>marlin-4b</code>, <code>smollm2</code></td>
               </tr>
               <tr>
-                <td><strong>Hugging Face Local Dir</strong></td>
-                <td>Directory with <code>config.json</code> or <code>*.safetensors</code></td>
-                <td><span class="badge badge--slate">Universal ONNX</span></td>
-                <td><code>auto</code>, <code>onnx</code>, <code>native</code></td>
+                <td><strong>Sealed Safetensors</strong> (<code>seal-safetensors</code>)</td>
+                <td><code>model.sealpkg</code> + tokenizer/config JSON</td>
+                <td><span class="badge badge--lime">libseal_plugin</span> (Apple MLX <code>_seal_mlx_ext</code> / PyTorch <code>torch.ops.seal</code>)</td>
+                <td><code>kitten-tts</code>, <code>cohere-transcribe-nano</code>, <code>vit-safeguarded</code>, <code>minilm-l6</code></td>
+              </tr>
+              <tr>
+                <td><strong>Sealed ONNX</strong> (<code>seal-onnx</code>)</td>
+                <td><code>model.seal.onnx</code> + <code>model.sealpkg</code></td>
+                <td><span class="badge badge--slate">ONNX Runtime</span> (<code>com.seal::SealedLinear</code> <code>OrtCustomOp</code>)</td>
+                <td>Enterprise &amp; embedded ONNX pipelines</td>
               </tr>
               <tr>
                 <td><strong>Hugging Face Hub URI</strong></td>
-                <td><code>hf://&lt;org&gt;/&lt;repo&gt;[@rev]</code></td>
-                <td><span class="badge badge--slate">Universal ONNX</span></td>
-                <td><code>auto</code>, <code>onnx</code>, <code>native</code></td>
-              </tr>
-              <tr>
-                <td><strong>Standalone Safetensors</strong></td>
-                <td><code>.safetensors</code> suffix</td>
-                <td><span class="badge badge--slate">Universal ONNX</span></td>
-                <td><code>auto</code>, <code>onnx</code>, <code>native</code></td>
-              </tr>
-              <tr>
-                <td><strong>GGUF v2 / v3</strong> (<code>.gguf</code>)</td>
-                <td><code>.gguf</code> suffix</td>
-                <td><span class="badge badge--purple">Universal GGUF</span></td>
-                <td><code>auto</code>, <code>ggml</code>, <code>native</code></td>
+                <td><code>hf://&lt;org&gt;/&lt;repo&gt;</code> or short alias</td>
+                <td>Zero-Python cached snapshot check (&lt;0.5 ms) + automatic verification</td>
+                <td>All <code>seal models</code> entries</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h2 id="format-workflows">Format Examples</h2>
+        <h2 id="format-workflows">Running Each Format Locally</h2>
         <div class="code-tabs" data-tab-group="format">
           <div class="code-tabs-bar" role="tablist">
-            <button class="code-tab is-active" type="button" role="tab" aria-selected="true" data-tab="onnx">ONNX (.onnx)</button>
-            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="safetensors">Safetensors / HF</button>
-            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="gguf">GGUF (.gguf)</button>
+            <button class="code-tab is-active" type="button" role="tab" aria-selected="true" data-tab="gguf">GGUF LLMs (<code>seal-gguf</code>)</button>
+            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="safetensors">Safetensors / MLX / PyTorch</button>
+            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="onnx">ONNX Runtime (<code>com.seal</code>)</button>
           </div>
-          <div class="code-tab-panel is-active" role="tabpanel" data-tab-panel="onnx">
-            <p>Supports arbitrary ONNX graphs including CNNs, Vision Transformers, Whisper, Diffusion UNets, and custom MLPs.</p>
-            <pre><code class="language-bash">seal compile resnet18.onnx -o resnet18.seal --quant q8 --group-size 32
-seal run --seal-file resnet18.seal --input-npy input.npy --output-npy out.npy
-seal run --seal-file resnet18.seal --random-input --benchmark 10</code></pre>
+          <div class="code-tab-panel is-active" role="tabpanel" data-tab-panel="gguf">
+            <p>Supports GGUF v2/v3 decoder and hybrid SSM/Attention LLMs (Cohere Aya, Qwen3.5 / Marlin, Llama, Gemma, Mistral) with encrypted block scales, <code>SD-WHT</code> residual-stream rotation, and streaming <code>X-Seal-Receipt</code> headers:</p>
+            <pre><code class="language-bash"># Verify AEAD + SHA-256 integrity
+seal verify tiny-aya
+
+# Serve locally on http://127.0.0.1:8080 (Web Chat UI + OpenAI /v1/chat/completions)
+seal serve tiny-aya --port 8080
+
+# Or run SimeronAI Marlin-4B with hidden thinking blocks
+seal serve marlin-4b --port 8080 --hide-thinking</code></pre>
           </div>
           <div class="code-tab-panel" role="tabpanel" data-tab-panel="safetensors" hidden>
-            <p>Supports local Hugging Face directories, direct <code>hf://</code> Hub URIs, and standalone <code>.safetensors</code> files.</p>
-            <pre><code class="language-bash"># Local Hugging Face directory
-seal compile ./bert-base-local -o bert.seal --backend onnx --quant q8 --task feature-extraction --seq-len 16
+            <p>Supports Voice TTS, Speech Conformer ASR, Vision Transformers, Diffusion DiTs, and RAG embedding encoders without ever materializing plaintext `.safetensors` weights on disk or in bulk RAM:</p>
+            <pre><code class="language-python">import seal
 
-# Vision model with explicit resolution
-seal compile ./vit-base -o vit.seal --backend onnx --quant q8 --task image-classification --image-size 224
-
-# Standalone .safetensors file
-seal compile mlp.safetensors -o mlp.seal --quant q8 --activation relu
-
-# Run sealed inference
-seal run --seal-file bert.seal --input-npy input_ids_f32.npy --output-npy hidden_states.npy</code></pre>
+# Verify and load pre-sealed Safetensors demo packages in two lines:
+tts = seal.load("kitten-tts")                 # 72 sealed TTS layers (11.8x real-time on M4)
+asr = seal.load("cohere-transcribe-nano")     # 294 sealed Conformer tensors (10.1x real-time)
+vit = seal.load("vit-safeguarded")            # Vision Transformer with compiled-in safeguard</code></pre>
           </div>
-          <div class="code-tab-panel" role="tabpanel" data-tab-panel="gguf" hidden>
-            <p>Supports GGUF v2/v3 models (Llama, Qwen, Mistral, DeepSeek, Mixtral/MoE, Mamba) across mixed FP32, FP16, BF16, Q8, Q4, and K-quant tensor types.</p>
-            <pre><code class="language-bash">seal compile model.gguf -o model.seal --backend ggml --quant q8 --group-size 32
-seal run --seal-file model.seal --info
-seal run --seal-file model.seal --forward-llm --input-npy token_ids.npy --output-npy logits.npy --benchmark 5</code></pre>
+          <div class="code-tab-panel" role="tabpanel" data-tab-panel="onnx" hidden>
+            <p>Executes weightless ONNX graphs whose linear operators resolve into `com.seal` native C++ custom ops backed by an authenticated `.sealpkg` share store:</p>
+            <pre><code class="language-python">import seal
+
+# Verify SEALPKG1 container and evaluate through libseal_plugin (cos = 0.9997 vs FP32)
+artifact = seal.verify("minilm-l6")
+embedder = seal.load(artifact)</code></pre>
           </div>
         </div>
 
-        <h2 id="quantization-fidelity">Quantization &amp; Parity</h2>
-        <ul>
-          <li><strong><code>--quant q8</code> (default):</strong> 8-bit group-quantized weights (default <code>--group-size 32</code>), preserving <code>cos &ge; 0.999</code> (typically <code>&ge; 0.9999</code>) against FP32 references.</li>
-          <li><strong><code>--quant q4</code>:</strong> 4-bit group quantization for smaller packages and lower memory bandwidth.</li>
-          <li><strong><code>--quant q4p</code>:</strong> High-density 4-bit packing for the native fused backend; maps to <code>q4</code> on universal backends.</li>
-          <li><strong>1D Norms &amp; Biases:</strong> Kept in full-precision encrypted payloads on GGUF models to preserve numerical stability.</li>
-        </ul>
+        <h2 id="pickle-policy">Safe-Format Policy (Zero Pickle Execution)</h2>
+        <p>Seal strictly rejects Python `pickle`-based checkpoints (`.pt`, `.pth`, `.pkl`, `.pickle`, legacy `.bin`) with deterministic error <a href="../errors/SEAL-E102/"><code>SEAL-E102</code></a> (`ExitCode.USAGE = 2`). Only memory-safe declarative tensor containers (`SEALPKG1` wrapping GGUF, Safetensors, and ONNX) are accepted across the `#![forbid(unsafe_code)]` Rust verification boundary.</p>
 
         <div class="callout boundary">
-          <div class="callout-title">Production Key Wrapping</div>
-          <p>Standalone universal <code>.seal</code> packages are self-contained for local development and evaluation. For production deployments requiring device binding, expiration, or revocation, pair Seal with offline hardware-bound licenses, Hardware Security Elements, or a Seal lease server.</p>
+          <div class="callout-title">Sealing Your Own Proprietary Checkpoints</div>
+          <p>Public demo repositories under <a href="https://huggingface.co/tamperproofai" target="_blank" rel="noopener"><code>huggingface.co/tamperproofai</code></a> are pre-packaged in <code>SEALPKG1</code> format so anyone can verify and run them with the free Public Runtime. Packaging proprietary GGUF, Safetensors, or ONNX models requires the commercial Tamper Proof Publisher SDK — <a href="https://tamperproof.io/contact/">contact Tamper Proof AI</a>.</p>
         </div>
 
         <nav class="doc-pager" aria-label="Pagination">
@@ -226,7 +218,7 @@ seal run --seal-file model.seal --forward-llm --input-npy token_ids.npy --output
     <div class="search-modal-panel">
       <div class="search-input-wrap">
         <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
-        <input type="search" class="search-input" data-search-input placeholder="Search Seal docs (CLI flags, formats, SDK, security)..." autocomplete="off">
+        <input type="search" class="search-input" data-search-input placeholder="Search Seal docs..." autocomplete="off">
         <kbd>ESC</kbd>
       </div>
       <div class="search-results" data-search-results role="listbox"></div>

@@ -2,7 +2,8 @@
   const code = document.getElementById("sdk-quickstart");
   const copy = document.getElementById("copy-sdk-top-btn");
   const tabs = document.querySelectorAll(".plat-tab");
-  const commands = { linux: code.textContent };
+  const activeTab = document.querySelector(".plat-tab.is-active");
+  const commands = activeTab ? { [activeTab.dataset.plat]: code.textContent } : {};
   for (const template of document.querySelectorAll("template[data-platform]")) {
     commands[template.dataset.platform] = template.content.textContent;
   }

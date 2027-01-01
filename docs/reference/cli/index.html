@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CLI Reference | Seal Docs</title>
-  <meta name="description" content="Command-line reference for Seal: seal compile, seal run, publishing, air-gapped licensing, safe runtime updates, JSON outputs, and exit codes.">
+  <meta name="description" content="Command-line reference for the Seal 0.4.0 Public Runtime CLI: seal serve, seal verify, seal models, seal doctor, seal attest, seal license, seal ab-update, JSON envelopes, and exit codes.">
   <link rel="canonical" href="https://docs.tamperproof.io/reference/cli/">
   <link rel="icon" href="../../assets/favicon.svg?v=6" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -86,6 +86,7 @@
             <li><a href="../../reference/cli/" aria-current="page" data-nav-page="cli">CLI Reference</a></li>
             <li><a href="../../reference/sdk/" data-nav-page="sdk">SDK &amp; Runtime Integrations</a></li>
             <li><a href="../../reference/containers/" data-nav-page="containers">Package Overview</a></li>
+            <li><a href="../../errors/" data-nav-page="errors">Error Codes (SEAL-E###)</a></li>
           </ul>
         </div>
         <div class="sidebar-group">
@@ -101,10 +102,15 @@
     <main class="docs-main" id="main-content">
       <article class="doc-article">
         <header class="doc-header">
-          <div class="page-eyebrow">Reference</div>
-          <h1>CLI Reference</h1>
-          <p class="doc-lead">One unified CLI for compiling models into encrypted <code>.seal</code> packages, running protected inference, managing offline licenses, and rolling out runtime updates.</p>
+          <div class="page-eyebrow">Reference &middot; Seal 0.4.0</div>
+          <h1>CLI Reference (Public Runtime)</h1>
+          <p class="doc-lead">Command-line reference for the native <code>&lt;5 ms</code> Rust <code>seal</code> <code>0.4.0</code> runtime: verifying <code>SEALPKG1</code> bundles, serving OpenAI-compatible endpoints with signed <code>X-Seal-Receipt</code> headers, managing offline licenses, and rolling out A/B runtime updates.</p>
         </header>
+
+        <div class="callout note">
+          <div class="callout-title">Public Runtime Surface</div>
+          <p>The public <code>seal</code> binary includes verification, serving, environment diagnostics, and enterprise authorization commands. Model compilation requires the commercial Tamper Proof Publisher SDK (<a href="https://tamperproof.io/contact/">request access &rarr;</a>).</p>
+        </div>
 
         <h2 id="commands">Commands at a Glance</h2>
         <div class="table-wrap">
@@ -117,57 +123,72 @@
             </thead>
             <tbody>
               <tr>
-                <td><code>seal compile</code></td>
-                <td>Compile an ONNX, SafeTensors, Hugging Face, or GGUF model into a self-contained <code>.seal</code> package.</td>
-              </tr>
-              <tr>
-                <td><code>seal run</code></td>
-                <td>Execute a local or <code>hf://</code> <code>.seal</code> package with automatic backend selection.</td>
-              </tr>
-              <tr>
                 <td><code>seal serve</code></td>
-                <td>Serve any <code>.seal</code> package behind a local OpenAI-compatible HTTP proxy with signed <code>X-Seal-Receipt</code> headers.</td>
+                <td>Verify a <code>SEALPKG1</code> GGUF bundle and serve it behind a high-concurrency OpenAI-compatible proxy with signed <code>X-Seal-Receipt</code> headers.</td>
               </tr>
               <tr>
-                <td><code>seal attest-verify</code></td>
-                <td>Verify a Confidential Computing (AMD SEV-SNP + NVIDIA NRAS or Intel TDX + ITA) attestation bundle against a pinned policy.</td>
+                <td><code>seal verify</code></td>
+                <td>Cryptographically verify a local <code>.sealpkg</code> / <code>.seal.gguf</code> bundle, short demo alias, or <code>hf://&lt;org&gt;/&lt;repo&gt;</code> URI fail-closed.</td>
               </tr>
               <tr>
-                <td><code>seal lease-server</code></td>
-                <td>Start the Seal Lease Authority HTTP server (online Ed25519 leases, anti-rollback, and instant revocation).</td>
+                <td><code>seal models</code></td>
+                <td>List curated public pre-sealed <code>SEALPKG1</code> demo models, short aliases, RAM sizing, and 1-line quickstart commands (alias: <code>seal list</code>).</td>
               </tr>
               <tr>
-                <td><code>seal issue-license</code></td>
-                <td>Issue a signed per-user offline <code>.seal-license</code> bound to a customer <code>host_req.json</code> and model build.</td>
+                <td><code>seal doctor</code></td>
+                <td>Check native <code>libseal_plugin</code> health, Hardware Security Element (HSE) backend, and serving backend readiness.</td>
               </tr>
               <tr>
-                <td><code>seal publish</code></td>
-                <td>Create a distribution bundle (<code>model.seal</code>, manifest, model card) with private keys isolated outside the output folder.</td>
+                <td><code>seal attest</code></td>
+                <td>Generate hardware-bound Mode C CPU-TEE attestation quotes binding an ephemeral public key and fresh nonce.</td>
               </tr>
               <tr>
-                <td><code>seal push</code></td>
-                <td>Audit and upload a published bundle to Hugging Face Hub while automatically blocking private keys and native binaries.</td>
-              </tr>
-              <tr>
-                <td><code>seal export-hwid-req</code></td>
-                <td>Generate a hardware-binding request file (<code>host_req.json</code>) for air-gapped environments.</td>
-              </tr>
-              <tr>
-                <td><code>seal import-license</code></td>
-                <td>Verify and install an offline <code>.seal-license</code> file with owner-only permissions.</td>
+                <td><code>seal license</code></td>
+                <td>Install offline Ed25519 <code>.seal-license</code> files (<code>import</code>) or appraise remote CPU-TEE attestation quotes (<code>verify-attestation</code>).</td>
               </tr>
               <tr>
                 <td><code>seal ab-update</code></td>
-                <td>Stage, self-test, atomically activate, and auto-rollback native runtime binaries.</td>
+                <td>Stage, SHA-256 verify, self-test, atomically activate, and auto-rollback native <code>libseal_plugin</code> slots.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h2 id="seal-compile"><code>seal compile</code></h2>
-        <p>Compiles a model file, local Hugging Face directory, or <code>hf://&lt;org&gt;/&lt;repo&gt;</code> URI into a protected <code>.seal</code> package. Format detection and backend selection are automatic by default.</p>
+        <h2 id="global-options">Global Options</h2>
+        <p>Every subcommand accepts the same global flags before or after the subcommand name:</p>
+        <div class="table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>Flag</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>--json</code></td>
+                <td>Emit a deterministic <code>schema_version: "1"</code> JSON envelope on <code>stdout</code> (for scripts, CI, and AI agents).</td>
+              </tr>
+              <tr>
+                <td><code>--offline</code></td>
+                <td>Enforce strict air-gapped operation (also enabled via <code>SEAL_OFFLINE=1</code>); blocks remote <code>hf://</code> fetches and non-loopback <code>--lease-url</code> fail-closed (<code>SEAL-E105</code>).</td>
+              </tr>
+              <tr>
+                <td><code>--redact</code></td>
+                <td>Redact local filesystem directory prefixes in diagnostic and JSON outputs.</td>
+              </tr>
+              <tr>
+                <td><code>--no-input</code></td>
+                <td>Disable interactive prompts and progress output for non-interactive CI pipelines.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-        <pre><code class="language-bash">seal compile &lt;model&gt; -o &lt;out.seal&gt; [options]</code></pre>
+        <h2 id="seal-serve"><code>seal serve</code></h2>
+        <p>Verifies a protected <code>SEALPKG1</code> GGUF bundle, streams the key envelope to the GPU runtime over an anonymous in-memory pipe (<code>SEAL_PKG_FD</code>) with zero plaintext disk writes, and starts the native Rust <code>axum</code> OpenAI-compatible proxy (<code>&lt;50 &micro;s</code> overhead, SSE streaming receipts, and ProbeGuard):</p>
+
+        <pre><code class="language-bash">seal serve &lt;alias | path | hf://org/repo&gt; [options] [-- &lt;extra_llama_server_args&gt;...]</code></pre>
 
         <div class="table-wrap">
           <table class="doc-table">
@@ -180,240 +201,98 @@
             </thead>
             <tbody>
               <tr>
-                <td><code>model</code> / <code>--model</code></td>
+                <td><code>target</code> / <code>--seal-file</code></td>
                 <td><em>required</em></td>
-                <td>Input <code>.onnx</code>, <code>.safetensors</code>, <code>.gguf</code>, local Hugging Face directory, or <code>hf://&lt;org&gt;/&lt;repo&gt;[@rev]</code> URI.</td>
+                <td>Short demo alias (e.g. <code>tiny-aya</code>, <code>smollm2</code>), local bundle directory / <code>.seal.gguf</code> path, or <code>hf://&lt;org&gt;/&lt;repo&gt;</code> URI.</td>
               </tr>
               <tr>
-                <td><code>-o</code>, <code>--out</code></td>
-                <td><em>required</em></td>
-                <td>Output <code>.seal</code> package path.</td>
+                <td><code>--host</code> / <code>--port</code></td>
+                <td><code>127.0.0.1:8080</code></td>
+                <td>Bind address and TCP port for the OpenAI-compatible HTTP proxy and built-in Web Chat UI.</td>
               </tr>
               <tr>
-                <td><code>--backend</code></td>
-                <td><code>auto</code></td>
-                <td>Target execution backend: <code>auto</code>, <code>onnx</code> (universal ONNX), <code>ggml</code> (universal GGUF), or <code>native</code> (native fused LLM backend).</td>
+                <td><code>--max-context</code></td>
+                <td><code>8192</code></td>
+                <td>Context window size in tokens (paired automatically with Flash Attention and 8-bit KV cache on Apple Silicon).</td>
               </tr>
               <tr>
-                <td><code>--quant</code></td>
-                <td><code>q8</code></td>
-                <td>Quantization precision: <code>q8</code> (8-bit, default), <code>q4</code> (4-bit), or <code>q4p</code> (compact packed 4-bit for the native fused backend).</td>
-              </tr>
-              <tr>
-                <td><code>--group-size</code></td>
-                <td><code>32</code></td>
-                <td>Per-group quantization block size for universal backends.</td>
-              </tr>
-              <tr>
-                <td><code>--task</code></td>
-                <td><code>auto</code></td>
-                <td>Hugging Face export task: <code>auto</code>, <code>feature-extraction</code>, <code>text-classification</code>, <code>image-classification</code>, or <code>causal-lm</code>.</td>
-              </tr>
-              <tr>
-                <td><code>--seq-len</code></td>
-                <td><code>16</code></td>
-                <td>Representative sequence length used when tracing Hugging Face models (dynamic axes remain enabled).</td>
-              </tr>
-              <tr>
-                <td><code>--image-size</code></td>
-                <td><em>auto</em></td>
-                <td>Optional spatial resolution override for vision models (e.g., ViT).</td>
-              </tr>
-              <tr>
-                <td><code>--activation</code></td>
-                <td><code>relu</code></td>
-                <td>Hidden-layer activation (<code>relu</code>, <code>gelu</code>, <code>silu</code>, <code>none</code>) for standalone <code>.safetensors</code> weight files.</td>
-              </tr>
-              <tr>
-                <td><code>--universal-onnx</code></td>
+                <td><code>--hide-thinking</code></td>
                 <td><code>false</code></td>
-                <td>Explicitly force the universal ONNX backend.</td>
+                <td>Suppress extended <code>&lt;think&gt;</code> reasoning traces for fast interactive chat and coding agents (alias: <code>--hidethinking</code>).</td>
               </tr>
               <tr>
-                <td><code>--keys-out</code></td>
-                <td><em>none</em></td>
-                <td>Path to write private build keys (native fused backend only).</td>
+                <td><code>--reasoning-budget &lt;N&gt;</code></td>
+                <td><code>-1</code></td>
+                <td>Explicit reasoning token cap (<code>-1</code> = unlimited, <code>0</code> = immediate final answer, <code>512</code> = bounded reasoning).</td>
               </tr>
               <tr>
-                <td><code>--sealed</code> / <code>--sealed-hwid-bound</code></td>
+                <td><code>--cache-reuse &lt;N&gt;</code></td>
+                <td><code>0</code></td>
+                <td>Minimum token chunk size for RoPE KV-cache shifting reuse across multi-turn coding agent prompts (<code>0</code> = standard LCP prefix cache).</td>
+              </tr>
+              <tr>
+                <td><code>--spec-ngram</code></td>
                 <td><code>false</code></td>
-                <td>Enable self-contained or hardware-bound sealed execution (native fused backend only).</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="code-tabs" data-tab-group="format">
-          <div class="code-tabs-bar" role="tablist">
-            <button class="code-tab is-active" type="button" role="tab" aria-selected="true" data-tab="onnx">ONNX</button>
-            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="safetensors">SafeTensors / HF</button>
-            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="gguf">GGUF</button>
-            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="native">Native Fused</button>
-          </div>
-          <div class="code-tab-panel is-active" role="tabpanel" data-tab-panel="onnx">
-            <pre><code class="language-bash">seal compile resnet18.onnx -o resnet18.seal --quant q8</code></pre>
-          </div>
-          <div class="code-tab-panel" role="tabpanel" data-tab-panel="safetensors" hidden>
-            <pre><code class="language-bash">seal compile hf://google/bert_uncased_L-2_H-128_A-2 -o bert.seal --quant q8
-seal compile mlp.safetensors -o mlp.seal --quant q8 --activation relu</code></pre>
-          </div>
-          <div class="code-tab-panel" role="tabpanel" data-tab-panel="gguf" hidden>
-            <pre><code class="language-bash">seal compile model.gguf -o model.seal --backend ggml --quant q8</code></pre>
-          </div>
-          <div class="code-tab-panel" role="tabpanel" data-tab-panel="native" hidden>
-            <pre><code class="language-bash">seal compile ./llama-local -o llama.seal --backend native --quant q4p --sealed</code></pre>
-          </div>
-        </div>
-
-        <h2 id="seal-run"><code>seal run</code></h2>
-        <p>Inspects the <code>.seal</code> package header and automatically dispatches execution to the matching backend (universal ONNX, universal GGUF, or native fused runtime).</p>
-
-        <pre><code class="language-bash">seal run --seal-file &lt;model.seal&gt; [options]
-seal run &lt;model.seal | hf://org/repo/model.seal&gt; [options]</code></pre>
-
-        <div class="table-wrap">
-          <table class="doc-table">
-            <thead>
-              <tr>
-                <th>Option</th>
-                <th>Applies To</th>
-                <th>Description</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code>--seal-file</code> / positional</td>
-                <td>All backends</td>
-                <td>Local <code>.seal</code> file path or <code>hf://&lt;org&gt;/&lt;repo&gt;/&lt;file&gt;.seal</code> URI.</td>
+                <td>Enable zero-VRAM n-gram speculative decoding (<code>--spec-type ngram-simple</code>) for repetitive code and JSON workloads.</td>
               </tr>
               <tr>
-                <td><code>--input-npy</code> / <code>--input-npz</code> / <code>--output-npy</code></td>
-                <td>Universal ONNX &amp; GGUF</td>
-                <td>Single-tensor <code>.npy</code> or multi-input <code>.npz</code> archive (supports <code>float32</code>, <code>int64</code>, <code>int32</code>, <code>bool</code> for raw Hugging Face ONNX graphs) and output <code>.npy</code> path.</td>
-              </tr>
-              <tr>
-                <td><code>--random-input</code></td>
-                <td>Universal ONNX &amp; GGUF</td>
-                <td>Generate a valid random input tensor for quick smoke testing or benchmarking.</td>
-              </tr>
-              <tr>
-                <td><code>--info</code></td>
-                <td>Universal GGUF</td>
-                <td>Print model architecture, tensor count, parameter count, quantization mode, and tensor directory.</td>
-              </tr>
-              <tr>
-                <td><code>--mul-mat-layer &lt;name|idx&gt;</code></td>
-                <td>Universal GGUF</td>
-                <td>Run protected matrix multiplication on a specific 2D weight tensor by name or index.</td>
-              </tr>
-              <tr>
-                <td><code>--forward-llm</code></td>
-                <td>Universal GGUF</td>
-                <td>Run a full protected decoder forward pass on a GGUF language model.</td>
-              </tr>
-              <tr>
-                <td><code>--benchmark &lt;N&gt;</code></td>
-                <td>Universal ONNX &amp; GGUF</td>
-                <td>Run <code>N</code> timed inference iterations and report latency statistics in JSON.</td>
-              </tr>
-              <tr>
-                <td><code>--ort-runner</code> / <code>--ggml-runner</code></td>
-                <td>Universal ONNX &amp; GGUF</td>
-                <td>Optional explicit path to the native ONNX or GGUF runner binary.</td>
-              </tr>
-              <tr>
-                <td><code>--prompt</code> / <code>--steps</code></td>
-                <td>Native Fused</td>
-                <td>Input prompt text and number of tokens to generate (default: <code>16</code>).</td>
+                <td><code>--receipt-key-file &lt;path&gt;</code></td>
+                <td><em>ephemeral</em></td>
+                <td>Path to a <code>0600</code> file (or <code>-</code> for stdin, or <code>SEAL_RECEIPT_KEY_HEX</code> env) containing a 64-hex HMAC key for <code>X-Seal-Receipt</code>.</td>
               </tr>
               <tr>
                 <td><code>--license</code> / <code>--lease-url</code></td>
-                <td>Native Fused</td>
-                <td>Offline air-gap <code>.seal-license</code> path (zero network calls) or online lease server URL. Mutually exclusive.</td>
-              </tr>
-              <tr>
-                <td><code>--ticket</code></td>
-                <td>Native Fused</td>
-                <td>Optional host-bound authorization ticket.</td>
-              </tr>
-              <tr>
-                <td><code>--accel</code></td>
-                <td>Native Fused</td>
-                <td>Hardware accelerator: <code>auto</code> (default), <code>cpu</code>, <code>metal</code>, or <code>cuda</code>.</td>
-              </tr>
-              <tr>
-                <td><code>--lib-path</code></td>
-                <td>Native Fused</td>
-                <td>Optional explicit path to the native Seal shared library.</td>
+                <td><em>none</em></td>
+                <td>Offline Ed25519 <code>.seal-license</code> path or online Lease Authority URL.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h2 id="seal-serve"><code>seal serve</code></h2>
-        <p>Starts a local OpenAI-compatible HTTP server (<code>/v1/models</code>, <code>/v1/embeddings</code>, <code>/v1/chat/completions</code>, <code>/v1/infer</code>, and <code>/health</code>) backed by any <code>.seal</code> package. Every inference response carries a signed <code>X-Seal-Receipt</code> header bound to the artifact SHA-256 and exact response body digest.</p>
-        <pre><code class="language-bash">seal serve --seal-file model.seal --host 127.0.0.1 --port 8080 --receipt-key-hex &lt;64-hex&gt;</code></pre>
+        <pre><code class="language-bash"># Serve Cohere Tiny-Aya Global Q4_K_M locally on port 8080
+seal serve tiny-aya --port 8080 --hide-thinking
 
-        <h2 id="seal-attest-verify"><code>seal attest-verify</code></h2>
-        <p>Appraises a Confidential Computing attestation bundle (AMD SEV-SNP + NVIDIA NRAS background-check, or Intel TDX + Intel Trust Authority passport) against a pinned policy before releasing a KEK or lease. Fails closed on debug mode, migration agent, SMT, stale nonce, expired token, or unbound session key.</p>
-        <pre><code class="language-bash">seal attest-verify \
-  --evidence ./tee_evidence.json \
-  --policy ./policy/seal_mode_c_policy.json \
-  --expected-nonce-hex &lt;nonce&gt; \
-  --expected-pubkey-hex &lt;ephemeral_pubkey&gt; \
-  --expected-policy-digest sha256:&lt;digest&gt;</code></pre>
+# Serve completely offline from a pre-staged directory with a pinned receipt key
+seal serve ./staged-bundle --offline --port 8080 --receipt-key-file ./receipt.key</code></pre>
 
-        <h2 id="operations">Publishing to Hugging Face, Per-User Licensing &amp; Updates</h2>
+        <h2 id="seal-verify"><code>seal verify</code></h2>
+        <p>Performs bounded 64-byte <code>SEALPKG1</code> header parsing, full SHA-256 verification, and native <code>libseal_plugin</code> AEAD authentication without executing the model:</p>
+        <pre><code class="language-bash">seal verify tiny-aya
+seal verify ./model.sealpkg --expected-sha256 &lt;64-hex&gt; --json</code></pre>
 
-        <h3 id="publish-push-example">Publishing &amp; Pushing a Sealed Model to Hugging Face Hub</h3>
-        <p><code>seal publish</code> writes only the safe distributable files (<code>model.seal</code>, <code>seal-manifest.json</code>, and <code>README.md</code>) into <code>--out-dir</code>, while keeping your private signing/decryption keys in a separate <code>private_keys/</code> directory. <code>seal push</code> audits the directory before upload and refuses to push if any private key or native binary is present:</p>
-        <pre><code class="language-bash"># 1. Compile and package into a clean distributable directory
-seal publish ./llama-local --out-dir ./dist/llama-pub --keys-dir ./private_keys --quant q8
+        <h2 id="seal-models"><code>seal models</code> &amp; <code>seal doctor</code></h2>
+        <pre><code class="language-bash"># List public pre-sealed demo aliases, sizes, and quickstart commands
+seal models
+seal models --json
 
-# 2. Preview exact files to upload (dry-run audit)
-seal push ./dist/llama-pub --hf-repo my-org/llama-sealed --dry-run
-# Output:
-#   ALLOW  model.seal            (142.4 MB, SEALPKG1 verified)
-#   ALLOW  seal-manifest.json    (1.2 KB)
-#   ALLOW  README.md             (2.1 KB)
-#   BLOCK  0 forbidden files detected
+# Verify native libseal_plugin, HSE backend, and serving binary health
+seal doctor --json</code></pre>
 
-# 3. Upload to Hugging Face Hub (requires HF_TOKEN)
-seal push ./dist/llama-pub --hf-repo my-org/llama-sealed</code></pre>
+        <h2 id="enterprise-commands">Enterprise Licensing, Attestation &amp; Safe A/B Updates</h2>
+        <pre><code class="language-bash"># Generate a Mode C CPU-TEE attestation quote bound to an ephemeral session key &amp; nonce
+seal attest --nonce 0123456789abcdef0123456789abcdef --ephemeral-pubkey &lt;64-hex&gt; -o ./quote.json --json
 
-        <h3 id="per-user-licensing-example">Issuing &amp; Installing Per-User Offline Licenses</h3>
-        <p>To license a single <code>.seal</code> file separately for each customer machine:</p>
-        <pre><code class="language-bash"># Step 1 (Customer machine): export hardware identity request
-seal export-hwid-req --out customer_a_req.json --model-id prod-llm-01
+# Install an offline per-host .seal-license (0600 permissions) or verify remote TEE evidence
+seal license import ./host.seal-license --dest ~/.seal/licenses
+seal license verify-attestation --evidence ./quote.json --policy ./policy.json --json
 
-# Step 2 (Vendor licensing server): issue a signed license for that user + model
-seal issue-license \
-  --keys ./private_keys/prod-llm-01_keys.json \
-  --host-req customer_a_req.json \
-  --expires-days 90 \
-  --out customer_a_prod-llm-01.seal-license
+# Stage, verify SHA-256, and atomically activate a runtime library update (auto-rollbacks at 2 failures)
+seal ab-update stage --lib ./libseal_plugin.dylib --sha256 &lt;64-hex&gt;
+seal ab-update status --json</code></pre>
 
-# Step 3 (Customer machine): install with owner-only permissions (0600) &amp; run offline
-seal import-license ./customer_a_prod-llm-01.seal-license --dest ~/.seal/licenses/
-seal run --seal-file prod-llm-01.seal --license ~/.seal/licenses/customer_a_prod-llm-01.seal-license --prompt "Hello"</code></pre>
-
-        <h3 id="ab-update-example">Safe A/B Runtime Updates</h3>
-        <pre><code class="language-bash"># Stage, verify SHA-256, self-test, and activate (auto-rollbacks after 2 startup failures)
-seal ab-update stage --lib ./libseal_new.dylib --sha256 &lt;digest&gt;
-seal ab-update status</code></pre>
-
-        <h2 id="json-and-exit-codes">JSON Outputs &amp; Exit Codes</h2>
-        <p>Every subcommand writes structured JSON to <code>stdout</code> so CI pipelines and orchestrators can parse results reliably, and writes diagnostics to <code>stderr</code> on failure.</p>
+        <h2 id="json-and-exit-codes">JSON Envelopes &amp; Deterministic Exit Codes</h2>
+        <p>With <code>--json</code>, every command emits a versioned <code>schema_version: "1"</code> envelope on <code>stdout</code> and maps failures to five deterministic exit-code categories (documented at <a href="../../errors/"><code>/docs/errors/</code></a>):</p>
 
         <pre><code class="language-json">{
-  "status": "compiled",
-  "backend_used": "onnx",
-  "output": "/path/to/resnet18.seal",
-  "total_sealed_params": 11689512,
-  "quant_mode": "q8",
-  "encrypted": true,
-  "file_bytes": 13204896,
-  "sha256": "..."
+  "schema_version": "1",
+  "command": "verify",
+  "ok": true,
+  "exit_code": 0,
+  "format": "seal-gguf",
+  "backend": "llama-server",
+  "tensor_count": 253,
+  "portable": true,
+  "sha256": "de603998a7b50dd7ae8802f59371d7458627b9a22092bcefe12ddf4d098bc0d0"
 }</code></pre>
 
         <div class="table-wrap">
@@ -421,25 +300,35 @@ seal ab-update status</code></pre>
             <thead>
               <tr>
                 <th>Exit Code</th>
-                <th>Meaning</th>
+                <th>Category</th>
+                <th>Error Codes &amp; Meaning</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><code>0</code></td>
-                <td>Success. Valid JSON emitted to <code>stdout</code>.</td>
-              </tr>
-              <tr>
-                <td><code>1</code></td>
-                <td>Validation, policy, licensing, or runtime error (e.g., rejected pickle file, invalid license, missing artifact, or tamper/rollback failure).</td>
+                <td><code>OK</code></td>
+                <td>Operation succeeded; artifact, receipt, or diagnostic check verified cleanly.</td>
               </tr>
               <tr>
                 <td><code>2</code></td>
-                <td>Invalid CLI syntax or missing required argument.</td>
+                <td><code>USAGE</code></td>
+                <td><code>SEAL-E101..E105</code> &mdash; Invalid CLI flags, missing path, unsupported format, or network blocked under <code>--offline</code>.</td>
               </tr>
               <tr>
-                <td>Non-zero (runner)</td>
-                <td>Fail-closed integrity rejection or tensor shape mismatch from a native universal runner.</td>
+                <td><code>3</code></td>
+                <td><code>INTEGRITY</code></td>
+                <td><code>SEAL-E201..E206</code> &mdash; Fail-closed cryptographic AEAD tamper, SHA-256 mismatch, or invalid <code>X-Seal-Receipt</code>.</td>
+              </tr>
+              <tr>
+                <td><code>4</code></td>
+                <td><code>RUNTIME</code></td>
+                <td><code>SEAL-E301..E304</code>, <code>SEAL-E501</code> &mdash; Missing runtime library, backend readiness timeout, or missing optional extra.</td>
+              </tr>
+              <tr>
+                <td><code>5</code></td>
+                <td><code>POLICY</code></td>
+                <td><code>SEAL-E401..E403</code> &mdash; Expired/invalid <code>.seal-license</code>, rejected TEE attestation policy, or commercial Publisher SDK gate.</td>
               </tr>
             </tbody>
           </table>
@@ -447,11 +336,11 @@ seal ab-update status</code></pre>
 
         <nav class="doc-pager" aria-label="Pagination">
           <a class="pager-link pager-prev" href="../../guides/deployments/">
-            <span class="pager-dir">← Previous</span>
+            <span class="pager-dir">&larr; Previous</span>
             <span class="pager-title">Deployment Tiers &amp; Hardware</span>
           </a>
           <a class="pager-link pager-next" href="../../reference/sdk/">
-            <span class="pager-dir">Next →</span>
+            <span class="pager-dir">Next &rarr;</span>
             <span class="pager-title">SDK &amp; Runtime Integrations</span>
           </a>
         </nav>

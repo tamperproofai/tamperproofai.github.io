@@ -101,35 +101,44 @@
     <main class="docs-main" id="main-content">
       <article class="doc-article">
         <header class="doc-header">
-          <div class="page-eyebrow">Model Formats &amp; Guides</div>
+          <div class="page-eyebrow">Model Formats &amp; Guides &middot; Seal 0.4.0</div>
           <h1>Local Clients &amp; Coding Agents</h1>
-          <p class="doc-lead">Connect encrypted <code>.seal</code> models from <a href="https://huggingface.co/tamperproofai" target="_blank" rel="noopener">Hugging Face</a> directly to <strong>OpenCode</strong>, <strong>Ollama</strong>, <strong>Open WebUI</strong>, <strong>MLX LM</strong>, <strong>LM Studio</strong>, <strong>Jan</strong>, <strong>Msty</strong>, <strong>AnythingLLM</strong>, <strong>llama.cpp</strong>, and <strong>vLLM</strong>.</p>
+          <p class="doc-lead">Connect pre-sealed <code>SEALPKG1</code> models from <a href="https://huggingface.co/tamperproofai" target="_blank" rel="noopener">Hugging Face</a> directly to <strong>OpenCode</strong>, <strong>Open WebUI</strong>, <strong>LM Studio</strong>, <strong>Jan</strong>, <strong>Msty</strong>, <strong>AnythingLLM</strong>, <strong>Cursor</strong>, and Python <code>seal.Client</code>.</p>
         </header>
 
         <h2 id="install-and-start">1. Install &amp; Start <code>seal serve</code></h2>
-        <p>Install the public <code>seal-runtime</code> wheel (compiling new <code>.seal</code> packages requires a <a href="https://tamperproof.io/contact/">paid license</a>), then start the local server on port <code>8080</code> (or <code>11434</code> for Ollama auto-discovery):</p>
+        <p>Install the public <strong>Seal <code>0.4.0</code></strong> runtime (compiling new proprietary models requires a <a href="https://tamperproof.io/contact/">commercial Publisher SDK license</a>), check your environment with <code>seal doctor</code>, and start the local OpenAI-compatible proxy on port <code>8080</code>:</p>
 
         <div class="code-tabs" data-tab-group="install-cli">
           <div class="code-tabs-bar" role="tablist">
-            <button class="code-tab is-active" type="button" role="tab" aria-selected="true" data-tab="cli-macos">macOS (Apple Silicon)</button>
-            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="cli-linux">Linux (<code>x86_64</code>)</button>
+            <button class="code-tab is-active" type="button" role="tab" aria-selected="true" data-tab="cli-macos">Python 3.10+ Wheel (macOS arm64)</button>
+            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="cli-linux">Standalone Zero-Python CLI</button>
           </div>
           <div class="code-tab-panel is-active" role="tabpanel" data-tab-panel="cli-macos">
-            <pre><code class="language-bash">pip install https://github.com/tamperproofai/seal-runtime/releases/download/v0.1.0/seal_runtime-0.1.0-py3-none-macosx_13_0_arm64.whl</code></pre>
+            <pre><code class="language-bash">pip install https://tamperproof.io/downloads/tamperproof-0.4.0-cp310-abi3-macosx_15_0_arm64.whl</code></pre>
           </div>
           <div class="code-tab-panel" role="tabpanel" data-tab-panel="cli-linux" hidden>
-            <pre><code class="language-bash">pip install https://github.com/tamperproofai/seal-runtime/releases/download/v0.1.0/seal_runtime-0.1.0-py3-none-manylinux_2_28_x86_64.whl</code></pre>
+            <pre><code class="language-bash">curl -fsSL https://tamperproof.io/downloads/seal-0.4.0-aarch64-apple-darwin.tar.gz | tar -xz
+export PATH="$PWD/bin:$PATH"</code></pre>
           </div>
         </div>
 
-        <pre><code class="language-bash"># Pull, verify SHA-256 fail-closed, and serve locally (leave this terminal open):
-seal serve --seal-file hf://tamperproofai/Qwen3.5-4B-Q4_0-seal --port 8080
+        <pre><code class="language-bash"># Browse curated pre-sealed demo models &amp; short aliases:
+seal models
 
-# Verify it is listening on your machine:
+# Verify SEALPKG1 AEAD fail-closed &amp; serve Cohere Tiny-Aya Global Q4_K_M (2.0 GB):
+# (Applies Apple Silicon defaults: --cache-reuse 256, Flash Attention, 8-bit KV, ngram spec)
+seal verify tiny-aya
+seal serve tiny-aya --port 8080 --hide-thinking
+
+# Or run the 105 MB SmolLM2-135M smoke model in 3 seconds:
+# seal serve smollm2 --port 8080
+
+# Check readiness &amp; OpenAI model listing:
 curl -s http://127.0.0.1:8080/v1/models</code></pre>
 
         <h2 id="opencode">2. Set Up in OpenCode</h2>
-        <p>Add a <code>seal-local</code> OpenAI-compatible provider to <code>~/.config/opencode/opencode.json</code> (global) or <code>./opencode.json</code> (per-project):</p>
+        <p>Add a <code>seal-local</code> OpenAI-compatible provider to <code>~/.config/opencode/opencode.json</code> (global) or <code>./opencode.json</code> (per-project). Seal's built-in <code>--cache-reuse 256</code> prefix cache reuses OpenCode's large system prompt across turns so follow-up responses stream with minimal TTFT (<code>~124 ms</code> on Apple M4):</p>
 
         <pre><code class="language-json">{
   "$schema": "https://opencode.ai/config.json",
@@ -142,14 +151,11 @@ curl -s http://127.0.0.1:8080/v1/models</code></pre>
         "apiKey": "local"
       },
       "models": {
-        "Qwen3.5-4B-Q4_0-seal": {
-          "name": "Qwen3.5 4B (Seal Protected)"
+        "tiny-aya-global-seal": {
+          "name": "Cohere Tiny-Aya Global Q4_K_M (Seal Protected, Metal GPU)"
         },
-        "Marlin-4B-Q4_K_M-seal": {
-          "name": "Marlin 4B Silent-Reasoning (Seal Protected)"
-        },
-        "gpt2-seal": {
-          "name": "GPT-2 (Seal Protected)"
+        "SmolLM2-135M-seal": {
+          "name": "SmolLM2 135M Smoke (Seal Protected, Metal GPU)"
         }
       }
     }
@@ -158,41 +164,46 @@ curl -s http://127.0.0.1:8080/v1/models</code></pre>
 
         <ol class="doc-steps">
           <li>Save the file and restart OpenCode.</li>
-          <li>Run <code>/models</code> (or open the model picker) and select <strong>Seal Local &rarr; Qwen3.5 4B (Seal Protected)</strong>.</li>
-          <li>Make sure the model ID matches the model currently served by <code>seal serve</code> and that <code>baseURL</code> matches your <code>--port</code>.</li>
+          <li>Run <code>/models</code> and select <strong>Seal Local &rarr; Cohere Tiny-Aya Global Q4_K_M (Seal Protected, Metal GPU)</strong>.</li>
+          <li>Ensure <code>seal serve tiny-aya --port 8080 --hide-thinking</code> is running in a background terminal.</li>
         </ol>
 
-        <h2 id="ollama-openwebui">3. Ollama &amp; Open WebUI</h2>
-        <p><code>seal serve</code> speaks the native Ollama API (<code>/api/tags</code>, <code>/api/chat</code>, <code>/api/generate</code>, <code>/api/embed</code> with NDJSON streaming &amp; CORS):</p>
-        <pre><code class="language-bash"># Run on Ollama's default port (11434):
-seal serve --seal-file hf://tamperproofai/Marlin-4B-Q4_K_M-seal --port 11434
+        <h2 id="ollama-openwebui">3. Built-In Web Chat UI &amp; Open WebUI</h2>
+        <p>Opening <code>http://127.0.0.1:8080</code> directly in your browser launches the built-in Chat Web UI with zero extra installs. To connect <strong>Open WebUI</strong>:</p>
+        <pre><code class="language-bash"># In Open WebUI -&gt; Admin Settings -&gt; Connections -&gt; OpenAI API:
+#   Base URL: http://127.0.0.1:8080/v1   (or http://host.docker.internal:8080/v1 in Docker)
+#   API Key:  local
+#   Model:    tiny-aya-global-seal</code></pre>
 
-# Point Ollama CLI / SDKs at Seal:
-export OLLAMA_HOST=http://127.0.0.1:11434
-
-# Or in Open WebUI:
-#   OLLAMA_BASE_URL=http://host.docker.internal:11434
-#   (or add an OpenAI connection to http://127.0.0.1:11434/v1 with key "local")</code></pre>
-
-        <h2 id="mlx">4. MLX LM (<code>mlx_lm.server</code>) on Apple Silicon</h2>
-        <p><code>seal serve</code> implements <code>/v1/chat/completions</code>, <code>/v1/completions</code> (SSE <code>stream: true</code>), and <code>/v1/models</code> on Apple Silicon Metal with signed <code>X-Seal-Receipt</code> headers:</p>
-        <pre><code class="language-bash">seal serve --seal-file hf://tamperproofai/Qwen3.5-4B-Q4_0-seal --port 8080
-
-curl -s http://127.0.0.1:8080/v1/completions \
-  -H "Content-Type: application/json" \
-  -d '{"model":"Qwen3.5-4B-Q4_0-seal","prompt":"Encrypted weights protect","max_tokens":32,"stream":true}'</code></pre>
-
-        <h2 id="desktop-apps">5. LM Studio, Jan, Msty &amp; AnythingLLM</h2>
-        <p>Any desktop chat or RAG workspace with a <strong>Custom OpenAI-Compatible</strong> provider works out of the box:</p>
+        <h2 id="desktop-apps">4. LM Studio, Jan, Msty, Cursor &amp; Continue</h2>
+        <p>Any desktop chat app or IDE assistant with a <strong>Custom OpenAI-Compatible</strong> endpoint works out of the box:</p>
         <ul>
-          <li><strong>Provider Type:</strong> Custom OpenAI-Compatible (or Ollama if serving on port <code>11434</code>)</li>
-          <li><strong>Base URL:</strong> <code>http://127.0.0.1:8080/v1</code> (or <code>http://127.0.0.1:1234/v1</code> if using <code>--port 1234</code>)</li>
+          <li><strong>Provider Type:</strong> Custom OpenAI-Compatible</li>
+          <li><strong>Base URL:</strong> <code>http://127.0.0.1:8080/v1</code></li>
           <li><strong>API Key:</strong> <code>local</code></li>
-          <li><strong>Model ID:</strong> Exact repo slug (e.g. <code>Qwen3.5-4B-Q4_0-seal</code>, <code>Marlin-4B-Q4_K_M-seal</code>, <code>gpt2-seal</code>)</li>
+          <li><strong>Model ID:</strong> <code>tiny-aya-global-seal</code> (or <code>SmolLM2-135M-seal</code>)</li>
         </ul>
 
-        <h2 id="servers-and-ides">6. llama.cpp (<code>llama-server</code>), vLLM, SGLang, Cursor &amp; Continue</h2>
-        <p>Any agent framework, IDE plugin, or inference router wired to <code>llama-server</code>, LocalAI, KoboldCpp, vLLM, or SGLang swaps cleanly by pointing <code>base_url</code> at <code>http://127.0.0.1:8080/v1</code>. Every response attaches an HMAC-signed <code>X-Seal-Receipt</code> header bound to the artifact SHA-256 and response body digest.</p>
+        <h2 id="verified-python">5. Cryptographically Verified Python Client (<code>X-Seal-Receipt</code>)</h2>
+        <p>Every unary response from <code>seal serve</code> includes a signed <code>X-Seal-Receipt</code> header (and SSE streams conclude with an <code>event: seal_receipt</code> frame) binding the verified <code>SEALPKG1</code> SHA-256 and exact response bytes:</p>
+        <pre><code class="language-python">import seal
+
+# Start server with a receipt key file:
+#   openssl rand -hex 32 &gt; receipt.key &amp;&amp; chmod 600 receipt.key
+#   seal serve tiny-aya --port 8080 --receipt-key-file receipt.key
+
+art = seal.verify("tiny-aya")
+key_hex = open("receipt.key").read().strip()
+
+with seal.Client("http://127.0.0.1:8080", receipt_key=key_hex, expected_seal_sha256=art.sha256) as client:
+    reply = client.generate("Extract JSON fields {user, ip} from: Failed SSH root from 10.0.4.9", max_tokens=64)
+    assert reply.verified and reply.receipt is not None
+    print(reply.text)</code></pre>
+
+        <h2 id="airgap-offline">6. Air-Gapped / Wi-Fi-Off Operation (<code>--offline</code>)</h2>
+        <p>Once a bundle is verified locally (or transferred onto an air-gapped machine), pass <code>--offline</code> (or export <code>SEAL_OFFLINE=1</code>) to enforce zero outbound network traffic fail-closed:</p>
+        <pre><code class="language-bash">seal serve ~/.cache/huggingface/hub/models--tamperproofai--tiny-aya-global-seal/snapshots/* \
+  --offline --port 8080 --hide-thinking</code></pre>
 
         <nav class="doc-pager" aria-label="Pagination">
           <a class="pager-link pager-prev" href="../../formats/">

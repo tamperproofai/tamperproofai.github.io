@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Quickstart | Seal Docs</title>
-  <meta name="description" content="Compile an ONNX, Safetensors/Hugging Face, or GGUF model into a .seal package and run protected local inference in 5 minutes.">
+  <meta name="description" content="Install the public Seal 0.4.0 runtime, verify pre-sealed SEALPKG1 demo models, and serve protected local inference in 60 seconds.">
   <link rel="canonical" href="https://docs.tamperproof.io/quickstart/">
   <link rel="icon" href="../assets/favicon.svg?v=6" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -101,240 +101,165 @@
     <main class="docs-main" id="main-content">
       <article class="doc-article">
         <header class="doc-header">
-          <div class="page-eyebrow">Get Started</div>
-          <h1>5-Minute Quickstart</h1>
-          <p class="doc-lead">Compile an ONNX, Safetensors/Hugging Face, or GGUF model into a self-contained <code>.seal</code> package and run verified local inference.</p>
+          <div class="page-eyebrow">Get Started &middot; Seal 0.4.0</div>
+          <h1>60-Second Quickstart</h1>
+          <p class="doc-lead">Install the public <strong>Seal <code>0.4.0</code></strong> runtime, verify a pre-sealed <code>SEALPKG1</code> model, and run protected local inference across Chat UIs, coding agents, or 2 lines of Python.</p>
         </header>
 
         <div class="callout note">
-          <div class="callout-title">Wondering Where to Get the Seal Compiler &amp; Binaries?</div>
-          <p>To compile your own models and ship production <code>.seal</code> packages, you will need a commercial license or a paid evaluation trial. <a href="https://tamperproof.io/contact/">Contact us &rarr;</a> to request access.</p>
+          <div class="callout-title">Public Runtime vs. Commercial Publisher SDK</div>
+          <p>The public <code>seal</code> runtime verifies and runs pre-sealed <code>SEALPKG1</code> models for free. Sealing your own proprietary <code>.gguf</code>, <code>.safetensors</code>, PyTorch, MLX, or <code>.onnx</code> models requires a commercial Tamper Proof Publisher SDK license &mdash; <a href="https://tamperproof.io/contact/">contact us &rarr;</a> to request access.</p>
         </div>
 
-        <h2 id="prerequisites">Prerequisites &amp; Accelerator Support</h2>
-        <ul>
-          <li><strong>Platforms:</strong> macOS (Apple Silicon) and Linux (<code>x86_64</code> / <code>arm64</code>).</li>
-          <li><strong>Accelerators:</strong> Automatic dispatch (<code>--accel auto</code>) across <strong>Apple Silicon Metal</strong>, <strong>NVIDIA CUDA</strong>, <strong>Vulkan</strong>, and multi-threaded <strong>CPU</strong> (NEON / AVX2 / AVX-512). Override explicitly with <code>--accel metal</code>, <code>--accel cuda</code>, or <code>--accel cpu</code>.</li>
-          <li><strong>Model Weights:</strong> An <code>.onnx</code> graph, <code>.safetensors</code> file, local Hugging Face directory, <code>hf://</code> URI, or <code>.gguf</code> checkpoint.</li>
-        </ul>
+        <h2 id="step-1-install">Step 1: Install the Public <code>seal</code> 0.4.0 Runtime</h2>
+        <p>Install the self-contained platform Python wheel (which bundles the <code>&lt;5 ms</code> native Rust <code>seal</code> CLI, <code>seal._seal_rs</code>, and <code>libseal_plugin</code>) or download the zero-Python standalone CLI archive:</p>
 
-        <h2 id="step-by-step">Compile &amp; Run</h2>
-
-        <ol class="doc-steps">
-          <li>
-            <h3 id="step-1-compile">Compile your model into a <code>.seal</code> package</h3>
-            <p><code>--backend auto</code> (default) selects the universal ONNX backend for <code>.onnx</code>/<code>.safetensors</code>/Hugging Face models and the universal GGUF backend for <code>.gguf</code> files.</p>
-            <div class="code-tabs" data-tab-group="format">
-              <div class="code-tabs-bar" role="tablist">
-                <button class="code-tab is-active" type="button" role="tab" aria-selected="true" data-tab="onnx">ONNX</button>
-                <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="safetensors">Safetensors / HF</button>
-                <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="gguf">GGUF</button>
-              </div>
-              <div class="code-tab-panel is-active" role="tabpanel" data-tab-panel="onnx">
-                <pre><code class="language-bash">seal compile resnet18.onnx -o resnet18.seal --quant q8 --group-size 32</code></pre>
-              </div>
-              <div class="code-tab-panel" role="tabpanel" data-tab-panel="safetensors" hidden>
-                <pre><code class="language-bash"># Local Hugging Face directory
-seal compile ./bert-base-local -o bert.seal --backend onnx --quant q8 --task feature-extraction --seq-len 16
-
-# Or directly from Hugging Face Hub
-seal compile hf://google/bert_uncased_L-2_H-128_A-2 -o bert_tiny.seal --backend onnx --quant q8</code></pre>
-              </div>
-              <div class="code-tab-panel" role="tabpanel" data-tab-panel="gguf" hidden>
-                <pre><code class="language-bash">seal compile model.gguf -o model.seal --backend ggml --quant q8 --group-size 32</code></pre>
-              </div>
-            </div>
-          </li>
-
-          <li>
-            <h3 id="step-2-run">Run protected local inference</h3>
-            <p><code>seal run</code> automatically detects the package type and executes directly in RAM without writing decrypted model files to disk.</p>
-            <div class="code-tabs" data-tab-group="format">
-              <div class="code-tabs-bar" role="tablist">
-                <button class="code-tab is-active" type="button" role="tab" aria-selected="true" data-tab="onnx">ONNX</button>
-                <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="safetensors">Safetensors / HF</button>
-                <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="gguf">GGUF</button>
-              </div>
-              <div class="code-tab-panel is-active" role="tabpanel" data-tab-panel="onnx">
-                <pre><code class="language-bash"># Run with a NumPy float32 input tensor
-seal run --seal-file resnet18.seal --input-npy input.npy --output-npy out.npy
-
-# Or benchmark 10 iterations with generated input
-seal run --seal-file resnet18.seal --random-input --benchmark 10</code></pre>
-              </div>
-              <div class="code-tab-panel" role="tabpanel" data-tab-panel="safetensors" hidden>
-                <pre><code class="language-bash"># Run sealed encoder inference
-seal run --seal-file bert.seal --input-npy input_ids_f32.npy --output-npy hidden_states.npy
-
-# Quick smoke benchmark
-seal run --seal-file bert.seal --random-input --benchmark 5</code></pre>
-              </div>
-              <div class="code-tab-panel" role="tabpanel" data-tab-panel="gguf" hidden>
-                <pre><code class="language-bash"># Inspect package metadata and tensor inventory
-seal run --seal-file model.seal --info
-
-# Run a sealed decoder forward pass
-seal run --seal-file model.seal --forward-llm --input-npy token_ids.npy --output-npy logits.npy --benchmark 5</code></pre>
-              </div>
-            </div>
-          </li>
-
-          <li>
-            <h3 id="step-3-verify">Verify integrity &amp; parity</h3>
-            <p>Every <code>.seal</code> package is authenticated end-to-end: flipping any single bit in the file causes <code>seal run</code> to fail closed immediately with a non-zero exit code. Under default <code>--quant q8</code>, output cosine similarity against unsealed FP32 references is <code>&ge; 0.999</code>.</p>
-          </li>
-        </ol>
-
-        <h2 id="try-huggingface-models">Try Live Sealed Models from Hugging Face</h2>
-        <p>Install the public runtime-only CLI for <strong>macOS (Apple Silicon)</strong> or <strong>Linux (<code>x86_64</code>)</strong> (<code>seal compile</code> requires a <a href="https://tamperproof.io/contact/">paid license</a>), then pull any of our <strong>14 pre-sealed <code>.seal</code> models</strong> directly from <a href="https://huggingface.co/tamperproofai" target="_blank" rel="noopener">huggingface.co/tamperproofai</a>. <code>seal serve</code> automatically downloads the encrypted package, verifies its SHA-256 against <code>seal-manifest.json</code> (fail-closed), loads the tokenizer, and serves it locally for <strong>Ollama</strong>, <strong>MLX LM</strong>, <strong>LM Studio</strong>, <strong>llama.cpp</strong>, <strong>vLLM / SGLang</strong>, <strong>Open WebUI</strong>, <strong>Jan</strong>, and <strong>Msty</strong>:</p>
         <div class="code-tabs" data-tab-group="install-runtime">
           <div class="code-tabs-bar" role="tablist">
-            <button class="code-tab is-active" type="button" role="tab" aria-selected="true" data-tab="inst-macos">macOS (Apple Silicon)</button>
-            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="inst-linux">Linux (<code>x86_64</code>)</button>
+            <button class="code-tab is-active" type="button" role="tab" aria-selected="true" data-tab="inst-macos">Python 3.10+ Wheel (macOS arm64)</button>
+            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="inst-cli">Zero-Python Standalone CLI (1.2 MB)</button>
           </div>
           <div class="code-tab-panel is-active" role="tabpanel" data-tab-panel="inst-macos">
-            <pre><code class="language-bash">pip install https://github.com/tamperproofai/seal-runtime/releases/download/v0.1.0/seal_runtime-0.1.0-py3-none-macosx_13_0_arm64.whl</code></pre>
+            <pre><code class="language-bash">pip install "https://tamperproof.io/downloads/tamperproof-0.4.0-cp310-abi3-macosx_15_0_arm64.whl" huggingface_hub
+seal doctor</code></pre>
           </div>
-          <div class="code-tab-panel" role="tabpanel" data-tab-panel="inst-linux" hidden>
-            <pre><code class="language-bash">pip install https://github.com/tamperproofai/seal-runtime/releases/download/v0.1.0/seal_runtime-0.1.0-py3-none-manylinux_2_28_x86_64.whl</code></pre>
+          <div class="code-tab-panel" role="tabpanel" data-tab-panel="inst-cli" hidden>
+            <pre><code class="language-bash">curl -fsSL https://tamperproof.io/downloads/seal-0.4.0-aarch64-apple-darwin.tar.gz | tar -xz
+export PATH="$PWD/bin:$PATH"
+seal doctor</code></pre>
           </div>
         </div>
 
+        <h2 id="step-2-models">Step 2: Browse &amp; Serve Pre-Sealed Demo Models</h2>
+        <p>Run <code>seal models</code> to list curated public <code>SEALPKG1</code> demo models hosted at <a href="https://huggingface.co/tamperproofai" target="_blank" rel="noopener">huggingface.co/tamperproofai</a>. Every model works by short alias or full <code>hf://tamperproofai/&lt;repo&gt;</code> URI:</p>
+
+        <pre><code class="language-bash"># 1. View all public demo aliases, sizes, and modalities
+seal models
+
+# 2. Cryptographically verify SEALPKG1 AEAD &amp; SHA-256 fail-closed
+seal verify tiny-aya
+
+# 3. Serve Cohere Tiny-Aya Global Q4_K_M (2.0 GB, 25.0 tok/s Metal, 124 ms SSE TTFT)
+seal serve tiny-aya --port 8080 --hide-thinking
+
+# (On slow Wi-Fi or CI? Run the 105 MB SmolLM2-135M smoke model at 247 tok/s instead:)
+# seal serve smollm2 --port 8080</code></pre>
+
+        <p>Once <code>seal serve</code> reports ready, open <strong><code>http://127.0.0.1:8080</code></strong> in your browser for the built-in Web Chat UI, or query the OpenAI-compatible API directly:</p>
+
+        <div class="code-tabs" data-tab-group="local-servers-qs">
+          <div class="code-tabs-bar" role="tablist">
+            <button class="code-tab is-active" type="button" role="tab" aria-selected="true" data-tab="qs-curl">curl / OpenAI API</button>
+            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="qs-opencode">OpenCode / Open WebUI / LM Studio</button>
+            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="qs-receipt">Verified Python Client</button>
+          </div>
+          <div class="code-tab-panel is-active" role="tabpanel" data-tab-panel="qs-curl">
+            <pre><code class="language-bash">curl -s http://127.0.0.1:8080/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "tiny-aya-global-seal",
+    "messages": [{"role": "user", "content": "Write a concise Python merge_intervals function."}],
+    "max_tokens": 128
+  }'</code></pre>
+          </div>
+          <div class="code-tab-panel" role="tabpanel" data-tab-panel="qs-opencode" hidden>
+            <pre><code class="language-bash"># Connect any OpenAI-compatible client:
+#   Base URL: http://127.0.0.1:8080/v1
+#   API Key:  local
+#   Model ID: tiny-aya-global-seal  (or SmolLM2-135M-seal)
+# Full OpenCode opencode.json setup: /docs/guides/local-clients/#opencode</code></pre>
+          </div>
+          <div class="code-tab-panel" role="tabpanel" data-tab-panel="qs-receipt" hidden>
+            <pre><code class="language-python">import seal
+
+# Start server with `--receipt-key-file receipt.key`, then verify X-Seal-Receipt automatically:
+art = seal.verify("tiny-aya")
+with seal.Client("http://127.0.0.1:8080", receipt_key=KEY_HEX, expected_seal_sha256=art.sha256) as client:
+    reply = client.generate("List three properties of authenticated encryption.", max_tokens=96)
+    assert reply.verified and reply.receipt is not None
+    print("Verified receipt kid:", reply.receipt.key_id, "\n", reply.text)</code></pre>
+          </div>
+        </div>
+
+        <h2 id="try-huggingface-models">Curated Public <code>SEALPKG1</code> Demo Lineup</h2>
         <div class="table-wrap">
           <table class="doc-table">
             <thead>
               <tr>
+                <th>Short Alias</th>
                 <th>Hugging Face Repo</th>
-                <th>Modality</th>
+                <th>Modality &amp; Base Checkpoint</th>
                 <th>Size</th>
+                <th>Measured Apple M4 Speed</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><a href="https://huggingface.co/tamperproofai/gemma-4-12B-it-qat-q4_0-seal" target="_blank" rel="noopener"><code>tamperproofai/gemma-4-12B-it-qat-q4_0-seal</code></a></td>
-                <td>12B Frontier LLM (<code>google/gemma-4-12B-it</code> QAT Q4_0)</td>
-                <td>6.95 GiB</td>
+                <td><code>tiny-aya</code></td>
+                <td><a href="https://huggingface.co/tamperproofai/tiny-aya-global-seal" target="_blank" rel="noopener"><code>tamperproofai/tiny-aya-global-seal</code></a></td>
+                <td>LLM Safeguards &amp; Chat (<code>Cohere Tiny-Aya Global Q4_K_M</code>)</td>
+                <td>2.0 GB</td>
+                <td><code>25.0 tok/s</code> &middot; <code>124 ms</code> TTFT</td>
               </tr>
               <tr>
-                <td><a href="https://huggingface.co/tamperproofai/Mellum2.1-12B-A2.5B-Instruct-seal" target="_blank" rel="noopener"><code>tamperproofai/Mellum2.1-12B-A2.5B-Instruct-seal</code></a></td>
-                <td>12B MoE Coding LLM (<code>JetBrains/Mellum2.1-12B-A2.5B</code> MXFP4)</td>
-                <td>7.08 GiB</td>
+                <td><code>smollm2</code></td>
+                <td><a href="https://huggingface.co/tamperproofai/SmolLM2-135M-seal" target="_blank" rel="noopener"><code>tamperproofai/SmolLM2-135M-seal</code></a></td>
+                <td>Instant LLM Smoke (<code>SmolLM2-135M-Instruct Q4_K_M</code>)</td>
+                <td>105 MB</td>
+                <td><code>247.4 tok/s</code> (<code>78.2%</code> native, bit-exact)</td>
               </tr>
               <tr>
-                <td><a href="https://huggingface.co/tamperproofai/Marlin-4B-Q4_K_M-seal" target="_blank" rel="noopener"><code>tamperproofai/Marlin-4B-Q4_K_M-seal</code></a></td>
-                <td>Silent-Reasoning 4B LLM (<code>SimeronAI/Marlin-4B</code>)</td>
-                <td>2.47 GiB</td>
-              </tr>
-              <tr>
-                <td><a href="https://huggingface.co/tamperproofai/Qwen3.5-4B-Q4_0-seal" target="_blank" rel="noopener"><code>tamperproofai/Qwen3.5-4B-Q4_0-seal</code></a></td>
-                <td>4B LLM (<code>Qwen/Qwen3.5-4B</code>)</td>
-                <td>2.47 GiB</td>
-              </tr>
-              <tr>
-                <td><a href="https://huggingface.co/tamperproofai/Qwen-Image-2.1-Turbo-Q4_0-seal" target="_blank" rel="noopener"><code>tamperproofai/Qwen-Image-2.1-Turbo-Q4_0-seal</code></a></td>
-                <td>Image Diffusion (<code>Qwen-Image-2.1-Turbo</code>)</td>
-                <td>4.14 GiB</td>
-              </tr>
-              <tr>
-                <td><a href="https://huggingface.co/tamperproofai/Voxtral-Mini-3B-Q4_K_M-seal" target="_blank" rel="noopener"><code>tamperproofai/Voxtral-Mini-3B-Q4_K_M-seal</code></a></td>
-                <td>Audio / Speech LLM (<code>Voxtral-Mini-3B</code>)</td>
-                <td>2.35 GiB</td>
-              </tr>
-              <tr>
-                <td><a href="https://huggingface.co/tamperproofai/cohere-transcribe-2.0-nano-seal" target="_blank" rel="noopener"><code>tamperproofai/cohere-transcribe-2.0-nano-seal</code></a></td>
-                <td>450M Conformer Speech ASR</td>
-                <td>503 MiB</td>
-              </tr>
-              <tr>
+                <td><code>kitten-tts</code></td>
                 <td><a href="https://huggingface.co/tamperproofai/kitten-tts-2-mini-seal" target="_blank" rel="noopener"><code>tamperproofai/kitten-tts-2-mini-seal</code></a></td>
-                <td>Fast Local Text-to-Speech (ONNX)</td>
-                <td>79 MiB</td>
+                <td>Voice Consent TTS (<code>mlx-community/kitten-tts-mini</code>, 72 layers)</td>
+                <td>292 MB</td>
+                <td><code>11.8&times;</code> real-time (<code>RTF 0.085</code>)</td>
               </tr>
               <tr>
+                <td><code>cohere-transcribe-nano</code></td>
+                <td><a href="https://huggingface.co/tamperproofai/cohere-transcribe-2.0-nano-seal" target="_blank" rel="noopener"><code>tamperproofai/cohere-transcribe-2.0-nano-seal</code></a></td>
+                <td>450M Conformer Speech ASR (<code>cohere-transcribe-2.0-nano</code>)</td>
+                <td>503 MB</td>
+                <td><code>10.1&times;</code> real-time (<code>RTF 0.100</code>)</td>
+              </tr>
+              <tr>
+                <td><code>minilm-l6</code></td>
+                <td><a href="https://huggingface.co/tamperproofai/all-MiniLM-L6-v2-seal" target="_blank" rel="noopener"><code>tamperproofai/all-MiniLM-L6-v2-seal</code></a></td>
+                <td>RAG Embeddings (<code>sentence-transformers/all-MiniLM-L6-v2</code>)</td>
+                <td>90 MB</td>
+                <td><code>8.7 ms</code> forward &middot; <code>0.9997</code> cos</td>
+              </tr>
+              <tr>
+                <td><code>vit-safeguarded</code></td>
                 <td><a href="https://huggingface.co/tamperproofai/vit-base-patch16-224-safeguarded-seal" target="_blank" rel="noopener"><code>tamperproofai/vit-base-patch16-224-safeguarded-seal</code></a></td>
-                <td>ViT-Base with compiled-in unremovable NSFW/violence safeguard</td>
-                <td>94 MiB</td>
-              </tr>
-              <tr>
-                <td><a href="https://huggingface.co/tamperproofai/gpt2-seal" target="_blank" rel="noopener"><code>tamperproofai/gpt2-seal</code></a> &amp; <a href="https://huggingface.co/tamperproofai/SmolLM2-135M-seal" target="_blank" rel="noopener"><code>SmolLM2-135M-seal</code></a></td>
-                <td>Lightweight Causal LMs (124M / 135M)</td>
-                <td>256–284 MiB</td>
-              </tr>
-              <tr>
-                <td><a href="https://huggingface.co/tamperproofai/bge-small-en-v1.5-seal" target="_blank" rel="noopener"><code>bge-small-en-v1.5-seal</code></a>, <a href="https://huggingface.co/tamperproofai/all-MiniLM-L6-v2-seal" target="_blank" rel="noopener"><code>all-MiniLM-L6-v2-seal</code></a>, <a href="https://huggingface.co/tamperproofai/ms-marco-MiniLM-L6-v2-seal" target="_blank" rel="noopener"><code>ms-marco-MiniLM-L6-v2-seal</code></a></td>
-                <td>RAG Embeddings &amp; Reranker</td>
-                <td>57–69 MiB</td>
+                <td>Safeguarded Vision (<code>google/vit-base-patch16-224</code>)</td>
+                <td>346 MB</td>
+                <td><code>0.67 ms</code> proj &middot; <code>8.00 b/B</code> entropy</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h3 id="local-server-instructions">Run with Ollama, MLX LM, LM Studio, llama.cpp, vLLM &amp; Open WebUI</h3>
-        <div class="code-tabs" data-tab-group="local-servers-qs">
-          <div class="code-tabs-bar" role="tablist">
-            <button class="code-tab is-active" type="button" role="tab" aria-selected="true" data-tab="qs-ollama">Ollama / Open WebUI</button>
-            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="qs-mlx">MLX LM</button>
-            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="qs-lmstudio">LM Studio / Jan / Msty</button>
-            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="qs-llamacpp">llama.cpp / vLLM</button>
-          </div>
-          <div class="code-tab-panel is-active" role="tabpanel" data-tab-panel="qs-ollama">
-            <pre><code class="language-bash"># 1. Pull, verify SHA-256, and serve on Ollama's default port (11434):
-seal serve --seal-file hf://tamperproofai/Marlin-4B-Q4_K_M-seal --port 11434
+        <h2 id="step-3-python">Step 3: Load Non-LLM Models in 2 Lines of Python (<code>seal.load</code>)</h2>
+        <p>For Embeddings, Speech ASR, Voice TTS, Vision, and ONNX packages, call <code>seal.verify()</code> + <code>seal.load()</code> in Python:</p>
+        <pre><code class="language-python">import seal
 
-# 2. Point Ollama clients, Open WebUI (OLLAMA_BASE_URL), or AnythingLLM at it:
-export OLLAMA_HOST=http://127.0.0.1:11434
-curl -s http://127.0.0.1:11434/api/generate \
-  -d '{"model":"Marlin-4B-Q4_K_M-seal","prompt":"Explain zero-trust AI","stream":false}'</code></pre>
-          </div>
-          <div class="code-tab-panel" role="tabpanel" data-tab-panel="qs-mlx" hidden>
-            <pre><code class="language-bash"># Drop-in replacement for mlx_lm.server on Apple Silicon (port 8080, Metal):
-# Serves /v1/chat/completions, /v1/completions (SSE), and /v1/models + X-Seal-Receipt
-seal serve --seal-file hf://tamperproofai/gpt2-seal --port 8080
+artifact = seal.verify("minilm-l6")   # or "cohere-transcribe-nano", "kitten-tts", "vit-safeguarded"
+model = seal.load(artifact)
+print("Verified:", artifact.format, "| Tensors:", artifact.tensor_count, "| SHA-256:", artifact.sha256[:16])</code></pre>
 
-curl -s http://127.0.0.1:8080/v1/completions \
-  -H "Content-Type: application/json" \
-  -d '{"model":"gpt2-seal","prompt":"The future of AI security is","max_tokens":32,"stream":true}'</code></pre>
-          </div>
-          <div class="code-tab-panel" role="tabpanel" data-tab-panel="qs-lmstudio" hidden>
-            <pre><code class="language-bash"># Start on LM Studio's standard port (1234):
-seal serve --seal-file hf://tamperproofai/Qwen3.5-4B-Q4_0-seal --port 1234
-
-# In LM Studio, Jan, Msty, or AnythingLLM:
-#   Provider: Custom OpenAI-Compatible
-#   Base URL: http://127.0.0.1:1234/v1
-#   API Key:  local</code></pre>
-          </div>
-          <div class="code-tab-panel" role="tabpanel" data-tab-panel="qs-llamacpp" hidden>
-            <pre><code class="language-bash"># Drop-in replacement for llama-server, vLLM, SGLang, LocalAI, and KoboldCpp:
-seal serve --seal-file hf://tamperproofai/Marlin-4B-Q4_K_M-seal --port 8000
-
-# Any OpenAI SDK / vLLM / llama-server client swaps by changing base_url:
-#   base_url="http://127.0.0.1:8000/v1" (every response includes X-Seal-Receipt)</code></pre>
-          </div>
-        </div>
-
-        <h2 id="openai-proxy">Drop-In OpenAI-Compatible Serving (<code>seal serve</code>)</h2>
-        <p>Serve any <code>.seal</code> package behind a local OpenAI-compatible HTTP proxy so existing OpenAI SDKs work with zero application-code changes. Every inference response carries a signed <code>X-Seal-Receipt</code> header bound to the artifact SHA-256 and response digest:</p>
-        <pre><code class="language-bash">seal serve --seal-file bert.seal --host 127.0.0.1 --port 8080</code></pre>
-        <pre><code class="language-python">from openai import OpenAI
-
-client = OpenAI(api_key="local", base_url="http://127.0.0.1:8080/v1")
-emb = client.embeddings.create(model="bert", input="Zero-trust model serving")</code></pre>
-
-        <h2 id="native-fused-llm">Native Fused LLM Path</h2>
-        <p>For supported decoder LLMs where you want fused layer protection, hardware-bound offline licenses, and signed execution receipts, select <code>--backend native</code>:</p>
-        <pre><code class="language-bash">seal compile ./llama-local-dir -o llama_native.seal --backend native --quant q8
-
-seal run --seal-file llama_native.seal \
-  --prompt "Explain zero-trust inference" \
-  --steps 32 \
-  --accel auto \
-  --license ~/.seal/licenses/model.seal-license</code></pre>
-
-        <div class="callout tip">
-          <div class="callout-title">Compact 4-Bit Mode (<code>--quant q4p</code>)</div>
-          <p>On the native fused backend, <code>--quant q4p</code> reduces package size by ~44% and runs faster than native FP32 on Apple Silicon Metal. On universal backends, <code>q4p</code> maps automatically to 4-bit quantization (<code>q4</code>).</p>
-        </div>
+        <h2 id="step-4-tamper">Step 4: Verify Fail-Closed 1-Bit Tamper Rejection</h2>
+        <p>Every <code>SEALPKG1</code> bundle authenticates its header and weight shares before inference starts. Flipping even a single bit causes <code>seal verify</code>, <code>seal serve</code>, and <code>seal.load()</code> to abort immediately with <code>SEAL-E203</code> (exit code <code>3</code>):</p>
+        <pre><code class="language-bash">python3 -c '
+import seal, pathlib, tempfile
+art = seal.verify("minilm-l6")
+raw = bytearray(art.pkg_path.read_bytes())
+raw[-1] ^= 0x01
+bad = pathlib.Path(tempfile.gettempdir()) / "tampered.sealpkg"
+bad.write_bytes(raw)
+print("Wrote tampered copy:", bad)
+'
+seal verify /tmp/tampered.sealpkg   # fails closed with error[SEAL-E203] (exit code 3)</code></pre>
 
         <nav class="doc-pager" aria-label="Pagination">
           <a class="pager-link pager-prev" href="../">
